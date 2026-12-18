@@ -1,0 +1,176 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 2,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1",
+        "T41-D1"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 2,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2",
+        "T41-P2"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1"
+      ],
+      "requestedDepth": 3,
+      "scopes": [],
+      "servedDepth": 3
+    },
+    {
+      "hops": 2,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1",
+        "T41-D1"
+      ],
+      "requestedDepth": 3,
+      "scopes": [],
+      "servedDepth": 3
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2"
+      ],
+      "requestedDepth": 3,
+      "scopes": [],
+      "servedDepth": 3
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1"
+      ],
+      "requestedDepth": 9,
+      "scopes": [
+        "fincrime"
+      ],
+      "servedDepth": 3
+    },
+    {
+      "hops": 2,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1",
+        "T41-D1"
+      ],
+      "requestedDepth": 9,
+      "scopes": [
+        "fincrime"
+      ],
+      "servedDepth": 3
+    },
+    {
+      "hops": 3,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1",
+        "T41-D1",
+        "T41-A3"
+      ],
+      "requestedDepth": 9,
+      "scopes": [
+        "fincrime"
+      ],
+      "servedDepth": 3
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2"
+      ],
+      "requestedDepth": 9,
+      "scopes": [
+        "fincrime"
+      ],
+      "servedDepth": 3
+    },
+    {
+      "hops": 2,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2",
+        "T41-P2"
+      ],
+      "requestedDepth": 9,
+      "scopes": [
+        "fincrime"
+      ],
+      "servedDepth": 3
+    },
+    {
+      "hops": 3,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2",
+        "T41-P2",
+        "T41-A4"
+      ],
+      "requestedDepth": 9,
+      "scopes": [
+        "fincrime"
+      ],
+      "servedDepth": 3
+    }
+  ],
+  "outcome": {
+    "maxHops": 3,
+    "paths": 13,
+    "requests": 3,
+    "truncatedResponses": 1,
+    "violations": []
+  }
+}

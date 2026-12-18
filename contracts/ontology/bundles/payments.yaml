@@ -1,0 +1,3881 @@
+# Bundle payments (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: payments
+name: 'Connected Finance bundle: payments'
+description: 'Payments and retail banking bundle (bundle code PB; no README bundle names it): receiving institutions, scam
+  reports, AML alerts, acquired merchants and settlement tokens, households and trusts, credit applications, phone tokens
+  and defaults. Reuses the core Party, Account, Payment and Case, and the core HOLDS, SENT, TO and CONFIRMED types with identical
+  properties. Sources: Avro payment events (T26), AMQP merchant change events (T28), CSV and JSON extracts. Scenarios S10,
+  S11, S12, S15, S33; adapters T28 (graph effect in this bundle).'
+nodes:
+  payment_institution:
+    labels:
+      identifier: PaymentInstitution
+    description: A bank or payment institution that services accounts (the receiving institution a recovery desk contacts).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PaymentInstitution identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      country:
+        type: STRING
+        must_exist: true
+    constraints:
+      payment_institution_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: payment_institution_key
+    extensions:
+      indexes:
+        payment_institution_run:
+          type: RANGE
+          labels:
+          - PaymentInstitution
+          properties:
+          - run
+          name: payment_institution_run
+  scam_report:
+    labels:
+      identifier: ScamReport
+    description: A customer's authorised push payment scam report, naming the payment that left the victim's account.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ScamReport identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      reportedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      channel:
+        type: STRING
+        must_exist: true
+        one_of:
+        - phone
+        - app
+        - branch
+    constraints:
+      scam_report_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: scam_report_key
+    extensions:
+      indexes:
+        scam_report_run:
+          type: RANGE
+          labels:
+          - ScamReport
+          properties:
+          - run
+          name: scam_report_run
+  aml_alert:
+    labels:
+      identifier: AmlAlert
+    description: A transaction monitoring alert on one account; investigators open a case per alert.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: AmlAlert identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      rule:
+        type: STRING
+        must_exist: true
+        one_of:
+        - structuring
+        - rapid-movement
+        - high-risk-corridor
+      raisedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      status:
+        type: STRING
+        must_exist: true
+        one_of:
+        - open
+        - closed
+    constraints:
+      aml_alert_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: aml_alert_key
+    extensions:
+      indexes:
+        aml_alert_run:
+          type: RANGE
+          labels:
+          - AmlAlert
+          properties:
+          - run
+          name: aml_alert_run
+  merchant:
+    labels:
+      identifier: Merchant
+    description: An acquired merchant (storefront) with its onboarding and termination dates.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: Merchant identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+      registrationNo:
+        type: STRING
+      status:
+        type: STRING
+        one_of:
+        - applicant
+        - active
+        - terminated
+      onboardedAt:
+        type: ZONED DATETIME
+      terminatedAt:
+        type: ZONED DATETIME
+    constraints:
+      merchant_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: merchant_key
+    extensions:
+      indexes:
+        merchant_run:
+          type: RANGE
+          labels:
+          - Merchant
+          properties:
+          - run
+          name: merchant_run
+  settlement_token:
+    labels:
+      identifier: SettlementToken
+    description: 'A tokenised settlement destination (bank account, card or wallet) a merchant is paid out to. pooled: a processor''s
+      or payment facilitator''s pooled account, shared by design.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SettlementToken identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      kind:
+        type: STRING
+        one_of:
+        - bank
+        - card
+        - wallet
+      pooled:
+        type: BOOLEAN
+    constraints:
+      settlement_token_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: settlement_token_key
+    extensions:
+      indexes:
+        settlement_token_run:
+          type: RANGE
+          labels:
+          - SettlementToken
+          properties:
+          - run
+          name: settlement_token_run
+  postal_address:
+    labels:
+      identifier: PostalAddress
+    description: A postal address from the CRM. Never evidence of consent or of a household.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PostalAddress identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      line:
+        type: STRING
+        must_exist: true
+      postcode:
+        type: STRING
+        must_exist: true
+    constraints:
+      postal_address_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: postal_address_key
+    extensions:
+      indexes:
+        postal_address_run:
+          type: RANGE
+          labels:
+          - PostalAddress
+          properties:
+          - run
+          name: postal_address_run
+  client_trust:
+    labels:
+      identifier: ClientTrust
+    description: A trust in which clients act as trustee, settlor or beneficiary.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ClientTrust identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      client_trust_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: client_trust_key
+    extensions:
+      indexes:
+        client_trust_run:
+          type: RANGE
+          labels:
+          - ClientTrust
+          properties:
+          - run
+          name: client_trust_run
+  wealth_advisor:
+    labels:
+      identifier: WealthAdvisor
+    description: A wealth advisor who services accounts.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: WealthAdvisor identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      team:
+        type: STRING
+        must_exist: true
+    constraints:
+      wealth_advisor_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: wealth_advisor_key
+    extensions:
+      indexes:
+        wealth_advisor_run:
+          type: RANGE
+          labels:
+          - WealthAdvisor
+          properties:
+          - run
+          name: wealth_advisor_run
+  credit_application:
+    labels:
+      identifier: CreditApplication
+    description: A credit application at origination.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CreditApplication identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      appliedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      thinFile:
+        type: BOOLEAN
+        must_exist: true
+      product:
+        type: STRING
+        must_exist: true
+        one_of:
+        - card
+        - loan
+    constraints:
+      credit_application_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: credit_application_key
+    extensions:
+      indexes:
+        credit_application_run:
+          type: RANGE
+          labels:
+          - CreditApplication
+          properties:
+          - run
+          name: credit_application_run
+  phone_token:
+    labels:
+      identifier: PhoneToken
+    description: 'A tokenised phone number given on applications. businessContact: a shared business line; recycledAt: when
+      the carrier last reassigned the number.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PhoneToken identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      businessContact:
+        type: BOOLEAN
+        must_exist: true
+      recycledAt:
+        type: ZONED DATETIME
+    constraints:
+      phone_token_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: phone_token_key
+    extensions:
+      indexes:
+        phone_token_run:
+          type: RANGE
+          labels:
+          - PhoneToken
+          properties:
+          - run
+          name: phone_token_run
+  credit_default:
+    labels:
+      identifier: CreditDefault
+    description: A charged-off credit default; bust-out when the account maxed out and stopped paying.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CreditDefault identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      kind:
+        type: STRING
+        must_exist: true
+        one_of:
+        - bust-out
+        - hardship
+      defaultedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      lossMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+    constraints:
+      credit_default_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: credit_default_key
+    extensions:
+      indexes:
+        credit_default_run:
+          type: RANGE
+          labels:
+          - CreditDefault
+          properties:
+          - run
+          name: credit_default_run
+relationships:
+  pb_account_at:
+    type: ACCOUNT_AT
+    from:
+      node: account
+    to:
+      node: payment_institution
+    description: The account is held at the institution.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_account_at_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_account_at_key
+  pb_holds:
+    type: HOLDS
+    from:
+      node: party
+    to:
+      node: account
+    description: A party holds an account (core HOLDS, identical properties).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_holds_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_holds_key
+  pb_trust_holds:
+    type: HOLDS
+    from:
+      node: client_trust
+    to:
+      node: account
+    description: A trust holds an account (core HOLDS type).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_trust_holds_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_holds_key
+  pb_sent:
+    type: SENT
+    from:
+      node: account
+    to:
+      node: payment
+    description: The account sent the payment (core SENT, identical properties).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_sent_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_sent_key
+  pb_payment_to:
+    type: TO
+    from:
+      node: payment
+    to:
+      node: account
+    description: The payment credited the account (core TO, identical properties).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_payment_to_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_to_key
+  pb_payment_supersedes:
+    type: SUPERSEDES
+    from:
+      node: payment
+    to:
+      node: payment
+    description: A later version of a payment event supersedes the earlier one (core SUPERSEDES, identical properties).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_payment_supersedes_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_supersedes_key
+  pb_reports_payment:
+    type: REPORTS_PAYMENT
+    from:
+      node: scam_report
+    to:
+      node: payment
+    description: The scam report names the payment.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_reports_payment_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_reports_payment_key
+  pb_aml_alert_on:
+    type: AML_ALERT_ON
+    from:
+      node: aml_alert
+    to:
+      node: account
+    description: The alert's subject account.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_aml_alert_on_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_aml_alert_on_key
+  pb_confirmed:
+    type: CONFIRMED
+    from:
+      node: account
+    to:
+      node: case
+    description: The account was confirmed in a reviewed case (core CONFIRMED, identical properties).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      knownAt:
+        type: ZONED DATETIME
+        description: When the outcome became known.
+        must_exist: true
+    constraints:
+      pb_confirmed_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_confirmed_key
+  pb_settles_to:
+    type: SETTLES_TO
+    from:
+      node: merchant
+    to:
+      node: settlement_token
+    description: The merchant is paid out to the token, from a merchant change event (T28).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      eventId:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_settles_to_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_settles_to_key
+  pb_beneficial_owner_of:
+    type: BENEFICIAL_OWNER_OF
+    from:
+      node: party
+    to:
+      node: merchant
+    description: A beneficial owner of the merchant.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      stakeBps:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      pb_beneficial_owner_of_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_beneficial_owner_of_key
+  pb_resides_at:
+    type: RESIDES_AT
+    from:
+      node: party
+    to:
+      node: postal_address
+    description: The CRM's address for the party.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_resides_at_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_resides_at_key
+  pb_household_consent:
+    type: HOUSEHOLD_CONSENT
+    from:
+      node: party
+    to:
+      node: party
+    description: The grantor allows its records to be shown to the grantee for one purpose until effectiveTo (the permission's
+      expiry).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      purpose:
+        type: STRING
+        must_exist: true
+        one_of:
+        - household-review
+        - marketing
+    constraints:
+      pb_household_consent_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_household_consent_key
+  pb_trust_role:
+    type: TRUST_ROLE
+    from:
+      node: party
+    to:
+      node: client_trust
+    description: The party's role in the trust.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      role:
+        type: STRING
+        must_exist: true
+        one_of:
+        - trustee
+        - settlor
+        - beneficiary
+    constraints:
+      pb_trust_role_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_trust_role_key
+  pb_advised_by:
+    type: ADVISED_BY
+    from:
+      node: account
+    to:
+      node: wealth_advisor
+    description: The advisor responsible for the account.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_advised_by_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_advised_by_key
+  pb_applied_for:
+    type: APPLIED_FOR
+    from:
+      node: party
+    to:
+      node: credit_application
+    description: The applicant.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_applied_for_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_applied_for_key
+  pb_gave_phone:
+    type: GAVE_PHONE
+    from:
+      node: credit_application
+    to:
+      node: phone_token
+    description: The phone token given on the application.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_gave_phone_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_gave_phone_key
+  pb_booked_default:
+    type: BOOKED_DEFAULT
+    from:
+      node: credit_application
+    to:
+      node: credit_default
+    description: The booked account later defaulted.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pb_booked_default_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_booked_default_key
+extensions:
+  data_source_tables:
+    payment_institutions:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: country
+        type: string
+        nullable: true
+    scam_reports:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: reportedAt
+        type: string
+        nullable: true
+      - name: channel
+        type: string
+        nullable: true
+    aml_alerts:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: rule
+        type: string
+        nullable: true
+      - name: raisedAt
+        type: string
+        nullable: true
+      - name: status
+        type: string
+        nullable: true
+    merchants:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: registrationNo
+        type: string
+        nullable: true
+      - name: status
+        type: string
+        nullable: true
+      - name: onboardedAt
+        type: string
+        nullable: true
+      - name: terminatedAt
+        type: string
+        nullable: true
+    settlement_tokens:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: kind
+        type: string
+        nullable: true
+      - name: pooled
+        type: string
+        nullable: true
+    client_trusts:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    wealth_advisors:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: team
+        type: string
+        nullable: true
+    credit_applications:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: appliedAt
+        type: string
+        nullable: true
+      - name: thinFile
+        type: string
+        nullable: true
+      - name: product
+        type: string
+        nullable: true
+    phone_tokens:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: businessContact
+        type: string
+        nullable: true
+      - name: recycledAt
+        type: string
+        nullable: true
+    credit_defaults:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: kind
+        type: string
+        nullable: true
+      - name: defaultedAt
+        type: string
+        nullable: true
+      - name: lossMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    rel_pb_account_at:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_holds:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_trust_holds:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_reports_payment:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: paymentSource
+        type: string
+        nullable: true
+      - name: paymentSourceId
+        type: string
+        nullable: true
+      - name: paymentVersion
+        type: string
+        nullable: true
+    rel_pb_aml_alert_on:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_confirmed:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: knownAt
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_settles_to:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: eventId
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_beneficial_owner_of:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_resides_at:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_household_consent:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: purpose
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_trust_role:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: role
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_advised_by:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_applied_for:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_gave_phone:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pb_booked_default:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    postal_addresses:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: line
+        type: string
+        nullable: true
+      - name: postcode
+        type: string
+        nullable: true
+    pb_parties:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py); core node Party
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    pb_accounts:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py); core node Account
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    pb_payments:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py); core node Payment
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: eventId
+        type: string
+        nullable: true
+      - name: type
+        type: string
+        nullable: true
+      - name: amountMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: payerId
+        type: string
+        nullable: true
+      - name: payeeId
+        type: string
+        nullable: true
+      - name: prevVersion
+        type: string
+        nullable: true
+    pb_cases:
+      source: seed/fixtures/bundles/payments (prepared by jobs/scenarios/payments.py); core node Case
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: confirmedAt
+        type: string
+        nullable: true
+  tools:
+    pb_aml_network:
+      name: pb_aml_network
+      type: CANONICAL_READ_QUERY
+      description: 'S10: for one AML alert, the other alerts and prior reviewed cases on its network: the subject account
+        and every account it exchanged transfers with in the 30 days before the alert was raised (temporally feasible), with
+        transfers summarised per linked account (count, amount), never listed. Cases count only once their outcome was known
+        by asOf. No rows: the alert is not visible or not in force; one row with null kind: no links.'
+      parameters:
+        tenant: &id001
+          type: STRING
+          description: Tenant.
+        alertId:
+          type: STRING
+          description: The alert under investigation.
+        asOf: &id002
+          type: STRING
+          description: 'ISO-8601 instant: only facts in force then count.'
+        scopes: &id003
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (al:AmlAlert {tenant: $tenant, id: $alertId})-[on:AML_ALERT_ON]->(a:Account)\nWHERE al.effectiveFrom <=\
+        \ datetime($asOf) AND (al.effectiveTo IS NULL OR al.effectiveTo > datetime($asOf)) AND on.effectiveFrom <= datetime($asOf)\
+        \ AND (on.effectiveTo IS NULL OR on.effectiveTo > datetime($asOf)) AND a.effectiveFrom <= datetime($asOf) AND (a.effectiveTo\
+        \ IS NULL OR a.effectiveTo > datetime($asOf)) AND (al.scope IS NULL OR al.scope IN $scopes)\nCALL (al, a) {\n  MATCH\
+        \ (a)-[r1:SENT|TO]-(p:Payment)-[r2:SENT|TO]-(b:Account)\n  WHERE b <> a AND type(r1) <> type(r2) AND r1.effectiveFrom\
+        \ <= datetime($asOf) AND (r1.effectiveTo IS NULL OR r1.effectiveTo > datetime($asOf)) AND p.effectiveFrom <= datetime($asOf)\
+        \ AND (p.effectiveTo IS NULL OR p.effectiveTo > datetime($asOf)) AND r2.effectiveFrom <= datetime($asOf) AND (r2.effectiveTo\
+        \ IS NULL OR r2.effectiveTo > datetime($asOf)) AND b.effectiveFrom <= datetime($asOf) AND (b.effectiveTo IS NULL OR\
+        \ b.effectiveTo > datetime($asOf))\n    AND p.effectiveFrom <= al.raisedAt AND p.effectiveFrom > al.raisedAt - duration('P30D')\n\
+        \  RETURN b, count(p) AS transfers, sum(p.amountMinor) AS amountMinor\n  UNION\n  RETURN a AS b, 0 AS transfers, 0\
+        \ AS amountMinor\n}\nOPTIONAL CALL (al, b) {\n  MATCH (o:AmlAlert)-[oo:AML_ALERT_ON]->(b)\n  WHERE o <> al AND o.effectiveFrom\
+        \ <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf)) AND oo.effectiveFrom <= datetime($asOf)\
+        \ AND (oo.effectiveTo IS NULL OR oo.effectiveTo > datetime($asOf)) AND (o.scope IS NULL OR o.scope IN $scopes)\n \
+        \ RETURN 'alert' AS kind, o.id AS linkId\n  UNION\n  MATCH (b)-[c:CONFIRMED]->(k:Case)\n  WHERE c.effectiveFrom <=\
+        \ datetime($asOf) AND (c.effectiveTo IS NULL OR c.effectiveTo > datetime($asOf)) AND k.effectiveFrom <= datetime($asOf)\
+        \ AND (k.effectiveTo IS NULL OR k.effectiveTo > datetime($asOf)) AND c.knownAt <= datetime($asOf)\n  RETURN 'case'\
+        \ AS kind, k.id AS linkId\n}\nRETURN al.id AS alertId, kind, linkId, b.id AS via, transfers, amountMinor\nORDER BY\
+        \ kind, linkId, via"
+    pb_scam_onward_paths:
+      name: pb_scam_onward_paths
+      type: CANONICAL_READ_QUERY
+      description: 'S12: onward transfer paths from the account a reported scam payment credited: up to three hops, each transfer
+        later than the one before (ascending timestamps), in the scam payment''s currency, every transfer and account in force
+        at asOf (a reversed payment is not). Returns the receiving account and institution of every path. No rows: the report
+        is not visible.'
+      parameters:
+        tenant: *id001
+        reportId:
+          type: STRING
+          description: The scam report.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (r:ScamReport {tenant: $tenant, id: $reportId})-[rp:REPORTS_PAYMENT]->(p0:Payment)-[t0:TO]->(a0:Account)\n\
+        WHERE r.effectiveFrom <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)) AND rp.effectiveFrom\
+        \ <= datetime($asOf) AND (rp.effectiveTo IS NULL OR rp.effectiveTo > datetime($asOf)) AND p0.effectiveFrom <= datetime($asOf)\
+        \ AND (p0.effectiveTo IS NULL OR p0.effectiveTo > datetime($asOf)) AND t0.effectiveFrom <= datetime($asOf) AND (t0.effectiveTo\
+        \ IS NULL OR t0.effectiveTo > datetime($asOf)) AND a0.effectiveFrom <= datetime($asOf) AND (a0.effectiveTo IS NULL\
+        \ OR a0.effectiveTo > datetime($asOf)) AND (r.scope IS NULL OR r.scope IN $scopes)\nOPTIONAL MATCH (a0) ((x:Account)-[s:SENT]->(q:Payment)-[t:TO]->(y:Account)){1,3}\n\
+        WHERE all(i IN range(0, size(q) - 1) WHERE q[i].currency = p0.currency\n    AND q[i].effectiveFrom > CASE WHEN i =\
+        \ 0 THEN p0.effectiveFrom ELSE q[i - 1].effectiveFrom END\n    AND q[i].effectiveFrom <= datetime($asOf) AND (q[i].effectiveTo\
+        \ IS NULL OR q[i].effectiveTo > datetime($asOf))\n    AND s[i].effectiveFrom <= datetime($asOf) AND (s[i].effectiveTo\
+        \ IS NULL OR s[i].effectiveTo > datetime($asOf))\n    AND t[i].effectiveFrom <= datetime($asOf) AND (t[i].effectiveTo\
+        \ IS NULL OR t[i].effectiveTo > datetime($asOf))\n    AND y[i].effectiveFrom <= datetime($asOf) AND (y[i].effectiveTo\
+        \ IS NULL OR y[i].effectiveTo > datetime($asOf)))\nWITH r, p0, q, last(y) AS dest\nOPTIONAL MATCH (dest)-[ai:ACCOUNT_AT]->(inst:PaymentInstitution)\n\
+        WHERE ai.effectiveFrom <= datetime($asOf) AND (ai.effectiveTo IS NULL OR ai.effectiveTo > datetime($asOf)) AND inst.effectiveFrom\
+        \ <= datetime($asOf) AND (inst.effectiveTo IS NULL OR inst.effectiveTo > datetime($asOf))\nRETURN r.id AS reportId,\
+        \ p0.id AS scamPayment, dest.id AS account, inst.id AS institution,\n       size(q) AS hops, [x IN q | x.id] AS path\n\
+        ORDER BY hops, path"
+    pb_merchant_reappearance:
+      name: pb_merchant_reappearance
+      type: CANONICAL_READ_QUERY
+      description: 'S11: terminated merchants (terminated by asOf) that a merchant shares a non-pooled settlement token with,
+        corroborated by a common beneficial owner. A pooled processor token alone never counts. No rows: the merchant is not
+        visible; one row with null terminated: no candidates.'
+      parameters:
+        tenant: *id001
+        merchantId:
+          type: STRING
+          description: The merchant under onboarding review.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (n:Merchant {tenant: $tenant, id: $merchantId})\nWHERE n.effectiveFrom <= datetime($asOf) AND (n.effectiveTo\
+        \ IS NULL OR n.effectiveTo > datetime($asOf)) AND (n.scope IS NULL OR n.scope IN $scopes)\nOPTIONAL MATCH (n)-[s1:SETTLES_TO]->(tk:SettlementToken)<-[s2:SETTLES_TO]-(m:Merchant),\n\
+        \      (o:Party)-[b1:BENEFICIAL_OWNER_OF]->(n), (o)-[b2:BENEFICIAL_OWNER_OF]->(m)\nWHERE m <> n AND tk.pooled = false\
+        \ AND m.terminatedAt <= datetime($asOf)\n  AND s1.effectiveFrom <= datetime($asOf) AND (s1.effectiveTo IS NULL OR\
+        \ s1.effectiveTo > datetime($asOf)) AND tk.effectiveFrom <= datetime($asOf) AND (tk.effectiveTo IS NULL OR tk.effectiveTo\
+        \ > datetime($asOf)) AND s2.effectiveFrom <= datetime($asOf) AND (s2.effectiveTo IS NULL OR s2.effectiveTo > datetime($asOf))\
+        \ AND m.effectiveFrom <= datetime($asOf) AND (m.effectiveTo IS NULL OR m.effectiveTo > datetime($asOf)) AND o.effectiveFrom\
+        \ <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf)) AND b1.effectiveFrom <= datetime($asOf)\
+        \ AND (b1.effectiveTo IS NULL OR b1.effectiveTo > datetime($asOf)) AND b2.effectiveFrom <= datetime($asOf) AND (b2.effectiveTo\
+        \ IS NULL OR b2.effectiveTo > datetime($asOf)) AND (tk.scope IS NULL OR tk.scope IN $scopes) AND (m.scope IS NULL\
+        \ OR m.scope IN $scopes)\nRETURN n.id AS merchantId, m.id AS terminated, tk.id AS token, o.id AS owner\nORDER BY terminated,\
+        \ token, owner"
+    pb_household_view:
+      name: pb_household_view
+      type: CANONICAL_READ_QUERY
+      description: 'S15: the household a client may be served as, for one purpose: the client plus every party whose consent
+        for that purpose is in force at asOf (never an address), their accounts held directly or through a visible trust,
+        and the advisors of those accounts. One row per member, account and advisor (null when none).'
+      parameters:
+        tenant: *id001
+        clientId:
+          type: STRING
+          description: The client.
+        purpose:
+          type: STRING
+          description: The permission's purpose, e.g. household-review.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (c:Party {tenant: $tenant, id: $clientId})\nWHERE c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo\
+        \ IS NULL OR c.effectiveTo > datetime($asOf))\nCALL (c) {\n  RETURN c AS m\n  UNION\n  MATCH (g:Party)-[h:HOUSEHOLD_CONSENT]->(c)\n\
+        \  WHERE h.purpose = $purpose AND h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo IS NULL OR h.effectiveTo >\
+        \ datetime($asOf)) AND g.effectiveFrom <= datetime($asOf) AND (g.effectiveTo IS NULL OR g.effectiveTo > datetime($asOf))\n\
+        \  RETURN g AS m\n}\nOPTIONAL CALL (m) {\n  MATCH (m)-[ho:HOLDS]->(acc:Account)\n  WHERE ho.effectiveFrom <= datetime($asOf)\
+        \ AND (ho.effectiveTo IS NULL OR ho.effectiveTo > datetime($asOf)) AND acc.effectiveFrom <= datetime($asOf) AND (acc.effectiveTo\
+        \ IS NULL OR acc.effectiveTo > datetime($asOf))\n  RETURN acc\n  UNION\n  MATCH (m)-[tr:TRUST_ROLE]->(tt:ClientTrust)-[th:HOLDS]->(acc:Account)\n\
+        \  WHERE tr.effectiveFrom <= datetime($asOf) AND (tr.effectiveTo IS NULL OR tr.effectiveTo > datetime($asOf)) AND\
+        \ tt.effectiveFrom <= datetime($asOf) AND (tt.effectiveTo IS NULL OR tt.effectiveTo > datetime($asOf)) AND th.effectiveFrom\
+        \ <= datetime($asOf) AND (th.effectiveTo IS NULL OR th.effectiveTo > datetime($asOf)) AND acc.effectiveFrom <= datetime($asOf)\
+        \ AND (acc.effectiveTo IS NULL OR acc.effectiveTo > datetime($asOf)) AND (tt.scope IS NULL OR tt.scope IN $scopes)\n\
+        \  RETURN acc\n}\nOPTIONAL MATCH (acc)-[ab:ADVISED_BY]->(adv:WealthAdvisor)\nWHERE ab.effectiveFrom <= datetime($asOf)\
+        \ AND (ab.effectiveTo IS NULL OR ab.effectiveTo > datetime($asOf)) AND adv.effectiveFrom <= datetime($asOf) AND (adv.effectiveTo\
+        \ IS NULL OR adv.effectiveTo > datetime($asOf)) AND (adv.scope IS NULL OR adv.scope IN $scopes)\nRETURN m.id AS member,\
+        \ acc.id AS account, adv.id AS advisor\nORDER BY member, account, advisor"
+    pb_synthetic_identity:
+      name: pb_synthetic_identity
+      type: CANONICAL_READ_QUERY
+      description: 'S33: earlier applications that share a phone token with this application and ended in a bust-out default
+        known by asOf. Excludes shared business lines and numbers the carrier recycled between the two applications. No rows:
+        the application is not visible; one row with null token: no links.'
+      parameters:
+        tenant: *id001
+        applicationId:
+          type: STRING
+          description: The application under review.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (app:CreditApplication {tenant: $tenant, id: $applicationId})\nWHERE app.effectiveFrom <= datetime($asOf)\
+        \ AND (app.effectiveTo IS NULL OR app.effectiveTo > datetime($asOf)) AND (app.scope IS NULL OR app.scope IN $scopes)\n\
+        OPTIONAL MATCH (app)-[g1:GAVE_PHONE]->(ph:PhoneToken)<-[g2:GAVE_PHONE]-(prior:CreditApplication)-[bd:BOOKED_DEFAULT]->(d:CreditDefault),\n\
+        \      (pp:Party)-[ap:APPLIED_FOR]->(prior)\nWHERE prior <> app AND prior.appliedAt < app.appliedAt AND ph.businessContact\
+        \ = false\n  AND NOT (ph.recycledAt IS NOT NULL AND prior.appliedAt < ph.recycledAt AND ph.recycledAt <= app.appliedAt)\n\
+        \  AND d.kind = 'bust-out'\n  AND g1.effectiveFrom <= datetime($asOf) AND (g1.effectiveTo IS NULL OR g1.effectiveTo\
+        \ > datetime($asOf)) AND ph.effectiveFrom <= datetime($asOf) AND (ph.effectiveTo IS NULL OR ph.effectiveTo > datetime($asOf))\
+        \ AND g2.effectiveFrom <= datetime($asOf) AND (g2.effectiveTo IS NULL OR g2.effectiveTo > datetime($asOf)) AND prior.effectiveFrom\
+        \ <= datetime($asOf) AND (prior.effectiveTo IS NULL OR prior.effectiveTo > datetime($asOf)) AND bd.effectiveFrom <=\
+        \ datetime($asOf) AND (bd.effectiveTo IS NULL OR bd.effectiveTo > datetime($asOf)) AND d.effectiveFrom <= datetime($asOf)\
+        \ AND (d.effectiveTo IS NULL OR d.effectiveTo > datetime($asOf)) AND ap.effectiveFrom <= datetime($asOf) AND (ap.effectiveTo\
+        \ IS NULL OR ap.effectiveTo > datetime($asOf)) AND pp.effectiveFrom <= datetime($asOf) AND (pp.effectiveTo IS NULL\
+        \ OR pp.effectiveTo > datetime($asOf)) AND (ph.scope IS NULL OR ph.scope IN $scopes) AND (prior.scope IS NULL OR prior.scope\
+        \ IN $scopes) AND (d.scope IS NULL OR d.scope IN $scopes)\nRETURN app.id AS applicationId, app.thinFile AS thinFile,\
+        \ ph.id AS token, pp.id AS priorApplicant,\n       d.id AS defaultId\nORDER BY token, priorApplicant, defaultId"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_pb_case
+      node: case
+      table: pb_cases
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        confirmedAt:
+          column: confirmedAt
+    - type: NODE
+      id: map_pb_payment
+      node: payment
+      table: pb_payments
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        eventId:
+          column: eventId
+        type:
+          column: type
+        amountMinor:
+          column: amountMinor
+        currency:
+          column: currency
+    - type: NODE
+      id: map_pb_account
+      node: account
+      table: pb_accounts
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_pb_party
+      node: party
+      table: pb_parties
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_payment_institution
+      node: payment_institution
+      table: payment_institutions
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        country:
+          column: country
+    - type: NODE
+      id: map_scam_report
+      node: scam_report
+      table: scam_reports
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        reportedAt:
+          column: reportedAt
+        channel:
+          column: channel
+    - type: NODE
+      id: map_aml_alert
+      node: aml_alert
+      table: aml_alerts
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        rule:
+          column: rule
+        raisedAt:
+          column: raisedAt
+        status:
+          column: status
+    - type: NODE
+      id: map_merchant
+      node: merchant
+      table: merchants
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        registrationNo:
+          column: registrationNo
+        status:
+          column: status
+        onboardedAt:
+          column: onboardedAt
+        terminatedAt:
+          column: terminatedAt
+    - type: NODE
+      id: map_settlement_token
+      node: settlement_token
+      table: settlement_tokens
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        kind:
+          column: kind
+        pooled:
+          column: pooled
+    - type: NODE
+      id: map_postal_address
+      node: postal_address
+      table: postal_addresses
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        line:
+          column: line
+        postcode:
+          column: postcode
+    - type: NODE
+      id: map_client_trust
+      node: client_trust
+      table: client_trusts
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_wealth_advisor
+      node: wealth_advisor
+      table: wealth_advisors
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        team:
+          column: team
+    - type: NODE
+      id: map_credit_application
+      node: credit_application
+      table: credit_applications
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        appliedAt:
+          column: appliedAt
+        thinFile:
+          column: thinFile
+        product:
+          column: product
+    - type: NODE
+      id: map_phone_token
+      node: phone_token
+      table: phone_tokens
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        businessContact:
+          column: businessContact
+        recycledAt:
+          column: recycledAt
+    - type: NODE
+      id: map_credit_default
+      node: credit_default
+      table: credit_defaults
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        kind:
+          column: kind
+        defaultedAt:
+          column: defaultedAt
+        lossMinor:
+          column: lossMinor
+        currency:
+          column: currency
+    - type: RELATIONSHIP
+      id: map_pb_account_at
+      relationship: pb_account_at
+      table: rel_pb_account_at
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_holds
+      relationship: pb_holds
+      table: rel_pb_holds
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_trust_holds
+      relationship: pb_trust_holds
+      table: rel_pb_trust_holds
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_sent
+      relationship: pb_sent
+      table: pb_payments
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: payerId
+      to_node_identifier: &id004
+      - &id005
+        node_property: tenant
+        relationship_column: tenant
+      - &id006
+        node_property: source
+        relationship_column: source
+      - &id007
+        node_property: sourceId
+        relationship_column: sourceId
+      - node_property: version
+        relationship_column: version
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_payment_to
+      relationship: pb_payment_to
+      table: pb_payments
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier: *id004
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: payeeId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_payment_supersedes
+      relationship: pb_payment_supersedes
+      table: pb_payments
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier: *id004
+      to_node_identifier:
+      - *id005
+      - *id006
+      - *id007
+      - node_property: version
+        relationship_column: prevVersion
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_reports_payment
+      relationship: pb_reports_payment
+      table: rel_pb_reports_payment
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: source
+        relationship_column: paymentSource
+      - node_property: sourceId
+        relationship_column: paymentSourceId
+      - node_property: version
+        relationship_column: paymentVersion
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_aml_alert_on
+      relationship: pb_aml_alert_on
+      table: rel_pb_aml_alert_on
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_confirmed
+      relationship: pb_confirmed
+      table: rel_pb_confirmed
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        knownAt:
+          column: knownAt
+    - type: RELATIONSHIP
+      id: map_pb_settles_to
+      relationship: pb_settles_to
+      table: rel_pb_settles_to
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        eventId:
+          column: eventId
+    - type: RELATIONSHIP
+      id: map_pb_beneficial_owner_of
+      relationship: pb_beneficial_owner_of
+      table: rel_pb_beneficial_owner_of
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        stakeBps:
+          column: stakeBps
+    - type: RELATIONSHIP
+      id: map_pb_resides_at
+      relationship: pb_resides_at
+      table: rel_pb_resides_at
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_household_consent
+      relationship: pb_household_consent
+      table: rel_pb_household_consent
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        purpose:
+          column: purpose
+    - type: RELATIONSHIP
+      id: map_pb_trust_role
+      relationship: pb_trust_role
+      table: rel_pb_trust_role
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        role:
+          column: role
+    - type: RELATIONSHIP
+      id: map_pb_advised_by
+      relationship: pb_advised_by
+      table: rel_pb_advised_by
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_applied_for
+      relationship: pb_applied_for
+      table: rel_pb_applied_for
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_gave_phone
+      relationship: pb_gave_phone
+      table: rel_pb_gave_phone
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pb_booked_default
+      relationship: pb_booked_default
+      table: rel_pb_booked_default
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run

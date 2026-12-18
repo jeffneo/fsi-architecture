@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T56 normalized execution report: README fields 11, 17, 37, 39, 55, 150 plus session, sequence and replay flag",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["session", "tradeDate", "seq", "possDup", "clOrdId", "orderId", "execId", "ordStatus", "symbol",
+               "execType", "lastQty", "replay"],
+  "properties": {
+    "session": {"type": "string", "pattern": "^[^>]+->[^>]+$"},
+    "tradeDate": {"type": "string", "format": "date"},
+    "seq": {"type": "integer", "minimum": 1},
+    "possDup": {"type": "boolean"},
+    "clOrdId": {"type": "string", "minLength": 1},
+    "orderId": {"type": "string", "minLength": 1},
+    "execId": {"type": "string", "minLength": 1},
+    "ordStatus": {"type": "string", "enum": ["0", "1", "2", "4", "5", "6", "8", "A", "C", "E"]},
+    "symbol": {"type": "string", "minLength": 1},
+    "execType": {"type": "string", "enum": ["new", "trade", "replaced", "canceled", "rejected", "status"]},
+    "lastQty": {"type": ["integer", "null"], "minimum": 0},
+    "replay": {"type": "boolean"}
+  }
+}

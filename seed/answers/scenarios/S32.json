@@ -1,0 +1,106 @@
+{
+  "scenario": "S32",
+  "question": "How will investigators know if the network view is healthy but yesterday’s data is showing?",
+  "cases": {
+    "positive": {
+      "params": {
+        "workflowId": "OW-PAYNET",
+        "asOf": "2026-06-05T09:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "infraHealthy": true,
+        "dataStale": true,
+        "staleDecisions": 2
+      },
+      "graph": {
+        "visible": true,
+        "infraHealthy": true,
+        "dataStale": true,
+        "staleDecisions": 2
+      },
+      "baseline": {
+        "visible": true,
+        "infraHealthy": true,
+        "dataStale": false,
+        "staleDecisions": 0
+      },
+      "why": "Both paynet hosts are up. At 09:00 the watermark in force is through 2026-06-04T00:00 (recorded 06-04T02:00; the next arrives 12:00), 33 h old against a 26 h SLO. OD-1 (06-04T10:00) used 10 h old data; OD-2 (06-05T03:00, 27 h) and OD-3 (08:00, 32 h) used stale data; OD-4 is after the as-of time. The scheduler heartbeat at 06-04T23:30 keeps the monitoring view green."
+    },
+    "near_miss": {
+      "params": {
+        "workflowId": "OW-TRDNET",
+        "asOf": "2026-06-05T09:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "infraHealthy": false,
+        "dataStale": false,
+        "staleDecisions": 0
+      },
+      "graph": {
+        "visible": true,
+        "infraHealthy": false,
+        "dataStale": false,
+        "staleDecisions": 0
+      },
+      "baseline": {
+        "visible": true,
+        "infraHealthy": false,
+        "dataStale": false,
+        "staleDecisions": 0
+      },
+      "why": "trdnet-02 is down (up 0), but the data is fresh: reconciled through 08:00 at 08:30, one hour old at 09:00 and when OD-5 was taken at 08:45. Unhealthy infrastructure is not stale data. Both agree."
+    },
+    "out_of_time": {
+      "params": {
+        "workflowId": "OW-PAYNET",
+        "asOf": "2026-06-05T04:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "infraHealthy": true,
+        "dataStale": true,
+        "staleDecisions": 1
+      },
+      "graph": {
+        "visible": true,
+        "infraHealthy": true,
+        "dataStale": true,
+        "staleDecisions": 1
+      },
+      "baseline": {
+        "visible": true,
+        "infraHealthy": true,
+        "dataStale": false,
+        "staleDecisions": 0
+      },
+      "why": "Earlier on the same day: at 04:00 the in-force watermark is 28 h old, and of the decisions taken so far only OD-2 (03:00) used stale data; OD-3 and OD-4 have not happened yet."
+    },
+    "restricted": {
+      "params": {
+        "workflowId": "OW-SARNET",
+        "asOf": "2026-06-05T09:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "The SAR network workflow is in scope fincrime; a reviewer without it sees nothing."
+    }
+  },
+  "comparison": {
+    "metric": "missed stale decisions",
+    "graph": 0,
+    "baseline": 3
+  }
+}

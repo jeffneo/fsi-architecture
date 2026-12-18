@@ -1,0 +1,73 @@
+# T50 edge: the chart's default identity, a storage class this cluster lacks, and Bolt published through an edge route.
+neo4j:
+  name: graph-prod
+  edition: enterprise
+  acceptLicenseAgreement: "yes"
+volumes:
+  data:
+    mode: dynamic
+    dynamic:
+      storageClassName: gp3-csi-encrypted
+      requests:
+        storage: 100Gi
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 7474
+  runAsGroup: 7474
+  fsGroup: 7474
+  fsGroupChangePolicy: Always
+services:
+  neo4j:
+    spec:
+      type: ClusterIP
+routes:
+  - name: browser
+    host: graph-prod-browser.apps.okd.nw.test
+    targetPort: http
+    tls: {termination: edge}
+  - name: bolt
+    host: graph-prod-bolt.apps.okd.nw.test
+    targetPort: bolt
+    tls: {termination: edge}
+---
+# oc get namespace graph -o yaml (trimmed to metadata)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: graph
+  annotations:
+    openshift.io/sa.scc.mcs: s0:c26,c15
+    openshift.io/sa.scc.supplemental-groups: 1000680000/10000
+    openshift.io/sa.scc.uid-range: 1000680000/10000
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+# oc get storageclass -o yaml
+apiVersion: v1
+kind: List
+items:
+  - apiVersion: storage.k8s.io/v1
+    kind: StorageClass
+    metadata:
+      name: zonal-ssd-csi
+      annotations: {storageclass.kubernetes.io/is-default-class: "true"}
+    provisioner: ebs.csi.aws.com
+    volumeBindingMode: WaitForFirstConsumer
+    allowVolumeExpansion: true
+    reclaimPolicy: Retain
+  - apiVersion: storage.k8s.io/v1
+    kind: StorageClass
+    metadata: {name: shared-nfs}
+    provisioner: nfs.csi.k8s.io
+    volumeBindingMode: Immediate
+    reclaimPolicy: Delete
+---
+# oc get clusterversion version -o yaml (trimmed)
+apiVersion: config.openshift.io/v1
+kind: ClusterVersion
+metadata: {name: version}
+spec: {channel: stable-4.20}
+status:
+  desired: {version: 4.20.0-okd-scos.11}
+  history:
+    - {state: Completed, version: 4.20.0-okd-scos.11, startedTime: "2026-11-20T09:00:00Z", completionTime: "2026-11-20T10:12:00Z"}

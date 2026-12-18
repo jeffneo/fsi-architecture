@@ -1,0 +1,16 @@
+# T44 live check: a real OPA server (1.23.3) with the case-scope policy and its data document.
+# Run as compose project cf-live-t44; removed with its volumes afterwards. Loopback port only.
+services:
+  opa:
+    image: openpolicyagent/opa:1.23.3
+    command: ["run", "--server", "--addr", "0.0.0.0:8181", "--log-level", "error", "/policy"]
+    volumes:
+      - ./policy:/policy:ro
+    ports:
+      - "127.0.0.1::8181"
+    healthcheck:
+      # the image has no shell or HTTP client; the binary answering is enough, the check polls /health itself
+      test: ["CMD", "/opa", "version"]
+      interval: 2s
+      retries: 15
+    mem_limit: 128m

@@ -1,0 +1,13 @@
+# T52 live check: ORE 1.8.18.0 (open-source-risk-engine Python wheel) in python:3.12.16-slim-trixie. The wheel is
+# installed at start (pip, inside the container); the service is healthy once it is installed.
+# Run by `make verify-live IDS=T52` as compose project cf-live-t52; removed with its volumes afterwards. No ports.
+services:
+  ore:
+    image: python:3.12.16-slim-trixie
+    command: ["sh", "-c", "pip install -q --no-cache-dir open-source-risk-engine==1.8.18.0 && touch /tmp/ready && sleep infinity"]
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    mem_limit: 1g

@@ -1,0 +1,61 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "acl": [
+        "research"
+      ],
+      "docId": "T22-C1",
+      "entityIds": [
+        "T22-P1",
+        "T22-R1"
+      ],
+      "score": 1.0
+    },
+    {
+      "acl": [
+        "research"
+      ],
+      "docId": "T22-C2",
+      "entityIds": [
+        "T22-R1"
+      ],
+      "score": 1.0
+    }
+  ],
+  "outcome": {
+    "deletionsKnown": [],
+    "searches": [
+      {
+        "at": "2026-06-01T09:00:00Z",
+        "droppedDeleted": [],
+        "hits": 2,
+        "permitted": [
+          {
+            "docId": "T22-C1",
+            "entityIds": [
+              "T22-P1",
+              "T22-R1"
+            ],
+            "score": 1.0
+          },
+          {
+            "docId": "T22-C2",
+            "entityIds": [
+              "T22-R1"
+            ],
+            "score": 1.0
+          }
+        ],
+        "scopes": [
+          "research"
+        ],
+        "traverseFrom": [
+          "T22-P1",
+          "T22-R1"
+        ],
+        "withheld": 0
+      }
+    ]
+  }
+}

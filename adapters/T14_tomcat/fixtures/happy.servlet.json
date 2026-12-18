@@ -1,0 +1,62 @@
+{
+  "app": "/ops",
+  "responses": [
+    {
+      "customerId": "T14-CU1",
+      "status": 200,
+      "body": {
+        "customerId": "T14-CU1",
+        "asOf": "2026-12-15T09:00:00Z",
+        "relatedAccounts": [
+          {
+            "accountId": "T14-AC1",
+            "relation": "joint-holder",
+            "openCases": 1
+          },
+          {
+            "accountId": "T14-AC2",
+            "relation": "guarantor",
+            "openCases": 0
+          }
+        ],
+        "driverSessions": {
+          "opened": 1,
+          "closed": 1
+        }
+      }
+    },
+    {
+      "customerId": "T14-CU2",
+      "status": 200,
+      "body": {
+        "customerId": "T14-CU2",
+        "asOf": "2026-12-15T09:00:00Z",
+        "relatedAccounts": [
+          {
+            "accountId": "T14-AC3",
+            "relation": "authorised-signatory",
+            "openCases": 2
+          }
+        ],
+        "driverSessions": {
+          "opened": 1,
+          "closed": 1
+        }
+      }
+    },
+    {
+      "customerId": "T14-CU3",
+      "status": 200,
+      "body": {
+        "customerId": "T14-CU3",
+        "asOf": "2026-12-15T09:00:00Z",
+        "relatedAccounts": [],
+        "driverSessions": {
+          "opened": 1,
+          "closed": 1
+        }
+      }
+    }
+  ],
+  "catalinaLog": "18-Dec-2026 12:54:03.692 INFO [Catalina-utility-1] org.apache.catalina.startup.HostConfig.reload Reloading context [/ops]\n18-Dec-2026 12:54:03.693 INFO [Catalina-utility-1] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/ops] has started\n18-Dec-2026 12:54:03.713 INFO [Catalina-utility-1] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/ops] is completed\n"
+}

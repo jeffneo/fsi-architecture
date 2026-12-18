@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Module statements of the shared core banking application (synthetic), at the release head. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.core</groupId>
+  <artifactId>statements</artifactId>
+  <version>4.2.0</version>
+  <organization><name>Core banking platform</name></organization>
+  <dependencies>
+    <dependency>
+      <groupId>com.example.core</groupId>
+      <artifactId>ledger-posting</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+</project>

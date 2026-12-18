@@ -1,0 +1,203 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T11-9713fd248aaecad2",
+          "tenant": "N"
+        },
+        "label": "Image",
+        "props": {
+          "digest": "neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+          "effectiveFrom": "2026-12-10T20:17:57Z",
+          "name": "neo4j",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t11",
+          "source": "docker",
+          "sourceId": "neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+          "tag": "2026.11.0-enterprise",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T11-c567abc73a76f3ae",
+          "tenant": "N"
+        },
+        "label": "Image",
+        "props": {
+          "digest": "neo4j@sha256:c567abc73a76f3ae5ebc1b4d325deb18deb1d4a386011b6a44753793fddbc1e2",
+          "effectiveFrom": "2026-12-02T06:18:23Z",
+          "name": "neo4j",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t11",
+          "source": "docker",
+          "sourceId": "neo4j@sha256:c567abc73a76f3ae5ebc1b4d325deb18deb1d4a386011b6a44753793fddbc1e2",
+          "tag": "2026.10.2-enterprise",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T11-t11-replay-graph",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-15T09:00:00Z",
+          "name": "graph",
+          "namespace": "t11-replay",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t11",
+          "source": "docker",
+          "sourceId": "t11-replay/graph",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T11-t11-replay-graph-prev",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-15T09:00:00Z",
+          "name": "graph-prev",
+          "namespace": "t11-replay",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t11",
+          "source": "docker",
+          "sourceId": "t11-replay/graph-prev",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T11-t11-replay-graph",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "docker",
+          "sourceId": "T11-t11-replay-graph->T11-9713fd248aaecad2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T09:00:00Z",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t11"
+        },
+        "to": {
+          "key": {
+            "id": "T11-9713fd248aaecad2",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T11-t11-replay-graph-prev",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "docker",
+          "sourceId": "T11-t11-replay-graph-prev->T11-c567abc73a76f3ae",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T09:00:00Z",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t11"
+        },
+        "to": {
+          "key": {
+            "id": "T11-c567abc73a76f3ae",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "credentialsInConfig": [],
+      "edition": "enterprise",
+      "fixtureMounts": [
+        "/import"
+      ],
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageDigest": "neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "plugins": [
+        "apoc"
+      ],
+      "project": "t11-replay",
+      "service": "graph"
+    },
+    {
+      "credentialsInConfig": [
+        "NEO4J_AUTH"
+      ],
+      "edition": "enterprise",
+      "fixtureMounts": [
+        "/import"
+      ],
+      "image": "neo4j:2026.10.2-enterprise",
+      "imageDigest": "neo4j@sha256:c567abc73a76f3ae5ebc1b4d325deb18deb1d4a386011b6a44753793fddbc1e2",
+      "plugins": [
+        "apoc"
+      ],
+      "project": "t11-replay",
+      "service": "graph-prev"
+    }
+  ],
+  "outcome": {
+    "containers": 2,
+    "credentialsToDiscard": [
+      "graph-prev"
+    ],
+    "findings": [
+      {
+        "discardCredentials": [],
+        "matchesProduction": false,
+        "problems": [
+          "plugins missing: graph-data-science"
+        ],
+        "service": "graph"
+      },
+      {
+        "discardCredentials": [
+          "NEO4J_AUTH"
+        ],
+        "matchesProduction": false,
+        "problems": [
+          "image neo4j:2026.10.2-enterprise is not production's neo4j:2026.11.0-enterprise",
+          "plugins missing: graph-data-science"
+        ],
+        "service": "graph-prev"
+      }
+    ],
+    "matchesProduction": 0,
+    "production": {
+      "digest": "neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "edition": "enterprise",
+      "image": "neo4j:2026.11.0-enterprise",
+      "plugins": [
+        "apoc",
+        "graph-data-science"
+      ]
+    }
+  }
+}

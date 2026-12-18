@@ -1,0 +1,6 @@
+{"extract": "trust register", "trusts": [
+  {"id": "PB-TR-1", "name": "Whitlow Family Trust", "since": "2025-01-01T00:00:00Z",
+   "roles": [{"party": "PB-P-50", "role": "trustee"}, {"party": "PB-P-51", "role": "settlor"}], "accounts": ["PB-A-52"]},
+  {"id": "PB-TR-2", "name": "Desai Settlement", "since": "2025-01-01T00:00:00Z", "scope": "private-trust",
+   "roles": [{"party": "PB-P-81", "role": "trustee"}], "accounts": ["PB-A-82"]}
+]}

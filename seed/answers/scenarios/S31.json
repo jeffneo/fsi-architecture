@@ -1,0 +1,117 @@
+{
+  "scenario": "S31",
+  "question": "What breaks when a team extracts a service from a shared application?",
+  "cases": {
+    "positive": {
+      "params": {
+        "moduleId": "OSM-ledger-posting",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "consumers": [
+          "OSM-month-end",
+          "OSM-recon",
+          "OSM-statements"
+        ],
+        "cycles": [
+          "OSM-recon"
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "consumers": [
+          "OSM-month-end",
+          "OSM-recon",
+          "OSM-statements"
+        ],
+        "cycles": [
+          "OSM-recon"
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "consumers": [
+          "OSM-statements"
+        ],
+        "cycles": []
+      },
+      "why": "statements depends on ledger-posting in its POM and reads gl_entries; recon's match_breaks reads gl_entries, which ledger-posting writes, and ledger-posting's post_entries reads recon_breaks, which recon writes: a cycle through tables; month-end calls post_accruals at runtime (trace of 2026-05-31), invisible to static maps. The Maven reactor sees only statements."
+    },
+    "near_miss": {
+      "params": {
+        "moduleId": "OSM-fx-rates",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "consumers": [
+          "OSM-pricing"
+        ],
+        "cycles": []
+      },
+      "graph": {
+        "visible": true,
+        "consumers": [
+          "OSM-pricing"
+        ],
+        "cycles": []
+      },
+      "baseline": {
+        "visible": true,
+        "consumers": [
+          "OSM-pricing"
+        ],
+        "cycles": []
+      },
+      "why": "pricing depends on fx-rates, calls publish_fx and reads fx_rates. risk-engine reads fx_rates_hist, a similar table written by market-data, not by fx-rates, so it is not a consumer. Both agree."
+    },
+    "out_of_time": {
+      "params": {
+        "moduleId": "OSM-customer",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "consumers": [],
+        "cycles": []
+      },
+      "graph": {
+        "visible": true,
+        "consumers": [],
+        "cycles": []
+      },
+      "baseline": {
+        "visible": true,
+        "consumers": [],
+        "cycles": []
+      },
+      "why": "onboarding first calls upsert_customer on 2026-06-10 (trace), after the as-of date; on 2026-06-05 customer has no consumers. Both agree."
+    },
+    "restricted": {
+      "params": {
+        "moduleId": "OSM-sanctions-list",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "sanctions-list is in scope fincrime; a reviewer without it cannot see the module."
+    }
+  },
+  "comparison": {
+    "metric": "missed consumers",
+    "graph": 0,
+    "baseline": 2
+  }
+}

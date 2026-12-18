@@ -1,0 +1,37 @@
+# T17 live check: an Apache Flink 1.20.3 session cluster (jobmanager + taskmanager). Run as compose project cf-live-t17
+# by `make verify-adapter ID=T17 LIVE=1`; removed with its volumes afterwards. The SQL client runs velocity.sql inside
+# the jobmanager; the filesystem sink writes to ./out (git-ignored).
+x-flink: &flink
+  image: flink:1.20.3-scala_2.12-java17
+  user: "0:0"  # the sink writes into the bind-mounted ./out
+  volumes:
+    - ./:/live
+services:
+  jobmanager:
+    <<: *flink
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        jobmanager.memory.process.size: 768m
+        rest.address: jobmanager
+    ports:
+      - "127.0.0.1::8081"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081/config >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    mem_limit: 1g
+  taskmanager:
+    <<: *flink
+    command: taskmanager
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.memory.process.size: 1024m
+        taskmanager.numberOfTaskSlots: 2
+    mem_limit: 1280m

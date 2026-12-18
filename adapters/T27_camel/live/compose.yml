@@ -1,0 +1,20 @@
+# T27 live check: Apache Camel 4.24.0 through Camel JBang (apache/camel-jbang:4.24.0, multi-arch). The route reads
+# ./in, writes ./out. Run by `make verify-live ID=T27` as compose project cf-live-t27; removed afterwards. No ports.
+services:
+  camel:
+    image: apache/camel-jbang:4.24.0
+    command: ["run", "/routes/route.yaml"]
+    user: "0:0"  # writes into the bind-mounted ./out
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx384m"
+    volumes:
+      - ./route.yaml:/routes/route.yaml:ro
+      - ./in:/data/in
+      - ./out:/data/out
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/camel-ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 100
+      start_period: 10s

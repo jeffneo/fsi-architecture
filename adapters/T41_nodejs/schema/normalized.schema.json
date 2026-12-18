@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T41 normalized path: one permitted path returned for a selected customer",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["party", "scopes", "requestedDepth", "servedDepth", "hops", "path"],
+  "properties": {
+    "party": {"type": ["string", "null"]},
+    "scopes": {"type": "array", "items": {"type": "string"}},
+    "requestedDepth": {"type": ["integer", "null"]},
+    "servedDepth": {"type": ["integer", "null"]},
+    "hops": {"type": "integer", "minimum": 1},
+    "path": {"type": "array", "items": {"type": "string"}, "minItems": 2}
+  }
+}

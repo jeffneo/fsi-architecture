@@ -11,3 +11,9 @@ services/gateway/target/
 deploy/kafka/plugins/
 .cache/
 evidence/recordings/
+evidence/adapters/
+adapters/*/live/out/
+adapters/*/live/target/
+adapters/*/live/node_modules/
+evidence/scenarios/
+evidence/coverage.json

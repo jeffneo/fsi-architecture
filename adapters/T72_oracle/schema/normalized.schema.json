@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T72 normalized facility row from a read-consistent Oracle snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["table", "facilityId", "borrowerId", "borrowerName", "book", "amountMinor", "currency", "asOfDate"],
+  "properties": {
+    "table": {"type": "string", "minLength": 1},
+    "facilityId": {"type": "string", "minLength": 1},
+    "borrowerId": {"type": "string", "minLength": 1},
+    "borrowerName": {"type": "string"},
+    "book": {"type": "string", "minLength": 1},
+    "amountMinor": {"type": "integer"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "asOfDate": {"type": "string", "format": "date"}
+  }
+}

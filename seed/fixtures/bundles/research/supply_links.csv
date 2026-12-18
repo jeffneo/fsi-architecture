@@ -1,0 +1,6 @@
+id,buyerId,sellerId,product,published,docId,paragraph,scope,source,observedAt,effectiveFrom,effectiveTo
+RS-L1,RS-P-NORV,RS-P-HELIX,300mm wafers,2026-02-10,RS-DOC-1,2,,research-linking,2026-06-05T00:00:00Z,2026-02-10T00:00:00Z,
+RS-L2,RS-P-QUIN,RS-P-NORV,power management ICs,2025-11-03,RS-DOC-2,1,,research-linking,2026-06-05T00:00:00Z,2025-11-03T00:00:00Z,
+RS-L3,RS-P-SORR,RS-P-HELIX,sensor wafers,2026-06-02,RS-DOC-3,1,,research-linking,2026-06-05T00:00:00Z,2026-06-02T00:00:00Z,
+RS-L4,RS-P-TAV,RS-P-HELIX,optical wafers,2026-01-20,,,mnpi,research-linking,2026-06-05T00:00:00Z,2026-01-20T00:00:00Z,
+RS-L5,RS-P-TAV,RS-P-VARD,image sensors,2026-03-01,,,mnpi,research-linking,2026-06-05T00:00:00Z,2026-03-01T00:00:00Z,

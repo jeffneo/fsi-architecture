@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T30 normalized span: one OTLP CLIENT span, with nothing but the dependency facts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service", "peer", "traceId", "durationMs", "day"],
+  "properties": {
+    "service": {"type": "string", "minLength": 1},
+    "peer": {"type": "string", "minLength": 1},
+    "traceId": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "durationMs": {"type": "number", "minimum": 0},
+    "day": {"type": "string", "format": "date"}
+  }
+}

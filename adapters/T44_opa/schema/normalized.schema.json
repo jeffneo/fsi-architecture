@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T44 normalized decision: one OPA case-scope decision (input context and result)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["subject", "groups", "scopes", "case", "purpose", "allow", "allowedIds", "count", "reasons"],
+  "properties": {
+    "subject": {"type": ["string", "null"]},
+    "groups": {"type": "array", "items": {"type": "string"}},
+    "scopes": {"type": "array", "items": {"type": "string"}},
+    "case": {"type": ["string", "null"]},
+    "purpose": {"type": ["string", "null"]},
+    "allow": {"type": "boolean"},
+    "allowedIds": {"type": "array", "items": {"type": "string"}},
+    "count": {"type": ["integer", "null"], "minimum": 0},
+    "reasons": {"type": "array", "items": {"type": "string"}}
+  }
+}

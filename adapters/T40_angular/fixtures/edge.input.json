@@ -1,0 +1,151 @@
+{
+ "claimId": "T40-CL1",
+ "viewerScopes": [
+  "claims"
+ ],
+ "maxHops": 3,
+ "comment": "Answer to an expand(T40-PA2) output event from an older endpoint that does not scope expansions.",
+ "paths": [
+  {
+   "nodes": [
+    {
+     "id": "T40-CL1",
+     "caption": "Claim CL1"
+    },
+    {
+     "id": "T40-PA2",
+     "caption": "Party PA2"
+    },
+    {
+     "id": "T40-DV1",
+     "caption": "Device DV1"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "T40-R3",
+     "from": "T40-CL1",
+     "to": "T40-PA2",
+     "caption": "CLAIMANT"
+    },
+    {
+     "id": "T40-R4",
+     "from": "T40-PA2",
+     "to": "T40-DV1",
+     "caption": "USED_DEVICE"
+    }
+   ]
+  },
+  {
+   "nodes": [
+    {
+     "id": "T40-CL1",
+     "caption": "Claim CL1"
+    },
+    {
+     "id": "T40-PA2",
+     "caption": "Party PA2"
+    },
+    {
+     "id": "T40-SIU1",
+     "caption": "SIU referral",
+     "scope": "siu"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "T40-R3",
+     "from": "T40-CL1",
+     "to": "T40-PA2",
+     "caption": "CLAIMANT"
+    },
+    {
+     "id": "T40-R5",
+     "from": "T40-PA2",
+     "to": "T40-SIU1",
+     "caption": "REFERRED"
+    }
+   ]
+  },
+  {
+   "nodes": [
+    {
+     "id": "T40-CL1",
+     "caption": "Claim CL1"
+    },
+    {
+     "id": "T40-PA2",
+     "caption": "Party PA2"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "T40-R3",
+     "from": "T40-CL1",
+     "to": "T40-PA2",
+     "caption": "CLAIMANT"
+    },
+    {
+     "id": "T40-R6",
+     "from": "T40-PA2",
+     "to": "T40-PA9",
+     "caption": "SAME_ADDRESS"
+    }
+   ]
+  },
+  {
+   "nodes": [
+    {
+     "id": "T40-CL1",
+     "caption": "Claim CL1"
+    },
+    {
+     "id": "T40-PA2",
+     "caption": "Party PA2"
+    },
+    {
+     "id": "T40-DV1",
+     "caption": "Device DV1"
+    },
+    {
+     "id": "T40-PA3",
+     "caption": "Party PA3"
+    },
+    {
+     "id": "T40-AC3",
+     "caption": "Account AC3"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "T40-R3",
+     "from": "T40-CL1",
+     "to": "T40-PA2",
+     "caption": "CLAIMANT"
+    },
+    {
+     "id": "T40-R4",
+     "from": "T40-PA2",
+     "to": "T40-DV1",
+     "caption": "USED_DEVICE"
+    },
+    {
+     "id": "T40-R7",
+     "from": "T40-PA3",
+     "to": "T40-DV1",
+     "caption": "USED_DEVICE"
+    },
+    {
+     "id": "T40-R8",
+     "from": "T40-PA3",
+     "to": "T40-AC3",
+     "caption": "OWNS"
+    }
+   ]
+  }
+ ],
+ "outputs": {
+  "expand": "T40-PA2",
+  "selected": null
+ }
+}

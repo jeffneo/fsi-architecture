@@ -1,0 +1,182 @@
+{
+  "scenario": "S38",
+  "question": "Which indirect holdings require a review when an exclusion list changes?",
+  "cases": {
+    "positive": {
+      "params": {
+        "mandateId": "FD-M-CLIM",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "reviews": [
+          {
+            "issuerId": "FD-P-BREN",
+            "vehicleId": null,
+            "exposureMinor": 300000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": null
+          },
+          {
+            "issuerId": "FD-P-KEST",
+            "vehicleId": "FD-S-VEH1",
+            "exposureMinor": 100000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": null
+          },
+          {
+            "issuerId": "FD-P-OSTV",
+            "vehicleId": null,
+            "exposureMinor": 200000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": "FD-X-1"
+          }
+        ],
+        "staleDisclosures": [
+          "FD-S-VEH1"
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "reviews": [
+          {
+            "issuerId": "FD-P-BREN",
+            "vehicleId": null,
+            "exposureMinor": 300000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": null
+          },
+          {
+            "issuerId": "FD-P-KEST",
+            "vehicleId": "FD-S-VEH1",
+            "exposureMinor": 100000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": null
+          },
+          {
+            "issuerId": "FD-P-OSTV",
+            "vehicleId": null,
+            "exposureMinor": 200000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": "FD-X-1"
+          }
+        ],
+        "staleDisclosures": [
+          "FD-S-VEH1"
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "reviews": [
+          {
+            "issuerId": "FD-P-BREN",
+            "vehicleId": null,
+            "exposureMinor": 300000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": null
+          },
+          {
+            "issuerId": "FD-P-OSTV",
+            "vehicleId": null,
+            "exposureMinor": 200000000,
+            "rule": "FD-R-COAL@v2",
+            "exceptionId": null
+          }
+        ],
+        "staleDisclosures": []
+      },
+      "why": "Thermal coal rule v2 (from 2026-05-01) lowers the threshold from 30% to 10% of revenue: Brenmoor (25%) and Ostvik (15%) are held directly, Kestrel (40%) through the Halden fund (EUR 4m x 25% = 1m look-through). Ostvik has an approved exception under v2. Halden's last disclosure (2026-01-31) is over 90 days old. Direct screening misses Kestrel and raises Ostvik without its exception."
+    },
+    "near_miss": {
+      "params": {
+        "mandateId": "FD-M-CORE",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "reviews": [],
+        "staleDisclosures": []
+      },
+      "graph": {
+        "visible": true,
+        "reviews": [],
+        "staleDisclosures": []
+      },
+      "baseline": {
+        "visible": true,
+        "reviews": [],
+        "staleDisclosures": []
+      },
+      "why": "Tamsin Rail earns 8% from coal, under the 10% threshold, held directly and through the Sundby fund, whose disclosure is a month old. Nothing to review; both methods agree."
+    },
+    "out_of_time": {
+      "params": {
+        "mandateId": "FD-M-CLIM",
+        "asOf": "2026-04-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "reviews": [
+          {
+            "issuerId": "FD-P-KEST",
+            "vehicleId": "FD-S-VEH1",
+            "exposureMinor": 100000000,
+            "rule": "FD-R-COAL@v1",
+            "exceptionId": null
+          }
+        ],
+        "staleDisclosures": []
+      },
+      "graph": {
+        "visible": true,
+        "reviews": [
+          {
+            "issuerId": "FD-P-KEST",
+            "vehicleId": "FD-S-VEH1",
+            "exposureMinor": 100000000,
+            "rule": "FD-R-COAL@v1",
+            "exceptionId": null
+          }
+        ],
+        "staleDisclosures": []
+      },
+      "baseline": {
+        "visible": true,
+        "reviews": [],
+        "staleDisclosures": []
+      },
+      "why": "On 2026-04-15 rule v1 (30%) was in force: only Kestrel, through the fund, breaches it, and the disclosure was 74 days old. Direct screening finds nothing."
+    },
+    "restricted": {
+      "params": {
+        "mandateId": "FD-M-SOVR",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "The segregated client mandate is in its own scope: a persona without it learns nothing, not even whether a review exists."
+    }
+  },
+  "comparison": {
+    "metric": "reviews missed, and alerts raised without the rule version or exception that explains them",
+    "graph": {
+      "missedReviews": 0,
+      "unexplainedAlerts": 0
+    },
+    "baseline": {
+      "missedReviews": 2,
+      "unexplainedAlerts": 1
+    }
+  }
+}

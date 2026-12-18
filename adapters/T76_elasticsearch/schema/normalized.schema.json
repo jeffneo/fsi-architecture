@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T76 normalized record: one Elasticsearch hit or bulk delete item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["docId", "version", "op", "result", "partyId", "offset", "acl"],
+  "properties": {
+    "docId": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 0},
+    "op": {"enum": ["index", "delete"]},
+    "result": {"enum": ["hit", "deleted", "not_found"]},
+    "partyId": {"type": ["string", "null"]},
+    "offset": {"type": ["integer", "null"], "minimum": 0},
+    "acl": {"type": "array", "items": {"type": "string"}}
+  }
+}

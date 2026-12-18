@@ -1,0 +1,69 @@
+# T47 edge: graph namespace accepts plaintext (PERMISSIVE), the reports batch job is allowed straight onto Bolt, an
+# ALLOW rule without a source opens graph-api to any workload, the write route retries on 5xx with no timeout, and
+# the Neo4j destination rule disables TLS.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: {name: default, namespace: graph}
+spec:
+  mtls: {mode: PERMISSIVE}
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: {name: default, namespace: cases}
+spec:
+  mtls: {mode: STRICT}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: {name: graph-api-allow, namespace: graph}
+spec:
+  selector:
+    matchLabels: {app: graph-api}
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/cases/sa/case-api"]
+    - to:
+        - operation:
+            paths: ["/healthz", "/api/*"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: {name: neo4j-bolt-allow, namespace: graph}
+spec:
+  selector:
+    matchLabels: {app: neo4j}
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/graph/sa/graph-api", "cluster.local/ns/reports/sa/reports-batch"]
+      to:
+        - operation:
+            ports: ["7687"]
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: graph-api, namespace: graph}
+spec:
+  hosts: ["graph-api.graph.svc.cluster.local"]
+  http:
+    - name: reads
+      match:
+        - method: {exact: GET}
+      timeout: 5s
+      route:
+        - destination: {host: graph-api.graph.svc.cluster.local, port: {number: 8080}}
+    - name: writes
+      retries: {attempts: 3, perTryTimeout: 2s, retryOn: "5xx,reset"}
+      route:
+        - destination: {host: graph-api.graph.svc.cluster.local, port: {number: 8080}}
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: neo4j, namespace: graph}
+spec:
+  host: neo4j.graph.svc.cluster.local
+  trafficPolicy:
+    tls: {mode: DISABLE}

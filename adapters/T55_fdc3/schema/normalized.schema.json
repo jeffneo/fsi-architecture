@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T55 normalized desktop action: one FDC3 DACP message and the bridge's decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "requestUuid",
+    "at",
+    "sessionId",
+    "user",
+    "app",
+    "messageType",
+    "intent",
+    "contextType",
+    "isin",
+    "decision",
+    "reason",
+    "lookup"
+  ],
+  "properties": {
+    "requestUuid": {
+      "type": "string",
+      "minLength": 1
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sessionId": {
+      "type": "string"
+    },
+    "user": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "app": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "messageType": {
+      "enum": [
+        "raiseIntentRequest",
+        "broadcastRequest"
+      ]
+    },
+    "intent": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contextType": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "isin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}[A-Z0-9]{9}[0-9]$"
+    },
+    "decision": {
+      "enum": [
+        "authorized",
+        "denied",
+        "rejected",
+        "context-only"
+      ]
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "lookup": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tool",
+            "tenant",
+            "securityId",
+            "partyId",
+            "asOf",
+            "portfolios"
+          ],
+          "properties": {
+            "tool": {
+              "enum": [
+                "security_positions",
+                "party_by_id"
+              ]
+            },
+            "tenant": {
+              "type": "string"
+            },
+            "securityId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "partyId": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "asOf": {
+              "type": "string"
+            },
+            "portfolios": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

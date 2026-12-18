@@ -1,0 +1,12 @@
+%%MatrixMarket matrix coordinate integer general
+% T38 guarantee caps in minor units (USD): row i = borrower, column j = guarantor, entry = the guarantee's cap.
+% Synthetic. Exported from validated guarantee edges; headers below name the rows and columns in order.
+% rows: T38-B1 T38-B2 T38-B3
+% cols: T38-G1 T38-G2
+% exposureMinor: 500000 300000 200000
+% capacityMinor: 600000 250000
+3 2 4
+1 1 400000
+1 2 100000
+2 1 300000
+3 2 200000

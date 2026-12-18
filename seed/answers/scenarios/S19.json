@@ -1,0 +1,216 @@
+{
+  "scenario": "S19",
+  "question": "Which books must be rerun when a curve input is corrected?",
+  "cases": {
+    "positive": {
+      "params": {
+        "quoteId": "TR-Q-EUR-5Y",
+        "correctedRate": 0.0262,
+        "asOf": "2026-06-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 6,
+        "changed": [
+          "TR-T-101",
+          "TR-T-103",
+          "TR-T-201",
+          "TR-T-401"
+        ]
+      },
+      "graph": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 6,
+        "changed": [
+          "TR-T-101",
+          "TR-T-103",
+          "TR-T-201",
+          "TR-T-401"
+        ]
+      },
+      "baseline": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR",
+          "TR-BK-USD"
+        ],
+        "fallback": [],
+        "repriced": 8,
+        "changed": [
+          "TR-T-101",
+          "TR-T-103",
+          "TR-T-201",
+          "TR-T-401"
+        ]
+      },
+      "why": "TR-Q-EUR-5Y calibrates TR-CRV-EUR-GOVT, and the CREDIT spread curve is built on it. QuantLib confirms 101, 103, 201 and 401 change. TR-BK-LEGACY has a trade without a model, so it is rerun in full (fallback, which catches 401). The full run reprices 8 trades for the same result."
+    },
+    "near_miss": {
+      "params": {
+        "quoteId": "TR-Q-USD-5Y",
+        "correctedRate": 0.04,
+        "asOf": "2026-06-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "rerun": [
+          "TR-BK-LEGACY",
+          "TR-BK-USD"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 4,
+        "changed": [
+          "TR-T-301",
+          "TR-T-302",
+          "TR-T-402"
+        ]
+      },
+      "graph": {
+        "rerun": [
+          "TR-BK-LEGACY",
+          "TR-BK-USD"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 4,
+        "changed": [
+          "TR-T-301",
+          "TR-T-302",
+          "TR-T-402"
+        ]
+      },
+      "baseline": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR",
+          "TR-BK-USD"
+        ],
+        "fallback": [],
+        "repriced": 8,
+        "changed": [
+          "TR-T-301",
+          "TR-T-302",
+          "TR-T-402"
+        ]
+      },
+      "why": "USD-5Y reaches only the USD curve; LEGACY is rerun by fallback (402 changes). The EUR books are not touched."
+    },
+    "out_of_time": {
+      "params": {
+        "quoteId": "TR-Q-EUR-10Y",
+        "correctedRate": 0.029,
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 5,
+        "changed": []
+      },
+      "graph": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 5,
+        "changed": []
+      },
+      "baseline": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR",
+          "TR-BK-USD"
+        ],
+        "fallback": [],
+        "repriced": 7,
+        "changed": []
+      },
+      "why": "At 2026-06-05 TR-T-103 (the only trade the 10Y point moves) is not booked yet: nothing changes."
+    },
+    "restricted": {
+      "params": {
+        "quoteId": "TR-Q-CHF-5Y",
+        "correctedRate": 0.009,
+        "asOf": "2026-06-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "rerun": [
+          "TR-BK-LEGACY"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 2,
+        "changed": []
+      },
+      "graph": {
+        "rerun": [
+          "TR-BK-LEGACY"
+        ],
+        "fallback": [
+          "TR-BK-LEGACY"
+        ],
+        "repriced": 2,
+        "changed": []
+      },
+      "baseline": {
+        "rerun": [
+          "TR-BK-CREDIT",
+          "TR-BK-LEGACY",
+          "TR-BK-RATES-EUR",
+          "TR-BK-USD"
+        ],
+        "fallback": [],
+        "repriced": 8,
+        "changed": []
+      },
+      "why": "CHF-5Y only reaches TR-T-501 in TR-BK-PRIV (private-desk), invisible to this persona; only the LEGACY fallback is rerun."
+    }
+  },
+  "comparison": {
+    "metric": "compute (books rerun, trades repriced) and missed changed valuations",
+    "graph": {
+      "booksRerun": 9,
+      "tradesRepriced": 17,
+      "missedChangedValuations": 0
+    },
+    "baseline": {
+      "booksRerun": 16,
+      "tradesRepriced": 31,
+      "missedChangedValuations": 0
+    }
+  }
+}

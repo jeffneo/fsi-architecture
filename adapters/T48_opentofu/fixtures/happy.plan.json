@@ -1,0 +1,418 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.10.7",
+  "variables": {
+    "neo4j_secret_ref": {
+      "value": "vault:kv/graph/neo4j-admin"
+    }
+  },
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "terraform_data.graph_auth",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "graph_auth",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "values": {
+            "input": {
+              "kind": "secret-ref",
+              "ref": "vault:kv/graph/neo4j-admin",
+              "role": "primary",
+              "zone": "eu-west-1a"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_values": {
+            "input": {},
+            "output": {}
+          }
+        },
+        {
+          "address": "terraform_data.net_backup",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "net_backup",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "values": {
+            "input": {
+              "cidr": "10.20.0.0/20",
+              "kind": "network",
+              "role": "backup",
+              "route_table": "rt-graph-backup",
+              "zone": "eu-west-1b"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_values": {
+            "input": {},
+            "output": {}
+          }
+        },
+        {
+          "address": "terraform_data.net_primary",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "net_primary",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "values": {
+            "input": {
+              "cidr": "10.10.0.0/20",
+              "kind": "network",
+              "role": "primary",
+              "route_table": "rt-graph-primary",
+              "zone": "eu-west-1a"
+            },
+            "triggers_replace": null
+          },
+          "sensitive_values": {
+            "input": {},
+            "output": {}
+          }
+        },
+        {
+          "address": "terraform_data.vol_backup",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "vol_backup",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "values": {
+            "input": {
+              "kind": "volume",
+              "role": "backup",
+              "size_gb": 500,
+              "zone": "eu-west-1b"
+            },
+            "triggers_replace": {
+              "zone": "eu-west-1b"
+            }
+          },
+          "sensitive_values": {
+            "input": {},
+            "output": {},
+            "triggers_replace": {}
+          }
+        },
+        {
+          "address": "terraform_data.vol_primary",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "vol_primary",
+          "provider_name": "terraform.io/builtin/terraform",
+          "schema_version": 0,
+          "values": {
+            "input": {
+              "kind": "volume",
+              "role": "primary",
+              "size_gb": 500,
+              "zone": "eu-west-1a"
+            },
+            "triggers_replace": {
+              "zone": "eu-west-1a"
+            }
+          },
+          "sensitive_values": {
+            "input": {},
+            "output": {},
+            "triggers_replace": {}
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "terraform_data.graph_auth",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "graph_auth",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "input": {
+            "kind": "secret-ref",
+            "ref": "vault:kv/graph/neo4j-admin",
+            "role": "primary",
+            "zone": "eu-west-1a"
+          },
+          "triggers_replace": null
+        },
+        "after_unknown": {
+          "id": true,
+          "input": {},
+          "output": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "input": {},
+          "output": {}
+        }
+      }
+    },
+    {
+      "address": "terraform_data.net_backup",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "net_backup",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "input": {
+            "cidr": "10.20.0.0/20",
+            "kind": "network",
+            "role": "backup",
+            "route_table": "rt-graph-backup",
+            "zone": "eu-west-1b"
+          },
+          "triggers_replace": null
+        },
+        "after_unknown": {
+          "id": true,
+          "input": {},
+          "output": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "input": {},
+          "output": {}
+        }
+      }
+    },
+    {
+      "address": "terraform_data.net_primary",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "net_primary",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "input": {
+            "cidr": "10.10.0.0/20",
+            "kind": "network",
+            "role": "primary",
+            "route_table": "rt-graph-primary",
+            "zone": "eu-west-1a"
+          },
+          "triggers_replace": null
+        },
+        "after_unknown": {
+          "id": true,
+          "input": {},
+          "output": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "input": {},
+          "output": {}
+        }
+      }
+    },
+    {
+      "address": "terraform_data.vol_backup",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "vol_backup",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "input": {
+            "kind": "volume",
+            "role": "backup",
+            "size_gb": 500,
+            "zone": "eu-west-1b"
+          },
+          "triggers_replace": {
+            "zone": "eu-west-1b"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "input": {},
+          "output": true,
+          "triggers_replace": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "input": {},
+          "output": {},
+          "triggers_replace": {}
+        }
+      }
+    },
+    {
+      "address": "terraform_data.vol_primary",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "vol_primary",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "input": {
+            "kind": "volume",
+            "role": "primary",
+            "size_gb": 500,
+            "zone": "eu-west-1a"
+          },
+          "triggers_replace": {
+            "zone": "eu-west-1a"
+          }
+        },
+        "after_unknown": {
+          "id": true,
+          "input": {},
+          "output": true,
+          "triggers_replace": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "input": {},
+          "output": {},
+          "triggers_replace": {}
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "terraform": {
+        "name": "terraform",
+        "full_name": "terraform.io/builtin/terraform"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "terraform_data.graph_auth",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "graph_auth",
+          "provider_config_key": "terraform",
+          "expressions": {
+            "input": {
+              "references": [
+                "var.neo4j_secret_ref"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "terraform_data.net_backup",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "net_backup",
+          "provider_config_key": "terraform",
+          "expressions": {
+            "input": {
+              "constant_value": {
+                "cidr": "10.20.0.0/20",
+                "kind": "network",
+                "role": "backup",
+                "route_table": "rt-graph-backup",
+                "zone": "eu-west-1b"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "terraform_data.net_primary",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "net_primary",
+          "provider_config_key": "terraform",
+          "expressions": {
+            "input": {
+              "constant_value": {
+                "cidr": "10.10.0.0/20",
+                "kind": "network",
+                "role": "primary",
+                "route_table": "rt-graph-primary",
+                "zone": "eu-west-1a"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "terraform_data.vol_backup",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "vol_backup",
+          "provider_config_key": "terraform",
+          "expressions": {
+            "input": {
+              "constant_value": {
+                "kind": "volume",
+                "role": "backup",
+                "size_gb": 500,
+                "zone": "eu-west-1b"
+              }
+            },
+            "triggers_replace": {
+              "constant_value": {
+                "zone": "eu-west-1b"
+              }
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "terraform_data.vol_primary",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "vol_primary",
+          "provider_config_key": "terraform",
+          "expressions": {
+            "input": {
+              "constant_value": {
+                "kind": "volume",
+                "role": "primary",
+                "size_gb": 500,
+                "zone": "eu-west-1a"
+              }
+            },
+            "triggers_replace": {
+              "constant_value": {
+                "zone": "eu-west-1a"
+              }
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "variables": {
+        "neo4j_secret_ref": {
+          "default": "vault:kv/graph/neo4j-admin"
+        }
+      }
+    }
+  },
+  "timestamp": "2026-12-18T12:46:32Z",
+  "errored": false
+}

@@ -1,0 +1,2968 @@
+# Bundle lending (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: lending
+name: 'Connected Finance bundle: lending'
+description: 'Lending and private credit bundle (README fixture bundle: CSV facility, borrower, guarantor, pledgedAsset, lienRank,
+  amountMinor; plus a Fineract API extract read through T62). Scenarios S13, S14, S22.'
+nodes:
+  loan_facility:
+    labels:
+      identifier: LoanFacility
+    description: A credit facility (loan or line) from a core lending system (Fineract via T62) or a private credit servicer
+      extract. Money in minor units.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: LoanFacility identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      lender:
+        type: STRING
+        must_exist: true
+      servicer:
+        type: STRING
+      office:
+        type: STRING
+      product:
+        type: STRING
+      limitMinor:
+        type: INTEGER
+        must_exist: true
+      drawnMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+      status:
+        type: STRING
+    constraints:
+      loan_facility_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: loan_facility_key
+    extensions:
+      indexes:
+        loan_facility_run:
+          type: RANGE
+          labels:
+          - LoanFacility
+          properties:
+          - run
+          name: loan_facility_run
+  credit_guarantee:
+    labels:
+      identifier: CreditGuarantee
+    description: 'A guarantee supporting a loan facility: a contingent obligation of the guarantor, never part of the drawn
+      amount.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CreditGuarantee identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      guarantorType:
+        type: STRING
+      amountMinor:
+        type: INTEGER
+      documentId:
+        type: STRING
+    constraints:
+      credit_guarantee_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: credit_guarantee_key
+    extensions:
+      indexes:
+        credit_guarantee_run:
+          type: RANGE
+          labels:
+          - CreditGuarantee
+          properties:
+          - run
+          name: credit_guarantee_run
+  collateral_pledge:
+    labels:
+      identifier: CollateralPledge
+    description: One pledge of an asset to a facility, with its lien priority, as a servicer records it (its own asset reference
+      and address). In force between effectiveFrom and effectiveTo (release).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CollateralPledge identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      lienRank:
+        type: INTEGER
+        must_exist: true
+      amountMinor:
+        type: INTEGER
+      servicerAssetRef:
+        type: STRING
+      recordedAddress:
+        type: STRING
+      documentId:
+        type: STRING
+    constraints:
+      collateral_pledge_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: collateral_pledge_key
+    extensions:
+      indexes:
+        collateral_pledge_run:
+          type: RANGE
+          labels:
+          - CollateralPledge
+          properties:
+          - run
+          name: collateral_pledge_run
+  pledged_asset:
+    labels:
+      identifier: PledgedAsset
+    description: A collateral asset. Verified assets are keyed by their registry identifier (one node however many servicers
+      record it); unverified ones stay per servicer record.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PledgedAsset identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      assetType:
+        type: STRING
+      registryId:
+        type: STRING
+      address:
+        type: STRING
+      verified:
+        type: BOOLEAN
+        must_exist: true
+    constraints:
+      pledged_asset_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: pledged_asset_key
+    extensions:
+      indexes:
+        pledged_asset_run:
+          type: RANGE
+          labels:
+          - PledgedAsset
+          properties:
+          - run
+          name: pledged_asset_run
+  lending_group:
+    labels:
+      identifier: LendingGroup
+    description: A Fineract group or centre (joint-liability or savings group). Membership is not evidence of control, guarantee
+      or default correlation.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: LendingGroup identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+      groupType:
+        type: STRING
+    constraints:
+      lending_group_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: lending_group_key
+    extensions:
+      indexes:
+        lending_group_run:
+          type: RANGE
+          labels:
+          - LendingGroup
+          properties:
+          - run
+          name: lending_group_run
+  borrower_household:
+    labels:
+      identifier: BorrowerHousehold
+    description: A verified household (Mifos/Fineract client data, T63). Only consented, verified links are loaded.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: BorrowerHousehold identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+    constraints:
+      borrower_household_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: borrower_household_key
+    extensions:
+      indexes:
+        borrower_household_run:
+          type: RANGE
+          labels:
+          - BorrowerHousehold
+          properties:
+          - run
+          name: borrower_household_run
+  mortgage_application:
+    labels:
+      identifier: MortgageApplication
+    description: A residential mortgage application. Money in minor units.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: MortgageApplication identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      lender:
+        type: STRING
+        must_exist: true
+      branch:
+        type: STRING
+      market:
+        type: STRING
+        must_exist: true
+      appraisedMinor:
+        type: INTEGER
+        must_exist: true
+      priceMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+    constraints:
+      mortgage_application_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: mortgage_application_key
+    extensions:
+      indexes:
+        mortgage_application_run:
+          type: RANGE
+          labels:
+          - MortgageApplication
+          properties:
+          - run
+          name: mortgage_application_run
+  mortgage_property:
+    labels:
+      identifier: MortgageProperty
+    description: The property a mortgage application is secured on.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: MortgageProperty identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      market:
+        type: STRING
+      address:
+        type: STRING
+    constraints:
+      mortgage_property_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: mortgage_property_key
+    extensions:
+      indexes:
+        mortgage_property_run:
+          type: RANGE
+          labels:
+          - MortgageProperty
+          properties:
+          - run
+          name: mortgage_property_run
+relationships:
+  borrows_under_party_loan_facility:
+    type: BORROWS_UNDER
+    from:
+      node: party
+    to:
+      node: loan_facility
+    description: The party is a borrower under the facility.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      role:
+        type: STRING
+    constraints:
+      borrows_under_party_loan_facility_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_borrows_under_key
+  provides_credit_guarantee_party_credit_guarantee:
+    type: PROVIDES_CREDIT_GUARANTEE
+    from:
+      node: party
+    to:
+      node: credit_guarantee
+    description: The party gives the guarantee.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      provides_credit_guarantee_party_credit_guarantee_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_provides_credit_guarantee_key
+  credit_guarantee_for_credit_guarantee_loan_facility:
+    type: CREDIT_GUARANTEE_FOR
+    from:
+      node: credit_guarantee
+    to:
+      node: loan_facility
+    description: The guarantee supports the facility.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      credit_guarantee_for_credit_guarantee_loan_facility_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_credit_guarantee_for_key
+  pledge_secures_collateral_pledge_loan_facility:
+    type: PLEDGE_SECURES
+    from:
+      node: collateral_pledge
+    to:
+      node: loan_facility
+    description: The pledge secures the facility.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pledge_secures_collateral_pledge_loan_facility_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_pledge_secures_key
+  pledge_of_asset_collateral_pledge_pledged_asset:
+    type: PLEDGE_OF_ASSET
+    from:
+      node: collateral_pledge
+    to:
+      node: pledged_asset
+    description: The pledge is over the asset.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      pledge_of_asset_collateral_pledge_pledged_asset_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_pledge_of_asset_key
+  credit_owns_stake_party_party:
+    type: CREDIT_OWNS_STAKE
+    from:
+      node: party
+    to:
+      node: party
+    description: 'KYC ownership: the start party holds a stake in the end party.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      stakeBps:
+        type: INTEGER
+        must_exist: true
+      verified:
+        type: BOOLEAN
+        must_exist: true
+      documentId:
+        type: STRING
+    constraints:
+      credit_owns_stake_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_credit_owns_stake_key
+  credit_controls_party_party:
+    type: CREDIT_CONTROLS
+    from:
+      node: party
+    to:
+      node: party
+    description: 'KYC control without (majority) ownership: board, management or voting agreement.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      basis:
+        type: STRING
+      verified:
+        type: BOOLEAN
+        must_exist: true
+      documentId:
+        type: STRING
+    constraints:
+      credit_controls_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_credit_controls_key
+  credit_depends_on_party_party:
+    type: CREDIT_DEPENDS_ON
+    from:
+      node: party
+    to:
+      node: party
+    description: 'Economic dependence: the start party relies on the end party (revenue share, sole supplier). Reported beside
+      a credit group, never merged into it.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      revenueShareBps:
+        type: INTEGER
+      verified:
+        type: BOOLEAN
+        must_exist: true
+      documentId:
+        type: STRING
+    constraints:
+      credit_depends_on_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_credit_depends_on_key
+  member_of_lending_group_party_lending_group:
+    type: MEMBER_OF_LENDING_GROUP
+    from:
+      node: party
+    to:
+      node: lending_group
+    description: Fineract group membership (not evidence of a link).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      member_of_lending_group_party_lending_group_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_member_of_lending_group_key
+  member_of_household_party_borrower_household:
+    type: MEMBER_OF_HOUSEHOLD
+    from:
+      node: party
+    to:
+      node: borrower_household
+    description: Verified, consented household membership (T63).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      consentRef:
+        type: STRING
+        must_exist: true
+      verifiedBy:
+        type: STRING
+    constraints:
+      member_of_household_party_borrower_household_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_member_of_household_key
+  mortgage_appraised_by_mortgage_application_party:
+    type: MORTGAGE_APPRAISED_BY
+    from:
+      node: mortgage_application
+    to:
+      node: party
+    description: The appraiser who valued the property.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mortgage_appraised_by_mortgage_application_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mortgage_appraised_by_key
+  mortgage_brokered_by_mortgage_application_party:
+    type: MORTGAGE_BROKERED_BY
+    from:
+      node: mortgage_application
+    to:
+      node: party
+    description: The broker who introduced the application.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mortgage_brokered_by_mortgage_application_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mortgage_brokered_by_key
+  mortgage_applicant_mortgage_application_party:
+    type: MORTGAGE_APPLICANT
+    from:
+      node: mortgage_application
+    to:
+      node: party
+    description: The buyer applying for the mortgage.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mortgage_applicant_mortgage_application_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mortgage_applicant_key
+  mortgage_on_property_mortgage_application_mortgage_property:
+    type: MORTGAGE_ON_PROPERTY
+    from:
+      node: mortgage_application
+    to:
+      node: mortgage_property
+    description: The property the mortgage is secured on.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mortgage_on_property_mortgage_application_mortgage_property_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mortgage_on_property_key
+extensions:
+  data_source_tables:
+    ln_parties:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py); core Party rows
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    loan_facilitys:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: lender
+        type: string
+        nullable: true
+      - name: servicer
+        type: string
+        nullable: true
+      - name: office
+        type: string
+        nullable: true
+      - name: product
+        type: string
+        nullable: true
+      - name: limitMinor
+        type: string
+        nullable: true
+      - name: drawnMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: status
+        type: string
+        nullable: true
+    credit_guarantees:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: guarantorType
+        type: string
+        nullable: true
+      - name: amountMinor
+        type: string
+        nullable: true
+      - name: documentId
+        type: string
+        nullable: true
+    collateral_pledges:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: lienRank
+        type: string
+        nullable: true
+      - name: amountMinor
+        type: string
+        nullable: true
+      - name: servicerAssetRef
+        type: string
+        nullable: true
+      - name: recordedAddress
+        type: string
+        nullable: true
+      - name: documentId
+        type: string
+        nullable: true
+    pledged_assets:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: assetType
+        type: string
+        nullable: true
+      - name: registryId
+        type: string
+        nullable: true
+      - name: address
+        type: string
+        nullable: true
+      - name: verified
+        type: string
+        nullable: true
+    lending_groups:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: groupType
+        type: string
+        nullable: true
+    borrower_households:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    mortgage_applications:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: lender
+        type: string
+        nullable: true
+      - name: branch
+        type: string
+        nullable: true
+      - name: market
+        type: string
+        nullable: true
+      - name: appraisedMinor
+        type: string
+        nullable: true
+      - name: priceMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    mortgage_propertys:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: market
+        type: string
+        nullable: true
+      - name: address
+        type: string
+        nullable: true
+    rel_borrows_under_party_loan_facility:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: role
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_provides_credit_guarantee_party_credit_guarantee:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_credit_guarantee_for_credit_guarantee_loan_facility:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pledge_secures_collateral_pledge_loan_facility:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pledge_of_asset_collateral_pledge_pledged_asset:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_credit_owns_stake_party_party:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: verified
+        type: string
+        nullable: true
+      - name: documentId
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_credit_controls_party_party:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: basis
+        type: string
+        nullable: true
+      - name: verified
+        type: string
+        nullable: true
+      - name: documentId
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_credit_depends_on_party_party:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: revenueShareBps
+        type: string
+        nullable: true
+      - name: verified
+        type: string
+        nullable: true
+      - name: documentId
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_member_of_lending_group_party_lending_group:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_member_of_household_party_borrower_household:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: consentRef
+        type: string
+        nullable: true
+      - name: verifiedBy
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mortgage_appraised_by_mortgage_application_party:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mortgage_brokered_by_mortgage_application_party:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mortgage_applicant_mortgage_application_party:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mortgage_on_property_mortgage_application_mortgage_property:
+      source: seed/fixtures/bundles/lending (prepared by jobs/scenarios/lending.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+  tools:
+    lending_credit_group:
+      name: lending_credit_group
+      type: CANONICAL_READ_QUERY
+      description: 'S13: the credit group around a facility''s borrower as of a time, within the persona''s scopes: parties
+        joined by verified majority ownership, verified control or a guarantee of another member''s facility (group membership
+        and economic dependence never join a group; dependants are listed separately). Returns the links with their basis,
+        the group''s facilities, limits and drawn amounts, and guaranteed limits separately. No rows: the facility is not
+        visible or not in force.'
+      parameters:
+        tenant: &id001
+          type: STRING
+          description: Tenant.
+        facilityId:
+          type: STRING
+          description: Loan facility.
+        asOf: &id002
+          type: STRING
+          description: ISO-8601 instant.
+        scopes: &id003
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (f:LoanFacility {tenant: $tenant, id: $facilityId})<-[bu:BORROWS_UNDER]-(b:Party)\nWHERE f.effectiveFrom\
+        \ <= datetime($asOf) AND (f.effectiveTo IS NULL OR f.effectiveTo > datetime($asOf)) AND bu.effectiveFrom <= datetime($asOf)\
+        \ AND (bu.effectiveTo IS NULL OR bu.effectiveTo > datetime($asOf)) AND b.effectiveFrom <= datetime($asOf) AND (b.effectiveTo\
+        \ IS NULL OR b.effectiveTo > datetime($asOf)) AND (f.scope IS NULL OR f.scope IN $scopes)\nCALL (b) {\n  MATCH (b)((x)-[r:CREDIT_OWNS_STAKE|CREDIT_CONTROLS|PROVIDES_CREDIT_GUARANTEE|CREDIT_GUARANTEE_FOR|BORROWS_UNDER]-(y)\n\
+        \    WHERE r.effectiveFrom <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)) AND y.effectiveFrom\
+        \ <= datetime($asOf) AND (y.effectiveTo IS NULL OR y.effectiveTo > datetime($asOf)) AND (y.scope IS NULL OR y.scope\
+        \ IN $scopes)\n      AND (type(r) <> 'CREDIT_OWNS_STAKE' OR (r.stakeBps > 5000 AND r.verified))\n      AND (type(r)\
+        \ <> 'CREDIT_CONTROLS' OR r.verified)){0,10}(m:Party)\n  RETURN collect(DISTINCT m) AS members\n}\nCALL (members)\
+        \ {\n  UNWIND members AS x\n  MATCH (x)-[r:CREDIT_OWNS_STAKE|CREDIT_CONTROLS]->(y:Party)\n  WHERE y IN members AND\
+        \ r.effectiveFrom <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)) AND r.verified\
+        \ AND (type(r) = 'CREDIT_CONTROLS' OR r.stakeBps > 5000)\n  RETURN collect([x.id, CASE type(r) WHEN 'CREDIT_OWNS_STAKE'\
+        \ THEN 'ownership' ELSE 'control' END, y.id]) AS holds\n}\nCALL (members) {\n  UNWIND members AS x\n  MATCH (x)-[r1:PROVIDES_CREDIT_GUARANTEE]->(g:CreditGuarantee)-[r2:CREDIT_GUARANTEE_FOR]->(gf:LoanFacility)<-[r3:BORROWS_UNDER]-(y:Party)\n\
+        \  WHERE x <> y AND r1.effectiveFrom <= datetime($asOf) AND (r1.effectiveTo IS NULL OR r1.effectiveTo > datetime($asOf))\
+        \ AND g.effectiveFrom <= datetime($asOf) AND (g.effectiveTo IS NULL OR g.effectiveTo > datetime($asOf)) AND r2.effectiveFrom\
+        \ <= datetime($asOf) AND (r2.effectiveTo IS NULL OR r2.effectiveTo > datetime($asOf)) AND gf.effectiveFrom <= datetime($asOf)\
+        \ AND (gf.effectiveTo IS NULL OR gf.effectiveTo > datetime($asOf)) AND r3.effectiveFrom <= datetime($asOf) AND (r3.effectiveTo\
+        \ IS NULL OR r3.effectiveTo > datetime($asOf)) AND y.effectiveFrom <= datetime($asOf) AND (y.effectiveTo IS NULL OR\
+        \ y.effectiveTo > datetime($asOf)) AND (g.scope IS NULL OR g.scope IN $scopes) AND (gf.scope IS NULL OR gf.scope IN\
+        \ $scopes)\n  RETURN collect([x.id, 'guarantee', y.id]) AS guarantees, sum(gf.limitMinor) AS guaranteedLimitMinor\n\
+        }\nCALL (members) {\n  UNWIND members AS x\n  MATCH (x)-[r:BORROWS_UNDER]->(lf:LoanFacility)\n  WHERE r.effectiveFrom\
+        \ <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)) AND lf.effectiveFrom <= datetime($asOf)\
+        \ AND (lf.effectiveTo IS NULL OR lf.effectiveTo > datetime($asOf)) AND (lf.scope IS NULL OR lf.scope IN $scopes)\n\
+        \  WITH DISTINCT lf\n  RETURN collect(lf.id) AS facilities, sum(lf.limitMinor) AS limitMinor, sum(lf.drawnMinor) AS\
+        \ drawnMinor\n}\nCALL (members) {\n  UNWIND members AS x\n  MATCH (d:Party)-[r:CREDIT_DEPENDS_ON]->(x)\n  WHERE r.effectiveFrom\
+        \ <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)) AND d.effectiveFrom <= datetime($asOf)\
+        \ AND (d.effectiveTo IS NULL OR d.effectiveTo > datetime($asOf)) AND r.verified AND NOT d IN members\n  RETURN collect(DISTINCT\
+        \ d.id) AS dependents\n}\nRETURN b.id AS borrower, [m IN members | m.id] AS members, holds + guarantees AS links,\
+        \ facilities, limitMinor,\n       drawnMinor, guaranteedLimitMinor, dependents"
+    lending_mortgage_pattern:
+      name: lending_mortgage_pattern
+      type: CANONICAL_READ_QUERY
+      description: 'S14: for one mortgage application, the other applications in force and visible with the same appraiser
+        and broker (with their lenders), and the appraiser''s volume in the same local market. No rows: the application is
+        not visible or not in force.'
+      parameters:
+        tenant: *id001
+        applicationId:
+          type: STRING
+          description: Mortgage application.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (a:MortgageApplication {tenant: $tenant, id: $applicationId})\nWHERE a.effectiveFrom <= datetime($asOf)\
+        \ AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf)) AND (a.scope IS NULL OR a.scope IN $scopes)\nMATCH\
+        \ (a)-[r1:MORTGAGE_APPRAISED_BY]->(ap:Party), (a)-[r2:MORTGAGE_BROKERED_BY]->(br:Party)\nWHERE r1.effectiveFrom <=\
+        \ datetime($asOf) AND (r1.effectiveTo IS NULL OR r1.effectiveTo > datetime($asOf)) AND r2.effectiveFrom <= datetime($asOf)\
+        \ AND (r2.effectiveTo IS NULL OR r2.effectiveTo > datetime($asOf))\nCALL (a, ap, br) {\n  MATCH (o:MortgageApplication)-[s1:MORTGAGE_APPRAISED_BY]->(ap)\n\
+        \  WHERE o.market = a.market AND o.effectiveFrom <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo >\
+        \ datetime($asOf)) AND s1.effectiveFrom <= datetime($asOf) AND (s1.effectiveTo IS NULL OR s1.effectiveTo > datetime($asOf))\
+        \ AND (o.scope IS NULL OR o.scope IN $scopes)\n  OPTIONAL MATCH (o)-[s2:MORTGAGE_BROKERED_BY]->(br)\n  WHERE s2.effectiveFrom\
+        \ <= datetime($asOf) AND (s2.effectiveTo IS NULL OR s2.effectiveTo > datetime($asOf))\n  RETURN count(o) AS appraiserMarketVolume,\n\
+        \         collect(CASE WHEN s2 IS NOT NULL THEN {id: o.id, lender: o.lender} END) AS pair\n}\nRETURN a.id AS applicationId,\
+        \ a.market AS market, ap.id AS appraiser, br.id AS broker, appraiserMarketVolume, pair"
+    lending_collateral_overlap:
+      name: lending_collateral_overlap
+      type: CANONICAL_READ_QUERY
+      description: 'S22: other facilities holding an in-force pledge over the same verified asset (with both lien ranks) and
+        other facilities supported by the same guarantor (sponsor), as of a time, within the persona''s scopes. Released pledges
+        (effectiveTo before asOf) do not count. No rows: the facility is not visible or not in force.'
+      parameters:
+        tenant: *id001
+        facilityId:
+          type: STRING
+          description: Loan facility.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (f:LoanFacility {tenant: $tenant, id: $facilityId})\nWHERE f.effectiveFrom <= datetime($asOf) AND (f.effectiveTo\
+        \ IS NULL OR f.effectiveTo > datetime($asOf)) AND (f.scope IS NULL OR f.scope IN $scopes)\nCALL (f) {\n  OPTIONAL\
+        \ MATCH (f)<-[s1:PLEDGE_SECURES]-(p1:CollateralPledge)-[o1:PLEDGE_OF_ASSET]->(a:PledgedAsset)<-[o2:PLEDGE_OF_ASSET]-(p2:CollateralPledge)-[s2:PLEDGE_SECURES]->(g:LoanFacility)<-[bu:BORROWS_UNDER]-(b:Party)\n\
+        \  WHERE g <> f AND a.verified AND s1.effectiveFrom <= datetime($asOf) AND (s1.effectiveTo IS NULL OR s1.effectiveTo\
+        \ > datetime($asOf)) AND p1.effectiveFrom <= datetime($asOf) AND (p1.effectiveTo IS NULL OR p1.effectiveTo > datetime($asOf))\
+        \ AND o1.effectiveFrom <= datetime($asOf) AND (o1.effectiveTo IS NULL OR o1.effectiveTo > datetime($asOf)) AND a.effectiveFrom\
+        \ <= datetime($asOf) AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf)) AND o2.effectiveFrom <= datetime($asOf)\
+        \ AND (o2.effectiveTo IS NULL OR o2.effectiveTo > datetime($asOf)) AND p2.effectiveFrom <= datetime($asOf) AND (p2.effectiveTo\
+        \ IS NULL OR p2.effectiveTo > datetime($asOf)) AND s2.effectiveFrom <= datetime($asOf) AND (s2.effectiveTo IS NULL\
+        \ OR s2.effectiveTo > datetime($asOf)) AND g.effectiveFrom <= datetime($asOf) AND (g.effectiveTo IS NULL OR g.effectiveTo\
+        \ > datetime($asOf)) AND bu.effectiveFrom <= datetime($asOf) AND (bu.effectiveTo IS NULL OR bu.effectiveTo > datetime($asOf))\n\
+        \    AND (p1.scope IS NULL OR p1.scope IN $scopes) AND (a.scope IS NULL OR a.scope IN $scopes) AND (p2.scope IS NULL\
+        \ OR p2.scope IN $scopes) AND (g.scope IS NULL OR g.scope IN $scopes)\n  RETURN collect(CASE WHEN g IS NOT NULL THEN\
+        \ {asset: a.id, facility: g.id, borrower: b.id, lienRank: p2.lienRank,\n         ownLienRank: p1.lienRank} END) AS\
+        \ sharedAssets\n}\nCALL (f) {\n  OPTIONAL MATCH (f)<-[c1:CREDIT_GUARANTEE_FOR]-(g1:CreditGuarantee)<-[d1:PROVIDES_CREDIT_GUARANTEE]-(s:Party)-[d2:PROVIDES_CREDIT_GUARANTEE]->(g2:CreditGuarantee)-[c2:CREDIT_GUARANTEE_FOR]->(h:LoanFacility)<-[bu:BORROWS_UNDER]-(b:Party)\n\
+        \  WHERE h <> f AND c1.effectiveFrom <= datetime($asOf) AND (c1.effectiveTo IS NULL OR c1.effectiveTo > datetime($asOf))\
+        \ AND g1.effectiveFrom <= datetime($asOf) AND (g1.effectiveTo IS NULL OR g1.effectiveTo > datetime($asOf)) AND d1.effectiveFrom\
+        \ <= datetime($asOf) AND (d1.effectiveTo IS NULL OR d1.effectiveTo > datetime($asOf)) AND s.effectiveFrom <= datetime($asOf)\
+        \ AND (s.effectiveTo IS NULL OR s.effectiveTo > datetime($asOf)) AND d2.effectiveFrom <= datetime($asOf) AND (d2.effectiveTo\
+        \ IS NULL OR d2.effectiveTo > datetime($asOf)) AND g2.effectiveFrom <= datetime($asOf) AND (g2.effectiveTo IS NULL\
+        \ OR g2.effectiveTo > datetime($asOf)) AND c2.effectiveFrom <= datetime($asOf) AND (c2.effectiveTo IS NULL OR c2.effectiveTo\
+        \ > datetime($asOf)) AND h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo IS NULL OR h.effectiveTo > datetime($asOf))\
+        \ AND bu.effectiveFrom <= datetime($asOf) AND (bu.effectiveTo IS NULL OR bu.effectiveTo > datetime($asOf)) AND (g1.scope\
+        \ IS NULL OR g1.scope IN $scopes) AND (g2.scope IS NULL OR g2.scope IN $scopes) AND (h.scope IS NULL OR h.scope IN\
+        \ $scopes)\n  RETURN collect(CASE WHEN h IS NOT NULL THEN {sponsor: s.id, facility: h.id, borrower: b.id} END) AS\
+        \ sharedSponsors\n}\nRETURN f.id AS facilityId, sharedAssets, sharedSponsors"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_ln_party
+      node: party
+      table: ln_parties
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_loan_facility
+      node: loan_facility
+      table: loan_facilitys
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        lender:
+          column: lender
+        servicer:
+          column: servicer
+        office:
+          column: office
+        product:
+          column: product
+        limitMinor:
+          column: limitMinor
+        drawnMinor:
+          column: drawnMinor
+        currency:
+          column: currency
+        status:
+          column: status
+    - type: NODE
+      id: map_credit_guarantee
+      node: credit_guarantee
+      table: credit_guarantees
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        guarantorType:
+          column: guarantorType
+        amountMinor:
+          column: amountMinor
+        documentId:
+          column: documentId
+    - type: NODE
+      id: map_collateral_pledge
+      node: collateral_pledge
+      table: collateral_pledges
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        lienRank:
+          column: lienRank
+        amountMinor:
+          column: amountMinor
+        servicerAssetRef:
+          column: servicerAssetRef
+        recordedAddress:
+          column: recordedAddress
+        documentId:
+          column: documentId
+    - type: NODE
+      id: map_pledged_asset
+      node: pledged_asset
+      table: pledged_assets
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        assetType:
+          column: assetType
+        registryId:
+          column: registryId
+        address:
+          column: address
+        verified:
+          column: verified
+    - type: NODE
+      id: map_lending_group
+      node: lending_group
+      table: lending_groups
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        groupType:
+          column: groupType
+    - type: NODE
+      id: map_borrower_household
+      node: borrower_household
+      table: borrower_households
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_mortgage_application
+      node: mortgage_application
+      table: mortgage_applications
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        lender:
+          column: lender
+        branch:
+          column: branch
+        market:
+          column: market
+        appraisedMinor:
+          column: appraisedMinor
+        priceMinor:
+          column: priceMinor
+        currency:
+          column: currency
+    - type: NODE
+      id: map_mortgage_property
+      node: mortgage_property
+      table: mortgage_propertys
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        market:
+          column: market
+        address:
+          column: address
+    - type: RELATIONSHIP
+      id: map_borrows_under_party_loan_facility
+      relationship: borrows_under_party_loan_facility
+      table: rel_borrows_under_party_loan_facility
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        role:
+          column: role
+    - type: RELATIONSHIP
+      id: map_provides_credit_guarantee_party_credit_guarantee
+      relationship: provides_credit_guarantee_party_credit_guarantee
+      table: rel_provides_credit_guarantee_party_credit_guarantee
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_credit_guarantee_for_credit_guarantee_loan_facility
+      relationship: credit_guarantee_for_credit_guarantee_loan_facility
+      table: rel_credit_guarantee_for_credit_guarantee_loan_facility
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pledge_secures_collateral_pledge_loan_facility
+      relationship: pledge_secures_collateral_pledge_loan_facility
+      table: rel_pledge_secures_collateral_pledge_loan_facility
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pledge_of_asset_collateral_pledge_pledged_asset
+      relationship: pledge_of_asset_collateral_pledge_pledged_asset
+      table: rel_pledge_of_asset_collateral_pledge_pledged_asset
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_credit_owns_stake_party_party
+      relationship: credit_owns_stake_party_party
+      table: rel_credit_owns_stake_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        stakeBps:
+          column: stakeBps
+        verified:
+          column: verified
+        documentId:
+          column: documentId
+    - type: RELATIONSHIP
+      id: map_credit_controls_party_party
+      relationship: credit_controls_party_party
+      table: rel_credit_controls_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        basis:
+          column: basis
+        verified:
+          column: verified
+        documentId:
+          column: documentId
+    - type: RELATIONSHIP
+      id: map_credit_depends_on_party_party
+      relationship: credit_depends_on_party_party
+      table: rel_credit_depends_on_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        revenueShareBps:
+          column: revenueShareBps
+        verified:
+          column: verified
+        documentId:
+          column: documentId
+    - type: RELATIONSHIP
+      id: map_member_of_lending_group_party_lending_group
+      relationship: member_of_lending_group_party_lending_group
+      table: rel_member_of_lending_group_party_lending_group
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_member_of_household_party_borrower_household
+      relationship: member_of_household_party_borrower_household
+      table: rel_member_of_household_party_borrower_household
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        consentRef:
+          column: consentRef
+        verifiedBy:
+          column: verifiedBy
+    - type: RELATIONSHIP
+      id: map_mortgage_appraised_by_mortgage_application_party
+      relationship: mortgage_appraised_by_mortgage_application_party
+      table: rel_mortgage_appraised_by_mortgage_application_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mortgage_brokered_by_mortgage_application_party
+      relationship: mortgage_brokered_by_mortgage_application_party
+      table: rel_mortgage_brokered_by_mortgage_application_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mortgage_applicant_mortgage_application_party
+      relationship: mortgage_applicant_mortgage_application_party
+      table: rel_mortgage_applicant_mortgage_application_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mortgage_on_property_mortgage_application_mortgage_property
+      relationship: mortgage_on_property_mortgage_application_mortgage_property
+      table: rel_mortgage_on_property_mortgage_application_mortgage_property
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run

@@ -1,0 +1,23 @@
+# T43 live check: a real Keycloak (26.8.3, start-dev) with a synthetic realm imported at start-up: two users, nested
+# groups, a composite role, an audience mapper and a fixed RS256 signing key. Every secret here (user and admin
+# passwords, the signing key in realm-import.json) is a generated dummy for this throwaway, loopback-only container.
+# Run as compose project cf-live-t43; removed with its volumes afterwards.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    command: ["start-dev", "--import-realm", "--hostname=http://kc.cf-live.test:8080", "--health-enabled=true"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: cf-admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: cf-live-only-9d2a
+      JAVA_OPTS_KC_HEAP: "-XX:MaxRAMPercentage=60 -Xmx640m"
+    volumes:
+      - ./realm-import.json:/opt/keycloak/data/import/realm-import.json:ro
+    ports:
+      - "127.0.0.1::8080"
+    healthcheck:
+      # no curl in the image: bash's /dev/tcp asks the management port's health endpoint
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      retries: 60
+      start_period: 20s
+    mem_limit: 1g

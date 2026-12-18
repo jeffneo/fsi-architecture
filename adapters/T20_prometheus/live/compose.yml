@@ -1,0 +1,27 @@
+# T20 live check: a real Prometheus (v3.17.0) scrapes the happy fixture, served by nginx as a static /metrics target.
+# Run as compose project cf-live-t20; removed with its volumes afterwards. Loopback ports only.
+services:
+  fixture:
+    image: nginx:1.30.9-alpine
+    volumes:
+      - ../fixtures/happy.prom:/usr/share/nginx/html/metrics:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/metrics"]
+      interval: 2s
+      retries: 30
+    mem_limit: 64m
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1::9090"
+    depends_on:
+      fixture:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9090/-/ready"]
+      interval: 2s
+      retries: 60
+    mem_limit: 256m

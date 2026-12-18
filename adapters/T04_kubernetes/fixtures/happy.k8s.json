@@ -1,0 +1,810 @@
+{
+ "apiVersion": "v1",
+ "kind": "List",
+ "items": [
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "annotations": {
+     "node.alpha.kubernetes.io/ttl": "0"
+    },
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "finalizers": [
+     "wrangler.cattle.io/node"
+    ],
+    "labels": {
+     "kubernetes.io/hostname": "t04-node-a",
+     "node.kubernetes.io/instance-type": "m7g.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1a"
+    },
+    "name": "t04-node-a",
+    "resourceVersion": "379",
+    "uid": "8d44573e-e107-44af-b149-c11e96483c0d"
+   },
+   "spec": {
+    "podCIDR": "10.42.1.0/24",
+    "podCIDRs": [
+     "10.42.1.0/24"
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastHeartbeatTime": "2026-12-15T08:00:00Z",
+      "lastTransitionTime": "2026-12-15T08:00:00Z",
+      "message": "kubelet is posting ready status",
+      "reason": "KubeletReady",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "daemonEndpoints": {
+     "kubeletEndpoint": {
+      "Port": 0
+     }
+    },
+    "nodeInfo": {
+     "architecture": "arm64",
+     "bootID": "",
+     "containerRuntimeVersion": "containerd://2.2.10",
+     "kernelVersion": "6.12.55",
+     "kubeProxyVersion": "",
+     "kubeletVersion": "v1.35.12",
+     "machineID": "",
+     "operatingSystem": "linux",
+     "osImage": "Bottlerocket OS 1.50.0 (aws-k8s-1.35)",
+     "systemUUID": ""
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "annotations": {
+     "node.alpha.kubernetes.io/ttl": "0"
+    },
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "finalizers": [
+     "wrangler.cattle.io/node"
+    ],
+    "labels": {
+     "kubernetes.io/hostname": "t04-node-b",
+     "node.kubernetes.io/instance-type": "m7g.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1b"
+    },
+    "name": "t04-node-b",
+    "resourceVersion": "380",
+    "uid": "14037d46-c049-4846-af31-3dac8357f499"
+   },
+   "spec": {
+    "podCIDR": "10.42.2.0/24",
+    "podCIDRs": [
+     "10.42.2.0/24"
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastHeartbeatTime": "2026-12-15T08:00:00Z",
+      "lastTransitionTime": "2026-12-15T08:00:00Z",
+      "message": "kubelet is posting ready status",
+      "reason": "KubeletReady",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "daemonEndpoints": {
+     "kubeletEndpoint": {
+      "Port": 0
+     }
+    },
+    "nodeInfo": {
+     "architecture": "arm64",
+     "bootID": "",
+     "containerRuntimeVersion": "containerd://2.2.10",
+     "kernelVersion": "6.12.55",
+     "kubeProxyVersion": "",
+     "kubeletVersion": "v1.35.12",
+     "machineID": "",
+     "operatingSystem": "linux",
+     "osImage": "Bottlerocket OS 1.50.0 (aws-k8s-1.35)",
+     "systemUUID": ""
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Node",
+   "metadata": {
+    "annotations": {
+     "node.alpha.kubernetes.io/ttl": "0"
+    },
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "finalizers": [
+     "wrangler.cattle.io/node"
+    ],
+    "labels": {
+     "kubernetes.io/hostname": "t04-node-c",
+     "node.kubernetes.io/instance-type": "m7g.2xlarge",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1c"
+    },
+    "name": "t04-node-c",
+    "resourceVersion": "381",
+    "uid": "de2e0800-0324-4e3e-a87c-46743bb35bfa"
+   },
+   "spec": {
+    "podCIDR": "10.42.3.0/24",
+    "podCIDRs": [
+     "10.42.3.0/24"
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastHeartbeatTime": "2026-12-15T08:00:00Z",
+      "lastTransitionTime": "2026-12-15T08:00:00Z",
+      "message": "kubelet is posting ready status",
+      "reason": "KubeletReady",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "daemonEndpoints": {
+     "kubeletEndpoint": {
+      "Port": 0
+     }
+    },
+    "nodeInfo": {
+     "architecture": "arm64",
+     "bootID": "",
+     "containerRuntimeVersion": "containerd://2.2.10",
+     "kernelVersion": "6.12.55",
+     "kubeProxyVersion": "",
+     "kubeletVersion": "v1.35.12",
+     "machineID": "",
+     "operatingSystem": "linux",
+     "osImage": "Bottlerocket OS 1.50.0 (aws-k8s-1.35)",
+     "systemUUID": ""
+    }
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "annotations": {
+     "pv.kubernetes.io/bind-completed": "yes"
+    },
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "finalizers": [
+     "kubernetes.io/pvc-protection"
+    ],
+    "labels": {
+     "helm.neo4j.com/volume-role": "data"
+    },
+    "name": "data-graph-server-1-0",
+    "namespace": "graph",
+    "resourceVersion": "363",
+    "uid": "b91a75f9-9005-4132-b4eb-11af9add0f5e"
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "resources": {
+     "requests": {
+      "storage": "100Gi"
+     }
+    },
+    "storageClassName": "zonal-ssd",
+    "volumeMode": "Filesystem",
+    "volumeName": "t04-pv-1"
+   },
+   "status": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "capacity": {
+     "storage": "100Gi"
+    },
+    "phase": "Bound"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "annotations": {
+     "pv.kubernetes.io/bind-completed": "yes"
+    },
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "finalizers": [
+     "kubernetes.io/pvc-protection"
+    ],
+    "labels": {
+     "helm.neo4j.com/volume-role": "data"
+    },
+    "name": "data-graph-server-2-0",
+    "namespace": "graph",
+    "resourceVersion": "372",
+    "uid": "487cc00a-10e6-4a98-ba73-21558911c839"
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "resources": {
+     "requests": {
+      "storage": "100Gi"
+     }
+    },
+    "storageClassName": "zonal-ssd",
+    "volumeMode": "Filesystem",
+    "volumeName": "t04-pv-2"
+   },
+   "status": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "capacity": {
+     "storage": "100Gi"
+    },
+    "phase": "Bound"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "PersistentVolumeClaim",
+   "metadata": {
+    "annotations": {
+     "pv.kubernetes.io/bind-completed": "yes"
+    },
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "finalizers": [
+     "kubernetes.io/pvc-protection"
+    ],
+    "labels": {
+     "helm.neo4j.com/volume-role": "data"
+    },
+    "name": "data-graph-server-3-0",
+    "namespace": "graph",
+    "resourceVersion": "376",
+    "uid": "068b8eb0-052b-49e8-8dde-bb6d0f1b4cf4"
+   },
+   "spec": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "resources": {
+     "requests": {
+      "storage": "100Gi"
+     }
+    },
+    "storageClassName": "zonal-ssd",
+    "volumeMode": "Filesystem",
+    "volumeName": "t04-pv-3"
+   },
+   "status": {
+    "accessModes": [
+     "ReadWriteOnce"
+    ],
+    "capacity": {
+     "storage": "100Gi"
+    },
+    "phase": "Bound"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "generation": 1,
+    "labels": {
+     "app": "graph",
+     "helm.neo4j.com/clustering": "true",
+     "helm.neo4j.com/instance": "server-1",
+     "helm.neo4j.com/neo4j.name": "graph",
+     "helm.neo4j.com/pod_category": "neo4j-instance",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1a"
+    },
+    "name": "graph-server-1-0",
+    "namespace": "graph",
+    "resourceVersion": "382",
+    "uid": "5faed30d-6843-4adb-b636-abfa497bbd87"
+   },
+   "spec": {
+    "containers": [
+     {
+      "image": "neo4j:2026.11.0-enterprise",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "neo4j",
+      "ports": [
+       {
+        "containerPort": 7687,
+        "name": "bolt",
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {},
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/data",
+        "name": "data"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-6hrvf",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "t04-node-a",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "fsGroup": 7474,
+     "runAsNonRoot": true,
+     "runAsUser": 7474
+    },
+    "serviceAccount": "default",
+    "serviceAccountName": "default",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "name": "data",
+      "persistentVolumeClaim": {
+       "claimName": "data-graph-server-1-0"
+      }
+     },
+     {
+      "name": "kube-api-access-6hrvf",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-15T08:05:00Z",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://67726170682d7365727665722d312d3067726170682d7365727665722d312d30",
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageID": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "lastState": {},
+      "name": "neo4j",
+      "ready": true,
+      "restartCount": 0,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-15T08:05:00Z"
+       }
+      }
+     }
+    ],
+    "phase": "Running",
+    "qosClass": "BestEffort",
+    "startTime": "2026-12-15T08:05:00Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "generation": 1,
+    "labels": {
+     "app": "graph",
+     "helm.neo4j.com/clustering": "true",
+     "helm.neo4j.com/instance": "server-2",
+     "helm.neo4j.com/neo4j.name": "graph",
+     "helm.neo4j.com/pod_category": "neo4j-instance",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1b"
+    },
+    "name": "graph-server-2-0",
+    "namespace": "graph",
+    "resourceVersion": "383",
+    "uid": "1753beb2-ead5-4bfa-9874-511c783a89e6"
+   },
+   "spec": {
+    "containers": [
+     {
+      "image": "neo4j:2026.11.0-enterprise",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "neo4j",
+      "ports": [
+       {
+        "containerPort": 7687,
+        "name": "bolt",
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {},
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/data",
+        "name": "data"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-pffhg",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "t04-node-b",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "fsGroup": 7474,
+     "runAsNonRoot": true,
+     "runAsUser": 7474
+    },
+    "serviceAccount": "default",
+    "serviceAccountName": "default",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "name": "data",
+      "persistentVolumeClaim": {
+       "claimName": "data-graph-server-2-0"
+      }
+     },
+     {
+      "name": "kube-api-access-pffhg",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-15T08:05:00Z",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://67726170682d7365727665722d322d3067726170682d7365727665722d322d30",
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageID": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "lastState": {},
+      "name": "neo4j",
+      "ready": true,
+      "restartCount": 0,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-15T08:05:00Z"
+       }
+      }
+     }
+    ],
+    "phase": "Running",
+    "qosClass": "BestEffort",
+    "startTime": "2026-12-15T08:05:00Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Pod",
+   "metadata": {
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "generation": 1,
+    "labels": {
+     "app": "graph",
+     "helm.neo4j.com/clustering": "true",
+     "helm.neo4j.com/instance": "server-3",
+     "helm.neo4j.com/neo4j.name": "graph",
+     "helm.neo4j.com/pod_category": "neo4j-instance",
+     "topology.kubernetes.io/region": "eu-west-1",
+     "topology.kubernetes.io/zone": "eu-west-1c"
+    },
+    "name": "graph-server-3-0",
+    "namespace": "graph",
+    "resourceVersion": "384",
+    "uid": "ac82e615-3202-4020-81c7-b35989a5c6ac"
+   },
+   "spec": {
+    "containers": [
+     {
+      "image": "neo4j:2026.11.0-enterprise",
+      "imagePullPolicy": "IfNotPresent",
+      "name": "neo4j",
+      "ports": [
+       {
+        "containerPort": 7687,
+        "name": "bolt",
+        "protocol": "TCP"
+       }
+      ],
+      "resources": {},
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+       {
+        "mountPath": "/data",
+        "name": "data"
+       },
+       {
+        "mountPath": "/var/run/secrets/kubernetes.io/serviceaccount",
+        "name": "kube-api-access-dntfb",
+        "readOnly": true
+       }
+      ]
+     }
+    ],
+    "dnsPolicy": "ClusterFirst",
+    "enableServiceLinks": true,
+    "nodeName": "t04-node-c",
+    "preemptionPolicy": "PreemptLowerPriority",
+    "priority": 0,
+    "restartPolicy": "Always",
+    "schedulerName": "default-scheduler",
+    "securityContext": {
+     "fsGroup": 7474,
+     "runAsNonRoot": true,
+     "runAsUser": 7474
+    },
+    "serviceAccount": "default",
+    "serviceAccountName": "default",
+    "terminationGracePeriodSeconds": 30,
+    "tolerations": [
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/not-ready",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     },
+     {
+      "effect": "NoExecute",
+      "key": "node.kubernetes.io/unreachable",
+      "operator": "Exists",
+      "tolerationSeconds": 300
+     }
+    ],
+    "volumes": [
+     {
+      "name": "data",
+      "persistentVolumeClaim": {
+       "claimName": "data-graph-server-3-0"
+      }
+     },
+     {
+      "name": "kube-api-access-dntfb",
+      "projected": {
+       "defaultMode": 420,
+       "sources": [
+        {
+         "serviceAccountToken": {
+          "expirationSeconds": 3607,
+          "path": "token"
+         }
+        },
+        {
+         "configMap": {
+          "items": [
+           {
+            "key": "ca.crt",
+            "path": "ca.crt"
+           }
+          ],
+          "name": "kube-root-ca.crt"
+         }
+        },
+        {
+         "downwardAPI": {
+          "items": [
+           {
+            "fieldRef": {
+             "apiVersion": "v1",
+             "fieldPath": "metadata.namespace"
+            },
+            "path": "namespace"
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "status": {
+    "conditions": [
+     {
+      "lastProbeTime": null,
+      "lastTransitionTime": "2026-12-15T08:05:00Z",
+      "status": "True",
+      "type": "Ready"
+     }
+    ],
+    "containerStatuses": [
+     {
+      "containerID": "containerd://67726170682d7365727665722d332d3067726170682d7365727665722d332d30",
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageID": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "lastState": {},
+      "name": "neo4j",
+      "ready": true,
+      "restartCount": 0,
+      "started": true,
+      "state": {
+       "running": {
+        "startedAt": "2026-12-15T08:05:00Z"
+       }
+      }
+     }
+    ],
+    "phase": "Running",
+    "qosClass": "BestEffort",
+    "startTime": "2026-12-15T08:05:00Z"
+   }
+  },
+  {
+   "apiVersion": "v1",
+   "kind": "Service",
+   "metadata": {
+    "creationTimestamp": "2026-12-18T13:00:48Z",
+    "name": "graph",
+    "namespace": "graph",
+    "resourceVersion": "360",
+    "uid": "85349a71-c6a7-4842-a439-db79ffc4b8e1"
+   },
+   "spec": {
+    "clusterIP": "10.43.16.4",
+    "clusterIPs": [
+     "10.43.16.4"
+    ],
+    "internalTrafficPolicy": "Cluster",
+    "ipFamilies": [
+     "IPv4"
+    ],
+    "ipFamilyPolicy": "SingleStack",
+    "ports": [
+     {
+      "name": "bolt",
+      "port": 7687,
+      "protocol": "TCP",
+      "targetPort": 7687
+     }
+    ],
+    "selector": {
+     "helm.neo4j.com/clustering": "true",
+     "helm.neo4j.com/neo4j.name": "graph"
+    },
+    "sessionAffinity": "None",
+    "type": "ClusterIP"
+   },
+   "status": {
+    "loadBalancer": {}
+   }
+  }
+ ]
+}

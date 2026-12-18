@@ -1,0 +1,91 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "budgetMs": 500,
+      "build": "graph-release#2",
+      "durationMs": 215,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "golden-paths",
+      "test": "constraint_migration_v15[budget=500ms]"
+    },
+    {
+      "budgetMs": 250,
+      "build": "graph-release#2",
+      "durationMs": 731,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "golden-paths",
+      "test": "mule_chain_T13-R2_edges[budget=250ms]"
+    },
+    {
+      "budgetMs": 250,
+      "build": "graph-release#2",
+      "durationMs": 191,
+      "failedPath": "(:Account {id:'T13-A1'})-[:SENT]->(:Payment {id:'T13-P9'})",
+      "message": "missing expected edge (:Account {id:'T13-A1'})-[:SENT]->(:Payment {id:'T13-P9'})",
+      "status": "failed",
+      "suite": "golden-paths",
+      "test": "ring_T13-R1_edges[budget=250ms]"
+    },
+    {
+      "budgetMs": 200,
+      "build": "graph-release#2",
+      "durationMs": 82,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "historical-cases",
+      "test": "case_T13-C1_outcome[budget=200ms]"
+    },
+    {
+      "budgetMs": 200,
+      "build": "graph-release#2",
+      "durationMs": 89,
+      "failedPath": null,
+      "message": "case T13-C7 outcome changed: was 'ring', now 'no-ring'",
+      "status": "failed",
+      "suite": "historical-cases",
+      "test": "case_T13-C7_outcome[budget=200ms]"
+    },
+    {
+      "budgetMs": 200,
+      "build": "graph-release#2",
+      "durationMs": 0,
+      "failedPath": null,
+      "message": null,
+      "status": "skipped",
+      "suite": "historical-cases",
+      "test": "case_T13-C8_outcome[budget=200ms]"
+    }
+  ],
+  "outcome": {
+    "budgetRegressions": [
+      {
+        "budgetMs": 250,
+        "durationMs": 731,
+        "test": "mule_chain_T13-R2_edges[budget=250ms]"
+      }
+    ],
+    "builds": [
+      "graph-release#2"
+    ],
+    "changedCaseOutcomes": [
+      "case T13-C7 outcome changed: was 'ring', now 'no-ring'"
+    ],
+    "failed": 2,
+    "missingEdges": [
+      {
+        "path": "(:Account {id:'T13-A1'})-[:SENT]->(:Payment {id:'T13-P9'})",
+        "test": "ring_T13-R1_edges[budget=250ms]"
+      }
+    ],
+    "passed": 3,
+    "skipped": 1,
+    "tests": 6,
+    "verdict": "block"
+  }
+}

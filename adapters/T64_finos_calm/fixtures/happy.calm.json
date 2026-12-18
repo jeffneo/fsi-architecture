@@ -1,0 +1,140 @@
+{
+  "$schema": "https://calm.finos.org/release/1.0/meta/calm.json",
+  "unique-id": "cf-payments-architecture",
+  "name": "Payments service (declared)",
+  "description": "Synthetic declared architecture of the payments business service: primary and recovery paths.",
+  "nodes": [
+    {
+      "unique-id": "payments-ops",
+      "node-type": "actor",
+      "name": "Payments operations",
+      "description": "Operators of the payments service."
+    },
+    {
+      "unique-id": "payments-api",
+      "node-type": "service",
+      "name": "Payments API",
+      "description": "Primary payments application."
+    },
+    {
+      "unique-id": "payments-dr",
+      "node-type": "service",
+      "name": "Payments recovery",
+      "description": "Recovery instance in the second zone."
+    },
+    {
+      "unique-id": "auth-svc",
+      "node-type": "service",
+      "name": "Authentication",
+      "description": "Token service, primary zone."
+    },
+    {
+      "unique-id": "auth-svc-dr",
+      "node-type": "service",
+      "name": "Authentication recovery",
+      "description": "Token service, recovery zone."
+    },
+    {
+      "unique-id": "ledger-svc",
+      "node-type": "service",
+      "name": "Ledger",
+      "description": "General ledger postings.",
+      "controls": {
+        "segregation": {
+          "description": "Only the payments services may call the ledger.",
+          "requirements": [
+            {
+              "requirement-url": "https://controls.example.test/cf/segregation-of-callers.json",
+              "config": {
+                "allowed-callers": [
+                  "payments-api",
+                  "payments-dr"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "ops-use-payments",
+      "description": "Operators use the payments API.",
+      "relationship-type": {
+        "interacts": {
+          "actor": "payments-ops",
+          "nodes": [
+            "payments-api"
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "payments-api-to-auth",
+      "description": "Primary path authenticates.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-api"
+          },
+          "destination": {
+            "node": "auth-svc"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "payments-api-to-ledger",
+      "description": "Primary path posts to the ledger.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-api"
+          },
+          "destination": {
+            "node": "ledger-svc"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "payments-dr-to-auth-dr",
+      "description": "Recovery path authenticates in its own zone.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-dr"
+          },
+          "destination": {
+            "node": "auth-svc-dr"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "payments-dr-to-ledger",
+      "description": "Recovery path posts to the ledger.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-dr"
+          },
+          "destination": {
+            "node": "ledger-svc"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "effective-from": "2026-06-01T00:00:00Z",
+      "owner": "Head of payments operations"
+    }
+  ]
+}

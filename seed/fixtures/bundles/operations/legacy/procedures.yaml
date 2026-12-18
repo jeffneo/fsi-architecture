@@ -1,0 +1,24 @@
+# Database procedure catalog of the shared core banking application (dependency YAML, synthetic): the module that
+# owns each procedure, the tables it reads and writes, and calls found by static code scanning. Runtime calls come
+# from traces.otlp.json (month-end's accrual run happens once a month and is in no static map).
+procedures:
+  - {id: OSP-POST-ENTRIES, name: post_entries, owner: ledger-posting, reads: [recon_breaks], writes: [gl_entries]}
+  - {id: OSP-POST-ACCRUALS, name: post_accruals, owner: ledger-posting, reads: [], writes: [gl_accruals]}
+  - {id: OSP-MATCH-BREAKS, name: match_breaks, owner: recon, reads: [gl_entries], writes: [recon_breaks]}
+  - {id: OSP-BUILD-STATEMENT, name: build_statement, owner: statements, reads: [gl_entries], writes: []}
+  - {id: OSP-PUBLISH-FX, name: publish_fx, owner: fx-rates, reads: [], writes: [fx_rates]}
+  - {id: OSP-PRICE-BOOK, name: price_book, owner: pricing, reads: [fx_rates], writes: []}
+  - {id: OSP-LOAD-FX-HIST, name: load_fx_hist, owner: market-data, reads: [], writes: [fx_rates_hist]}
+  - {id: OSP-VAR-RUN, name: var_run, owner: risk-engine, reads: [fx_rates_hist], writes: []}
+  - {id: OSP-UPSERT-CUSTOMER, name: upsert_customer, owner: customer, reads: [], writes: [customers]}
+  - {id: OSP-SCREEN-LIST, name: screen_list, owner: sanctions-list, reads: [], writes: [sanctions_entries]}
+tables:
+  - {id: gl_entries, schemaName: ledger}
+  - {id: gl_accruals, schemaName: ledger}
+  - {id: recon_breaks, schemaName: recon}
+  - {id: fx_rates, schemaName: market}
+  - {id: fx_rates_hist, schemaName: market}
+  - {id: customers, schemaName: crm}
+  - {id: sanctions_entries, schemaName: fincrime, scope: fincrime}
+static_calls:
+  - {module: pricing, procedure: OSP-PUBLISH-FX}

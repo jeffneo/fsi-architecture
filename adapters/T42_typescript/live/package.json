@@ -1,0 +1,8 @@
+{
+  "name": "cf-t42-typescript-live",
+  "private": true,
+  "description": "T42 live check: the pinned TypeScript compiler type-checks the happy GraphQL response against the investigation API's response types.",
+  "dependencies": {
+    "typescript": "7.1.2"
+  }
+}

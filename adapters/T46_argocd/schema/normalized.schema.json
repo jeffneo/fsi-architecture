@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T46 normalized deployment: one entry of an Argo CD Application's history",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["application", "id", "revision", "chart", "repoURL", "cluster", "namespace", "deployStartedAt",
+               "deployedAt", "initiatedBy"],
+  "properties": {
+    "application": {"type": "string"},
+    "id": {"type": "integer", "minimum": 0},
+    "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$|^[0-9]+\\.[0-9]+"},
+    "chart": {"type": ["string", "null"]},
+    "repoURL": {"type": ["string", "null"]},
+    "cluster": {"type": "string"},
+    "namespace": {"type": "string"},
+    "deployStartedAt": {"type": ["string", "null"], "format": "date-time"},
+    "deployedAt": {"type": "string", "format": "date-time"},
+    "initiatedBy": {"type": "string"}
+  }
+}

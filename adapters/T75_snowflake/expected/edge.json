@@ -1,0 +1,65 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": null,
+      "masked": true,
+      "portfolio": "T75-PF3",
+      "weightBps": 3000
+    },
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": "T75-ISS-A",
+      "masked": false,
+      "portfolio": "T75-PF3",
+      "weightBps": 5000
+    },
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": "T75-ISS-D",
+      "masked": false,
+      "portfolio": "T75-PF3",
+      "weightBps": 2000
+    }
+  ],
+  "outcome": {
+    "files": [
+      {
+        "lastModified": "2026-06-01T06:00:00Z",
+        "name": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+        "rows": 3,
+        "status": "read"
+      },
+      {
+        "lastModified": "2026-05-29T06:00:00Z",
+        "name": "t75_stage/holdings/data_0_1_0.snappy.parquet",
+        "rows": 0,
+        "status": "expired: staged 3 days, 1:00:00 before the read, over the 24 h window"
+      }
+    ],
+    "masked": [
+      {
+        "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+        "portfolio": "T75-PF3",
+        "weightBps": 3000
+      }
+    ],
+    "portfolios": {
+      "T75-PF3": {
+        "issuers": 2,
+        "unattributedBps": 3000,
+        "weightBps": 10000
+      }
+    },
+    "problems": [
+      "incomplete: 3 of 4 unloaded rows read",
+      "1 masked issuer value(s): unload ran under a role the masking policy hides",
+      "t75_stage/holdings/data_0_1_0.snappy.parquet: expired: staged 3 days, 1:00:00 before the read, over the 24 h window"
+    ],
+    "readyForPipeline": false,
+    "rejected": [],
+    "rowsRead": 3,
+    "rowsUnloaded": 4
+  }
+}

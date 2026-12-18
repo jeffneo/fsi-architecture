@@ -1,0 +1,11 @@
+{"extract": "transaction-monitoring alerts", "alerts": [
+  {"id": "PB-AL-1", "account": "PB-A-20", "rule": "structuring", "raisedAt": "2026-06-03T00:00:00Z", "status": "open"},
+  {"id": "PB-AL-2", "account": "PB-A-21", "rule": "rapid-movement", "raisedAt": "2026-06-02T00:00:00Z", "status": "open"},
+  {"id": "PB-AL-3", "account": "PB-A-23", "rule": "structuring", "raisedAt": "2026-06-06T00:00:00Z", "status": "open"},
+  {"id": "PB-AL-4", "account": "PB-A-24", "rule": "structuring", "raisedAt": "2026-06-03T00:00:00Z", "status": "open"},
+  {"id": "PB-AL-5", "account": "PB-A-25", "rule": "rapid-movement", "raisedAt": "2026-04-05T00:00:00Z", "status": "closed"},
+  {"id": "PB-AL-6", "account": "PB-A-24", "rule": "high-risk-corridor", "raisedAt": "2026-05-10T00:00:00Z", "status": "closed"},
+  {"id": "PB-AL-7", "account": "PB-A-26", "rule": "structuring", "raisedAt": "2026-06-03T00:00:00Z", "status": "open"},
+  {"id": "PB-AL-8", "account": "PB-A-28", "rule": "rapid-movement", "raisedAt": "2026-06-03T00:00:00Z", "status": "open"},
+  {"id": "PB-AL-9", "account": "PB-A-29", "rule": "high-risk-corridor", "raisedAt": "2026-06-02T00:00:00Z", "status": "open", "scope": "sar"}
+]}

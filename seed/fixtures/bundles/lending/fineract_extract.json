@@ -1,0 +1,2209 @@
+{
+ "extractedAt": "2026-06-30T06:00:00Z",
+ "tenants": [
+  {
+   "tenantIdentifier": "default",
+   "clients": {
+    "totalFilteredRecords": 6,
+    "pageItems": [
+     {
+      "id": 1,
+      "accountNo": "000000001",
+      "externalId": "LN-P02",
+      "status": {
+       "id": 300,
+       "code": "clientStatusType.active",
+       "value": "Active"
+      },
+      "subStatus": {
+       "active": false,
+       "mandatory": false
+      },
+      "active": true,
+      "activationDate": [
+       2025,
+       1,
+       10
+      ],
+      "fullname": "Northgate Logistics Ltd",
+      "displayName": "Northgate Logistics Ltd",
+      "gender": {},
+      "clientType": {},
+      "clientClassification": {},
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        1,
+        10
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "activatedOnDate": [
+        2025,
+        1,
+        10
+       ],
+       "activatedByUsername": "mifos",
+       "activatedByFirstname": "App",
+       "activatedByLastname": "Administrator"
+      },
+      "legalForm": {
+       "id": 2,
+       "code": "legalFormType.entity",
+       "value": "Entity"
+      },
+      "clientNonPersonDetails": {
+       "constitution": {},
+       "mainBusinessLine": {}
+      }
+     },
+     {
+      "id": 2,
+      "accountNo": "000000002",
+      "externalId": "LN-P03",
+      "status": {
+       "id": 300,
+       "code": "clientStatusType.active",
+       "value": "Active"
+      },
+      "subStatus": {
+       "active": false,
+       "mandatory": false
+      },
+      "active": true,
+      "activationDate": [
+       2025,
+       1,
+       12
+      ],
+      "fullname": "Brightwater Freight Ltd",
+      "displayName": "Brightwater Freight Ltd",
+      "gender": {},
+      "clientType": {},
+      "clientClassification": {},
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        1,
+        12
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "activatedOnDate": [
+        2025,
+        1,
+        12
+       ],
+       "activatedByUsername": "mifos",
+       "activatedByFirstname": "App",
+       "activatedByLastname": "Administrator"
+      },
+      "legalForm": {
+       "id": 2,
+       "code": "legalFormType.entity",
+       "value": "Entity"
+      },
+      "clientNonPersonDetails": {
+       "constitution": {},
+       "mainBusinessLine": {}
+      }
+     },
+     {
+      "id": 3,
+      "accountNo": "000000003",
+      "externalId": "LN-P04",
+      "status": {
+       "id": 300,
+       "code": "clientStatusType.active",
+       "value": "Active"
+      },
+      "subStatus": {
+       "active": false,
+       "mandatory": false
+      },
+      "active": true,
+      "activationDate": [
+       2025,
+       1,
+       15
+      ],
+      "fullname": "Calder Storage Ltd",
+      "displayName": "Calder Storage Ltd",
+      "gender": {},
+      "clientType": {},
+      "clientClassification": {},
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        1,
+        15
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "activatedOnDate": [
+        2025,
+        1,
+        15
+       ],
+       "activatedByUsername": "mifos",
+       "activatedByFirstname": "App",
+       "activatedByLastname": "Administrator"
+      },
+      "legalForm": {
+       "id": 2,
+       "code": "legalFormType.entity",
+       "value": "Entity"
+      },
+      "clientNonPersonDetails": {
+       "constitution": {},
+       "mainBusinessLine": {}
+      }
+     },
+     {
+      "id": 4,
+      "accountNo": "000000004",
+      "externalId": "LN-P05",
+      "status": {
+       "id": 300,
+       "code": "clientStatusType.active",
+       "value": "Active"
+      },
+      "subStatus": {
+       "active": false,
+       "mandatory": false
+      },
+      "active": true,
+      "activationDate": [
+       2025,
+       1,
+       18
+      ],
+      "fullname": "Ostrava Packaging Ltd",
+      "displayName": "Ostrava Packaging Ltd",
+      "gender": {},
+      "clientType": {},
+      "clientClassification": {},
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        1,
+        18
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "activatedOnDate": [
+        2025,
+        1,
+        18
+       ],
+       "activatedByUsername": "mifos",
+       "activatedByFirstname": "App",
+       "activatedByLastname": "Administrator"
+      },
+      "legalForm": {
+       "id": 2,
+       "code": "legalFormType.entity",
+       "value": "Entity"
+      },
+      "clientNonPersonDetails": {
+       "constitution": {},
+       "mainBusinessLine": {}
+      }
+     },
+     {
+      "id": 5,
+      "accountNo": "000000005",
+      "externalId": "LN-P06",
+      "status": {
+       "id": 300,
+       "code": "clientStatusType.active",
+       "value": "Active"
+      },
+      "subStatus": {
+       "active": false,
+       "mandatory": false
+      },
+      "active": true,
+      "activationDate": [
+       2025,
+       1,
+       20
+      ],
+      "fullname": "Fenwick Tools Ltd",
+      "displayName": "Fenwick Tools Ltd",
+      "gender": {},
+      "clientType": {},
+      "clientClassification": {},
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        1,
+        20
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "activatedOnDate": [
+        2025,
+        1,
+        20
+       ],
+       "activatedByUsername": "mifos",
+       "activatedByFirstname": "App",
+       "activatedByLastname": "Administrator"
+      },
+      "legalForm": {
+       "id": 2,
+       "code": "legalFormType.entity",
+       "value": "Entity"
+      },
+      "clientNonPersonDetails": {
+       "constitution": {},
+       "mainBusinessLine": {}
+      }
+     },
+     {
+      "id": 6,
+      "accountNo": "000000006",
+      "externalId": "LN-P07",
+      "status": {
+       "id": 300,
+       "code": "clientStatusType.active",
+       "value": "Active"
+      },
+      "subStatus": {
+       "active": false,
+       "mandatory": false
+      },
+      "active": true,
+      "activationDate": [
+       2025,
+       1,
+       22
+      ],
+      "fullname": "Harlow Cranes Ltd",
+      "displayName": "Harlow Cranes Ltd",
+      "gender": {},
+      "clientType": {},
+      "clientClassification": {},
+      "isStaff": false,
+      "officeId": 1,
+      "officeName": "Head Office",
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        1,
+        22
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "activatedOnDate": [
+        2025,
+        1,
+        22
+       ],
+       "activatedByUsername": "mifos",
+       "activatedByFirstname": "App",
+       "activatedByLastname": "Administrator"
+      },
+      "legalForm": {
+       "id": 2,
+       "code": "legalFormType.entity",
+       "value": "Entity"
+      },
+      "clientNonPersonDetails": {
+       "constitution": {},
+       "mainBusinessLine": {}
+      }
+     }
+    ]
+   },
+   "loans": {
+    "totalFilteredRecords": 7,
+    "pageItems": [
+     {
+      "id": 1,
+      "accountNo": "000000001",
+      "externalId": "LN-F01",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 1,
+      "clientAccountNo": "000000001",
+      "clientName": "Northgate Logistics Ltd",
+      "clientExternalId": "LN-P02",
+      "clientOfficeId": 1,
+      "loanProductId": 1,
+      "loanProductName": "Commercial Term Loan",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 3000000.0,
+      "approvedPrincipal": 5000000.0,
+      "proposedPrincipal": 5000000.0,
+      "netDisbursalAmount": 3000000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        4,
+        1
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2025,
+        4,
+        1
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2025,
+        4,
+        1
+       ],
+       "actualDisbursementDate": [
+        2025,
+        4,
+        1
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 3000000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 3000000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 3000000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     },
+     {
+      "id": 2,
+      "accountNo": "000000002",
+      "externalId": "LN-F02B",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 1,
+      "clientAccountNo": "000000001",
+      "clientName": "Northgate Logistics Ltd",
+      "clientExternalId": "LN-P02",
+      "clientOfficeId": 1,
+      "loanProductId": 2,
+      "loanProductName": "Workout Restructure",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 2000000.0,
+      "approvedPrincipal": 2000000.0,
+      "proposedPrincipal": 2000000.0,
+      "netDisbursalAmount": 2000000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2026,
+        1,
+        15
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2026,
+        1,
+        15
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2026,
+        1,
+        15
+       ],
+       "actualDisbursementDate": [
+        2026,
+        1,
+        15
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 2000000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 2000000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 2000000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     },
+     {
+      "id": 3,
+      "accountNo": "000000003",
+      "externalId": "LN-F03",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 2,
+      "clientAccountNo": "000000002",
+      "clientName": "Brightwater Freight Ltd",
+      "clientExternalId": "LN-P03",
+      "clientOfficeId": 1,
+      "loanProductId": 1,
+      "loanProductName": "Commercial Term Loan",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 1000000.0,
+      "approvedPrincipal": 4000000.0,
+      "proposedPrincipal": 4000000.0,
+      "netDisbursalAmount": 1000000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        5,
+        10
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2025,
+        5,
+        10
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2025,
+        5,
+        10
+       ],
+       "actualDisbursementDate": [
+        2025,
+        5,
+        10
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 1000000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 1000000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 1000000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     },
+     {
+      "id": 4,
+      "accountNo": "000000004",
+      "externalId": "LN-F04",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 3,
+      "clientAccountNo": "000000003",
+      "clientName": "Calder Storage Ltd",
+      "clientExternalId": "LN-P04",
+      "clientOfficeId": 1,
+      "loanProductId": 1,
+      "loanProductName": "Commercial Term Loan",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 1500000.0,
+      "approvedPrincipal": 1500000.0,
+      "proposedPrincipal": 1500000.0,
+      "netDisbursalAmount": 1500000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        7,
+        1
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2025,
+        7,
+        1
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2025,
+        7,
+        1
+       ],
+       "actualDisbursementDate": [
+        2025,
+        7,
+        1
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 1500000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 1500000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 1500000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     },
+     {
+      "id": 5,
+      "accountNo": "000000005",
+      "externalId": "LN-F05",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 4,
+      "clientAccountNo": "000000004",
+      "clientName": "Ostrava Packaging Ltd",
+      "clientExternalId": "LN-P05",
+      "clientOfficeId": 1,
+      "loanProductId": 1,
+      "loanProductName": "Commercial Term Loan",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 500000.0,
+      "approvedPrincipal": 800000.0,
+      "proposedPrincipal": 800000.0,
+      "netDisbursalAmount": 500000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        8,
+        1
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2025,
+        8,
+        1
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2025,
+        8,
+        1
+       ],
+       "actualDisbursementDate": [
+        2025,
+        8,
+        1
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 500000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 500000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 500000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     },
+     {
+      "id": 6,
+      "accountNo": "000000006",
+      "externalId": "LN-F06",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 5,
+      "clientAccountNo": "000000005",
+      "clientName": "Fenwick Tools Ltd",
+      "clientExternalId": "LN-P06",
+      "clientOfficeId": 1,
+      "loanProductId": 1,
+      "loanProductName": "Commercial Term Loan",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 100000.0,
+      "approvedPrincipal": 600000.0,
+      "proposedPrincipal": 600000.0,
+      "netDisbursalAmount": 100000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        3,
+        1
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2025,
+        3,
+        1
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2025,
+        3,
+        1
+       ],
+       "actualDisbursementDate": [
+        2025,
+        3,
+        1
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 100000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 100000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 100000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     },
+     {
+      "id": 7,
+      "accountNo": "000000007",
+      "externalId": "LN-F07",
+      "status": {
+       "id": 300,
+       "code": "loanStatusType.active",
+       "value": "Active",
+       "pendingApproval": false,
+       "waitingForDisbursal": false,
+       "active": true,
+       "closedObligationsMet": false,
+       "closedWrittenOff": false,
+       "closedRescheduled": false,
+       "closed": false,
+       "overpaid": false
+      },
+      "clientId": 6,
+      "clientAccountNo": "000000006",
+      "clientName": "Harlow Cranes Ltd",
+      "clientExternalId": "LN-P07",
+      "clientOfficeId": 1,
+      "loanProductId": 1,
+      "loanProductName": "Commercial Term Loan",
+      "isLoanProductLinkedToFloatingRate": false,
+      "loanType": {
+       "id": 1,
+       "code": "accountType.individual",
+       "value": "Individual"
+      },
+      "currency": {
+       "code": "USD",
+       "name": "US Dollar",
+       "decimalPlaces": 2,
+       "inMultiplesOf": 0,
+       "displaySymbol": "$",
+       "nameCode": "currency.USD",
+       "displayLabel": "US Dollar ($)"
+      },
+      "principal": 2000000.0,
+      "approvedPrincipal": 2500000.0,
+      "proposedPrincipal": 2500000.0,
+      "netDisbursalAmount": 2000000.0,
+      "termFrequency": 12,
+      "termPeriodFrequencyType": {
+       "id": 2,
+       "code": "termFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": {
+       "id": 2,
+       "code": "repaymentFrequency.periodFrequencyType.months",
+       "value": "Months"
+      },
+      "interestRatePerPeriod": 1.0,
+      "interestRateFrequencyType": {
+       "id": 2,
+       "code": "interestRateFrequency.periodFrequencyType.months",
+       "value": "Per month"
+      },
+      "annualInterestRate": 12.0,
+      "isFloatingInterestRate": false,
+      "amortizationType": {
+       "id": 1,
+       "code": "amortizationType.equal.installments",
+       "value": "Equal installments"
+      },
+      "interestType": {
+       "id": 0,
+       "code": "interestType.declining.balance",
+       "value": "Declining Balance"
+      },
+      "interestCalculationPeriodType": {
+       "id": 1,
+       "code": "interestCalculationPeriodType.same.as.repayment.period",
+       "value": "Same as repayment period"
+      },
+      "allowPartialPeriodInterestCalculation": false,
+      "transactionProcessingStrategyCode": "mifos-standard-strategy",
+      "transactionProcessingStrategyName": "Penalties, Fees, Interest, Principal order",
+      "syncDisbursementWithMeeting": false,
+      "disallowExpectedDisbursements": false,
+      "timeline": {
+       "submittedOnDate": [
+        2025,
+        2,
+        1
+       ],
+       "submittedByUsername": "mifos",
+       "submittedByFirstname": "App",
+       "submittedByLastname": "Administrator",
+       "approvedOnDate": [
+        2025,
+        2,
+        1
+       ],
+       "approvedByUsername": "mifos",
+       "approvedByFirstname": "App",
+       "approvedByLastname": "Administrator",
+       "expectedDisbursementDate": [
+        2025,
+        2,
+        1
+       ],
+       "actualDisbursementDate": [
+        2025,
+        2,
+        1
+       ],
+       "disbursedByUsername": "mifos",
+       "disbursedByFirstname": "App",
+       "disbursedByLastname": "Administrator",
+       "actualMaturityDate": [
+        2027,
+        2,
+        2
+       ],
+       "expectedMaturityDate": [
+        2027,
+        2,
+        2
+       ]
+      },
+      "summary": {
+       "currency": {
+        "code": "USD",
+        "name": "US Dollar",
+        "decimalPlaces": 2,
+        "inMultiplesOf": 0,
+        "displaySymbol": "$",
+        "nameCode": "currency.USD",
+        "displayLabel": "US Dollar ($)"
+       },
+       "totalPrincipal": 2000000.0,
+       "totalCapitalizedIncome": 0.0,
+       "totalCapitalizedIncomeAdjustment": 0.0,
+       "principalDisbursed": 2000000.0,
+       "principalAdjustments": 0.0,
+       "principalPaid": 0.0,
+       "principalWrittenOff": 0.0,
+       "principalOutstanding": 2000000.0,
+       "principalOverdue": 164986.59,
+       "interestCharged": 13237.08,
+       "interestPaid": 0.0,
+       "interestWaived": 0.0,
+       "interestWrittenOff": 0.0,
+       "interestOutstanding": 13237.08,
+       "interestOverdue": 12711.01,
+       "feeChargesCharged": 0.0,
+       "feeAdjustments": 0.0,
+       "feeChargesDueAtDisbursementCharged": 0.0,
+       "feeChargesPaid": 0.0,
+       "feeChargesWaived": 0.0,
+       "feeChargesWrittenOff": 0.0,
+       "feeChargesOutstanding": 0.0,
+       "feeChargesOverdue": 0.0,
+       "penaltyChargesCharged": 0.0,
+       "penaltyAdjustments": 0.0,
+       "penaltyChargesPaid": 0.0,
+       "penaltyChargesWaived": 0.0,
+       "penaltyChargesWrittenOff": 0.0,
+       "penaltyChargesOutstanding": 0.0,
+       "penaltyChargesOverdue": 0.0,
+       "totalExpectedRepayment": 213237.08,
+       "totalRepayment": 0.0,
+       "totalExpectedCostOfLoan": 13237.08,
+       "totalCostOfLoan": 0.0,
+       "totalWaived": 0.0,
+       "totalWrittenOff": 0.0,
+       "totalOutstanding": 213237.08,
+       "totalOverdue": 177697.6,
+       "totalRecovered": 0,
+       "overdueSinceDate": [
+        2026,
+        3,
+        2
+       ]
+      },
+      "feeChargesAtDisbursementCharged": 0.0,
+      "loanProductCounter": 1,
+      "multiDisburseLoan": false,
+      "canDefineInstallmentAmount": false,
+      "canUseForTopup": false,
+      "isTopup": false,
+      "fraud": false,
+      "closureLoanId": 0,
+      "inArrears": true,
+      "isNPA": false,
+      "daysInMonthType": {
+       "id": 1,
+       "code": "DaysInMonthType.actual",
+       "value": "Actual"
+      },
+      "daysInYearType": {
+       "id": 1,
+       "code": "DaysInYearType.actual",
+       "value": "Actual"
+      },
+      "isInterestRecalculationEnabled": false,
+      "createStandingInstructionAtDisbursement": false,
+      "isVariableInstallmentsAllowed": false,
+      "minimumGap": 0,
+      "maximumGap": 0,
+      "isEqualAmortization": false,
+      "delinquent": {
+       "availableDisbursementAmount": 0,
+       "availableDisbursementAmountWithOverApplied": 0,
+       "pastDueDays": 0,
+       "nextPaymentAmount": 0,
+       "delinquentDays": 0,
+       "delinquentAmount": 0,
+       "lastPaymentAmount": 0,
+       "lastRepaymentAmount": 0,
+       "delinquentPrincipal": 0,
+       "delinquentInterest": 0,
+       "delinquentFee": 0,
+       "delinquentPenalty": 0
+      },
+      "enableInstallmentLevelDelinquency": false,
+      "chargedOff": false,
+      "allowFullTermForTranche": false,
+      "enableDownPayment": false,
+      "enableAutoRepaymentForDownPayment": false,
+      "repaymentStartDateType": {
+       "id": 1,
+       "code": "repaymentStartDateType.disbursementDate",
+       "value": "Disbursement Date"
+      },
+      "interestRecognitionOnDisbursementDate": false,
+      "loanScheduleType": {
+       "id": 0,
+       "code": "CUMULATIVE",
+       "value": "Cumulative"
+      },
+      "loanScheduleProcessingType": {
+       "id": 0,
+       "code": "HORIZONTAL",
+       "value": "Horizontal"
+      },
+      "chargeOffBehaviour": {
+       "id": "REGULAR",
+       "code": "chargeOffBehaviour.regular",
+       "value": "Regular"
+      },
+      "enableIncomeCapitalization": false,
+      "enableBuyDownFee": false,
+      "merchantBuyDownFee": false
+     }
+    ]
+   },
+   "guarantors": {
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [
+     {
+      "id": 1,
+      "loanId": 4,
+      "guarantorType": {
+       "id": 1,
+       "code": "guarantor.existing.customer",
+       "value": "CUSTOMER"
+      },
+      "entityId": 1,
+      "externalId": "LN-P02",
+      "officeName": "Head Office",
+      "joinedDate": "2025-01-10",
+      "status": true,
+      "externalGuarantor": false,
+      "existingGroup": false,
+      "existingClient": true,
+      "staffMember": false
+     }
+    ],
+    "5": [],
+    "6": [],
+    "7": []
+   },
+   "groups": [
+    {
+     "id": 1,
+     "accountNo": "000000001",
+     "name": "Harbour Traders Circle",
+     "externalId": "LN-G1",
+     "status": {
+      "id": 300,
+      "code": "clientStatusType.active",
+      "value": "Active"
+     },
+     "active": true,
+     "activationDate": [
+      2025,
+      2,
+      1
+     ],
+     "officeId": 1,
+     "officeName": "Head Office",
+     "hierarchy": ".1.",
+     "groupLevel": "2",
+     "clientMembers": [
+      {
+       "id": 1,
+       "accountNo": "000000001",
+       "externalId": "LN-P02",
+       "status": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+       },
+       "active": true,
+       "activationDate": [
+        2025,
+        1,
+        10
+       ],
+       "fullname": "Northgate Logistics Ltd",
+       "displayName": "Northgate Logistics Ltd",
+       "officeId": 1,
+       "officeName": "Head Office"
+      },
+      {
+       "id": 5,
+       "accountNo": "000000005",
+       "externalId": "LN-P06",
+       "status": {
+        "id": 300,
+        "code": "clientStatusType.active",
+        "value": "Active"
+       },
+       "active": true,
+       "activationDate": [
+        2025,
+        1,
+        20
+       ],
+       "fullname": "Fenwick Tools Ltd",
+       "displayName": "Fenwick Tools Ltd",
+       "officeId": 1,
+       "officeName": "Head Office"
+      }
+     ],
+     "timeline": {
+      "submittedOnDate": [
+       2026,
+       1,
+       15
+      ],
+      "submittedByUsername": "mifos",
+      "submittedByFirstname": "App",
+      "submittedByLastname": "Administrator",
+      "activatedOnDate": [
+       2026,
+       1,
+       15
+      ],
+      "activatedByUsername": "mifos",
+      "activatedByFirstname": "App",
+      "activatedByLastname": "Administrator"
+     }
+    }
+   ]
+  }
+ ]
+}

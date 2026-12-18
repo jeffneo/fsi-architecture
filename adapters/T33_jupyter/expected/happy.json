@@ -1,0 +1,46 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "cell": 1,
+      "cleared": false,
+      "clearedBecause": null,
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB1",
+      "outputSha256": "070a3b3ebf871896ca43248c5d67e8a9fcfb9aff1ccfaf47d79c7fa38c1f87aa",
+      "snapshotId": "T33-H1",
+      "sourceSha256": "2fb69f3a4d7fc2985c87d6c99b3adc3b3da32c08d01c6676d8264991d71ee391"
+    },
+    {
+      "cell": 2,
+      "cleared": false,
+      "clearedBecause": null,
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB1",
+      "outputSha256": "21e41fcecffa4701df6a96cd525e596b31563b73460526ef3c1717e996e466a1",
+      "snapshotId": "T33-H1",
+      "sourceSha256": "bd17fbd94f32fbb135d556384deaf538366eb1c8a6891afe657da2854f3188fe"
+    }
+  ],
+  "outcome": {
+    "clearedCells": [],
+    "codeCells": 2,
+    "cutoff": "2026-06-01T12:00:00Z",
+    "notebook": "T33-NB1",
+    "problems": [],
+    "queries": [
+      {
+        "asOf": "2026-06-01T12:00:00Z",
+        "id": "q1",
+        "queryHash": "17d8a805115a595f73c3e34800e58742a086ed6d56cdb4b5104206d2928c020d",
+        "tool": "group_exposure"
+      }
+    ],
+    "reproducible": true,
+    "snapshot": {
+      "ontologyVersion": "0.8.0",
+      "run": "demo42",
+      "snapshotId": "T33-H1"
+    }
+  }
+}

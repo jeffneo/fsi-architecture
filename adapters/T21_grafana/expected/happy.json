@@ -1,0 +1,78 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "datasource": "cf-prom",
+      "panel": 1,
+      "query": "neo4j_dbms_bolt_connections_running",
+      "signal": "infra",
+      "thresholds": [],
+      "title": "Database: running Bolt connections",
+      "type": "stat",
+      "unit": "short"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 2,
+      "query": "cf_query_latency_p99_seconds{api=\"investigation\"}",
+      "signal": "latency",
+      "thresholds": [
+        0.25,
+        0.5
+      ],
+      "title": "Investigation API: query latency p99",
+      "type": "timeseries",
+      "unit": "s"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 3,
+      "query": "max by (feed) (cf_feed_lag_seconds)",
+      "signal": "freshness",
+      "thresholds": [
+        300,
+        900
+      ],
+      "title": "Data freshness: feed lag",
+      "type": "timeseries",
+      "unit": "s"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 4,
+      "query": "sum(rate(cf_api_errors_total{api=\"investigation\"}[5m]))",
+      "signal": "errors",
+      "thresholds": [
+        0.05
+      ],
+      "title": "Investigation API: failures",
+      "type": "timeseries",
+      "unit": "reqps"
+    }
+  ],
+  "outcome": {
+    "bySignal": {
+      "errors": [
+        4
+      ],
+      "freshness": [
+        3
+      ],
+      "infra": [
+        1
+      ],
+      "latency": [
+        2
+      ]
+    },
+    "dashboard": {
+      "title": "Graph service: infrastructure vs data freshness",
+      "uid": "cf-graph-health"
+    },
+    "distinguishesStaleData": true,
+    "freshnessWithoutThreshold": [],
+    "misleadingPanels": [],
+    "panels": 4,
+    "separatesReadsFromIngestion": true
+  }
+}

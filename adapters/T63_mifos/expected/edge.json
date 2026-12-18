@@ -1,0 +1,184 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T63-C4",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-10T00:00:00Z",
+          "name": "Nia Asante",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "partyType": "Person",
+          "run": "x-t63",
+          "source": "mifos",
+          "sourceId": "client:T63-C4",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T63-C6",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-14T00:00:00Z",
+          "name": "Esi Darko",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "partyType": "Person",
+          "run": "x-t63",
+          "source": "mifos",
+          "sourceId": "client:T63-C6",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T63-HH2",
+          "tenant": "N"
+        },
+        "label": "BorrowerHousehold",
+        "props": {
+          "effectiveFrom": "2026-02-10T00:00:00Z",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "run": "x-t63",
+          "source": "mifos",
+          "sourceId": "household:T63-HH2",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T63-C4",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "mifos",
+          "sourceId": "cf_household:21:3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "consentRef": "T63-CONSENT-21",
+          "effectiveFrom": "2026-02-10T00:00:00Z",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "run": "x-t63",
+          "verifiedBy": "officer.k.mensah"
+        },
+        "to": {
+          "key": {
+            "id": "T63-HH2",
+            "tenant": "N"
+          },
+          "label": "BorrowerHousehold"
+        },
+        "type": "MEMBER_OF_HOUSEHOLD"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T63-C6",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "mifos",
+          "sourceId": "cf_household:23:4",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "consentRef": "T63-CONSENT-23",
+          "effectiveFrom": "2026-02-10T00:00:00Z",
+          "effectiveTo": "2026-03-02T00:00:00Z",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "run": "x-t63",
+          "verifiedBy": "officer.k.mensah"
+        },
+        "to": {
+          "key": {
+            "id": "T63-HH2",
+            "tenant": "N"
+          },
+          "label": "BorrowerHousehold"
+        },
+        "type": "MEMBER_OF_HOUSEHOLD"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "clientId": "T63-C4",
+      "consent": true,
+      "sharedPhoneWith": [
+        "T63-C5",
+        "T63-C6"
+      ],
+      "status": "linked",
+      "tenant": "N",
+      "verifiedHousehold": "T63-HH2"
+    },
+    {
+      "clientId": "T63-C5",
+      "consent": false,
+      "sharedPhoneWith": [
+        "T63-C4",
+        "T63-C6"
+      ],
+      "status": "none",
+      "tenant": "N",
+      "verifiedHousehold": null
+    },
+    {
+      "clientId": "T63-C6",
+      "consent": true,
+      "sharedPhoneWith": [
+        "T63-C4",
+        "T63-C5"
+      ],
+      "status": "corrected",
+      "tenant": "N",
+      "verifiedHousehold": null
+    },
+    {
+      "clientId": "T63-C7",
+      "consent": false,
+      "sharedPhoneWith": [],
+      "status": "withheld-no-consent",
+      "tenant": "N",
+      "verifiedHousehold": null
+    },
+    {
+      "clientId": "T63-C8",
+      "consent": true,
+      "sharedPhoneWith": [],
+      "status": "unverified",
+      "tenant": "N",
+      "verifiedHousehold": null
+    }
+  ],
+  "outcome": {
+    "clients": 5,
+    "corrected": 1,
+    "linked": 1,
+    "mergedOnPhone": 0,
+    "sharedPhones": [
+      [
+        "T63-C4",
+        "T63-C5",
+        "T63-C6"
+      ]
+    ],
+    "unverified": 1,
+    "withheldNoConsent": 1
+  }
+}

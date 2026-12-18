@@ -1,0 +1,54 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "controlId": "CCC.ObjStor.C01",
+      "evidenceId": "EV-T65-001",
+      "owner": "Head of cloud platform",
+      "requirementId": "CCC.ObjStor.C01.TR01",
+      "service": "OS-OBJSTORE-EU",
+      "status": "demonstrated"
+    },
+    {
+      "controlId": "CCC.ObjStor.C01",
+      "evidenceId": "EV-T65-002",
+      "owner": "Head of cloud platform",
+      "requirementId": "CCC.ObjStor.C01.TR02",
+      "service": "OS-OBJSTORE-EU",
+      "status": "document-only"
+    },
+    {
+      "controlId": "CCC.ObjStor.C02",
+      "evidenceId": "EV-T65-003",
+      "owner": "Head of records management",
+      "requirementId": "CCC.ObjStor.C02.TR01",
+      "service": "OS-OBJSTORE-EU",
+      "status": "expired"
+    },
+    {
+      "controlId": "CCC.ObjStor.C03",
+      "evidenceId": "EV-T65-004",
+      "owner": "Head of cloud platform",
+      "requirementId": "CCC.ObjStor.C03.TR01",
+      "service": "OS-OBJSTORE-EU",
+      "status": "demonstrated"
+    }
+  ],
+  "outcome": {
+    "controls": 3,
+    "demonstrated": 2,
+    "notDemonstrated": [
+      {
+        "owner": "Head of cloud platform",
+        "reason": "linked document without assessor sign-off",
+        "requirementId": "CCC.ObjStor.C01.TR02"
+      },
+      {
+        "owner": "Head of records management",
+        "reason": "evidence expired",
+        "requirementId": "CCC.ObjStor.C02.TR01"
+      }
+    ],
+    "requirements": 4
+  }
+}

@@ -1,0 +1,5954 @@
+# Bundle trading (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: trading
+name: 'Connected Finance bundle: trading'
+description: 'Trading and exchanges bundle (README fixture bundle ''Trading and exchanges'': FIX drop copy with session, trade
+  date, order, replacement, fill and sequence; demonstration: replay partial fills and a cancel, only distinct executions
+  count). Adds FIX sessions, orders, executions, venue trades and sequence gaps (T56, T57, T58, T60), settlement allocations,
+  instructions and fails (S16), curve and pricing dependencies (T51, T59; S19) and netting sets with exposure runs (T52; S20).
+  Counterparties, issuers, custodians and brokers are core Party nodes; instruments and collateral are core Security; accounts
+  are core Account; teams are core Team.'
+nodes:
+  fix_session:
+    labels:
+      identifier: FixSession
+    description: A FIX session (SenderCompID->TargetCompID) a drop copy or replay stream arrives on.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: FixSession identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      senderCompId:
+        type: STRING
+        must_exist: true
+      targetCompId:
+        type: STRING
+        must_exist: true
+      role:
+        type: STRING
+        must_exist: true
+        one_of:
+        - broker-drop-copy
+        - router-drop-copy
+    constraints:
+      fix_session_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: fix_session_key
+    extensions:
+      indexes:
+        fix_session_run:
+          type: RANGE
+          labels:
+          - FixSession
+          properties:
+          - run
+          name: fix_session_run
+  trading_order:
+    labels:
+      identifier: TradingOrder
+    description: 'An order as one FIX session reported it on one trade date. The id is session|tradeDate|ClOrdID (T57: ClOrdID
+      is unique only within a session and trade date); replacements and cancel requests are orders of their own, linked by
+      REPLACES.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: TradingOrder identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      clOrdId:
+        type: STRING
+        must_exist: true
+      tradeDate:
+        type: DATE
+        must_exist: true
+      side:
+        type: STRING
+        must_exist: true
+        one_of:
+        - buy
+        - sell
+      symbol:
+        type: STRING
+        must_exist: true
+      orderQty:
+        type: INTEGER
+      marketMaker:
+        type: BOOLEAN
+        must_exist: true
+      firstSeq:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      trading_order_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: trading_order_key
+    extensions:
+      indexes:
+        trading_order_run:
+          type: RANGE
+          labels:
+          - TradingOrder
+          properties:
+          - run
+          name: trading_order_run
+  execution_event:
+    labels:
+      identifier: ExecutionEvent
+    description: 'One distinct FIX ExecutionReport (35=8): replays (PossDup or re-sequenced) are dropped by T56, so only distinct
+      executions count. execType trade is a fill.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ExecutionEvent identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      execId:
+        type: STRING
+        must_exist: true
+      execType:
+        type: STRING
+        must_exist: true
+        one_of:
+        - new
+        - trade
+        - replaced
+        - canceled
+        - rejected
+        - status
+      seq:
+        type: INTEGER
+        must_exist: true
+      transactTime:
+        type: ZONED DATETIME
+        must_exist: true
+      lastQty:
+        type: INTEGER
+      lastPx:
+        type: INTEGER
+      cumQty:
+        type: INTEGER
+      leavesQty:
+        type: INTEGER
+      venue:
+        type: STRING
+      recoveredFrom:
+        type: STRING
+    constraints:
+      execution_event_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: execution_event_key
+    extensions:
+      indexes:
+        execution_event_run:
+          type: RANGE
+          labels:
+          - ExecutionEvent
+          properties:
+          - run
+          name: execution_event_run
+  venue_trade:
+    labels:
+      identifier: VenueTrade
+    description: 'A trade printed by a venue (its match ID, FIX SecondaryExecID 527): both sides'' fills point to it.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: VenueTrade identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      venue:
+        type: STRING
+        must_exist: true
+      matchId:
+        type: STRING
+        must_exist: true
+      tradeDate:
+        type: DATE
+        must_exist: true
+    constraints:
+      venue_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: venue_trade_key
+    extensions:
+      indexes:
+        venue_trade_run:
+          type: RANGE
+          labels:
+          - VenueTrade
+          properties:
+          - run
+          name: venue_trade_run
+  sequence_gap:
+    labels:
+      identifier: SequenceGap
+    description: Missing MsgSeqNums on one session and trade date, and whether an independent replay stream (T58) filled them.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SequenceGap identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      tradeDate:
+        type: DATE
+        must_exist: true
+      fromSeq:
+        type: INTEGER
+        must_exist: true
+      toSeq:
+        type: INTEGER
+        must_exist: true
+      reconciled:
+        type: BOOLEAN
+        must_exist: true
+      recoveredFrom:
+        type: STRING
+    constraints:
+      sequence_gap_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: sequence_gap_key
+    extensions:
+      indexes:
+        sequence_gap_run:
+          type: RANGE
+          labels:
+          - SequenceGap
+          properties:
+          - run
+          name: sequence_gap_run
+  trade_allocation:
+    labels:
+      identifier: TradeAllocation
+    description: A post-trade allocation of an order's fills to a fund account.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: TradeAllocation identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      quantity:
+        type: INTEGER
+        must_exist: true
+      allocAccount:
+        type: STRING
+        must_exist: true
+    constraints:
+      trade_allocation_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: trade_allocation_key
+    extensions:
+      indexes:
+        trade_allocation_run:
+          type: RANGE
+          labels:
+          - TradeAllocation
+          properties:
+          - run
+          name: trade_allocation_run
+  settlement_instruction:
+    labels:
+      identifier: SettlementInstruction
+    description: A standing settlement instruction version. An amendment is a new version that AMENDS the previous one; neither
+      is overwritten.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SettlementInstruction identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      ssiRef:
+        type: STRING
+        must_exist: true
+      custodianAccount:
+        type: STRING
+        must_exist: true
+      ssiVersion:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      settlement_instruction_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: settlement_instruction_key
+    extensions:
+      indexes:
+        settlement_instruction_run:
+          type: RANGE
+          labels:
+          - SettlementInstruction
+          properties:
+          - run
+          name: settlement_instruction_run
+  settlement_fail:
+    labels:
+      identifier: SettlementFail
+    description: 'An unresolved settlement fail: open from effectiveFrom, resolved at effectiveTo.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SettlementFail identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      reason:
+        type: STRING
+        must_exist: true
+        one_of:
+        - instruction-mismatch
+        - allocation-mismatch
+        - custodian-outage
+        - insufficient-securities
+        - insufficient-cash
+      feeMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+      settleDate:
+        type: DATE
+        must_exist: true
+    constraints:
+      settlement_fail_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: settlement_fail_key
+    extensions:
+      indexes:
+        settlement_fail_run:
+          type: RANGE
+          labels:
+          - SettlementFail
+          properties:
+          - run
+          name: settlement_fail_run
+  market_quote:
+    labels:
+      identifier: MarketQuote
+    description: A market data quote a curve is calibrated from (rate as a decimal).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: MarketQuote identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      ticker:
+        type: STRING
+        must_exist: true
+      tenorYears:
+        type: INTEGER
+      rate:
+        type: FLOAT
+        must_exist: true
+    constraints:
+      market_quote_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: market_quote_key
+    extensions:
+      indexes:
+        market_quote_run:
+          type: RANGE
+          labels:
+          - MarketQuote
+          properties:
+          - run
+          name: market_quote_run
+  yield_curve:
+    labels:
+      identifier: YieldCurve
+    description: 'A curve: a zero curve calibrated from quotes, or a spread curve BUILT_ON a base curve.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: YieldCurve identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      currency:
+        type: STRING
+        must_exist: true
+      curveType:
+        type: STRING
+        must_exist: true
+        one_of:
+        - zero
+        - spread
+    constraints:
+      yield_curve_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: yield_curve_key
+    extensions:
+      indexes:
+        yield_curve_run:
+          type: RANGE
+          labels:
+          - YieldCurve
+          properties:
+          - run
+          name: yield_curve_run
+  pricing_model:
+    labels:
+      identifier: PricingModel
+    description: A pricing model configuration of a pricing library.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PricingModel identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      library:
+        type: STRING
+        must_exist: true
+      modelName:
+        type: STRING
+        must_exist: true
+    constraints:
+      pricing_model_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: pricing_model_key
+    extensions:
+      indexes:
+        pricing_model_run:
+          type: RANGE
+          labels:
+          - PricingModel
+          properties:
+          - run
+          name: pricing_model_run
+  booked_trade:
+    labels:
+      identifier: BookedTrade
+    description: A booked OTC or securities trade, valued by a pricing library or an exposure engine.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: BookedTrade identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      productType:
+        type: STRING
+        must_exist: true
+      notionalMinor:
+        type: INTEGER
+      currency:
+        type: STRING
+      couponRate:
+        type: FLOAT
+      maturityYears:
+        type: INTEGER
+    constraints:
+      booked_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: booked_trade_key
+    extensions:
+      indexes:
+        booked_trade_run:
+          type: RANGE
+          labels:
+          - BookedTrade
+          properties:
+          - run
+          name: booked_trade_run
+  trading_book:
+    labels:
+      identifier: TradingBook
+    description: 'A trading book. dependencyCoverage is incomplete when a trade in it has no known pricing dependency: such
+      a book is always rerun in full.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: TradingBook identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      dependencyCoverage:
+        type: STRING
+        must_exist: true
+        one_of:
+        - complete
+        - incomplete
+    constraints:
+      trading_book_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: trading_book_key
+    extensions:
+      indexes:
+        trading_book_run:
+          type: RANGE
+          labels:
+          - TradingBook
+          properties:
+          - run
+          name: trading_book_run
+  netting_set:
+    labels:
+      identifier: NettingSet
+    description: 'A legally reviewed netting set (ORE NettingSetDefinition). Never inferred: exposures are only netted inside
+      a netting set the agreement defines.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: NettingSet identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      agreementRef:
+        type: STRING
+      legallyReviewed:
+        type: BOOLEAN
+        must_exist: true
+      csa:
+        type: BOOLEAN
+        must_exist: true
+    constraints:
+      netting_set_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: netting_set_key
+    extensions:
+      indexes:
+        netting_set_run:
+          type: RANGE
+          labels:
+          - NettingSet
+          properties:
+          - run
+          name: netting_set_run
+  exposure_run:
+    labels:
+      identifier: ExposureRun
+    description: 'One exposure engine run (ORE): its run ID and as-of date.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ExposureRun identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      runId:
+        type: STRING
+        must_exist: true
+      engine:
+        type: STRING
+        must_exist: true
+      asOfDate:
+        type: DATE
+        must_exist: true
+    constraints:
+      exposure_run_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: exposure_run_key
+    extensions:
+      indexes:
+        exposure_run_run:
+          type: RANGE
+          labels:
+          - ExposureRun
+          properties:
+          - run
+          name: exposure_run_run
+  industry_sector:
+    labels:
+      identifier: IndustrySector
+    description: An industry sector for wrong-way risk (sector correlation, not control).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: IndustrySector identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      code:
+        type: STRING
+        must_exist: true
+    constraints:
+      industry_sector_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: industry_sector_key
+    extensions:
+      indexes:
+        industry_sector_run:
+          type: RANGE
+          labels:
+          - IndustrySector
+          properties:
+          - run
+          name: industry_sector_run
+relationships:
+  on_session_trading_order_fix_session:
+    type: ON_SESSION
+    from:
+      node: trading_order
+    to:
+      node: fix_session
+    description: The order was reported on the session.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      on_session_trading_order_fix_session_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_on_session_key
+  for_account_trading_order_account:
+    type: FOR_ACCOUNT
+    from:
+      node: trading_order
+    to:
+      node: account
+    description: The order's account (tag 1).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      for_account_trading_order_account_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_for_account_key
+  replaces_trading_order_trading_order:
+    type: REPLACES
+    from:
+      node: trading_order
+    to:
+      node: trading_order
+    description: 'Cancel/replace chain (tag 41): the newer order replaces or cancels the older one, in the same session and
+      trade date.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      replaces_trading_order_trading_order_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_replaces_key
+  child_of_trading_order_trading_order:
+    type: CHILD_OF
+    from:
+      node: trading_order
+    to:
+      node: trading_order
+    description: A routed child order of a parent order (tag 526).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      child_of_trading_order_trading_order_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_child_of_key
+  trades_trading_order_security:
+    type: TRADES
+    from:
+      node: trading_order
+    to:
+      node: security
+    description: The instrument (tag 55).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      trades_trading_order_security_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_trades_key
+  reports_on_execution_event_trading_order:
+    type: REPORTS_ON
+    from:
+      node: execution_event
+    to:
+      node: trading_order
+    description: The execution report is about the order.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      reports_on_execution_event_trading_order_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_reports_on_key
+  printed_as_execution_event_venue_trade:
+    type: PRINTED_AS
+    from:
+      node: execution_event
+    to:
+      node: venue_trade
+    description: The fill is one side of a venue trade (tag 527).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      printed_as_execution_event_venue_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_printed_as_key
+  in_session_sequence_gap_fix_session:
+    type: IN_SESSION
+    from:
+      node: sequence_gap
+    to:
+      node: fix_session
+    description: The gap is in the session's sequence.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      in_session_sequence_gap_fix_session_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_in_session_key
+  allocates_trade_allocation_trading_order:
+    type: ALLOCATES
+    from:
+      node: trade_allocation
+    to:
+      node: trading_order
+    description: The allocation splits the order's fills.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      allocates_trade_allocation_trading_order_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_allocates_key
+  derived_from_trade_allocation_trade_allocation:
+    type: DERIVED_FROM
+    from:
+      node: trade_allocation
+    to:
+      node: trade_allocation
+    description: A re-allocation derived from an earlier allocation.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      derived_from_trade_allocation_trade_allocation_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_derived_from_key
+  settles_via_trade_allocation_settlement_instruction:
+    type: SETTLES_VIA
+    from:
+      node: trade_allocation
+    to:
+      node: settlement_instruction
+    description: The instruction the allocation settles under.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      settles_via_trade_allocation_settlement_instruction_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_settles_via_key
+  at_custodian_settlement_instruction_party:
+    type: AT_CUSTODIAN
+    from:
+      node: settlement_instruction
+    to:
+      node: party
+    description: The custodian the instruction points to.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      at_custodian_settlement_instruction_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_at_custodian_key
+  amends_settlement_instruction_settlement_instruction:
+    type: AMENDS
+    from:
+      node: settlement_instruction
+    to:
+      node: settlement_instruction
+    description: This version amends the previous version.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      amends_settlement_instruction_settlement_instruction_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_amends_key
+  maintained_by_settlement_instruction_team:
+    type: MAINTAINED_BY
+    from:
+      node: settlement_instruction
+    to:
+      node: team
+    description: The team that maintains the instruction.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      maintained_by_settlement_instruction_team_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_maintained_by_key
+  failed_on_settlement_fail_trade_allocation:
+    type: FAILED_ON
+    from:
+      node: settlement_fail
+    to:
+      node: trade_allocation
+    description: The fail is on the allocation's settlement.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      failed_on_settlement_fail_trade_allocation_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_failed_on_key
+  calibrated_from_yield_curve_market_quote:
+    type: CALIBRATED_FROM
+    from:
+      node: yield_curve
+    to:
+      node: market_quote
+    description: The curve is calibrated from the quote.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      calibrated_from_yield_curve_market_quote_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_calibrated_from_key
+  built_on_yield_curve_yield_curve:
+    type: BUILT_ON
+    from:
+      node: yield_curve
+    to:
+      node: yield_curve
+    description: A spread curve is built on a base curve.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      built_on_yield_curve_yield_curve_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_built_on_key
+  uses_curve_pricing_model_yield_curve:
+    type: USES_CURVE
+    from:
+      node: pricing_model
+    to:
+      node: yield_curve
+    description: The model discounts on the curve.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      uses_curve_pricing_model_yield_curve_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_uses_curve_key
+  priced_with_booked_trade_pricing_model:
+    type: PRICED_WITH
+    from:
+      node: booked_trade
+    to:
+      node: pricing_model
+    description: The trade is priced with the model.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      priced_with_booked_trade_pricing_model_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_priced_with_key
+  booked_in_booked_trade_trading_book:
+    type: BOOKED_IN
+    from:
+      node: booked_trade
+    to:
+      node: trading_book
+    description: The trade is booked in the book.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      booked_in_booked_trade_trading_book_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_booked_in_key
+  in_netting_set_booked_trade_netting_set:
+    type: IN_NETTING_SET
+    from:
+      node: booked_trade
+    to:
+      node: netting_set
+    description: The trade belongs to the netting set (ORE NettingSetId).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      in_netting_set_booked_trade_netting_set_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_in_netting_set_key
+  with_counterparty_netting_set_party:
+    type: WITH_COUNTERPARTY
+    from:
+      node: netting_set
+    to:
+      node: party
+    description: The netting set's counterparty.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      with_counterparty_netting_set_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_with_counterparty_key
+  holds_collateral_netting_set_security:
+    type: HOLDS_COLLATERAL
+    from:
+      node: netting_set
+    to:
+      node: security
+    description: Collateral held under the netting set's CSA.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      quantity:
+        type: INTEGER
+        must_exist: true
+      valueMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+    constraints:
+      holds_collateral_netting_set_security_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_holds_collateral_key
+  exposure_in_netting_set_exposure_run:
+    type: EXPOSURE_IN
+    from:
+      node: netting_set
+    to:
+      node: exposure_run
+    description: The netting set's exposure in one run (peak EPE, minor units).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      epeMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+    constraints:
+      exposure_in_netting_set_exposure_run_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_exposure_in_key
+  in_sector_party_industry_sector:
+    type: IN_SECTOR
+    from:
+      node: party
+    to:
+      node: industry_sector
+    description: The party's industry sector.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      in_sector_party_industry_sector_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_in_sector_key
+  sector_correlated_industry_sector_industry_sector:
+    type: SECTOR_CORRELATED
+    from:
+      node: industry_sector
+    to:
+      node: industry_sector
+    description: Sectors whose credit quality moves together (correlation in basis points).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      rhoBp:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      sector_correlated_industry_sector_industry_sector_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_sector_correlated_key
+extensions:
+  data_source_tables:
+    fix_sessions:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: senderCompId
+        type: string
+        nullable: true
+      - name: targetCompId
+        type: string
+        nullable: true
+      - name: role
+        type: string
+        nullable: true
+    trading_orders:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: clOrdId
+        type: string
+        nullable: true
+      - name: tradeDate
+        type: string
+        nullable: true
+      - name: side
+        type: string
+        nullable: true
+      - name: symbol
+        type: string
+        nullable: true
+      - name: orderQty
+        type: string
+        nullable: true
+      - name: marketMaker
+        type: string
+        nullable: true
+      - name: firstSeq
+        type: string
+        nullable: true
+    execution_events:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: execId
+        type: string
+        nullable: true
+      - name: execType
+        type: string
+        nullable: true
+      - name: seq
+        type: string
+        nullable: true
+      - name: transactTime
+        type: string
+        nullable: true
+      - name: lastQty
+        type: string
+        nullable: true
+      - name: lastPx
+        type: string
+        nullable: true
+      - name: cumQty
+        type: string
+        nullable: true
+      - name: leavesQty
+        type: string
+        nullable: true
+      - name: venue
+        type: string
+        nullable: true
+      - name: recoveredFrom
+        type: string
+        nullable: true
+    venue_trades:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: venue
+        type: string
+        nullable: true
+      - name: matchId
+        type: string
+        nullable: true
+      - name: tradeDate
+        type: string
+        nullable: true
+    sequence_gaps:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: tradeDate
+        type: string
+        nullable: true
+      - name: fromSeq
+        type: string
+        nullable: true
+      - name: toSeq
+        type: string
+        nullable: true
+      - name: reconciled
+        type: string
+        nullable: true
+      - name: recoveredFrom
+        type: string
+        nullable: true
+    trade_allocations:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: quantity
+        type: string
+        nullable: true
+      - name: allocAccount
+        type: string
+        nullable: true
+    settlement_instructions:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: ssiRef
+        type: string
+        nullable: true
+      - name: custodianAccount
+        type: string
+        nullable: true
+      - name: ssiVersion
+        type: string
+        nullable: true
+    settlement_fails:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: reason
+        type: string
+        nullable: true
+      - name: feeMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: settleDate
+        type: string
+        nullable: true
+    market_quotes:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: ticker
+        type: string
+        nullable: true
+      - name: tenorYears
+        type: string
+        nullable: true
+      - name: rate
+        type: string
+        nullable: true
+    yield_curves:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: curveType
+        type: string
+        nullable: true
+    pricing_models:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: library
+        type: string
+        nullable: true
+      - name: modelName
+        type: string
+        nullable: true
+    booked_trades:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: productType
+        type: string
+        nullable: true
+      - name: notionalMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: couponRate
+        type: string
+        nullable: true
+      - name: maturityYears
+        type: string
+        nullable: true
+    trading_books:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: dependencyCoverage
+        type: string
+        nullable: true
+    netting_sets:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: agreementRef
+        type: string
+        nullable: true
+      - name: legallyReviewed
+        type: string
+        nullable: true
+      - name: csa
+        type: string
+        nullable: true
+    exposure_runs:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: runId
+        type: string
+        nullable: true
+      - name: engine
+        type: string
+        nullable: true
+      - name: asOfDate
+        type: string
+        nullable: true
+    industry_sectors:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: code
+        type: string
+        nullable: true
+    rel_on_session_trading_order_fix_session:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_for_account_trading_order_account:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_replaces_trading_order_trading_order:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_child_of_trading_order_trading_order:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_trades_trading_order_security:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_reports_on_execution_event_trading_order:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_printed_as_execution_event_venue_trade:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_in_session_sequence_gap_fix_session:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_allocates_trade_allocation_trading_order:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_derived_from_trade_allocation_trade_allocation:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_settles_via_trade_allocation_settlement_instruction:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_at_custodian_settlement_instruction_party:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_amends_settlement_instruction_settlement_instruction:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_maintained_by_settlement_instruction_team:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_failed_on_settlement_fail_trade_allocation:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_calibrated_from_yield_curve_market_quote:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_built_on_yield_curve_yield_curve:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_uses_curve_pricing_model_yield_curve:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_priced_with_booked_trade_pricing_model:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_booked_in_booked_trade_trading_book:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_in_netting_set_booked_trade_netting_set:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_with_counterparty_netting_set_party:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_holds_collateral_netting_set_security:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: quantity
+        type: string
+        nullable: true
+      - name: valueMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_exposure_in_netting_set_exposure_run:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: epeMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_in_sector_party_industry_sector:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_sector_correlated_industry_sector_industry_sector:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: rhoBp
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    tr_parties:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    tr_accounts:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    tr_securities:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    tr_teams:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    tr_holds:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    tr_owns:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: verifiedControl
+        type: string
+        nullable: true
+      - name: docId
+        type: string
+        nullable: true
+      - name: asOf
+        type: string
+        nullable: true
+      - name: snapshotId
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    tr_issued_by:
+      source: seed/fixtures/bundles/trading (prepared by jobs/scenarios/trading.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+  tools:
+    tr_fail_common_cause:
+      name: tr_fail_common_cause
+      type: CANONICAL_READ_QUERY
+      description: 'S16: for one settlement fail open at asOf, the other open fails that share its upstream cause: the same
+        instruction lineage (versions linked by AMENDS, up to five), the same allocation lineage (DERIVED_FROM, up to five)
+        or the same custodian, chosen by the fail''s reason. Every node and link on the path must be in force and visible.
+        No rows: the fail is not visible or not open.'
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant.
+        failId:
+          type: STRING
+          description: Settlement fail.
+        asOf:
+          type: STRING
+          description: ISO-8601 instant.
+        scopes:
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (f:SettlementFail {tenant: $tenant, id: $failId})-[r1:FAILED_ON]->(a:TradeAllocation)-[r2:SETTLES_VIA]->(i:SettlementInstruction)-[r3:AT_CUSTODIAN]->(c:Party)\n\
+        WHERE f.effectiveFrom <= datetime($asOf) AND (f.effectiveTo IS NULL OR f.effectiveTo > datetime($asOf)) AND r1.effectiveFrom\
+        \ <= datetime($asOf) AND (r1.effectiveTo IS NULL OR r1.effectiveTo > datetime($asOf)) AND a.effectiveFrom <= datetime($asOf)\
+        \ AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf)) AND r2.effectiveFrom <= datetime($asOf) AND (r2.effectiveTo\
+        \ IS NULL OR r2.effectiveTo > datetime($asOf)) AND i.effectiveFrom <= datetime($asOf) AND (i.effectiveTo IS NULL OR\
+        \ i.effectiveTo > datetime($asOf)) AND r3.effectiveFrom <= datetime($asOf) AND (r3.effectiveTo IS NULL OR r3.effectiveTo\
+        \ > datetime($asOf)) AND c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo IS NULL OR c.effectiveTo > datetime($asOf))\
+        \ AND (f.scope IS NULL OR f.scope IN $scopes) AND (a.scope IS NULL OR a.scope IN $scopes) AND (i.scope IS NULL OR\
+        \ i.scope IN $scopes)\nOPTIONAL MATCH pi = (i)-[:AMENDS*0..5]-(li:SettlementInstruction)\nWHERE all(x IN nodes(pi)\
+        \ WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)) AND (x.scope\
+        \ IS NULL OR x.scope IN $scopes)) AND all(x IN relationships(pi) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo\
+        \ IS NULL OR x.effectiveTo > datetime($asOf)))\nWITH f, a, i, c, collect(DISTINCT li) AS lineage\nOPTIONAL MATCH pa\
+        \ = (a)-[:DERIVED_FROM*0..5]-(la:TradeAllocation)\nWHERE all(x IN nodes(pa) WHERE x.effectiveFrom <= datetime($asOf)\
+        \ AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)) AND (x.scope IS NULL OR x.scope IN $scopes)) AND\
+        \ all(x IN relationships(pa) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo\
+        \ > datetime($asOf)))\nWITH f, a, i, c, lineage, collect(DISTINCT la) AS allocs\nMATCH (g:SettlementFail {tenant:\
+        \ $tenant, reason: f.reason})-[q1:FAILED_ON]->(ga:TradeAllocation)-[q2:SETTLES_VIA]->(gi:SettlementInstruction)-[q3:AT_CUSTODIAN]->(gc:Party)\n\
+        WHERE g.effectiveFrom <= datetime($asOf) AND (g.effectiveTo IS NULL OR g.effectiveTo > datetime($asOf)) AND q1.effectiveFrom\
+        \ <= datetime($asOf) AND (q1.effectiveTo IS NULL OR q1.effectiveTo > datetime($asOf)) AND ga.effectiveFrom <= datetime($asOf)\
+        \ AND (ga.effectiveTo IS NULL OR ga.effectiveTo > datetime($asOf)) AND q2.effectiveFrom <= datetime($asOf) AND (q2.effectiveTo\
+        \ IS NULL OR q2.effectiveTo > datetime($asOf)) AND gi.effectiveFrom <= datetime($asOf) AND (gi.effectiveTo IS NULL\
+        \ OR gi.effectiveTo > datetime($asOf)) AND q3.effectiveFrom <= datetime($asOf) AND (q3.effectiveTo IS NULL OR q3.effectiveTo\
+        \ > datetime($asOf)) AND gc.effectiveFrom <= datetime($asOf) AND (gc.effectiveTo IS NULL OR gc.effectiveTo > datetime($asOf))\
+        \ AND (g.scope IS NULL OR g.scope IN $scopes) AND (ga.scope IS NULL OR ga.scope IN $scopes) AND (gi.scope IS NULL\
+        \ OR gi.scope IN $scopes)\n  AND CASE f.reason WHEN 'instruction-mismatch' THEN gi IN lineage WHEN 'allocation-mismatch'\
+        \ THEN ga IN allocs\n      WHEN 'custodian-outage' THEN gc = c ELSE g = f END\nWITH f, i, c, lineage, allocs, g ORDER\
+        \ BY g.id\nWITH f, i, c, lineage, allocs, collect(DISTINCT g) AS fails\nOPTIONAL MATCH (li2:SettlementInstruction)-[mb:MAINTAINED_BY]->(t:Team)\n\
+        WHERE li2 IN lineage AND mb.effectiveFrom <= datetime($asOf) AND (mb.effectiveTo IS NULL OR mb.effectiveTo > datetime($asOf))\
+        \ AND t.effectiveFrom <= datetime($asOf) AND (t.effectiveTo IS NULL OR t.effectiveTo > datetime($asOf))\nWITH f, c,\
+        \ lineage, allocs, fails, collect(DISTINCT t.id) AS owners\nRETURN f.id AS failId, f.reason AS reason,\n       CASE\
+        \ f.reason WHEN 'instruction-mismatch' THEN 'instruction' WHEN 'allocation-mismatch' THEN 'allocation'\n         \
+        \   WHEN 'custodian-outage' THEN 'custodian' END AS causeKind,\n       CASE f.reason WHEN 'instruction-mismatch' THEN\
+        \ [x IN lineage | x.id]\n            WHEN 'allocation-mismatch' THEN [x IN allocs | x.id] WHEN 'custodian-outage'\
+        \ THEN [c.id] ELSE [] END\n         AS causeIds,\n       [x IN fails | x.id] AS fails, reduce(s = 0, x IN fails |\
+        \ s + x.feeMinor) AS feesMinor,\n       f.currency AS currency, owners"
+    tr_synchronized_orders:
+      name: tr_synchronized_orders
+      type: CANONICAL_READ_QUERY
+      description: 'S17: fills of one order matched (same venue trade, tag 527) against an opposite-side order entered within
+        windowMs, with the holders of both accounts and the parties that control both through verified OWNS links (up to three
+        hops each, verifiedControl true, in force). An empty controllers list means no verified connection. No rows: the order
+        is not visible or has no such counter-order.'
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant.
+        orderKey:
+          type: STRING
+          description: TradingOrder id (session|tradeDate|ClOrdID).
+        windowMs:
+          type: INTEGER
+          description: Largest entry-time difference, in milliseconds.
+        asOf:
+          type: STRING
+          description: ISO-8601 instant.
+        scopes:
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (o:TradingOrder {tenant: $tenant, id: $orderKey})-[fa:FOR_ACCOUNT]->(acc:Account)<-[h:HOLDS]-(holder:Party)\n\
+        WHERE o.effectiveFrom <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf)) AND fa.effectiveFrom\
+        \ <= datetime($asOf) AND (fa.effectiveTo IS NULL OR fa.effectiveTo > datetime($asOf)) AND acc.effectiveFrom <= datetime($asOf)\
+        \ AND (acc.effectiveTo IS NULL OR acc.effectiveTo > datetime($asOf)) AND h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo\
+        \ IS NULL OR h.effectiveTo > datetime($asOf)) AND holder.effectiveFrom <= datetime($asOf) AND (holder.effectiveTo\
+        \ IS NULL OR holder.effectiveTo > datetime($asOf)) AND (o.scope IS NULL OR o.scope IN $scopes)\nMATCH (e:ExecutionEvent)-[r1:REPORTS_ON]->(o),\
+        \ (e)-[r2:PRINTED_AS]->(vt:VenueTrade)<-[r3:PRINTED_AS]-(e2:ExecutionEvent)-[r4:REPORTS_ON]->(o2:TradingOrder)-[fb:FOR_ACCOUNT]->(acc2:Account)<-[h2:HOLDS]-(holder2:Party)\n\
+        WHERE o2 <> o AND o2.side <> o.side AND e.effectiveFrom <= datetime($asOf) AND (e.effectiveTo IS NULL OR e.effectiveTo\
+        \ > datetime($asOf)) AND r1.effectiveFrom <= datetime($asOf) AND (r1.effectiveTo IS NULL OR r1.effectiveTo > datetime($asOf))\
+        \ AND r2.effectiveFrom <= datetime($asOf) AND (r2.effectiveTo IS NULL OR r2.effectiveTo > datetime($asOf)) AND vt.effectiveFrom\
+        \ <= datetime($asOf) AND (vt.effectiveTo IS NULL OR vt.effectiveTo > datetime($asOf)) AND r3.effectiveFrom <= datetime($asOf)\
+        \ AND (r3.effectiveTo IS NULL OR r3.effectiveTo > datetime($asOf)) AND e2.effectiveFrom <= datetime($asOf) AND (e2.effectiveTo\
+        \ IS NULL OR e2.effectiveTo > datetime($asOf)) AND r4.effectiveFrom <= datetime($asOf) AND (r4.effectiveTo IS NULL\
+        \ OR r4.effectiveTo > datetime($asOf)) AND o2.effectiveFrom <= datetime($asOf) AND (o2.effectiveTo IS NULL OR o2.effectiveTo\
+        \ > datetime($asOf)) AND fb.effectiveFrom <= datetime($asOf) AND (fb.effectiveTo IS NULL OR fb.effectiveTo > datetime($asOf))\
+        \ AND acc2.effectiveFrom <= datetime($asOf) AND (acc2.effectiveTo IS NULL OR acc2.effectiveTo > datetime($asOf)) AND\
+        \ h2.effectiveFrom <= datetime($asOf) AND (h2.effectiveTo IS NULL OR h2.effectiveTo > datetime($asOf)) AND holder2.effectiveFrom\
+        \ <= datetime($asOf) AND (holder2.effectiveTo IS NULL OR holder2.effectiveTo > datetime($asOf))\n  AND (o2.scope IS\
+        \ NULL OR o2.scope IN $scopes)\n  AND abs(o.effectiveFrom.epochMillis - o2.effectiveFrom.epochMillis) <= $windowMs\n\
+        OPTIONAL MATCH p1 = (top:Party)-[:OWNS*0..3]->(holder), p2 = (top)-[:OWNS*0..3]->(holder2)\nWHERE all(x IN relationships(p1)\
+        \ + relationships(p2) WHERE x.verifiedControl AND x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR\
+        \ x.effectiveTo > datetime($asOf)))\n  AND all(x IN nodes(p1) + nodes(p2) WHERE x.effectiveFrom <= datetime($asOf)\
+        \ AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)))\nWITH o, o2, acc2, vt, holder, holder2, collect(DISTINCT\
+        \ top.id) AS controllers\nRETURN o2.id AS counterOrder, acc2.id AS counterAccount, vt.matchId AS matchId,\n      \
+        \ abs(o.effectiveFrom.epochMillis - o2.effectiveFrom.epochMillis) AS gapMs,\n       o.marketMaker OR o2.marketMaker\
+        \ AS marketMaking, holder.id AS holder, holder2.id AS counterHolder,\n       controllers\nORDER BY counterOrder, matchId"
+    tr_order_timeline:
+      name: tr_order_timeline
+      type: CANONICAL_READ_QUERY
+      description: 'S18: the ordered timeline of one order: the order, its routed children (CHILD_OF) and their cancel/replace
+        chains (REPLACES), up to six links, with every distinct execution report in force at asOf (by transact time, then
+        sequence number), and the sequence gaps on those sessions and trade dates with whether a replay reconciled them. No
+        rows: the order is not visible or not in force.'
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant.
+        orderKey:
+          type: STRING
+          description: TradingOrder id (session|tradeDate|ClOrdID).
+        asOf:
+          type: STRING
+          description: ISO-8601 instant.
+        scopes:
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (root:TradingOrder {tenant: $tenant, id: $orderKey})\nWHERE root.effectiveFrom <= datetime($asOf) AND\
+        \ (root.effectiveTo IS NULL OR root.effectiveTo > datetime($asOf)) AND (root.scope IS NULL OR root.scope IN $scopes)\n\
+        MATCH p = (o:TradingOrder)-[:CHILD_OF|REPLACES*0..6]->(root)\nWHERE all(x IN nodes(p) WHERE x.effectiveFrom <= datetime($asOf)\
+        \ AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)) AND (x.scope IS NULL OR x.scope IN $scopes)) AND\
+        \ all(x IN relationships(p) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo >\
+        \ datetime($asOf)))\nWITH root, collect(DISTINCT o) AS orders\nCALL (orders) {\n  UNWIND orders AS o\n  MATCH (e:ExecutionEvent)-[r:REPORTS_ON]->(o)\n\
+        \  WHERE e.effectiveFrom <= datetime($asOf) AND (e.effectiveTo IS NULL OR e.effectiveTo > datetime($asOf)) AND r.effectiveFrom\
+        \ <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf))\n  WITH o, e ORDER BY e.transactTime,\
+        \ e.seq\n  RETURN collect({clOrdId: o.clOrdId, seq: e.seq, execType: e.execType, execId: e.execId,\n             \
+        \      lastQty: e.lastQty, transactTime: toString(e.transactTime), recoveredFrom: e.recoveredFrom})\n         AS events\n\
+        }\nCALL (orders) {\n  UNWIND orders AS o\n  MATCH (o)-[:ON_SESSION]->(s:FixSession)<-[ig:IN_SESSION]-(g:SequenceGap)\n\
+        \  WHERE g.tradeDate = o.tradeDate AND g.effectiveFrom <= datetime($asOf) AND (g.effectiveTo IS NULL OR g.effectiveTo\
+        \ > datetime($asOf)) AND ig.effectiveFrom <= datetime($asOf) AND (ig.effectiveTo IS NULL OR ig.effectiveTo > datetime($asOf))\n\
+        \  WITH DISTINCT s, g ORDER BY s.id, g.fromSeq\n  RETURN collect({session: s.id, fromSeq: g.fromSeq, toSeq: g.toSeq,\
+        \ reconciled: g.reconciled,\n                   recoveredFrom: g.recoveredFrom}) AS gaps\n}\nRETURN root.id AS orderKey,\
+        \ [x IN orders | x.clOrdId] AS orders, events, gaps"
+    tr_repricing_candidates:
+      name: tr_repricing_candidates
+      type: CANONICAL_READ_QUERY
+      description: 'S19: the trades and books to rerun when a quote is corrected: every trade whose pricing model uses a curve
+        calibrated from the quote, directly or through spread curves BUILT_ON it (up to three), in force and visible at asOf
+        (''dependency''); plus every trade of a visible book whose dependency coverage is incomplete (''fallback''). No rows:
+        the quote is unknown at asOf.'
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant.
+        quoteId:
+          type: STRING
+          description: The corrected MarketQuote.
+        asOf:
+          type: STRING
+          description: ISO-8601 instant.
+        scopes:
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: 'MATCH (q:MarketQuote {tenant: $tenant, id: $quoteId})
+
+        WHERE q.effectiveFrom <= datetime($asOf) AND (q.effectiveTo IS NULL OR q.effectiveTo > datetime($asOf))
+
+        MATCH p = (bk:TradingBook)<-[:BOOKED_IN]-(t:BookedTrade)-[:PRICED_WITH]->(:PricingModel)-[:USES_CURVE]->(:YieldCurve)-[:BUILT_ON*0..3]->(:YieldCurve)-[:CALIBRATED_FROM]->(q)
+
+        WHERE all(x IN nodes(p) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf))
+        AND (x.scope IS NULL OR x.scope IN $scopes)) AND all(x IN relationships(p) WHERE x.effectiveFrom <= datetime($asOf)
+        AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)))
+
+        RETURN DISTINCT bk.id AS book, t.id AS trade, ''dependency'' AS reason
+
+        UNION
+
+        MATCH (q:MarketQuote {tenant: $tenant, id: $quoteId})
+
+        WHERE q.effectiveFrom <= datetime($asOf) AND (q.effectiveTo IS NULL OR q.effectiveTo > datetime($asOf))
+
+        MATCH (bk:TradingBook {tenant: $tenant, dependencyCoverage: ''incomplete''})<-[b:BOOKED_IN]-(t:BookedTrade)
+
+        WHERE bk.effectiveFrom <= datetime($asOf) AND (bk.effectiveTo IS NULL OR bk.effectiveTo > datetime($asOf)) AND b.effectiveFrom
+        <= datetime($asOf) AND (b.effectiveTo IS NULL OR b.effectiveTo > datetime($asOf)) AND t.effectiveFrom <= datetime($asOf)
+        AND (t.effectiveTo IS NULL OR t.effectiveTo > datetime($asOf)) AND (bk.scope IS NULL OR bk.scope IN $scopes) AND (t.scope
+        IS NULL OR t.scope IN $scopes)
+
+        RETURN DISTINCT bk.id AS book, t.id AS trade, ''fallback'' AS reason'
+    tr_wrong_way_collateral:
+      name: tr_wrong_way_collateral
+      type: CANONICAL_READ_QUERY
+      description: 'S20: for one counterparty, each visible netting set in force (never merged: one row per legally defined
+        netting set) with its latest exposure run at asOf and its collateral. Each collateral security is flagged separately
+        for common control (its issuer and the counterparty are controlled by one party through verified OWNS links, up to
+        three hops each, or are the same party) and for correlated sectors (same sector, or sectors SECTOR_CORRELATED at least
+        minRhoBp). No rows: no visible netting set.'
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant.
+        counterpartyId:
+          type: STRING
+          description: Counterparty Party id.
+        minRhoBp:
+          type: INTEGER
+          description: Smallest sector correlation that counts, in basis points.
+        asOf:
+          type: STRING
+          description: ISO-8601 instant.
+        scopes:
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (ns:NettingSet)-[w:WITH_COUNTERPARTY]->(cp:Party {tenant: $tenant, id: $counterpartyId})\nWHERE ns.effectiveFrom\
+        \ <= datetime($asOf) AND (ns.effectiveTo IS NULL OR ns.effectiveTo > datetime($asOf)) AND w.effectiveFrom <= datetime($asOf)\
+        \ AND (w.effectiveTo IS NULL OR w.effectiveTo > datetime($asOf)) AND cp.effectiveFrom <= datetime($asOf) AND (cp.effectiveTo\
+        \ IS NULL OR cp.effectiveTo > datetime($asOf)) AND (ns.scope IS NULL OR ns.scope IN $scopes)\nCALL (ns) {\n  OPTIONAL\
+        \ MATCH (ns)-[m:EXPOSURE_IN]->(run:ExposureRun)\n  WHERE m.effectiveFrom <= datetime($asOf) AND (m.effectiveTo IS\
+        \ NULL OR m.effectiveTo > datetime($asOf)) AND run.effectiveFrom <= datetime($asOf) AND (run.effectiveTo IS NULL OR\
+        \ run.effectiveTo > datetime($asOf))\n  WITH m, run ORDER BY run.asOfDate DESC, run.runId DESC LIMIT 1\n  RETURN run.runId\
+        \ AS runId, m.epeMinor AS epeMinor, m.currency AS currency\n}\nCALL (ns, cp) {\n  OPTIONAL MATCH (ns)-[sb:HOLDS_COLLATERAL]->(col:Security)-[ib:ISSUED_BY]->(iss:Party)\n\
+        \  WHERE sb.effectiveFrom <= datetime($asOf) AND (sb.effectiveTo IS NULL OR sb.effectiveTo > datetime($asOf)) AND\
+        \ col.effectiveFrom <= datetime($asOf) AND (col.effectiveTo IS NULL OR col.effectiveTo > datetime($asOf)) AND ib.effectiveFrom\
+        \ <= datetime($asOf) AND (ib.effectiveTo IS NULL OR ib.effectiveTo > datetime($asOf)) AND iss.effectiveFrom <= datetime($asOf)\
+        \ AND (iss.effectiveTo IS NULL OR iss.effectiveTo > datetime($asOf))\n  WITH col, iss, sb ORDER BY col.id\n  RETURN\
+        \ collect(CASE WHEN col IS NULL THEN null ELSE {\n    collateral: col.id, issuer: iss.id, valueMinor: sb.valueMinor,\n\
+        \    commonControl: EXISTS {\n      MATCH p1 = (top:Party)-[:OWNS*0..3]->(cp), p2 = (top)-[:OWNS*0..3]->(iss)\n  \
+        \    WHERE all(x IN relationships(p1) + relationships(p2) WHERE x.verifiedControl AND x.effectiveFrom <= datetime($asOf)\
+        \ AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)))\n        AND all(x IN nodes(p1) + nodes(p2) WHERE\
+        \ x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)))\n    },\n   \
+        \ correlatedSector: EXISTS {\n      MATCH (iss)-[s1:IN_SECTOR]->(a:IndustrySector)\n      MATCH (cp)-[s2:IN_SECTOR]->(b:IndustrySector)\n\
+        \      WHERE s1.effectiveFrom <= datetime($asOf) AND (s1.effectiveTo IS NULL OR s1.effectiveTo > datetime($asOf))\
+        \ AND s2.effectiveFrom <= datetime($asOf) AND (s2.effectiveTo IS NULL OR s2.effectiveTo > datetime($asOf)) AND a.effectiveFrom\
+        \ <= datetime($asOf) AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf)) AND b.effectiveFrom <= datetime($asOf)\
+        \ AND (b.effectiveTo IS NULL OR b.effectiveTo > datetime($asOf))\n        AND (a = b OR EXISTS {\n          MATCH\
+        \ (a)-[cw:SECTOR_CORRELATED]-(b) WHERE cw.rhoBp >= $minRhoBp AND cw.effectiveFrom <= datetime($asOf) AND (cw.effectiveTo\
+        \ IS NULL OR cw.effectiveTo > datetime($asOf))\n        })\n    }\n  } END) AS collateral\n}\nRETURN ns.id AS nettingSet,\
+        \ ns.legallyReviewed AS legallyReviewed, runId, epeMinor, currency, collateral\nORDER BY nettingSet"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_tr_parties
+      node: party
+      table: tr_parties
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_tr_accounts
+      node: account
+      table: tr_accounts
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_tr_securities
+      node: security
+      table: tr_securities
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_tr_teams
+      node: team
+      table: tr_teams
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+    - type: NODE
+      id: map_fix_session
+      node: fix_session
+      table: fix_sessions
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        senderCompId:
+          column: senderCompId
+        targetCompId:
+          column: targetCompId
+        role:
+          column: role
+    - type: NODE
+      id: map_trading_order
+      node: trading_order
+      table: trading_orders
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        clOrdId:
+          column: clOrdId
+        tradeDate:
+          column: tradeDate
+        side:
+          column: side
+        symbol:
+          column: symbol
+        orderQty:
+          column: orderQty
+        marketMaker:
+          column: marketMaker
+        firstSeq:
+          column: firstSeq
+    - type: NODE
+      id: map_execution_event
+      node: execution_event
+      table: execution_events
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        execId:
+          column: execId
+        execType:
+          column: execType
+        seq:
+          column: seq
+        transactTime:
+          column: transactTime
+        lastQty:
+          column: lastQty
+        lastPx:
+          column: lastPx
+        cumQty:
+          column: cumQty
+        leavesQty:
+          column: leavesQty
+        venue:
+          column: venue
+        recoveredFrom:
+          column: recoveredFrom
+    - type: NODE
+      id: map_venue_trade
+      node: venue_trade
+      table: venue_trades
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        venue:
+          column: venue
+        matchId:
+          column: matchId
+        tradeDate:
+          column: tradeDate
+    - type: NODE
+      id: map_sequence_gap
+      node: sequence_gap
+      table: sequence_gaps
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        tradeDate:
+          column: tradeDate
+        fromSeq:
+          column: fromSeq
+        toSeq:
+          column: toSeq
+        reconciled:
+          column: reconciled
+        recoveredFrom:
+          column: recoveredFrom
+    - type: NODE
+      id: map_trade_allocation
+      node: trade_allocation
+      table: trade_allocations
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        quantity:
+          column: quantity
+        allocAccount:
+          column: allocAccount
+    - type: NODE
+      id: map_settlement_instruction
+      node: settlement_instruction
+      table: settlement_instructions
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        ssiRef:
+          column: ssiRef
+        custodianAccount:
+          column: custodianAccount
+        ssiVersion:
+          column: ssiVersion
+    - type: NODE
+      id: map_settlement_fail
+      node: settlement_fail
+      table: settlement_fails
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        reason:
+          column: reason
+        feeMinor:
+          column: feeMinor
+        currency:
+          column: currency
+        settleDate:
+          column: settleDate
+    - type: NODE
+      id: map_market_quote
+      node: market_quote
+      table: market_quotes
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        ticker:
+          column: ticker
+        tenorYears:
+          column: tenorYears
+        rate:
+          column: rate
+    - type: NODE
+      id: map_yield_curve
+      node: yield_curve
+      table: yield_curves
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        currency:
+          column: currency
+        curveType:
+          column: curveType
+    - type: NODE
+      id: map_pricing_model
+      node: pricing_model
+      table: pricing_models
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        library:
+          column: library
+        modelName:
+          column: modelName
+    - type: NODE
+      id: map_booked_trade
+      node: booked_trade
+      table: booked_trades
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        productType:
+          column: productType
+        notionalMinor:
+          column: notionalMinor
+        currency:
+          column: currency
+        couponRate:
+          column: couponRate
+        maturityYears:
+          column: maturityYears
+    - type: NODE
+      id: map_trading_book
+      node: trading_book
+      table: trading_books
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        dependencyCoverage:
+          column: dependencyCoverage
+    - type: NODE
+      id: map_netting_set
+      node: netting_set
+      table: netting_sets
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        agreementRef:
+          column: agreementRef
+        legallyReviewed:
+          column: legallyReviewed
+        csa:
+          column: csa
+    - type: NODE
+      id: map_exposure_run
+      node: exposure_run
+      table: exposure_runs
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        runId:
+          column: runId
+        engine:
+          column: engine
+        asOfDate:
+          column: asOfDate
+    - type: NODE
+      id: map_industry_sector
+      node: industry_sector
+      table: industry_sectors
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        code:
+          column: code
+    - type: RELATIONSHIP
+      id: map_on_session_trading_order_fix_session
+      relationship: on_session_trading_order_fix_session
+      table: rel_on_session_trading_order_fix_session
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_for_account_trading_order_account
+      relationship: for_account_trading_order_account
+      table: rel_for_account_trading_order_account
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_replaces_trading_order_trading_order
+      relationship: replaces_trading_order_trading_order
+      table: rel_replaces_trading_order_trading_order
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_child_of_trading_order_trading_order
+      relationship: child_of_trading_order_trading_order
+      table: rel_child_of_trading_order_trading_order
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_trades_trading_order_security
+      relationship: trades_trading_order_security
+      table: rel_trades_trading_order_security
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_reports_on_execution_event_trading_order
+      relationship: reports_on_execution_event_trading_order
+      table: rel_reports_on_execution_event_trading_order
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_printed_as_execution_event_venue_trade
+      relationship: printed_as_execution_event_venue_trade
+      table: rel_printed_as_execution_event_venue_trade
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_in_session_sequence_gap_fix_session
+      relationship: in_session_sequence_gap_fix_session
+      table: rel_in_session_sequence_gap_fix_session
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_allocates_trade_allocation_trading_order
+      relationship: allocates_trade_allocation_trading_order
+      table: rel_allocates_trade_allocation_trading_order
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_derived_from_trade_allocation_trade_allocation
+      relationship: derived_from_trade_allocation_trade_allocation
+      table: rel_derived_from_trade_allocation_trade_allocation
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_settles_via_trade_allocation_settlement_instruction
+      relationship: settles_via_trade_allocation_settlement_instruction
+      table: rel_settles_via_trade_allocation_settlement_instruction
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_at_custodian_settlement_instruction_party
+      relationship: at_custodian_settlement_instruction_party
+      table: rel_at_custodian_settlement_instruction_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_amends_settlement_instruction_settlement_instruction
+      relationship: amends_settlement_instruction_settlement_instruction
+      table: rel_amends_settlement_instruction_settlement_instruction
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_maintained_by_settlement_instruction_team
+      relationship: maintained_by_settlement_instruction_team
+      table: rel_maintained_by_settlement_instruction_team
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_failed_on_settlement_fail_trade_allocation
+      relationship: failed_on_settlement_fail_trade_allocation
+      table: rel_failed_on_settlement_fail_trade_allocation
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_calibrated_from_yield_curve_market_quote
+      relationship: calibrated_from_yield_curve_market_quote
+      table: rel_calibrated_from_yield_curve_market_quote
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_built_on_yield_curve_yield_curve
+      relationship: built_on_yield_curve_yield_curve
+      table: rel_built_on_yield_curve_yield_curve
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_uses_curve_pricing_model_yield_curve
+      relationship: uses_curve_pricing_model_yield_curve
+      table: rel_uses_curve_pricing_model_yield_curve
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_priced_with_booked_trade_pricing_model
+      relationship: priced_with_booked_trade_pricing_model
+      table: rel_priced_with_booked_trade_pricing_model
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_booked_in_booked_trade_trading_book
+      relationship: booked_in_booked_trade_trading_book
+      table: rel_booked_in_booked_trade_trading_book
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_in_netting_set_booked_trade_netting_set
+      relationship: in_netting_set_booked_trade_netting_set
+      table: rel_in_netting_set_booked_trade_netting_set
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_with_counterparty_netting_set_party
+      relationship: with_counterparty_netting_set_party
+      table: rel_with_counterparty_netting_set_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_holds_collateral_netting_set_security
+      relationship: holds_collateral_netting_set_security
+      table: rel_holds_collateral_netting_set_security
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        quantity:
+          column: quantity
+        valueMinor:
+          column: valueMinor
+        currency:
+          column: currency
+    - type: RELATIONSHIP
+      id: map_exposure_in_netting_set_exposure_run
+      relationship: exposure_in_netting_set_exposure_run
+      table: rel_exposure_in_netting_set_exposure_run
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        epeMinor:
+          column: epeMinor
+        currency:
+          column: currency
+    - type: RELATIONSHIP
+      id: map_in_sector_party_industry_sector
+      relationship: in_sector_party_industry_sector
+      table: rel_in_sector_party_industry_sector
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_sector_correlated_industry_sector_industry_sector
+      relationship: sector_correlated_industry_sector_industry_sector
+      table: rel_sector_correlated_industry_sector_industry_sector
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        rhoBp:
+          column: rhoBp
+    - type: RELATIONSHIP
+      id: map_tr_holds
+      relationship: holds
+      table: tr_holds
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_tr_owns
+      relationship: owns
+      table: tr_owns
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        stakeBps:
+          column: stakeBps
+        verifiedControl:
+          column: verifiedControl
+        docId:
+          column: docId
+        asOf:
+          column: asOf
+        snapshotId:
+          column: snapshotId
+    - type: RELATIONSHIP
+      id: map_tr_issued_by
+      relationship: security_issued_by
+      table: tr_issued_by
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run

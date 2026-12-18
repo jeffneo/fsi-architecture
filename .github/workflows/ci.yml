@@ -7,11 +7,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync --frozen --extra ossie  # scene G: Ossie SDK and the dbt MetricFlow converter, under test
+      # ossie: scene G (Ossie SDK, dbt MetricFlow converter); extensions: Phase 8 adapter libraries (fastavro, QuantLib,
+      # rdflib, scikit-learn, SciPy, nbclient) whose contracts run here. Live checks (containers, CLIs) are local only.
+      - run: uv sync --frozen --extra ossie --extra extensions
       - run: uv run ruff check .
       - run: uv run python -m graph.ontology
       - run: uv run python -m adapters.tools.manifest check
       - run: uv run python -m graph.contract --check
+      - run: uv run python -m graph.bundles --check
+      - run: uv run python -m jobs.scenarios check
       - run: uv run pytest -q -m "not neo4j"
 
   gateway-unit:
@@ -74,7 +78,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync --frozen --extra ossie
+      - run: uv sync --frozen --extra ossie --extra extensions
       - name: PostgreSQL schema (scene B system of record)
         run: psql -v ON_ERROR_STOP=1 -f contracts/sql/b_postgres.sql
         env: {PGHOST: localhost, PGUSER: cf, PGDATABASE: connected_finance, PGPASSWORD: ci-only-password}

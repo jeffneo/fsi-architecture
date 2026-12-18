@@ -14,9 +14,9 @@ import sys
 from graph.connection import UnsafeTarget, assert_run_id, driver
 
 
-def reset(run: str) -> dict:
+def reset(run: str, database: str | None = None) -> dict:
     assert_run_id(run)
-    drv, db = driver(write=True)
+    drv, db = driver(write=True, database=database)
     with drv:
         before = drv.execute_query("MATCH (n) WHERE n.run = $run RETURN count(n) AS c", run=run,
                                    database_=db).records[0]["c"]

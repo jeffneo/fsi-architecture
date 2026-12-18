@@ -1,0 +1,317 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "payments-api"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000a001",
+       "spanId": "000000000000a001",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390800000000000",
+       "endTimeUnixNano": "1780390800010000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a002",
+       "spanId": "000000000000a002",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390861000000000",
+       "endTimeUnixNano": "1780390861013500000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a003",
+       "spanId": "000000000000a003",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390922000000000",
+       "endTimeUnixNano": "1780390922017000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a004",
+       "spanId": "000000000000a004",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390800000000000",
+       "endTimeUnixNano": "1780390800010000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "ledger-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a005",
+       "spanId": "000000000000a005",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390861000000000",
+       "endTimeUnixNano": "1780390861013500000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "ledger-svc"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "payments-dr"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000a006",
+       "spanId": "000000000000a006",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390800000000000",
+       "endTimeUnixNano": "1780390800010000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a007",
+       "spanId": "000000000000a007",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390861000000000",
+       "endTimeUnixNano": "1780390861013500000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "trading-api"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000a008",
+       "spanId": "000000000000a008",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390800000000000",
+       "endTimeUnixNano": "1780390800010000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a009",
+       "spanId": "000000000000a009",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390861000000000",
+       "endTimeUnixNano": "1780390861013500000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "trading-dr"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000a00a",
+       "spanId": "000000000000a00a",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390800000000000",
+       "endTimeUnixNano": "1780390800010000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc-dr"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a00b",
+       "spanId": "000000000000a00b",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780390861000000000",
+       "endTimeUnixNano": "1780390861013500000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc-dr"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "reports-dr"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000a00c",
+       "spanId": "000000000000a00c",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1781082000000000000",
+       "endTimeUnixNano": "1781082000010000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "0000000000000000000000000000a00d",
+       "spanId": "000000000000a00d",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1781082061000000000",
+       "endTimeUnixNano": "1781082061013500000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "auth-svc"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

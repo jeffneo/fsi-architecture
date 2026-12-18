@@ -1,0 +1,5 @@
+# T19 edge: a stale entry, a wide fan-out, a revoked permission
+SET cf:feat:N:T19-E11:m3 '{"entity":"T19-E11","version":"m3","asOf":"2026-06-02T09:00:00Z","score":0.91,"ttl":60,"dependsOn":["T19-A11"]}' EX 60
+SET cf:feat:N:T19-E12:m3 '{"entity":"T19-E12","version":"m3","asOf":"2026-06-02T09:04:00Z","score":0.33,"ttl":300,"dependsOn":["T19-A11","T19-A12","T19-A13","T19-A14","T19-A15"]}' EX 300
+SET cf:feat:N:T19-E13:m3 '{"entity":"T19-E13","version":"m3","asOf":"2026-06-02T09:04:30Z","score":0.77,"ttl":300,"dependsOn":["T19-A16"]}' EX 300
+XADD cf:invalidations 1780391100000-0 entity T19-E13 reason permission-revoked at 2026-06-02T09:05:00Z

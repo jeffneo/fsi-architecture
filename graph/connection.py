@@ -13,6 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ENV_FILE = ROOT / "deploy/.env"
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "neo4j"}
 DATA_DATABASE = "neo4j"
+# Phase 8 scenario bundles and adapter applies live in their own database: every run shares tenant N, and the core
+# tools filter by tenant, so bundle data in the demo database would change the scenes' answers (docs/adr/006).
+SCENARIO_DATABASE = os.environ.get("NEO4J_SCENARIO_DATABASE", "scenarios")
 PROTECTED_DATABASES = {"system", "tools-storage"}
 RUN_PATTERN = re.compile(r"^[a-z][a-z0-9-]{2,31}$")
 
@@ -57,10 +60,20 @@ def assert_run_id(run: str) -> None:
         raise ValueError(f"run ID {run!r} must match {RUN_PATTERN.pattern} (exact ID, no wildcards)")
 
 
-def driver(write: bool = False) -> tuple[Driver, str]:
+def driver(write: bool = False, database: str | None = None) -> tuple[Driver, str]:
     s = settings()
     if not s["password"]:
         raise RuntimeError("no Neo4j password: run `make env` or set NEO4J_PASSWORD")
+    db = database or s["database"]
     if write:
-        assert_local_write_target(s["uri"], s["database"])
-    return GraphDatabase.driver(s["uri"], auth=(s["user"], s["password"])), s["database"]
+        assert_local_write_target(s["uri"], db)
+    return GraphDatabase.driver(s["uri"], auth=(s["user"], s["password"])), db
+
+
+def ensure_database(name: str) -> None:
+    """Create a local data database if it is missing (Enterprise; used for SCENARIO_DATABASE)."""
+    if not re.fullmatch(r"[a-z][a-z0-9-]{2,62}", name) or name == DATA_DATABASE:
+        raise UnsafeTarget(f"refusing to create database {name!r}")
+    drv, _ = driver(write=True, database=name)
+    with drv:
+        drv.execute_query(f"CREATE DATABASE `{name}` IF NOT EXISTS WAIT", database_="system")

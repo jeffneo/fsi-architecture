@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T64 normalized relationship: one declared CALM connects relationship between services",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["relationship", "source", "destination", "declaredSource", "declaredDestination", "protocol"],
+  "properties": {
+    "relationship": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "destination": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "declaredSource": {"type": "string"},
+    "declaredDestination": {"type": "string"},
+    "protocol": {"type": ["string", "null"]}
+  }
+}

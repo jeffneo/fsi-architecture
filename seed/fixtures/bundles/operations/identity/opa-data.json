@@ -1,0 +1,11 @@
+{
+ "cfdata": {
+  "deny": [
+   {
+    "rule": "contractors-no-pii",
+    "group": "/contractors",
+    "resource": "OR-CUSTDB"
+   }
+  ]
+ }
+}

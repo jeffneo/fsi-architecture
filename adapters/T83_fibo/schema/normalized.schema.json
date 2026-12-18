@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T83 normalized concept: one core concept with the FIBO class it aligns to, what was carried and what was dropped",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["concept", "referenceIri", "fiboIri", "match", "label", "definition", "isA", "slots", "dropped",
+               "legalDetermination"],
+  "properties": {
+    "concept": {"type": "string", "minLength": 1},
+    "referenceIri": {"type": "string", "format": "iri"},
+    "fiboIri": {"type": ["string", "null"]},
+    "match": {"enum": ["exact", "moved", "none"]},
+    "label": {"type": ["string", "null"]},
+    "definition": {"type": ["string", "null"]},
+    "isA": {"type": "array", "items": {"type": "string"}},
+    "slots": {"type": "array", "items": {
+      "type": "object", "additionalProperties": false, "required": ["property", "range", "cardinality"],
+      "properties": {"property": {"type": "string"}, "range": {"type": ["string", "null"]},
+                     "cardinality": {"type": "string"}}}},
+    "dropped": {"type": "array", "items": {"type": "string"}},
+    "legalDetermination": {"const": false}
+  }
+}

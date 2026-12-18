@@ -1,0 +1,144 @@
+{
+  "scenario": "S33",
+  "question": "Which thin-file applicants reuse identity fragments associated with earlier bust-outs?",
+  "cases": {
+    "positive": {
+      "params": {
+        "applicationId": "PB-APP-10",
+        "asOf": "2026-06-02T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flag": true,
+        "via": [
+          [
+            "PB-PH-1",
+            "PB-P-91",
+            "PB-DEF-1"
+          ]
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "flag": true,
+        "via": [
+          [
+            "PB-PH-1",
+            "PB-P-91",
+            "PB-DEF-1"
+          ]
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "flag": true,
+        "via": [
+          [
+            "PB-PH-1",
+            "PB-P-91",
+            "PB-DEF-1"
+          ]
+        ]
+      },
+      "why": "The thin-file application gives PB-PH-1, the phone on PB-APP-01, which busted out in March. Both methods find it."
+    },
+    "near_miss": {
+      "params": {
+        "applicationId": "PB-APP-11",
+        "asOf": "2026-06-02T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "graph": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "baseline": {
+        "visible": true,
+        "flag": true,
+        "via": [
+          [
+            "PB-PH-2",
+            "PB-P-92",
+            "PB-DEF-2"
+          ],
+          [
+            "PB-PH-3",
+            "PB-P-93",
+            "PB-DEF-3"
+          ]
+        ]
+      },
+      "why": "PB-PH-2 was recycled by the carrier on 1 February, between the earlier application (October 2025) and this one; PB-PH-3 is a shared business switchboard. Neither is an identity fragment of this applicant."
+    },
+    "out_of_time": {
+      "params": {
+        "applicationId": "PB-APP-12",
+        "asOf": "2026-06-02T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "graph": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "baseline": {
+        "visible": true,
+        "flag": true,
+        "via": [
+          [
+            "PB-PH-4",
+            "PB-P-94",
+            "PB-DEF-4"
+          ]
+        ]
+      },
+      "why": "PB-APP-04's default was recorded on 20 June. On 2 June it was not known: using it is leakage."
+    },
+    "restricted": {
+      "params": {
+        "applicationId": "PB-APP-13",
+        "asOf": "2026-06-02T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "graph": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "baseline": {
+        "visible": true,
+        "flag": false,
+        "via": []
+      },
+      "why": "The default behind PB-PH-5 is in the collections-legal scope; a reviewer without it sees no link and no hint of one."
+    }
+  },
+  "comparison": {
+    "metric": "links to earlier bust-outs: found / false (recycled, business line, not yet known)",
+    "graph": {
+      "found": 1,
+      "false": 0
+    },
+    "baseline": {
+      "found": 1,
+      "false": 3
+    }
+  }
+}

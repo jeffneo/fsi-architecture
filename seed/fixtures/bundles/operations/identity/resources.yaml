@@ -1,0 +1,14 @@
+# Protected resources (dependency YAML, synthetic): which role grants what on which resource, and which datasets each
+# resource exposes. A resource with a scope is visible only to reviewers who hold that scope.
+resources:
+  - id: OR-CUSTDB
+    name: Customer master database
+    sensitivity: confidential
+    exposes: [OS-DS-CUST]
+    grants: [{role: pii-reader, permission: read}]
+  - id: OR-SARDB
+    name: SAR case store
+    sensitivity: restricted
+    scope: fincrime
+    exposes: [OS-DS-SAR]
+    grants: [{role: sar-reader, permission: read}]

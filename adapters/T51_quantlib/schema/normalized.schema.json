@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T51 normalized valuation row: trade, curve, quote, valuation date and NPV",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run", "trade", "book", "model", "curve", "baseCurve", "quote", "tenorYears", "rate", "valuationDate",
+               "npvMinor"],
+  "properties": {
+    "run": {"type": "string", "minLength": 1},
+    "trade": {"type": "string", "minLength": 1},
+    "book": {"type": "string", "minLength": 1},
+    "model": {"type": ["string", "null"]},
+    "curve": {"type": "string", "minLength": 1},
+    "baseCurve": {"type": ["string", "null"]},
+    "quote": {"type": "string", "minLength": 1},
+    "tenorYears": {"type": ["integer", "null"], "minimum": 1},
+    "rate": {"type": "number"},
+    "valuationDate": {"type": "string", "format": "date"},
+    "npvMinor": {"type": "integer"}
+  }
+}

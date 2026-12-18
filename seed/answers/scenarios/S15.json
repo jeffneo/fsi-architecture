@@ -1,0 +1,212 @@
+{
+  "scenario": "S15",
+  "question": "Where do separate client records cause duplicated outreach or missed service obligations?",
+  "cases": {
+    "positive": {
+      "params": {
+        "clientId": "PB-P-50",
+        "purpose": "household-review",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "members": [
+          "PB-P-50",
+          "PB-P-51"
+        ],
+        "accounts": [
+          "PB-A-50",
+          "PB-A-51",
+          "PB-A-52"
+        ],
+        "advisors": [
+          "PB-ADV-1",
+          "PB-ADV-2"
+        ],
+        "duplicateOutreach": true
+      },
+      "graph": {
+        "members": [
+          "PB-P-50",
+          "PB-P-51"
+        ],
+        "accounts": [
+          "PB-A-50",
+          "PB-A-51",
+          "PB-A-52"
+        ],
+        "advisors": [
+          "PB-ADV-1",
+          "PB-ADV-2"
+        ],
+        "duplicateOutreach": true
+      },
+      "baseline": {
+        "members": [
+          "PB-P-50"
+        ],
+        "accounts": [
+          "PB-A-50"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "why": "Rosa Whitlow lives elsewhere but gave Ana a household-review permission (to January 2027); both sit on the Whitlow Family Trust, whose account PB-A-52 is served by a second advisor: duplicated outreach. Address grouping sees Ana alone."
+    },
+    "near_miss": {
+      "params": {
+        "clientId": "PB-P-60",
+        "purpose": "household-review",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "members": [
+          "PB-P-60"
+        ],
+        "accounts": [
+          "PB-A-60"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "graph": {
+        "members": [
+          "PB-P-60"
+        ],
+        "accounts": [
+          "PB-A-60"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "baseline": {
+        "members": [
+          "PB-P-60",
+          "PB-P-61"
+        ],
+        "accounts": [
+          "PB-A-60",
+          "PB-A-61"
+        ],
+        "advisors": [
+          "PB-ADV-1",
+          "PB-ADV-4"
+        ],
+        "duplicateOutreach": true
+      },
+      "why": "Kai Okafor lodges at Tom Brennan's address but granted no permission. An address is never consent; the CRM groups them and would show Kai's account to Tom's advisor."
+    },
+    "out_of_time": {
+      "params": {
+        "clientId": "PB-P-70",
+        "purpose": "household-review",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "members": [
+          "PB-P-70"
+        ],
+        "accounts": [
+          "PB-A-70"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "graph": {
+        "members": [
+          "PB-P-70"
+        ],
+        "accounts": [
+          "PB-A-70"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "baseline": {
+        "members": [
+          "PB-P-70"
+        ],
+        "accounts": [
+          "PB-A-70"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "why": "Owen Marsh's permission expired on 31 May and the renewal starts on 10 June: on 3 June none is in force. Mia's permission is for marketing, not household review. Both live elsewhere, so the CRM also shows Lena alone."
+    },
+    "restricted": {
+      "params": {
+        "clientId": "PB-P-80",
+        "purpose": "household-review",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "members": [
+          "PB-P-80",
+          "PB-P-81"
+        ],
+        "accounts": [
+          "PB-A-80",
+          "PB-A-81"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "graph": {
+        "members": [
+          "PB-P-80",
+          "PB-P-81"
+        ],
+        "accounts": [
+          "PB-A-80",
+          "PB-A-81"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "baseline": {
+        "members": [
+          "PB-P-80"
+        ],
+        "accounts": [
+          "PB-A-80"
+        ],
+        "advisors": [
+          "PB-ADV-1"
+        ],
+        "duplicateOutreach": false
+      },
+      "why": "Priya's permission brings her into Ravi's household, but the Desai Settlement trust is in the private-trust scope: its account and advisor stay hidden. The CRM misses Priya (other address)."
+    }
+  },
+  "comparison": {
+    "metric": "household members served together: found (with a permission in force) / false (without one)",
+    "graph": {
+      "found": 6,
+      "false": 0
+    },
+    "baseline": {
+      "found": 4,
+      "false": 1
+    }
+  }
+}

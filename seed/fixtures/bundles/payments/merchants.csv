@@ -1,0 +1,9 @@
+id,name,registrationNo,status,onboardedAt,terminatedAt,scope
+PB-M-101,Dawn Electronics Ltd,REG-55501,terminated,2024-02-01T00:00:00Z,2026-03-01T00:00:00Z,
+PB-M-102,Harbor Crafts,REG-55502,terminated,2025-03-01T00:00:00Z,2026-02-15T00:00:00Z,
+PB-M-103,Fern & Co Florists,REG-55503,terminated,2023-05-01T00:00:00Z,2026-06-10T00:00:00Z,
+PB-M-104,Quartz Travel,REG-55504,terminated,2024-06-01T00:00:00Z,2026-01-10T00:00:00Z,le-hold
+PB-M-201,Sunrise Gadgets Ltd,REG-77701,applicant,2026-05-20T00:00:00Z,,
+PB-M-202,Harbour Craft Supplies,REG-77702,applicant,2026-05-22T00:00:00Z,,
+PB-M-203,Fern & Co Events,REG-55503,applicant,2026-05-25T00:00:00Z,,
+PB-M-204,Quartz Holidays,REG-55504,applicant,2026-05-26T00:00:00Z,,

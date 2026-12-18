@@ -1,0 +1,19 @@
+# T13 live check: Jenkins 2.580.3 LTS (JDK 21), heap capped, setup wizard off, the JUnit plugin installed at start
+# (jenkins-plugin-cli from the Jenkins update centre). init.groovy.d creates a dummy loopback-only admin and the
+# graph-release job, which publishes ../fixtures/happy.junit.xml. Compose project cf-live-t13; removed afterwards.
+services:
+  jenkins:
+    image: jenkins/jenkins:2.580.3-lts-jdk21
+    command: ["bash", "-c", "jenkins-plugin-cli --plugins junit:1458.1460.vd53b_087eeb_2c && exec /usr/local/bin/jenkins.sh"]
+    environment:
+      JAVA_OPTS: "-Djenkins.install.runSetupWizard=false -Xmx512m -Xms128m"
+    volumes:
+      - ./init.groovy.d:/usr/share/jenkins/ref/init.groovy.d:ro
+      - ../fixtures:/fixtures:ro
+    ports:
+      - "127.0.0.1::8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://127.0.0.1:8080/login"]
+      interval: 5s
+      retries: 60
+    mem_limit: 1g

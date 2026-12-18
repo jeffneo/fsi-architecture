@@ -1,0 +1,68 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "budgetMs": 500,
+      "build": "graph-release#1",
+      "durationMs": 214,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "golden-paths",
+      "test": "constraint_migration_v14[budget=500ms]"
+    },
+    {
+      "budgetMs": 250,
+      "build": "graph-release#1",
+      "durationMs": 214,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "golden-paths",
+      "test": "mule_chain_T13-R2_edges[budget=250ms]"
+    },
+    {
+      "budgetMs": 250,
+      "build": "graph-release#1",
+      "durationMs": 183,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "golden-paths",
+      "test": "ring_T13-R1_edges[budget=250ms]"
+    },
+    {
+      "budgetMs": 200,
+      "build": "graph-release#1",
+      "durationMs": 81,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "historical-cases",
+      "test": "case_T13-C1_outcome[budget=200ms]"
+    },
+    {
+      "budgetMs": 200,
+      "build": "graph-release#1",
+      "durationMs": 89,
+      "failedPath": null,
+      "message": null,
+      "status": "passed",
+      "suite": "historical-cases",
+      "test": "case_T13-C2_outcome[budget=200ms]"
+    }
+  ],
+  "outcome": {
+    "budgetRegressions": [],
+    "builds": [
+      "graph-release#1"
+    ],
+    "changedCaseOutcomes": [],
+    "failed": 0,
+    "missingEdges": [],
+    "passed": 5,
+    "skipped": 0,
+    "tests": 5,
+    "verdict": "promote"
+  }
+}

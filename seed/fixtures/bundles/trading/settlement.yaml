@@ -1,0 +1,25 @@
+# Settlement data (S16): allocations of the block orders in dropcopy.fix (session TRBRKA->TRFIRM, 2026-06-02),
+# standing settlement instruction versions, and fails. An amended instruction is a new version that amends the old
+# one; the old version stays in force (allocations made under it still point to it).
+teams:
+  - {id: TR-TEAM-SSI, name: Static data and SSI maintenance}
+  - {id: TR-TEAM-OPS, name: Securities operations}
+instructions:
+  - {id: TR-SSI-ALPHA-1, ref: SSI-ALPHA, version: 1, custodian: TR-P-CUST1, account: CUST1-000917, team: TR-TEAM-SSI, from: "2026-05-01T00:00:00Z"}
+  - {id: TR-SSI-ALPHA-2, ref: SSI-ALPHA, version: 2, amends: TR-SSI-ALPHA-1, custodian: TR-P-CUST1, account: CUST1-000917, team: TR-TEAM-SSI, from: "2026-06-03T00:00:00Z"}
+  - {id: TR-SSI-GAMMA-1, ref: SSI-GAMMA, version: 1, custodian: TR-P-CUST1, account: CUST1-004410, team: TR-TEAM-OPS, from: "2026-05-01T00:00:00Z"}
+  - {id: TR-SSI-DELTA-1, ref: SSI-DELTA, version: 1, custodian: TR-P-CUST2, account: CUST2-118200, team: TR-TEAM-OPS, from: "2026-05-01T00:00:00Z"}
+allocations:
+  - {id: TR-AL-1, session: TRBRKA->TRFIRM, tradeDate: "2026-06-02", clOrdId: A-300, quantity: 1000, account: FUND-1, instruction: TR-SSI-ALPHA-1, from: "2026-06-02T15:00:00Z"}
+  - {id: TR-AL-2, session: TRBRKA->TRFIRM, tradeDate: "2026-06-02", clOrdId: A-300, quantity: 2000, account: FUND-2, instruction: TR-SSI-ALPHA-1, from: "2026-06-02T15:00:00Z"}
+  - {id: TR-AL-3, session: TRBRKA->TRFIRM, tradeDate: "2026-06-02", clOrdId: A-320, quantity: 2000, account: FUND-1, instruction: TR-SSI-ALPHA-2, from: "2026-06-03T09:00:00Z"}
+  - {id: TR-AL-4, session: TRBRKA->TRFIRM, tradeDate: "2026-06-02", clOrdId: A-310, quantity: 1000, account: FUND-3, instruction: TR-SSI-GAMMA-1, from: "2026-06-02T15:00:00Z"}
+  - {id: TR-AL-5, session: TRBRKA->TRFIRM, tradeDate: "2026-06-02", clOrdId: A-340, quantity: 1500, account: FUND-9, instruction: TR-SSI-ALPHA-1, from: "2026-06-02T15:00:00Z", scope: prime-brokerage}
+  - {id: TR-AL-6, session: TRBRKA->TRFIRM, tradeDate: "2026-06-02", clOrdId: A-350, quantity: 400, account: FUND-4, instruction: TR-SSI-ALPHA-1, from: "2026-06-02T15:00:00Z"}
+fails:
+  - {id: TR-FAIL-1, allocation: TR-AL-1, reason: instruction-mismatch, feeMinor: 12000, currency: EUR, settleDate: "2026-06-04", from: "2026-06-04T16:00:00Z"}
+  - {id: TR-FAIL-2, allocation: TR-AL-2, reason: instruction-mismatch, feeMinor: 24000, currency: EUR, settleDate: "2026-06-04", from: "2026-06-04T16:00:00Z"}
+  - {id: TR-FAIL-3, allocation: TR-AL-3, reason: instruction-mismatch, feeMinor: 18000, currency: EUR, settleDate: "2026-06-05", from: "2026-06-05T16:00:00Z"}
+  - {id: TR-FAIL-4, allocation: TR-AL-4, reason: insufficient-securities, feeMinor: 5000, currency: EUR, settleDate: "2026-06-04", from: "2026-06-04T16:00:00Z"}
+  - {id: TR-FAIL-5, allocation: TR-AL-5, reason: instruction-mismatch, feeMinor: 30000, currency: EUR, settleDate: "2026-06-04", from: "2026-06-04T16:00:00Z", scope: prime-brokerage}
+  - {id: TR-FAIL-6, allocation: TR-AL-6, reason: instruction-mismatch, feeMinor: 7000, currency: EUR, settleDate: "2026-06-04", from: "2026-06-04T16:00:00Z", to: "2026-06-05T10:00:00Z"}

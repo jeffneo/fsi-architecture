@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T29 normalized backend server: HAProxy's status and check next to the replica's own readiness",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["backend", "server", "address", "mode", "status", "checkStatus", "checkCode", "replica", "ready",
+               "snapshot", "lagSeconds"],
+  "properties": {
+    "backend": {"type": "string"},
+    "server": {"type": "string"},
+    "address": {"type": ["string", "null"]},
+    "mode": {"type": ["string", "null"], "enum": ["http", "tcp", null]},
+    "status": {"type": "string"},
+    "checkStatus": {"type": ["string", "null"]},
+    "checkCode": {"type": ["integer", "null"]},
+    "replica": {"type": ["string", "null"]},
+    "ready": {"type": ["boolean", "null"]},
+    "snapshot": {"type": ["string", "null"], "format": "date-time"},
+    "lagSeconds": {"type": ["integer", "null"], "minimum": 0}
+  }
+}

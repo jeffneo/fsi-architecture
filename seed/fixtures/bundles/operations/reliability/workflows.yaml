@@ -1,0 +1,17 @@
+# Graph workflows (dependency YAML, synthetic): each graph refresh workflow, the application that serves it and the
+# hosts that application runs on. The freshness SLO is not here: it is the threshold of the workflow's reconciled-data
+# panel in dashboard.json (read through the T21 adapter).
+applications:
+  - {id: paynet-api, name: Payments network graph API, tier: critical, hosts: [OH-21, OH-22]}
+  - {id: trdnet-api, name: Trading network graph API, tier: important, hosts: [OH-23, OH-24]}
+  - {id: sarnet-api, name: SAR network graph API, tier: critical, hosts: [OH-25], scope: fincrime}
+hosts:
+  - {id: OH-21, hostname: paynet-01, os: linux}
+  - {id: OH-22, hostname: paynet-02, os: linux}
+  - {id: OH-23, hostname: trdnet-01, os: linux}
+  - {id: OH-24, hostname: trdnet-02, os: linux}
+  - {id: OH-25, hostname: sarnet-01, os: linux, scope: fincrime}
+workflows:
+  - {id: OW-PAYNET, name: Payments network refresh, app: paynet-api}
+  - {id: OW-TRDNET, name: Trading network refresh, app: trdnet-api}
+  - {id: OW-SARNET, name: SAR network refresh, app: sarnet-api, scope: fincrime}

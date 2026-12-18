@@ -1,0 +1,78 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "borrower": "T38-B1",
+      "capMinor": 400000,
+      "capacityMinor": 600000,
+      "exposureMinor": 500000,
+      "guarantor": "T38-G1"
+    },
+    {
+      "borrower": "T38-B1",
+      "capMinor": 100000,
+      "capacityMinor": 250000,
+      "exposureMinor": 500000,
+      "guarantor": "T38-G2"
+    },
+    {
+      "borrower": "T38-B2",
+      "capMinor": 300000,
+      "capacityMinor": 600000,
+      "exposureMinor": 300000,
+      "guarantor": "T38-G1"
+    },
+    {
+      "borrower": "T38-B3",
+      "capMinor": 200000,
+      "capacityMinor": 250000,
+      "exposureMinor": 200000,
+      "guarantor": "T38-G2"
+    }
+  ],
+  "outcome": {
+    "accepted": 4,
+    "baseline": {
+      "coveredMinor": 850000,
+      "uncoveredMinor": 150000
+    },
+    "capsAboveExposure": [],
+    "checks": [
+      {
+        "agree": true,
+        "lpMinor": 850000,
+        "maxFlowMinor": 850000,
+        "scenario": "none"
+      },
+      {
+        "agree": true,
+        "lpMinor": 250000,
+        "maxFlowMinor": 250000,
+        "scenario": "T38-G1"
+      },
+      {
+        "agree": true,
+        "lpMinor": 600000,
+        "maxFlowMinor": 600000,
+        "scenario": "T38-G2"
+      }
+    ],
+    "distress": [
+      {
+        "coveredMinor": 250000,
+        "distressed": "T38-G1",
+        "lossIncreaseMinor": 600000,
+        "uncoveredMinor": 750000
+      },
+      {
+        "coveredMinor": 600000,
+        "distressed": "T38-G2",
+        "lossIncreaseMinor": 250000,
+        "uncoveredMinor": 400000
+      }
+    ],
+    "exposureMinor": 1000000,
+    "rejected": [],
+    "validated": true
+  }
+}

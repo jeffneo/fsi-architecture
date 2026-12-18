@@ -1,0 +1,7 @@
+portfolioId,companyId,ownerTeam,source,observedAt,effectiveFrom,effectiveTo
+RS-PF-FUND3,RS-P-PC1,ops-industrials,fund-admin,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-PF-FUND3,RS-P-PC2,ops-consumer,fund-admin,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-PF-FUND3,RS-P-PC3,ops-healthcare,fund-admin,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-PF-FUND3,RS-P-PC4,ops-industrials,fund-admin,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-PF-FUND3,RS-P-PC5,ops-healthcare,fund-admin,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-PF-FUND3,RS-P-PC6,ops-consumer,fund-admin,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,

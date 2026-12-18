@@ -1,0 +1,8 @@
+groupId,groupName,member,role
+LN-GRP-NORTHGATE,Northgate group,LN-P01,parent
+LN-GRP-NORTHGATE,Northgate group,LN-P02,subsidiary
+LN-GRP-NORTHGATE,Northgate group,LN-P07,subsidiary
+LN-GRP-BRIGHTWATER,Brightwater Freight,LN-P03,standalone
+LN-GRP-CALDER,Calder Storage,LN-P04,standalone
+LN-GRP-OSTRAVA,Ostrava Packaging,LN-P05,standalone
+LN-GRP-FENWICK,Fenwick Tools,LN-P06,standalone

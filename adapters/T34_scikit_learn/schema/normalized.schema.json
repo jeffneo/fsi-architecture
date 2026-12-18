@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T34 normalized row: one scored row of the feature matrix (label and both pipelines' scores)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "network", "split", "label", "scoreBase", "scoreGraph"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "network": {"type": "string", "minLength": 1},
+    "split": {"enum": ["train", "oot"]},
+    "label": {"enum": [0, 1]},
+    "scoreBase": {"type": "number", "minimum": 0, "maximum": 1},
+    "scoreGraph": {"type": "number", "minimum": 0, "maximum": 1}
+  }
+}

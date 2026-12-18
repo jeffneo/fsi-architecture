@@ -1,0 +1,183 @@
+{
+  "hosts": [
+    {
+      "hostname": "T01-H1",
+      "zone": "eu-west-1a",
+      "db": "graph-prod",
+      "member": "primary-1",
+      "collectedAt": "2026-12-14T02:00:00Z",
+      "virt": "kvm",
+      "dataPath": "/data",
+      "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nID=debian\nHOME_URL=\"https://www.debian.org/\"\n",
+      "unameR": "6.12.48+deb13-cloud-arm64",
+      "lsblk": {
+        "blockdevices": [
+          {
+            "name": "nvme0n1",
+            "size": 107374182400,
+            "type": "disk",
+            "rota": false,
+            "children": [
+              {
+                "name": "nvme0n1p1",
+                "size": 107373133824,
+                "type": "part",
+                "rota": false
+              }
+            ]
+          },
+          {
+            "name": "nvme1n1",
+            "size": 536870912000,
+            "type": "disk",
+            "rota": false
+          }
+        ]
+      },
+      "df": "Filesystem     Type 1024-blocks      Used Available Capacity Mounted on\n/dev/nvme1n1 xfs 524288000 104857600 419430400 20% /data\n"
+    },
+    {
+      "hostname": "T01-H2",
+      "zone": "eu-west-1b",
+      "db": "graph-prod",
+      "member": "primary-2",
+      "collectedAt": "2026-12-14T02:00:00Z",
+      "virt": "kvm",
+      "dataPath": "/data",
+      "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nID=debian\nHOME_URL=\"https://www.debian.org/\"\n",
+      "unameR": "6.12.48+deb13-cloud-arm64",
+      "lsblk": {
+        "blockdevices": [
+          {
+            "name": "nvme0n1",
+            "size": 107374182400,
+            "type": "disk",
+            "rota": false,
+            "children": [
+              {
+                "name": "nvme0n1p1",
+                "size": 107373133824,
+                "type": "part",
+                "rota": false
+              }
+            ]
+          },
+          {
+            "name": "nvme1n1",
+            "size": 536870912000,
+            "type": "disk",
+            "rota": false
+          }
+        ]
+      },
+      "df": "Filesystem     Type 1024-blocks      Used Available Capacity Mounted on\n/dev/nvme1n1 xfs 524288000 104857600 419430400 20% /data\n"
+    },
+    {
+      "hostname": "T01-H6",
+      "zone": "eu-west-1c",
+      "db": "graph-prod",
+      "member": "primary-3",
+      "collectedAt": "2026-12-14T02:00:00Z",
+      "virt": "kvm",
+      "dataPath": "/data",
+      "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nID=debian\nHOME_URL=\"https://www.debian.org/\"\n",
+      "unameR": "6.12.48+deb13-cloud-arm64",
+      "lsblk": {
+        "blockdevices": [
+          {
+            "name": "nvme0n1",
+            "size": 107374182400,
+            "type": "disk",
+            "rota": false,
+            "children": [
+              {
+                "name": "nvme0n1p1",
+                "size": 107373133824,
+                "type": "part",
+                "rota": false
+              }
+            ]
+          },
+          {
+            "name": "nvme1n1",
+            "size": 536870912000,
+            "type": "disk",
+            "rota": false
+          }
+        ]
+      },
+      "df": "Filesystem     Type 1024-blocks      Used Available Capacity Mounted on\ntmpfs tmpfs 16777216 2097152 14680064 12% /data\n"
+    },
+    {
+      "hostname": "T01-H7",
+      "db": "graph-prod",
+      "member": "secondary-1",
+      "collectedAt": "2026-12-14T02:00:00Z",
+      "virt": "kvm",
+      "dataPath": "/data",
+      "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nID=debian\nHOME_URL=\"https://www.debian.org/\"\n",
+      "unameR": "6.12.48+deb13-cloud-arm64",
+      "lsblk": {
+        "blockdevices": [
+          {
+            "name": "nvme0n1",
+            "size": 107374182400,
+            "type": "disk",
+            "rota": false,
+            "children": [
+              {
+                "name": "nvme0n1p1",
+                "size": 107373133824,
+                "type": "part",
+                "rota": false
+              }
+            ]
+          },
+          {
+            "name": "nvme1n1",
+            "size": 536870912000,
+            "type": "disk",
+            "rota": false
+          }
+        ]
+      },
+      "df": "Filesystem     Type 1024-blocks      Used Available Capacity Mounted on\n/dev/nvme1n1 xfs 524288000 104857600 419430400 20% /data\n"
+    },
+    {
+      "hostname": "T01-H8",
+      "zone": "eu-west-1b",
+      "db": "graph-prod",
+      "member": "secondary-2",
+      "collectedAt": "2026-12-14T02:00:00Z",
+      "virt": "none",
+      "dataPath": "/data",
+      "osRelease": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nID=debian\nHOME_URL=\"https://www.debian.org/\"\n",
+      "unameR": "6.12.48+deb13-cloud-arm64",
+      "lsblk": {
+        "blockdevices": [
+          {
+            "name": "nvme0n1",
+            "size": 107374182400,
+            "type": "disk",
+            "rota": false,
+            "children": [
+              {
+                "name": "nvme0n1p1",
+                "size": 107373133824,
+                "type": "part",
+                "rota": false
+              }
+            ]
+          },
+          {
+            "name": "sdb",
+            "size": 536870912000,
+            "type": "disk",
+            "rota": true
+          }
+        ]
+      },
+      "df": "Filesystem     Type 1024-blocks      Used Available Capacity Mounted on\n/dev/sdb ext4 524288000 104857600 419430400 20% /data\n"
+    }
+  ]
+}

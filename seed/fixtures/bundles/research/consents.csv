@@ -1,0 +1,7 @@
+id,personId,status,source,observedAt,effectiveFrom,effectiveTo
+RS-CC-1,RS-P-MHOLT,granted,consent-register,2026-06-05T00:00:00Z,2025-10-01T00:00:00Z,
+RS-CC-2,RS-P-TWREN,granted,consent-register,2026-06-05T00:00:00Z,2024-02-01T00:00:00Z,
+RS-CC-3,RS-P-ICALL,granted,consent-register,2026-06-05T00:00:00Z,2023-07-01T00:00:00Z,2026-03-01T00:00:00Z
+RS-CC-4,RS-P-ICALL,withdrawn,consent-register,2026-06-05T00:00:00Z,2026-03-01T00:00:00Z,
+RS-CC-5,RS-P-RDUTT,granted,consent-register,2026-06-05T00:00:00Z,2025-02-01T00:00:00Z,
+RS-CC-6,RS-P-SVOSS,granted,consent-register,2026-06-05T00:00:00Z,2024-06-01T00:00:00Z,

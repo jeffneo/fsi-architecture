@@ -1,0 +1,9 @@
+id: RS-DOC-2
+title: Quintar Devices Ltd: supplier day notes
+scope: research
+published: 2025-11-03
+format: text (stands in for a scoped PDF)
+---
+Quintar sources its power management ICs from Norvale Semiconductor under a framework agreement.
+
+Management described inventory of roughly eight weeks for those parts.

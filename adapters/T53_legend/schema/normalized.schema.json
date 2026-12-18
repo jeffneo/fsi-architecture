@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T53 normalized Legend property lineage: one property of an approved class, how it is derived and how it compares with the ontology",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["class", "property", "legendType", "multiplicity", "release", "releasedOn", "mapping", "transform",
+               "sourceColumns", "expression", "ontologyLabel", "ontologyType", "typeMatch"],
+  "properties": {
+    "class": {"type": "string", "pattern": "^[A-Za-z0-9_]+(::[A-Za-z0-9_]+)+$"},
+    "property": {"type": "string", "minLength": 1},
+    "legendType": {"type": "string", "minLength": 1},
+    "multiplicity": {"type": "string", "pattern": "^[0-9]+\\.\\.([0-9]+|\\*)$"},
+    "release": {"type": "string"},
+    "releasedOn": {"type": "string", "format": "date"},
+    "mapping": {"type": ["string", "null"]},
+    "transform": {"enum": ["direct", "manual", "inferred", "unmapped"]},
+    "sourceColumns": {"type": "array", "items": {"type": "string"}},
+    "expression": {"type": ["string", "null"]},
+    "ontologyLabel": {"type": ["string", "null"]},
+    "ontologyType": {"type": ["string", "null"]},
+    "typeMatch": {"type": ["boolean", "null"]}
+  }
+}

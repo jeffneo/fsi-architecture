@@ -1,0 +1,141 @@
+{
+  "scenario": "S17",
+  "question": "Which synchronized orders involve connected accounts across brokers or venues?",
+  "cases": {
+    "positive": {
+      "params": {
+        "orderKey": "TRBRKA->TRFIRM|2026-06-02|A-100",
+        "windowMs": 1000,
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flagged": [
+          {
+            "counterOrder": "TRBRKB->TRFIRM|2026-06-02|B-200",
+            "counterAccount": "TR-ACC-B1",
+            "matchId": "TR-M-501",
+            "gapMs": 250
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "flagged": [
+          {
+            "counterOrder": "TRBRKB->TRFIRM|2026-06-02|B-200",
+            "counterAccount": "TR-ACC-B1",
+            "matchId": "TR-M-501",
+            "gapMs": 250
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": [
+          {
+            "counterOrder": "TRBRKB->TRFIRM|2026-06-02|B-200",
+            "counterAccount": "TR-ACC-B1",
+            "matchId": "TR-M-501",
+            "gapMs": 250
+          },
+          {
+            "counterOrder": "TRBRKB->TRFIRM|2026-06-02|B-201",
+            "counterAccount": "TR-ACC-MM",
+            "matchId": "TR-M-502",
+            "gapMs": 800
+          }
+        ]
+      },
+      "why": "A-100 (Alpha) met B-200 (Beta, 250 ms later) in TR-M-501; Alpha verifiably controls Beta (TR-DOC-REG-0042). B-201 is a designated market maker (529=5) with no ownership link: the pairwise rule flags it, a false positive."
+    },
+    "near_miss": {
+      "params": {
+        "orderKey": "TRBRKA->TRFIRM|2026-06-02|A-110",
+        "windowMs": 1000,
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flagged": []
+      },
+      "graph": {
+        "visible": true,
+        "flagged": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": [
+          {
+            "counterOrder": "TRBRKB->TRFIRM|2026-06-02|B-210",
+            "counterAccount": "TR-ACC-D1",
+            "matchId": "TR-M-510",
+            "gapMs": 400
+          }
+        ]
+      },
+      "why": "Gamma and Delta traded within 400 ms, but the 30% Gamma-Delta stake is unverified: not common control. The pairwise rule flags it."
+    },
+    "out_of_time": {
+      "params": {
+        "orderKey": "TRBRKA->TRFIRM|2026-06-02|A-120",
+        "windowMs": 1000,
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "flagged": []
+      },
+      "graph": {
+        "visible": true,
+        "flagged": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": [
+          {
+            "counterOrder": "TRBRKB->TRFIRM|2026-06-02|B-220",
+            "counterAccount": "TR-ACC-F1",
+            "matchId": "TR-M-520",
+            "gapMs": 300
+          }
+        ]
+      },
+      "why": "Epsilon's control of Zeta is verified only from 2026-06-10; at 2026-06-05 there is no control link. The pairwise rule flags it."
+    },
+    "restricted": {
+      "params": {
+        "orderKey": "TRBRKA->TRFIRM|2026-06-02|A-130",
+        "windowMs": 1000,
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "A-130 is on TR-ACC-R1 (surveillance-restricted); the persona has no scopes."
+    }
+  },
+  "comparison": {
+    "metric": "flagged counter-orders: count, precision and recall against the adjudicated cases",
+    "graph": {
+      "flagged": 1,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "baseline": {
+      "flagged": 4,
+      "precision": 0.25,
+      "recall": 1.0
+    }
+  }
+}

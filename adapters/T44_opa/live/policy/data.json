@@ -1,0 +1,18 @@
+{
+  "cfdata": {
+    "purposes": {"investigation": true, "kyc-review": true},
+    "cases": {
+      "T44-CASE-1": {
+        "members": [
+          {"id": "T44-P1", "scope": null, "via": null},
+          {"id": "T44-P2", "scope": null, "via": "T44-P1"},
+          {"id": "T44-M1", "scope": "mna", "via": "T44-P1"},
+          {"id": "T44-P3", "scope": null, "via": "T44-M1"}
+        ]
+      }
+    },
+    "deny": [
+      {"rule": "contractors-no-mna", "group": "contractors", "scope": "mna"}
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "scenario": "S02",
+  "question": "How many reviews stall while analysts reconstruct indirect control?",
+  "cases": {
+    "positive": {
+      "params": {
+        "persona": "credit_analyst",
+        "tenant": "N",
+        "partyId": "CO",
+        "asOf": "2026-06-01T00:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "owners": [
+          {
+            "owner": "AT",
+            "path": [
+              "AT",
+              "BR",
+              "CO"
+            ],
+            "stakeBps": 4800,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F1",
+              "F2"
+            ]
+          },
+          {
+            "owner": "BR",
+            "path": [
+              "BR",
+              "CO"
+            ],
+            "stakeBps": 6000,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F2"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "owners": [
+          {
+            "owner": "AT",
+            "path": [
+              "AT",
+              "BR",
+              "CO"
+            ],
+            "stakeBps": 4800,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F1",
+              "F2"
+            ]
+          },
+          {
+            "owner": "BR",
+            "path": [
+              "BR",
+              "CO"
+            ],
+            "stakeBps": 6000,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F2"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "owners": [
+          {
+            "owner": "BR",
+            "path": [
+              "BR",
+              "CO"
+            ],
+            "stakeBps": 6000,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F2"
+            ]
+          }
+        ]
+      },
+      "why": "Coral Components is 60% held by Bridge Group (F2), which Atlas Holdings holds 80% (F1), both verified control: Atlas is CO's ultimate owner with a 48% path-level stake. The register shows only Bridge."
+    },
+    "near_miss": {
+      "params": {
+        "persona": "credit_analyst",
+        "tenant": "N",
+        "partyId": "BR",
+        "asOf": "2026-06-01T00:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "owners": [
+          {
+            "owner": "AT",
+            "path": [
+              "AT",
+              "BR"
+            ],
+            "stakeBps": 8000,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F1"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "owners": [
+          {
+            "owner": "AT",
+            "path": [
+              "AT",
+              "BR"
+            ],
+            "stakeBps": 8000,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F1"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "owners": [
+          {
+            "owner": "AT",
+            "path": [
+              "AT",
+              "BR"
+            ],
+            "stakeBps": 8000,
+            "verifiedControl": true,
+            "circular": false,
+            "docIds": [
+              "F1"
+            ]
+          }
+        ]
+      },
+      "why": "Bridge Group's owner is direct: one level, so the register lookup is enough and both methods agree."
+    },
+    "out_of_time": {
+      "params": {
+        "persona": "credit_analyst",
+        "tenant": "N",
+        "partyId": "CO",
+        "asOf": "2025-12-31T00:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "owners": []
+      },
+      "graph": {
+        "visible": true,
+        "owners": []
+      },
+      "baseline": {
+        "visible": true,
+        "owners": []
+      },
+      "why": "Both registry assertions are effective and observed from 2026-01-01: on December 31, 2025 no ownership of CO was on record, and neither method may use the later filings."
+    },
+    "restricted": {
+      "params": {
+        "persona": "fraud_analyst",
+        "tenant": "N",
+        "partyId": "CO",
+        "asOf": "2026-06-01T00:00:00Z"
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "The fraud analyst may read parties but not ownership assertions (purpose fraud, not KYC): no owner, stake or document is returned, not even a count."
+    }
+  },
+  "comparison": {
+    "metric": "verified owners missed (owners whose whole path is verified control)",
+    "graph": 0,
+    "baseline": 1
+  }
+}

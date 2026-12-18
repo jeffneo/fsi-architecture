@@ -1,0 +1,68 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "binary": "fixparse.o",
+      "input": "lib/fixparse.c",
+      "inventory": "build-metadata",
+      "relation": "compile"
+    },
+    {
+      "binary": "pricer.o",
+      "input": "src/pricer.c",
+      "inventory": "build-metadata",
+      "relation": "compile"
+    },
+    {
+      "binary": "quote.o",
+      "input": "src/quote.c",
+      "inventory": "build-metadata",
+      "relation": "compile"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "libz",
+      "inventory": "build-metadata",
+      "relation": "dynamic"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "pricer.o",
+      "inventory": "build-metadata",
+      "relation": "object"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "quote.o",
+      "inventory": "build-metadata",
+      "relation": "object"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "libfixparse.a",
+      "inventory": "build-metadata",
+      "relation": "static"
+    }
+  ],
+  "outcome": {
+    "binaries": [
+      {
+        "binary": "trd-pricer",
+        "dynamic": [
+          "libz"
+        ],
+        "objects": [
+          "pricer.o",
+          "quote.o"
+        ],
+        "static": [
+          "libfixparse.a"
+        ]
+      }
+    ],
+    "inventory": "build-metadata",
+    "notes": [],
+    "runtimeLoadingPossible": false,
+    "staticVisible": true
+  }
+}

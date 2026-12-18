@@ -1,0 +1,41 @@
+{
+  "filingId": "SV-FIL-CEDAR-Q1",
+  "revision": 1,
+  "predecessor": null,
+  "reporter": {
+    "scheme": "LEI",
+    "value": "SVCEDARBANK000000003"
+  },
+  "reportDate": "2026-03-31",
+  "submittedAt": "2026-04-18T09:00:00Z",
+  "currency": "EUR",
+  "exposures": [
+    {
+      "line": 1,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVATLASHOLD000000010"
+      },
+      "amountMinor": 1000000000,
+      "exposureType": "funding"
+    },
+    {
+      "line": 2,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVBOREALEN0000000020"
+      },
+      "amountMinor": 500000000,
+      "exposureType": "lending"
+    },
+    {
+      "line": 3,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVCORVIDFIN000000031"
+      },
+      "amountMinor": 300000000,
+      "exposureType": "lending"
+    }
+  ]
+}

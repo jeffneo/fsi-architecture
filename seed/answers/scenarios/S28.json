@@ -1,0 +1,250 @@
+{
+  "scenario": "S28",
+  "question": "If a provider region fails, which critical services lose both primary and backup paths?",
+  "cases": {
+    "positive": {
+      "params": {
+        "serviceId": "OS-PAY",
+        "zoneId": "OZ-EU1",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "lostBoth": true,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "payments-api",
+                "OH-01",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": true,
+            "via": [
+              [
+                "payments-dr",
+                "auth-svc",
+                "OH-03",
+                "OZ-EU1"
+              ]
+            ]
+          }
+        }
+      },
+      "graph": {
+        "visible": true,
+        "lostBoth": true,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "payments-api",
+                "OH-01",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": true,
+            "via": [
+              [
+                "payments-dr",
+                "auth-svc",
+                "OH-03",
+                "OZ-EU1"
+              ]
+            ]
+          }
+        }
+      },
+      "baseline": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "payments-api",
+                "OH-01",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "why": "Payments recovery runs in eu-central-1, but traces show it calls auth-svc, which runs only in eu-west-1. Losing eu-west-1 takes out both paths; the CMDB's zone-only view sees the recovery path as safe."
+    },
+    "near_miss": {
+      "params": {
+        "serviceId": "OS-TRD",
+        "zoneId": "OZ-EU1",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "trading-api",
+                "OH-05",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "graph": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "trading-api",
+                "OH-05",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "baseline": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "trading-api",
+                "OH-05",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "why": "Trading recovery calls auth-svc-dr, a lookalike of auth-svc hosted in eu-central-1: the recovery path survives. Both methods agree."
+    },
+    "out_of_time": {
+      "params": {
+        "serviceId": "OS-REP",
+        "zoneId": "OZ-EU1",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "reports-api",
+                "OH-08",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "graph": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "reports-api",
+                "OH-08",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "baseline": {
+        "visible": true,
+        "lostBoth": false,
+        "roles": {
+          "primary": {
+            "lost": true,
+            "via": [
+              [
+                "reports-api",
+                "OH-08",
+                "OZ-EU1"
+              ]
+            ]
+          },
+          "recovery": {
+            "lost": false,
+            "via": []
+          }
+        }
+      },
+      "why": "Client reporting recovery starts calling auth-svc on 2026-06-10. As of June 5 that dependency did not exist, so it must not count."
+    },
+    "restricted": {
+      "params": {
+        "serviceId": "OS-SCR",
+        "zoneId": "OZ-EU1",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "Sanctions screening is in the fincrime scope; a persona without it sees no such service, not even that it would fail."
+    }
+  },
+  "comparison": {
+    "metric": "impacted services missed (the truth says the service loses both paths)",
+    "graph": 0,
+    "baseline": 1
+  }
+}

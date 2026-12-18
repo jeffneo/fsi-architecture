@@ -1,0 +1,156 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C1",
+      "correlationId": null,
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u4",
+      "route": "/api/cases/{caseId}/related",
+      "status": 200,
+      "upstream": "10.0.4.20:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C7",
+      "correlationId": "c-101",
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u3",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 200,
+      "upstream": "10.0.4.20:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C7",
+      "correlationId": "c-102",
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u3",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 502,
+      "upstream": "10.0.4.20:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C8",
+      "correlationId": "c-103",
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u3",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 200,
+      "upstream": "10.0.4.20:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C8",
+      "correlationId": "c-104",
+      "limit": "REJECTED",
+      "method": "GET",
+      "portalUser": "u3",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 429,
+      "upstream": null
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C9",
+      "correlationId": "c-105",
+      "limit": "REJECTED",
+      "method": "GET",
+      "portalUser": "u3",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 429,
+      "upstream": null
+    },
+    {
+      "bodyBytes": 96,
+      "caseId": null,
+      "correlationId": "c-107",
+      "limit": null,
+      "method": "POST",
+      "portalUser": "u4",
+      "route": "/db/neo4j/tx/commit",
+      "status": 403,
+      "upstream": null
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": null,
+      "correlationId": "c-108",
+      "limit": null,
+      "method": "GET",
+      "portalUser": "u5",
+      "route": "/browser/",
+      "status": 101,
+      "upstream": "10.0.4.12:7687"
+    }
+  ],
+  "outcome": {
+    "blockedDatabaseAccess": [
+      "/db/neo4j/tx/commit"
+    ],
+    "boltExposure": [
+      {
+        "status": 101,
+        "upstream": "10.0.4.12:7687",
+        "uri": "/browser/"
+      }
+    ],
+    "byStatus": {
+      "101": 1,
+      "200": 3,
+      "403": 1,
+      "429": 2,
+      "502": 1
+    },
+    "missingCorrelationId": 1,
+    "rateLimited": [
+      {
+        "count": 2,
+        "portalUser": "u3",
+        "route": "/api/cases/{caseId}/paths"
+      }
+    ],
+    "requests": 8,
+    "routeLoad": [
+      {
+        "rejected": 2,
+        "requests": 5,
+        "route": "/api/cases/{caseId}/paths",
+        "slow": 2,
+        "upstreamErrors": 1
+      },
+      {
+        "rejected": 0,
+        "requests": 1,
+        "route": "/api/cases/{caseId}/related",
+        "slow": 0,
+        "upstreamErrors": 0
+      },
+      {
+        "rejected": 0,
+        "requests": 1,
+        "route": "/browser/",
+        "slow": 0,
+        "upstreamErrors": 0
+      },
+      {
+        "rejected": 0,
+        "requests": 1,
+        "route": "/db/neo4j/tx/commit",
+        "slow": 0,
+        "upstreamErrors": 0
+      }
+    ],
+    "slowRequests": [
+      "c-102",
+      "c-103"
+    ],
+    "tooLarge": []
+  }
+}

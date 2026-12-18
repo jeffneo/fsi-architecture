@@ -1,0 +1,23 @@
+# T47 live check: k3s v1.35.12 plus an istioctl 1.32.2 container that renders istiod's minimal-profile manifest;
+# the check applies it into k3s (containerd pulls istio/pilot:1.32.2), then applies and reads back the happy mesh
+# policies. Compose project cf-live-t47; removed afterwards.
+services:
+  k3s:
+    image: rancher/k3s:v1.35.12-k3s1
+    command: ["server", "--disable=traefik,metrics-server,local-storage", "--disable-helm-controller",
+              "--disable-network-policy", "--node-name=t47-k3s", "--write-kubeconfig-mode=644"]
+    privileged: true
+    tmpfs: ["/run", "/var/run"]
+    healthcheck:
+      test: ["CMD", "kubectl", "get", "--raw", "/readyz"]
+      interval: 3s
+      retries: 60
+    mem_limit: 1536m
+  istioctl:
+    image: istio/istioctl:1.32.2
+    entrypoint: ["sleep", "infinity"]
+    healthcheck:
+      test: ["CMD", "istioctl", "version", "--remote=false"]
+      interval: 3s
+      retries: 20
+    mem_limit: 256m

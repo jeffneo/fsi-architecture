@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T26 normalized payment event: one PaymentEvent the v1 reader schema resolves",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "payer", "payee", "schemaVersion", "tenant", "source", "sourceId", "version", "type",
+               "amountMinor", "currency", "effectiveFrom", "observedAt"],
+  "properties": {
+    "eventId": {"type": "string", "minLength": 1},
+    "payer": {"type": "string", "minLength": 1},
+    "payee": {"type": "string", "minLength": 1},
+    "schemaVersion": {"type": "integer", "minimum": 1},
+    "tenant": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "sourceId": {"type": "string", "minLength": 1},
+    "version": {"type": "integer", "minimum": 1},
+    "type": {"enum": ["payment_posted", "payment_reversed"]},
+    "amountMinor": {"type": "integer"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "effectiveFrom": {"type": "string", "format": "date-time"},
+    "observedAt": {"type": "string", "format": "date-time"}
+  }
+}

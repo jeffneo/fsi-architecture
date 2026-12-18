@@ -1,0 +1,22 @@
+# Synthetic scrape of the graph service: Neo4j Enterprise metrics (Prometheus endpoint, metrics.prefix=neo4j) beside
+# the ingestion lag exporter. Prometheus text exposition format 0.0.4.
+# HELP neo4j_dbms_bolt_connections_running The total number of Bolt connections that are currently executing.
+# TYPE neo4j_dbms_bolt_connections_running gauge
+neo4j_dbms_bolt_connections_running 4
+# HELP neo4j_dbms_page_cache_hit_ratio The ratio of hits to the total number of lookups in the page cache.
+# TYPE neo4j_dbms_page_cache_hit_ratio gauge
+neo4j_dbms_page_cache_hit_ratio 0.987
+# HELP neo4j_database_neo4j_transaction_committed_total The total number of committed transactions.
+# TYPE neo4j_database_neo4j_transaction_committed_total counter
+neo4j_database_neo4j_transaction_committed_total 182044
+# HELP neo4j_database_neo4j_transaction_active_read The number of currently active read transactions.
+# TYPE neo4j_database_neo4j_transaction_active_read gauge
+neo4j_database_neo4j_transaction_active_read 3
+# HELP cf_feed_lag_seconds Seconds between now and the last event the graph has applied, per source feed.
+# TYPE cf_feed_lag_seconds gauge
+cf_feed_lag_seconds{db="neo4j",feed="payments"} 12
+cf_feed_lag_seconds{db="neo4j",feed="positions"} 41
+cf_feed_lag_seconds{db="neo4j",feed="reference"} 3
+# HELP cf_query_latency_p99_seconds p99 latency of the investigation API's graph queries.
+# TYPE cf_query_latency_p99_seconds gauge
+cf_query_latency_p99_seconds{db="neo4j",api="investigation"} 0.084

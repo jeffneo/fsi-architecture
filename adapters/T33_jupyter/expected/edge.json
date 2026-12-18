@@ -1,0 +1,96 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "cell": 1,
+      "cleared": false,
+      "clearedBecause": null,
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB2",
+      "outputSha256": "070a3b3ebf871896ca43248c5d67e8a9fcfb9aff1ccfaf47d79c7fa38c1f87aa",
+      "snapshotId": "T33-H1",
+      "sourceSha256": "2fb69f3a4d7fc2985c87d6c99b3adc3b3da32c08d01c6676d8264991d71ee391"
+    },
+    {
+      "cell": 2,
+      "cleared": false,
+      "clearedBecause": null,
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB2",
+      "outputSha256": "21e41fcecffa4701df6a96cd525e596b31563b73460526ef3c1717e996e466a1",
+      "snapshotId": "T33-H1",
+      "sourceSha256": "bd17fbd94f32fbb135d556384deaf538366eb1c8a6891afe657da2854f3188fe"
+    },
+    {
+      "cell": 3,
+      "cleared": true,
+      "clearedBecause": "pattern:Account,Case",
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB2",
+      "outputSha256": null,
+      "snapshotId": "T33-H1",
+      "sourceSha256": "d5d142842c0f8f051f4d20a3265f1450a6b5c8b4b555ce449df0cae918fa8f39"
+    },
+    {
+      "cell": 4,
+      "cleared": true,
+      "clearedBecause": "tag:sensitive",
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB2",
+      "outputSha256": null,
+      "snapshotId": "T33-H1",
+      "sourceSha256": "ba5df3f791664cf71f6ca2c9504296ca31d5193bebf48498773227de3aac6d46"
+    },
+    {
+      "cell": 5,
+      "cleared": false,
+      "clearedBecause": null,
+      "cutoff": "2026-06-01T12:00:00Z",
+      "notebook": "T33-NB2",
+      "outputSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "snapshotId": "T33-H1",
+      "sourceSha256": "c453faf4b4c1e1ef580180433f84ad2b8e14ee655a68559a2afd0fc5cab0bbfd"
+    }
+  ],
+  "outcome": {
+    "clearedCells": [
+      {
+        "because": "pattern:Account,Case",
+        "cell": 3,
+        "outputs": 1
+      },
+      {
+        "because": "tag:sensitive",
+        "cell": 4,
+        "outputs": 1
+      }
+    ],
+    "codeCells": 5,
+    "cutoff": "2026-06-01T12:00:00Z",
+    "notebook": "T33-NB2",
+    "problems": [
+      "cell 5 writes to the graph (SET): notebooks are read-only",
+      "q2: asOf 2026-06-02T00:00:00Z is after the cutoff 2026-06-01T12:00:00Z (hindsight)"
+    ],
+    "queries": [
+      {
+        "asOf": "2026-06-01T12:00:00Z",
+        "id": "q1",
+        "queryHash": "17d8a805115a595f73c3e34800e58742a086ed6d56cdb4b5104206d2928c020d",
+        "tool": "group_exposure"
+      },
+      {
+        "asOf": "2026-06-02T00:00:00Z",
+        "id": "q2",
+        "queryHash": "0d96a7e5c36e3793001ad3c8933651339eef7af759b6ef01dea50984cd75eac4",
+        "tool": "ownership_paths"
+      }
+    ],
+    "reproducible": false,
+    "snapshot": {
+      "ontologyVersion": "0.8.0",
+      "run": "demo42",
+      "snapshotId": "T33-H1"
+    }
+  }
+}

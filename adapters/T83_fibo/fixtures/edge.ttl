@@ -1,0 +1,55 @@
+# T83 edge fixture: hand-written in the shape of an older FIBO Business Entities excerpt (synthetic, for the README
+# acceptance check). It still defines the legacy fibo-be-le-lp:LegalEntity with an equivalentClass definition; it
+# lacks entity controlling party and global ultimate parent, but has a lookalike "controlling alliance" class.
+@prefix cmns-org: <https://www.omg.org/spec/Commons/Organizations/> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-be-le-lei: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/> .
+@prefix fibo-be-oac-cpty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/> .
+@prefix fibo-be-oac-opty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/> .
+@prefix fibo-fnd-aap-ppl: <https://spec.edmcouncil.org/fibo/ontology/FND/AgentsAndPeople/People/> .
+@prefix fibo-fnd-oac-ctl: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix fibo-fnd-org-fm: <https://spec.edmcouncil.org/fibo/ontology/FND/Organizations/FormalOrganizations/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fibo-be-le-lp: a owl:Ontology ;
+    owl:versionIRI <https://spec.edmcouncil.org/fibo/ontology/BE/20200301/LegalEntities/LegalPersons/> .
+
+fibo-be-le-lp:LegalEntity a owl:Class ;
+    rdfs:label "legal entity" ;
+    skos:definition "legal person that is a partnership, corporation, or other organization having the capacity to negotiate contracts, assume financial obligations, and pay off debts" ;
+    rdfs:subClassOf fibo-be-le-lp:LegalPerson ;
+    owl:equivalentClass [ a owl:Class ;
+        owl:intersectionOf ( fibo-be-le-lp:LegalPerson fibo-fnd-org-fm:FormalOrganization ) ] .
+
+fibo-be-oac-opty:EntityOwnership a owl:Class ;
+    rdfs:label "entity ownership" ;
+    skos:definition "ownership by some party of an interest in some non-governmental formal organization" ;
+    rdfs:subClassOf fibo-fnd-oac-own:Ownership ,
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-oac-opty:hasOwningEntity ;
+            owl:someValuesFrom [ a owl:Class ;
+                owl:unionOf ( fibo-fnd-aap-ppl:Person fibo-be-le-lp:LegalPerson ) ] ] ,
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-le-lei:hasOwnershipPercentage ;
+            owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDataRange xsd:decimal ] .
+
+fibo-be-oac-opty:EntityOwner a owl:Class ;
+    rdfs:label "entity owner" ;
+    skos:definition "owner that owns, or holds an ownership interest in, a formal business organization" ;
+    rdfs:subClassOf fibo-fnd-oac-own:Owner ;
+    owl:disjointWith fibo-be-oac-cpty:ControlledParty .
+
+fibo-be-oac-cpty:ControlledParty a owl:Class ;
+    rdfs:label "controlled party" ;
+    skos:definition "person or organization over which some party exercises some form of authority" ;
+    rdfs:subClassOf fibo-fnd-oac-ctl:ControlledThing .
+
+fibo-be-oac-cpty:ControllingAlliance a owl:Class ;
+    rdfs:label "controlling alliance" ;
+    skos:definition "group of parties that together exercise control over some entity" ;
+    rdfs:subClassOf fibo-fnd-oac-ctl:ControllingParty .

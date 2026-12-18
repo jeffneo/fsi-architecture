@@ -16,18 +16,29 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/kubernetes/introduction/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: '13.8'
+  license: GPL-2.0 (Linux kernel); distribution packages under their own licences
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T01_linux/fixtures/
+  outputSchema: adapters/T01_linux/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T01
   evidenceArtifact: evidence/adapters/T01/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T01_linux: Host inventory JSON assembled from /etc/os-release, uname -r, lsblk -J, df -PT
+    and systemd-detect-virt output plus the collector''s zone/db/member labels; cases happy, edge; effects in ontology ''operations''.
+    Live: service check against 13.8.'
+  live:
+    kind: service
+    check: adapters/T01_linux/live/compose.yml
+    version: '13.8'
+    verifiedAt: '2026-12-18T12:49:25Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T02
   name: OpenJDK
   connectionType: Direct
@@ -41,18 +52,19 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: '6.5.0'
+  upstreamVersion: 6.5.0
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T02
+  testCommand: uv run pytest -q tests/golden/test_gateway.py && (cd services/gateway && mvn -q test)
   evidenceArtifact: evidence/adapters/T02/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Neo4j Java driver 6.5.0 on Java 21 in the gateway (services/gateway): pooled, parameterized canonical tools with per-call transaction deadlines. Verified by tests/golden/test_gateway.py against the tiny fixture."
+  statusNote: 'Neo4j Java driver 6.5.0 on Java 21 in the gateway (services/gateway): pooled, parameterized canonical tools
+    with per-call transaction deadlines. Verified by tests/golden/test_gateway.py against the tiny fixture.'
 - id: T03
   name: Spring Boot / Spring Framework
   connectionType: Direct
@@ -66,18 +78,20 @@ adapters:
   references:
   - https://graphacademy.neo4j.com/courses/app-spring-data/1-getting-started/2-sdn-blocks
   owner: null
-  upstreamVersion: '4.2.1'
+  upstreamVersion: 4.2.1
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T03
+  testCommand: uv run pytest -q tests/golden/test_gateway.py && (cd services/gateway && mvn -q test)
   evidenceArtifact: evidence/adapters/T03/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Spring Boot 4.2.1 gateway (services/gateway): GET /cases/{id}/network, GET /parties/{id}/control, POST /demo/replay (local only); runs only ontology tools; tenant and purpose from a signed dev token stub (not an identity provider). tests/golden/test_gateway.py and mvn test pass."
+  statusNote: 'Spring Boot 4.2.1 gateway (services/gateway): GET /cases/{id}/network, GET /parties/{id}/control, POST /demo/replay
+    (local only); runs only ontology tools; tenant and purpose from a signed dev token stub (not an identity provider). tests/golden/test_gateway.py
+    and mvn test pass.'
 - id: T04
   name: Kubernetes
   connectionType: Ops
@@ -90,18 +104,29 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/kubernetes/helm-charts-setup/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: v1.35.12+k3s1
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T04_kubernetes/fixtures/
+  outputSchema: adapters/T04_kubernetes/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T04
   evidenceArtifact: evidence/adapters/T04/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T04_kubernetes: Kubernetes API JSON (kubectl get nodes / pvc,pods,svc -o json, merged into
+    a v1 List) of a Neo4j Helm deployment; cases happy, edge; effects in ontology ''operations''. Live: service check against
+    v1.35.12+k3s1.'
+  live:
+    kind: service
+    check: adapters/T04_kubernetes/live/compose.yml
+    version: v1.35.12+k3s1
+    verifiedAt: '2026-12-18T13:06:13Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T05
   name: Apache Kafka
   connectionType: Direct
@@ -116,18 +141,21 @@ adapters:
   - https://neo4j.com/docs/kafka/current/
   - https://neo4j.com/docs/cdc/current/
   owner: null
-  upstreamVersion: '4.4.0'
+  upstreamVersion: 4.4.0
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T05
+  testCommand: uv run pytest -q tests/golden/test_scene_a.py tests/golden/test_kafka.py
   evidenceArtifact: evidence/adapters/T05/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Kafka 4.4.0 KRaft + Kafka Connect with neo4j-kafka-connect 6.1.0 (make up PROFILE=flagship). Generated per-topic Cypher; data problems park as SinkIssue nodes (the 6.1.0 task fails on any Cypher error, so the DLQ only catches converter errors); drain re-publishes missing-endpoint events. Same graph as the local replay; tests/golden/test_kafka.py; latency in evidence/benchmarks/a-kafka-event-to-visible.json."
+  statusNote: Kafka 4.4.0 KRaft + Kafka Connect with neo4j-kafka-connect 6.1.0 (make up PROFILE=flagship). Generated per-topic
+    Cypher; data problems park as SinkIssue nodes (the 6.1.0 task fails on any Cypher error, so the DLQ only catches converter
+    errors); drain re-publishes missing-endpoint events. Same graph as the local replay; tests/golden/test_kafka.py; latency
+    in evidence/benchmarks/a-kafka-event-to-visible.json.
 - id: T06
   name: Python / CPython
   connectionType: Direct
@@ -142,18 +170,21 @@ adapters:
   - https://neo4j.com/docs/python-manual/current/
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: '3.14.7'
+  upstreamVersion: 3.14.7
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T06
+  testCommand: uv run pytest -q tests/golden/test_scene_d.py
   evidenceArtifact: evidence/adapters/T06/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Python 3.14.7 with the Neo4j Python driver: scene D features are read through the canonical tools as point-in-time extracts stamped with cutoff, feature version and ontology version (jobs/d_lift/features.py); GDS weakly connected components run on a historical projection per day through a canonical tool (Cypher projection, dropped after each run), not the GDS Python client. tests/golden/test_scene_d.py."
+  statusNote: 'Python 3.14.7 with the Neo4j Python driver: scene D features are read through the canonical tools as point-in-time
+    extracts stamped with cutoff, feature version and ontology version (jobs/d_lift/features.py); GDS weakly connected components
+    run on a historical projection per day through a canonical tool (Cypher projection, dropped after each run), not the GDS
+    Python client. tests/golden/test_scene_d.py.'
 - id: T07
   name: PostgreSQL
   connectionType: Bridge
@@ -175,11 +206,13 @@ adapters:
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T07
+  testCommand: uv run pytest -q tests/golden/test_scene_b.py
   evidenceArtifact: evidence/adapters/T07/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "PostgreSQL 18.7 system of record for parties, accounts, holders and ownership (adapters/T07_postgresql): REPEATABLE READ snapshot + watermark bootstrap hash-compared with the fixture, then outbox changes after the watermark; recursive SQL baseline. tests/golden/test_scene_b.py. Kafka relay of the outbox not built (local poller)."
+  statusNote: 'PostgreSQL 18.7 system of record for parties, accounts, holders and ownership (adapters/T07_postgresql): REPEATABLE
+    READ snapshot + watermark bootstrap hash-compared with the fixture, then outbox changes after the watermark; recursive
+    SQL baseline. tests/golden/test_scene_b.py. Kafka relay of the outbox not built (local poller).'
 - id: T08
   name: Apache Spark
   connectionType: Direct
@@ -194,18 +227,21 @@ adapters:
   - https://neo4j.com/docs/spark/current/writing/
   - https://neo4j.com/docs/spark/current/reading/
   owner: null
-  upstreamVersion: '4.1.4'
+  upstreamVersion: 4.1.4
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T08
+  testCommand: uv run pytest -q tests/golden/test_lake.py
   evidenceArtifact: evidence/adapters/T08/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Local Spark 4.1.4 (pyspark, spark extra) with the Neo4j Connector for Apache Spark 6.1.2-s_2.13: writes the holdings feed nodes first, then positions with their links, partitioned so writes to one node share a task; reads graph counts back for reconciliation; jobs/c_exposure aggregates group exposure with decimals. tests/golden/test_lake.py. The connector re-renders write queries, so the generated statement runs inside apoc.cypher.doIt."
+  statusNote: 'Local Spark 4.1.4 (pyspark, spark extra) with the Neo4j Connector for Apache Spark 6.1.2-s_2.13: writes the
+    holdings feed nodes first, then positions with their links, partitioned so writes to one node share a task; reads graph
+    counts back for reconciliation; jobs/c_exposure aggregates group exposure with decimals. tests/golden/test_lake.py. The
+    connector re-renders write queries, so the generated statement runs inside apoc.cypher.doIt.'
 - id: T09
   name: Git
   connectionType: Ops
@@ -218,18 +254,28 @@ adapters:
   references:
   - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 2.50.1
+  license: GPL-2.0-only
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T09_git/fixtures/
+  outputSchema: adapters/T09_git/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T09
   evidenceArtifact: evidence/adapters/T09/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T09_git: git fast-export stream (git 2.x) with annotated release tags; cases happy, edge;
+    effects in ontology ''operations''. Live: tool check against 2.50.1.'
+  live:
+    kind: tool
+    check: adapters/T09_git/contract.py (tool)
+    version: 2.50.1
+    verifiedAt: '2026-12-18T13:04:22Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T10
   name: OpenSSL
   connectionType: Ops
@@ -242,18 +288,28 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/security/ssl-framework/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.6.4
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T10_openssl/fixtures/
+  outputSchema: adapters/T10_openssl/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T10
   evidenceArtifact: evidence/adapters/T10/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T10_openssl: X.509 certificates in PEM (RFC 7468), as collected with openssl s_client -showcerts,
+    per endpoint; cases happy, edge; effects in ontology ''operations''. Live: tool check against 3.6.4.'
+  live:
+    kind: tool
+    check: adapters/T10_openssl/contract.py (tool)
+    version: 3.6.4
+    verifiedAt: '2026-12-18T12:43:25Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T11
   name: Docker Engine / Moby
   connectionType: Ops
@@ -266,18 +322,29 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/docker/docker-compose-standalone/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 28.3.0
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T11_docker/fixtures/
+  outputSchema: adapters/T11_docker/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T11
   evidenceArtifact: evidence/adapters/T11/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T11_docker: Docker Engine API JSON: docker inspect (containers) and docker image inspect,
+    with the compose labels, plus the production profile (image, edition, plugins) from the release manifest; cases happy,
+    edge; effects in ontology ''operations''. Live: tool check against 28.3.0.'
+  live:
+    kind: tool
+    check: adapters/T11_docker/contract.py (tool)
+    version: 28.3.0
+    verifiedAt: '2026-12-18T12:46:05Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T12
   name: NGINX
   connectionType: Bridge
@@ -290,18 +357,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.30.9
+  license: BSD-2-Clause
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T12_nginx/fixtures/
+  outputSchema: adapters/T12_nginx/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T12
   evidenceArtifact: evidence/adapters/T12/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T12_nginx: NGINX JSON access log (log_format escape=json) with correlation, portal user,
+    upstream and limit_req status; cases happy, edge; operational outcome only. Live: service check against 1.30.9.'
+  live:
+    kind: service
+    check: adapters/T12_nginx/live/compose.yml
+    version: 1.30.9
+    verifiedAt: '2026-12-18T12:51:07Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T13
   name: Jenkins
   connectionType: Ops
@@ -314,18 +391,28 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/docker/docker-compose-standalone/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 2.580.3
+  license: MIT
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T13_jenkins/fixtures/
+  outputSchema: adapters/T13_jenkins/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T13
   evidenceArtifact: evidence/adapters/T13/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T13_jenkins: JUnit XML (testsuites/testsuite/testcase with failure, skipped, properties),
+    or Jenkins JUnit plugin testReport JSON; cases happy, edge; operational outcome only. Live: service check against 2.580.3.'
+  live:
+    kind: service
+    check: adapters/T13_jenkins/live/compose.yml
+    version: 2.580.3
+    verifiedAt: '2026-12-18T13:17:54Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T14
   name: Apache Tomcat
   connectionType: Bridge
@@ -338,18 +425,29 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 11.0.30
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T14_tomcat/fixtures/
+  outputSchema: adapters/T14_tomcat/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T14
   evidenceArtifact: evidence/adapters/T14/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T14_tomcat: Servlet JSON (customerId → relatedAccounts[], driverSessions) per request, plus
+    Tomcat''s catalina log (JULI) for the context; cases happy, edge; operational outcome only. Live: service check against
+    11.0.30.'
+  live:
+    kind: service
+    check: adapters/T14_tomcat/live/compose.yml
+    version: 11.0.30
+    verifiedAt: '2026-12-18T12:54:49Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T15
   name: Ansible
   connectionType: Ops
@@ -363,18 +461,29 @@ adapters:
   - https://neo4j.com/docs/operations-manual/current/security/ssl-framework/
   - https://neo4j.com/docs/operations-manual/current/monitoring/metrics/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 2.22.1
+  license: GPL-3.0-or-later
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T15_ansible/fixtures/
+  outputSchema: adapters/T15_ansible/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T15
   evidenceArtifact: evidence/adapters/T15/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T15_ansible: Ansible YAML inventory (or its ansible-inventory --list JSON) with neo4j_role,
+    zone, cert_ref, rolling_serial and readiness_check variables; cases happy, edge; operational outcome only. Live: service
+    check against 2.22.1.'
+  live:
+    kind: service
+    check: adapters/T15_ansible/live/compose.yml
+    version: 2.22.1
+    verifiedAt: '2026-12-18T12:56:33Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T16
   name: Apache Airflow
   connectionType: Ecosystem
@@ -387,18 +496,28 @@ adapters:
   references:
   - https://airflow.apache.org/docs/apache-airflow-providers-neo4j/stable/_api/airflow/providers/neo4j/hooks/neo4j/index.html
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.4.1
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T16_airflow/fixtures/
+  outputSchema: adapters/T16_airflow/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T16
   evidenceArtifact: evidence/adapters/T16/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T16_airflow: Airflow REST API v2 JSON: dagRuns and dagRuns/~/taskInstances responses of the
+    load DAG; cases happy, edge; effects in ontology ''core''. Live: service check against 3.4.1.'
+  live:
+    kind: service
+    check: adapters/T16_airflow/live/compose.yml
+    version: 3.4.1
+    verifiedAt: '2026-12-18T12:45:21Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T17
   name: Apache Flink
   connectionType: Bridge
@@ -412,18 +531,28 @@ adapters:
   references:
   - https://neo4j.com/docs/kafka/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.20.3
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T17_flink/fixtures/
+  outputSchema: adapters/T17_flink/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T17
   evidenceArtifact: evidence/adapters/T17/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T17_flink: Kafka JSON values (one per line) written by a Flink 1.20 job: account, windowEnd,
+    count, revision, expiresAt; cases happy, edge; operational outcome only. Live: service check against 1.20.3.'
+  live:
+    kind: service
+    check: adapters/T17_flink/live/compose.yml
+    version: 1.20.3
+    verifiedAt: '2026-12-18T13:04:53Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T18
   name: Apache Cassandra
   connectionType: Bridge
@@ -437,18 +566,28 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 5.0.5
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T18_cassandra/fixtures/
+  outputSchema: adapters/T18_cassandra/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T18
   evidenceArtifact: evidence/adapters/T18/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T18_cassandra: cqlsh 6.2 query output (Apache Cassandra 5.0) of cf.obs_extract and cf.device_obs
+    (live/schema.cql); cases happy, edge; effects in ontology ''core''. Live: service check against 5.0.5.'
+  live:
+    kind: service
+    check: adapters/T18_cassandra/live/compose.yml
+    version: 5.0.5
+    verifiedAt: '2026-12-18T13:02:32Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T19
   name: Redis / Valkey
   connectionType: Bridge
@@ -462,18 +601,28 @@ adapters:
   references:
   - https://neo4j.com/docs/cdc/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 8.1.4
+  license: BSD-3-Clause
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T19_valkey/fixtures/
+  outputSchema: adapters/T19_valkey/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T19
   evidenceArtifact: evidence/adapters/T19/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T19_valkey: valkey-cli command input (RESP commands SET … EX and XADD), JSON cache values;
+    cases happy, edge; operational outcome only. Live: service check against 8.1.4.'
+  live:
+    kind: service
+    check: adapters/T19_valkey/live/compose.yml
+    version: 8.1.4
+    verifiedAt: '2026-12-18T13:01:39Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T20
   name: Prometheus
   connectionType: Ops
@@ -486,18 +635,28 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/monitoring/metrics/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.17.0
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T20_prometheus/fixtures/
+  outputSchema: adapters/T20_prometheus/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T20
   evidenceArtifact: evidence/adapters/T20/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T20_prometheus: Prometheus text exposition format 0.0.4; Prometheus HTTP API v1 instant-query
+    JSON; cases happy, edge; operational outcome only. Live: service check against 3.17.0.'
+  live:
+    kind: service
+    check: adapters/T20_prometheus/live/compose.yml
+    version: 3.17.0
+    verifiedAt: '2026-12-18T12:52:16Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T21
   name: Grafana
   connectionType: Ops
@@ -510,18 +669,28 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/monitoring/metrics/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 13.4.0
+  license: AGPL-3.0-only (Grafana OSS)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T21_grafana/fixtures/
+  outputSchema: adapters/T21_grafana/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T21
   evidenceArtifact: evidence/adapters/T21/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T21_grafana: Grafana dashboard JSON model (schemaVersion 41) and the /api/dashboards/uid
+    response; cases happy, edge; operational outcome only. Live: service check against 13.4.0.'
+  live:
+    kind: service
+    check: adapters/T21_grafana/live/compose.yml
+    version: 13.4.0
+    verifiedAt: '2026-12-18T12:53:24Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T22
   name: OpenSearch
   connectionType: Bridge
@@ -534,18 +703,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.10.1
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T22_opensearch/fixtures/
+  outputSchema: adapters/T22_opensearch/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T22
   evidenceArtifact: evidence/adapters/T22/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T22_opensearch: OpenSearch REST responses (_search hits; _bulk delete items), captured as
+    JSON lines with the read time and the caller''s scopes; cases happy, edge; operational outcome only. Live: service check
+    against 3.10.1.'
+  live:
+    kind: service
+    check: adapters/T22_opensearch/live/compose.yml
+    version: 3.10.1
+    verifiedAt: '2026-12-18T12:43:46Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T23
   name: Apache Hadoop
   connectionType: Bridge
@@ -558,18 +738,29 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.4.3
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T23_hadoop/fixtures/
+  outputSchema: adapters/T23_hadoop/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T23
   evidenceArtifact: evidence/adapters/T23/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T23_hadoop: Apache Parquet (Hive-partitioned by vintage on HDFS): obligor, facility, vintage,
+    obligorName, idScheme, successorObligor, amountMinor; extractedAt in the file''s key-value metadata; cases happy, edge;
+    effects in ontology ''core''. Live: service check against 3.4.3.'
+  live:
+    kind: service
+    check: adapters/T23_hadoop/live/compose.yml
+    version: 3.4.3
+    verifiedAt: '2026-12-18T12:46:59Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T24
   name: Apache Iceberg
   connectionType: Bridge
@@ -582,18 +773,20 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: '1.12.0'
+  upstreamVersion: 1.12.0
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T24
+  testCommand: uv run pytest -q tests/golden/test_lake.py
   evidenceArtifact: evidence/adapters/T24/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Iceberg 1.12.0 (Spark 4.1 runtime), local Hadoop catalog under seed/out/lake: holdings registered as tables, read back with versionAsOf pinned to the recorded snapshot ID, which the Snapshot node and every exported row carry. Explainable rows land in an Iceberg table too. tests/golden/test_lake.py."
+  statusNote: 'Iceberg 1.12.0 (Spark 4.1 runtime), local Hadoop catalog under seed/out/lake: holdings registered as tables,
+    read back with versionAsOf pinned to the recorded snapshot ID, which the Snapshot node and every exported row carry. Explainable
+    rows land in an Iceberg table too. tests/golden/test_lake.py.'
 - id: T25
   name: Apache Parquet
   connectionType: Bridge
@@ -613,11 +806,13 @@ adapters:
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T25
+  testCommand: uv run pytest -q tests/golden/test_scene_c.py tests/golden/test_lake.py
   evidenceArtifact: evidence/adapters/T25/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Holdings written as Parquet before Iceberg registration (seed/out/<run>/lake/raw); explainable exposure rows exported as Parquet with positionId, groupId, snapshotId, graphVersion, pathIds, valueMinor and currency. Identifiers stay strings; money stays signed 64-bit minor units."
+  statusNote: Holdings written as Parquet before Iceberg registration (seed/out/<run>/lake/raw); explainable exposure rows
+    exported as Parquet with positionId, groupId, snapshotId, graphVersion, pathIds, valueMinor and currency. Identifiers
+    stay strings; money stays signed 64-bit minor units.
 - id: T26
   name: Apache Avro
   connectionType: Bridge
@@ -631,18 +826,29 @@ adapters:
   references:
   - https://neo4j.com/docs/kafka/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.14.0
+  license: Apache-2.0 (Apache Avro); MIT (fastavro)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T26_avro/fixtures/
+  outputSchema: adapters/T26_avro/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T26
   evidenceArtifact: evidence/adapters/T26/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T26_avro: Avro object container files of PaymentEvent (Avro 1.12 specification), writer schema
+    embedded; reader schema contracts/avro/payments.v1.avsc; cases happy, edge; effects in ontology ''core''. Live: library
+    check against 1.14.0.'
+  live:
+    kind: library
+    check: adapters/T26_avro/contract.py (library)
+    version: 1.14.0
+    verifiedAt: '2026-12-18T12:46:43Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T27
   name: Apache Camel
   connectionType: Bridge
@@ -656,18 +862,28 @@ adapters:
   references:
   - https://neo4j.com/docs/kafka/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 4.24.0
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T27_camel/fixtures/
+  outputSchema: adapters/T27_camel/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T27
   evidenceArtifact: evidence/adapters/T27/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T27_camel: ISO 20022 XML: pacs.008.001.08 credit transfers and pacs.004.001.09 returns (capture
+    envelope); cases happy, edge; effects in ontology ''core''. Live: service check against 4.24.0.'
+  live:
+    kind: service
+    check: adapters/T27_camel/live/compose.yml
+    version: 4.24.0
+    verifiedAt: '2026-12-18T13:08:31Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T28
   name: RabbitMQ
   connectionType: Bridge
@@ -680,18 +896,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 4.1.4
+  license: MPL-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T28_rabbitmq/fixtures/
+  outputSchema: adapters/T28_rabbitmq/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T28
   evidenceArtifact: evidence/adapters/T28/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T28_rabbitmq: AMQP 0-9-1 deliveries as JSON from the RabbitMQ management API (queue get),
+    JSON payloads; cases happy, edge; effects in ontology ''payments''. Live: service check against 4.1.4.'
+  live:
+    kind: service
+    check: adapters/T28_rabbitmq/live/compose.yml
+    version: 4.1.4
+    verifiedAt: '2026-12-18T12:48:12Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T29
   name: HAProxy
   connectionType: Bridge
@@ -704,18 +930,29 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.2.29
+  license: GPL-2.0-or-later (with LGPL-2.1 headers)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T29_haproxy/fixtures/
+  outputSchema: adapters/T29_haproxy/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T29
   evidenceArtifact: evidence/adapters/T29/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T29_haproxy: HAProxy typed statistics JSON (/stats;json, show-legends) plus each replica''s
+    readiness JSON (replica, ready, snapshot, txId); cases happy, edge; operational outcome only. Live: service check against
+    3.2.29.'
+  live:
+    kind: service
+    check: adapters/T29_haproxy/live/compose.yml
+    version: 3.2.29
+    verifiedAt: '2026-12-18T12:53:05Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T30
   name: OpenTelemetry
   connectionType: Bridge
@@ -728,18 +965,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 0.167.0
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T30_opentelemetry/fixtures/
+  outputSchema: adapters/T30_opentelemetry/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T30
   evidenceArtifact: evidence/adapters/T30/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T30_opentelemetry: OTLP/JSON ExportTraceServiceRequest (OpenTelemetry protocol 1.x, JSON
+    encoding); cases happy, edge; effects in ontology ''operations''. Live: service check against 0.167.0.'
+  live:
+    kind: service
+    check: adapters/T30_opentelemetry/live/compose.yml
+    version: 0.167.0
+    verifiedAt: '2026-12-18T12:28:18Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T31
   name: pandas
   connectionType: Direct
@@ -752,18 +999,20 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: '3.1.2'
+  upstreamVersion: 3.1.2
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T31
+  testCommand: uv run pytest -q tests/golden/test_scene_d.py
   evidenceArtifact: evidence/adapters/T31/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "pandas 3.1.2 (models extra): the scene D feature table, matured labels and evaluation frames, joined one-to-one on payment ID with validated cardinality (jobs/d_lift). The README's exposure-path join is covered by scene C's Python service and Spark job instead. tests/golden/test_scene_d.py."
+  statusNote: 'pandas 3.1.2 (models extra): the scene D feature table, matured labels and evaluation frames, joined one-to-one
+    on payment ID with validated cardinality (jobs/d_lift). The README''s exposure-path join is covered by scene C''s Python
+    service and Spark job instead. tests/golden/test_scene_d.py.'
 - id: T32
   name: NumPy
   connectionType: Bridge
@@ -776,18 +1025,19 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: '2.5.5'
+  upstreamVersion: 2.5.5
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T32
+  testCommand: uv run pytest -q tests/golden/test_scene_d.py
   evidenceArtifact: evidence/adapters/T32/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "NumPy 2.5.5: time-filtered edge_index exported as int64 [2, E] arrays over an immutable, append-only ID map (accounts and devices), and the day-level bootstrap. Shock vectors for scenario runs not built. tests/golden/test_scene_d.py."
+  statusNote: 'NumPy 2.5.5: time-filtered edge_index exported as int64 [2, E] arrays over an immutable, append-only ID map
+    (accounts and devices), and the day-level bootstrap. Shock vectors for scenario runs not built. tests/golden/test_scene_d.py.'
 - id: T33
   name: Jupyter
   connectionType: Bridge
@@ -800,18 +1050,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 0.11.0
+  license: BSD-3-Clause
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T33_jupyter/fixtures/
+  outputSchema: adapters/T33_jupyter/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T33
   evidenceArtifact: evidence/adapters/T33/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T33_jupyter: Jupyter notebook (.ipynb, nbformat 4) with a connected_finance metadata block:
+    cutoff, snapshot pin and the canonical tool calls with parameters; cases happy, edge; operational outcome only. Live:
+    library check against 0.11.0.'
+  live:
+    kind: library
+    check: adapters/T33_jupyter/contract.py (library)
+    version: 0.11.0
+    verifiedAt: '2026-12-18T12:49:55Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T34
   name: scikit-learn
   connectionType: Bridge
@@ -824,18 +1085,28 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.10.0
+  license: BSD-3-Clause
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T34_scikit_learn/fixtures/
+  outputSchema: adapters/T34_scikit_learn/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T34
   evidenceArtifact: evidence/adapters/T34/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T34_scikit_learn: CSV feature matrix X, label vector y and pipeline scores (scikit-learn
+    1.10 predict_proba); cases happy, edge; operational outcome only. Live: library check against 1.10.0.'
+  live:
+    kind: library
+    check: adapters/T34_scikit_learn/contract.py (library)
+    version: 1.10.0
+    verifiedAt: '2026-12-18T13:00:19Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T35
   name: XGBoost
   connectionType: Bridge
@@ -848,18 +1119,21 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: '3.4.1'
+  upstreamVersion: 3.4.1
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T35
+  testCommand: uv run pytest -q tests/golden/test_scene_d.py
   evidenceArtifact: evidence/adapters/T35/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "XGBoost 3.4.1 (models extra): baseline columns and graph columns trained with an identical 12-configuration tuning budget, compared at a fixed top-1%-per-day review budget on out-of-time test days with paired day-level bootstrap intervals; SHAP contributions explain P7 (jobs/d_lift/train_xgb.py). Runs in its own process: on macOS XGBoost and PyTorch each bundle an OpenMP runtime. tests/golden/test_scene_d.py."
+  statusNote: 'XGBoost 3.4.1 (models extra): baseline columns and graph columns trained with an identical 12-configuration
+    tuning budget, compared at a fixed top-1%-per-day review budget on out-of-time test days with paired day-level bootstrap
+    intervals; SHAP contributions explain P7 (jobs/d_lift/train_xgb.py). Runs in its own process: on macOS XGBoost and PyTorch
+    each bundle an OpenMP runtime. tests/golden/test_scene_d.py.'
 - id: T36
   name: PyTorch
   connectionType: Bridge
@@ -873,18 +1147,21 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: '2.16.0'
+  upstreamVersion: 2.16.0
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T36
+  testCommand: uv run pytest -q tests/golden/test_scene_d.py
   evidenceArtifact: evidence/adapters/T36/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "PyTorch 2.16.0 (models extra, CPU): an MLP on the graph features and a separate neighbourhood aggregation experiment over the exported edge_index (one round of mean aggregation, day-start clock); scores written back to the graph as versioned ModelScore nodes linked to their ModelRun (jobs/d_lift/train_torch.py). Benchmarked against simple counts (the XGBoost pair); unseen networks reported separately. tests/golden/test_scene_d.py."
+  statusNote: 'PyTorch 2.16.0 (models extra, CPU): an MLP on the graph features and a separate neighbourhood aggregation experiment
+    over the exported edge_index (one round of mean aggregation, day-start clock); scores written back to the graph as versioned
+    ModelScore nodes linked to their ModelRun (jobs/d_lift/train_torch.py). Benchmarked against simple counts (the XGBoost
+    pair); unseen networks reported separately. tests/golden/test_scene_d.py.'
 - id: T37
   name: R
   connectionType: Bridge
@@ -897,18 +1174,28 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/reading/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 4.6.2
+  license: GPL-2.0-or-later (R); Apache-2.0 (Arrow)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T37_r/fixtures/
+  outputSchema: adapters/T37_r/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T37
   evidenceArtifact: evidence/adapters/T37/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T37_r: Apache Parquet extract (pyarrow / R arrow): policyId, siteId, exposureMinor int, group
+    and region dictionary-encoded (R factors); cases happy, edge; operational outcome only. Live: service check against 4.6.2.'
+  live:
+    kind: service
+    check: adapters/T37_r/live/compose.yml
+    version: 4.6.2
+    verifiedAt: '2026-12-18T12:49:23Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T38
   name: SciPy
   connectionType: Bridge
@@ -921,18 +1208,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.18.1
+  license: BSD-3-Clause
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T38_scipy/fixtures/
+  outputSchema: adapters/T38_scipy/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T38
   evidenceArtifact: evidence/adapters/T38/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T38_scipy: Matrix Market coordinate integer matrix (scipy.io.mmread/mmwrite): borrower x
+    guarantor caps, with row/column names, exposures and capacities in header comments; cases happy, edge; operational outcome
+    only. Live: library check against 1.18.1.'
+  live:
+    kind: library
+    check: adapters/T38_scipy/contract.py (library)
+    version: 1.18.1
+    verifiedAt: '2026-12-18T12:49:57Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T39
   name: React
   connectionType: Direct
@@ -957,7 +1255,8 @@ adapters:
   evidenceArtifact: evidence/adapters/T39/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: Presenter console (console/) on the tiny fixture. Path viewers for scenes A, C, E and F, capped at 25 paths with the remainder counted; NVL telemetry disabled; data comes only through the gateway's tools.
+  statusNote: Presenter console (console/) on the tiny fixture. Path viewers for scenes A, C, E and F, capped at 25 paths
+    with the remainder counted; NVL telemetry disabled; data comes only through the gateway's tools.
 - id: T40
   name: Angular
   connectionType: Bridge
@@ -970,18 +1269,37 @@ adapters:
   references:
   - https://neo4j.com/docs/nvl/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: Angular 21 component input/output conventions; Neo4j Visualization Library (NVL) node/relationship shape
+  license: MIT (Angular); NVL is distributed under Neo4j's licence terms
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T40_angular/fixtures/
+  outputSchema: adapters/T40_angular/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T40
   evidenceArtifact: evidence/adapters/T40/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T40_angular: JSON of the Angular component''s input binding (ClaimPathsInput: claimId, paths[]
+    in NVL node and relationship shape) and its outputs; cases happy, edge; operational outcome only. Not live verified: Not
+    run. A live check would have to mount the component in a browser, feed it this input, navigate away and observe that the
+    NVL instance and its listeners are destroyed. NVL renders to canvas/WebGL and Angular needs a DOM, so that takes a headless
+    browser plus an Angular test harness. Neither is pinned in this repository: no Playwright or Karma, no Chromium. Compiling
+    a standalone component with @angular/compiler-cli would check the input type but read nothing back from the product, so
+    it would not earn ''live verified''..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: 'Not run. A live check would have to mount the component in a browser, feed it this input, navigate away and
+      observe that the NVL instance and its listeners are destroyed. NVL renders to canvas/WebGL and Angular needs a DOM,
+      so that takes a headless browser plus an Angular test harness. Neither is pinned in this repository: no Playwright or
+      Karma, no Chromium. Compiling a standalone component with @angular/compiler-cli would check the input type but read
+      nothing back from the product, so it would not earn ''live verified''.'
+    lastFailure: null
 - id: T41
   name: Node.js
   connectionType: Direct
@@ -994,18 +1312,28 @@ adapters:
   references:
   - https://neo4j.com/docs/javascript-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 25.6.0
+  license: MIT (Node.js)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T41_nodejs/fixtures/
+  outputSchema: adapters/T41_nodejs/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T41
   evidenceArtifact: evidence/adapters/T41/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T41_nodejs: HAR 1.2 captures of HTTP JSON exchanges (POST /paths); cases happy, edge; operational
+    outcome only. Live: tool check against 25.6.0.'
+  live:
+    kind: tool
+    check: adapters/T41_nodejs/contract.py (tool)
+    version: 25.6.0
+    verifiedAt: '2026-12-18T13:06:34Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T42
   name: TypeScript
   connectionType: Direct
@@ -1019,18 +1347,28 @@ adapters:
   - https://neo4j.com/docs/javascript-manual/current/
   - https://neo4j.com/docs/graphql/current/types/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 7.1.2
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T42_typescript/fixtures/
+  outputSchema: adapters/T42_typescript/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T42
   evidenceArtifact: evidence/adapters/T42/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T42_typescript: HAR 1.2 captures of GraphQL-over-HTTP JSON (query, variables → data); cases
+    happy, edge; operational outcome only. Live: tool check against 7.1.2.'
+  live:
+    kind: tool
+    check: adapters/T42_typescript/contract.py (tool)
+    version: 7.1.2
+    verifiedAt: '2026-12-18T13:07:51Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T43
   name: Keycloak
   connectionType: Protocol
@@ -1043,18 +1381,28 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/authentication-authorization/sso-integration/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 26.8.3
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T43_keycloak/fixtures/
+  outputSchema: adapters/T43_keycloak/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T43
   evidenceArtifact: evidence/adapters/T43/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T43_keycloak: OIDC access tokens (JWT, RS256) issued by Keycloak 26.x, with the realm JWKS;
+    Keycloak realm export JSON; cases happy, edge; operational outcome only. Live: service check against 26.8.3.'
+  live:
+    kind: service
+    check: adapters/T43_keycloak/live/compose.yml
+    version: 26.8.3
+    verifiedAt: '2026-12-18T13:00:14Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T44
   name: Open Policy Agent
   connectionType: Bridge
@@ -1067,18 +1415,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.23.3
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T44_opa/fixtures/
+  outputSchema: adapters/T44_opa/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T44
   evidenceArtifact: evidence/adapters/T44/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T44_opa: OPA decision log JSON lines (OPA 1.x) for data.cf.authz.decision; OPA data document
+    JSON; cases happy, edge; operational outcome only. Live: service check against 1.23.3.'
+  live:
+    kind: service
+    check: adapters/T44_opa/live/compose.yml
+    version: 1.23.3
+    verifiedAt: '2026-12-18T12:55:06Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T45
   name: OpenSSH
   connectionType: Ops
@@ -1091,18 +1449,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 10.5p1
+  license: BSD (OpenSSH licence)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T45_openssh/fixtures/
+  outputSchema: adapters/T45_openssh/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T45
   evidenceArtifact: evidence/adapters/T45/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T45_openssh: SFTP drop: CSV (obligor_id,asset_id,lien_rank,lien_amount,currency), sha256sum
+    manifest, OpenSSH SSHSIG signature (ssh-keygen -Y sign), known_hosts and allowed_signers lines; cases happy, edge; operational
+    outcome only. Live: tool check against 10.5p1.'
+  live:
+    kind: tool
+    check: adapters/T45_openssh/contract.py (tool)
+    version: 10.5p1
+    verifiedAt: '2026-12-18T12:44:49Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T46
   name: Argo CD
   connectionType: Ops
@@ -1115,18 +1484,37 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/kubernetes/helm-charts-setup/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: Argo CD 3.x Application CRD (argoproj.io/v1alpha1)
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T46_argocd/fixtures/
+  outputSchema: adapters/T46_argocd/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T46
   evidenceArtifact: evidence/adapters/T46/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T46_argocd: Argo CD Application resource YAML (argoproj.io/v1alpha1) with status: sync, health,
+    resources, history, operationState; cases happy, edge; effects in ontology ''operations''. Not live verified: Not run.
+    Argo CD needs a Kubernetes cluster (k3s v1.35.12 runs here, see T04) plus its controller, repo-server and redis (install
+    manifests from the argoproj/argo-cd release), and a Git repository the repo-server can clone: network use here is limited
+    to image and package pulls, so the check would need an in-cluster Git server holding a chart, which was not built in this
+    phase. The adapter reads only the Application resource, so a live check would apply a synced Application and read it back
+    as T04 does..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: 'Not run. Argo CD needs a Kubernetes cluster (k3s v1.35.12 runs here, see T04) plus its controller, repo-server
+      and redis (install manifests from the argoproj/argo-cd release), and a Git repository the repo-server can clone: network
+      use here is limited to image and package pulls, so the check would need an in-cluster Git server holding a chart, which
+      was not built in this phase. The adapter reads only the Application resource, so a live check would apply a synced Application
+      and read it back as T04 does.'
+    lastFailure: null
 - id: T47
   name: Istio
   connectionType: Ops
@@ -1139,18 +1527,29 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/security/ssl-framework/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.32.2
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T47_istio/fixtures/
+  outputSchema: adapters/T47_istio/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T47
   evidenceArtifact: evidence/adapters/T47/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T47_istio: Istio mesh YAML: PeerAuthentication, AuthorizationPolicy (security.istio.io/v1),
+    VirtualService, DestinationRule (networking.istio.io/v1); cases happy, edge; operational outcome only. Live: service check
+    against 1.32.2.'
+  live:
+    kind: service
+    check: adapters/T47_istio/live/compose.yml
+    version: 1.32.2
+    verifiedAt: '2026-12-18T13:14:10Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T48
   name: OpenTofu
   connectionType: Ops
@@ -1163,18 +1562,28 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/kubernetes/helm-charts-setup/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.10.7
+  license: MPL-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T48_opentofu/fixtures/
+  outputSchema: adapters/T48_opentofu/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T48
   evidenceArtifact: evidence/adapters/T48/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T48_opentofu: OpenTofu plan JSON (tofu show -json, format_version 1.2); cases happy, edge;
+    operational outcome only. Live: service check against 1.10.7.'
+  live:
+    kind: service
+    check: adapters/T48_opentofu/live/compose.yml
+    version: 1.10.7
+    verifiedAt: '2026-12-18T12:47:30Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T49
   name: Apache Maven
   connectionType: Ops
@@ -1187,18 +1596,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.8.4
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T49_maven/fixtures/
+  outputSchema: adapters/T49_maven/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T49
   evidenceArtifact: evidence/adapters/T49/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T49_maven: CycloneDX 1.6 JSON BOM (cyclonedx-maven-plugin) and Maven POM 4.0.0 XML; cases
+    happy, edge; effects in ontology ''operations''. Live: tool check against 3.8.4.'
+  live:
+    kind: tool
+    check: adapters/T49_maven/contract.py (tool)
+    version: 3.8.4
+    verifiedAt: '2026-12-18T12:49:35Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T50
   name: OKD / OpenShift
   connectionType: Ops
@@ -1211,18 +1630,35 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/kubernetes/introduction/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: OKD 4.20 (4.20.0-okd-scos.11); Neo4j Helm chart values (neo4j/neo4j)
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T50_okd/fixtures/
+  outputSchema: adapters/T50_okd/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T50
   evidenceArtifact: evidence/adapters/T50/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T50_okd: Neo4j Helm chart values YAML plus `oc get` YAML for the namespace (SCC annotations),
+    StorageClasses and ClusterVersion, as one multi-document YAML; cases happy, edge; effects in ontology ''operations''.
+    Not live verified: Needs an OKD/OpenShift cluster: an OKD 4.20 control plane (or OpenShift Local/CRC) needs at least 4
+    vCPUs, 10.75 GiB RAM and 35 GB disk for the VM by itself, through macOS''s virtualization framework, with a pull secret
+    for OpenShift Local; there is no OKD container image that runs inside Docker Desktop. MicroShift would not exercise OpenShift''s
+    SCC admission the same way. Not attempted beyond checking those requirements..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: 'Needs an OKD/OpenShift cluster: an OKD 4.20 control plane (or OpenShift Local/CRC) needs at least 4 vCPUs, 10.75
+      GiB RAM and 35 GB disk for the VM by itself, through macOS''s virtualization framework, with a pull secret for OpenShift
+      Local; there is no OKD container image that runs inside Docker Desktop. MicroShift would not exercise OpenShift''s SCC
+      admission the same way. Not attempted beyond checking those requirements.'
+    lastFailure: null
 - id: T51
   name: QuantLib
   connectionType: Bridge
@@ -1236,18 +1672,28 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.44.1
+  license: BSD-3-Clause (QuantLib license)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T51_quantlib/fixtures/
+  outputSchema: adapters/T51_quantlib/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T51
   evidenceArtifact: evidence/adapters/T51/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T51_quantlib: CSV valuation inputs and results: run,trade,book,model,curve,baseCurve,quote,tenorYears,rate,valuationDate,notionalMinor,couponRate,maturityYears,npvMinor;
+    cases happy, edge; effects in ontology ''trading''. Live: library check against 1.44.1.'
+  live:
+    kind: library
+    check: adapters/T51_quantlib/contract.py (library)
+    version: 1.44.1
+    verifiedAt: '2026-12-18T13:01:57Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T52
   name: Open Source Risk Engine / ORE
   connectionType: Bridge
@@ -1260,18 +1706,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.8.18.0
+  license: Modified BSD (ORE license)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T52_ore/fixtures/
+  outputSchema: adapters/T52_ore/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T52
   evidenceArtifact: evidence/adapters/T52/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T52_ore: ORE run directory as one file (''==> path <=='' headers): portfolio.xml and netting.xml
+    (ORE XML) and <runId>/exposure_nettingset_<id>.csv (ORE exposure output); cases happy, edge; effects in ontology ''trading''.
+    Live: service check against 1.8.18.0.'
+  live:
+    kind: service
+    check: adapters/T52_ore/live/compose.yml
+    version: 1.8.18.0
+    verifiedAt: '2026-12-18T13:03:52Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T53
   name: FINOS Legend
   connectionType: Bridge
@@ -1284,18 +1741,29 @@ adapters:
   references:
   - https://neo4j.com/customer-stories/ubs/?trk=public_post_comment-text
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 5.6.2
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T53_legend/fixtures/
+  outputSchema: adapters/T53_legend/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T53
   evidenceArtifact: evidence/adapters/T53/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T53_legend: FINOS Legend PureModelContextData JSON protocol (classes, relational store, mapping),
+    as the engine''s grammarToJson writes it; cases happy, edge; effects in ontology ''supervision''. Live: service check
+    against 5.6.2.'
+  live:
+    kind: service
+    check: adapters/T53_legend/live/compose.yml
+    version: 5.6.2
+    verifiedAt: '2026-12-18T13:09:31Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T54
   name: FINOS Common Domain Model / CDM
   connectionType: Bridge
@@ -1308,18 +1776,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 7.13.0
+  license: Community Specification License 1.0 (as the cdm-parent POM states)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T54_cdm/fixtures/
+  outputSchema: adapters/T54_cdm/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T54
   evidenceArtifact: evidence/adapters/T54/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T54_cdm: FINOS CDM BusinessEvent JSON (Rune JSON serialisation of cdm-java 7.x), one event
+    per line; cases happy, edge; effects in ontology ''supervision''. Live: library check against 7.13.0.'
+  live:
+    kind: library
+    check: adapters/T54_cdm/contract.py (library)
+    version: 7.13.0
+    verifiedAt: '2026-12-18T13:09:45Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T55
   name: FINOS FDC3
   connectionType: Bridge
@@ -1332,18 +1810,29 @@ adapters:
   references:
   - https://neo4j.com/docs/javascript-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 2.2.3
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T55_fdc3/fixtures/
+  outputSchema: adapters/T55_fdc3/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T55
   evidenceArtifact: evidence/adapters/T55/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T55_fdc3: FDC3 2.2 DACP app request messages (raiseIntentRequest, broadcastRequest) with
+    FDC3 context JSON (fdc3.instrument id.ISIN, fdc3.portfolio), grouped by authenticated desktop session; cases happy, edge;
+    operational outcome only. Live: tool check against 2.2.3.'
+  live:
+    kind: tool
+    check: adapters/T55_fdc3/contract.py (tool)
+    version: 2.2.3
+    verifiedAt: '2026-12-18T13:03:35Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T56
   name: QuickFIX
   connectionType: Bridge
@@ -1356,18 +1845,28 @@ adapters:
   references:
   - https://neo4j.com/docs/kafka/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.15.1
+  license: QuickFIX Software License (BSD-style)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T56_quickfix/fixtures/
+  outputSchema: adapters/T56_quickfix/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T56
   evidenceArtifact: evidence/adapters/T56/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T56_quickfix: FIX 4.4 tag=value drop copy (ExecutionReport 35=8), SOH-delimited, one message
+    per line; cases happy, edge; effects in ontology ''trading''. Live: service check against 1.15.1.'
+  live:
+    kind: service
+    check: adapters/T56_quickfix/live/compose.yml
+    version: 1.15.1
+    verifiedAt: '2026-12-18T12:56:46Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T57
   name: QuickFIX/J
   connectionType: Bridge
@@ -1380,18 +1879,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 3.0.2
+  license: QuickFIX/J Software License (BSD-style)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T57_quickfixj/fixtures/
+  outputSchema: adapters/T57_quickfixj/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T57
   evidenceArtifact: evidence/adapters/T57/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T57_quickfixj: FIX 4.4 tag=value drop copy (ExecutionReport 35=8), SOH-delimited, one message
+    per line; cases happy, edge; effects in ontology ''trading''. Live: library check against 3.0.2.'
+  live:
+    kind: library
+    check: adapters/T57_quickfixj/contract.py (library)
+    version: 3.0.2
+    verifiedAt: '2026-12-18T13:24:13Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T58
   name: Aeron
   connectionType: Bridge
@@ -1404,18 +1913,29 @@ adapters:
   references:
   - https://neo4j.com/docs/kafka/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.54.4
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T58_aeron/fixtures/
+  outputSchema: adapters/T58_aeron/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T58
   evidenceArtifact: evidence/adapters/T58/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T58_aeron: Aeron data frames (32-byte data header, 32-byte alignment; Archive recording segment
+    layout) carrying FIX 4.4 execution reports; cases happy, edge; effects in ontology ''trading''. Live: library check against
+    1.54.4.'
+  live:
+    kind: library
+    check: adapters/T58_aeron/contract.py (library)
+    version: 1.54.4
+    verifiedAt: '2026-12-18T13:24:04Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T59
   name: OpenGamma Strata
   connectionType: Bridge
@@ -1428,18 +1948,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 2.12.78
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T59_strata/fixtures/
+  outputSchema: adapters/T59_strata/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T59
   evidenceArtifact: evidence/adapters/T59/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T59_strata: Sensitivity CSV printed by the Java Strata adapter: run,trade,curve,marketDataId,rate,curveVersion,conventionVersion,pvMinor,sensitivityMinor;
+    cases happy, edge; effects in ontology ''trading''. Live: library check against 2.12.78.'
+  live:
+    kind: library
+    check: adapters/T59_strata/contract.py (library)
+    version: 2.12.78
+    verifiedAt: '2026-12-18T13:23:22Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T60
   name: Eclipse Collections
   connectionType: Bridge
@@ -1452,18 +1982,28 @@ adapters:
   references:
   - https://neo4j.com/docs/java-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 13.0.0
+  license: EPL-1.0 OR EDL-1.0 (dual)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T60_eclipse_collections/fixtures/
+  outputSchema: adapters/T60_eclipse_collections/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T60
   evidenceArtifact: evidence/adapters/T60/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T60_eclipse_collections: JSON Lines fill records (orderKey, execId, lastQty, lastPx, transactTime)
+    from the T57 event DTOs; cases happy, edge; operational outcome only. Live: library check against 13.0.0.'
+  live:
+    kind: library
+    check: adapters/T60_eclipse_collections/contract.py (library)
+    version: 13.0.0
+    verifiedAt: '2026-12-18T12:58:29Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T61
   name: Deephaven Core
   connectionType: Bridge
@@ -1476,18 +2016,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: '43.3'
+  license: Deephaven Community License 1.0 (server); Apache-2.0 (APIs)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T61_deephaven/fixtures/
+  outputSchema: adapters/T61_deephaven/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T61
   evidenceArtifact: evidence/adapters/T61/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T61_deephaven: Deephaven table update notifications (added, removed, modified, modifiedPrev
+    rows per update cycle) as JSON Lines; columns Symbol, Time, Issuer, PriceMinor; cases happy, edge; operational outcome
+    only. Live: service check against 43.3.'
+  live:
+    kind: service
+    check: adapters/T61_deephaven/live/compose.yml
+    version: '43.3'
+    verifiedAt: '2026-12-18T13:23:51Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T62
   name: Apache Fineract
   connectionType: Bridge
@@ -1500,18 +2051,29 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.15.0
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T62_fineract/fixtures/
+  outputSchema: adapters/T62_fineract/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T62
   evidenceArtifact: evidence/adapters/T62/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T62_fineract: Apache Fineract REST API JSON (GET /v1/clients, /v1/loans, /v1/loans/{id}/guarantors,
+    /v1/groups/{id}?associations=clientMembers), verbatim, per Fineract tenant; cases happy, edge; effects in ontology ''lending''.
+    Live: service check against 1.15.0.'
+  live:
+    kind: service
+    check: adapters/T62_fineract/live/compose.yml
+    version: 1.15.0
+    verifiedAt: '2026-12-18T12:52:53Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T63
   name: Mifos
   connectionType: Bridge
@@ -1524,18 +2086,38 @@ adapters:
   references:
   - https://neo4j.com/docs/javascript-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: Mifos X web-app over Apache Fineract 1.15.0 REST API v1 (clients, datatables)
+  license: MPL-2.0 (Mifos X web-app); Apache-2.0 (Fineract)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T63_mifos/fixtures/
+  outputSchema: adapters/T63_mifos/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T63
   evidenceArtifact: evidence/adapters/T63/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T63_mifos: Mifos X portal JSON: Fineract GET /v1/clients/{clientId} plus the client''s rows
+    of the registered datatable cf_household (GET /v1/datatables/cf_household/{clientId}), per client; cases happy, edge;
+    effects in ontology ''lending''. Not live verified: Not meaningful as a separate check. Mifos X (openMF web-app) is a
+    static Angular client with no data store and no API of its own: every record it shows comes from Fineract''s REST API,
+    which T62 verifies live (Fineract 1.15.0 container). Running the web-app container here would prove only that static files
+    are served, not a data exchange. The parts specific to T63 (the cf_household datatable and its consent and correction
+    columns) are a deployment''s own Fineract datatable, not shipped by Mifos, so there is no upstream product version to
+    verify them against..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: 'Not meaningful as a separate check. Mifos X (openMF web-app) is a static Angular client with no data store and
+      no API of its own: every record it shows comes from Fineract''s REST API, which T62 verifies live (Fineract 1.15.0 container).
+      Running the web-app container here would prove only that static files are served, not a data exchange. The parts specific
+      to T63 (the cf_household datatable and its consent and correction columns) are a deployment''s own Fineract datatable,
+      not shipped by Mifos, so there is no upstream product version to verify them against.'
+    lastFailure: null
 - id: T64
   name: FINOS CALM
   connectionType: Bridge
@@ -1548,18 +2130,28 @@ adapters:
   references:
   - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 1.76.0
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T64_finos_calm/fixtures/
+  outputSchema: adapters/T64_finos_calm/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T64
   evidenceArtifact: evidence/adapters/T64/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T64_finos_calm: FINOS CALM 1.0 architecture JSON (nodes, relationships, controls, metadata);
+    cases happy, edge; effects in ontology ''operations''. Live: tool check against 1.76.0.'
+  live:
+    kind: tool
+    check: adapters/T64_finos_calm/contract.py (tool)
+    version: 1.76.0
+    verifiedAt: '2026-12-18T13:02:32Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T65
   name: FINOS Cloud Service Certification
   connectionType: Bridge
@@ -1572,18 +2164,37 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: FINOS Common Cloud Controls catalog layout (2025 releases)
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T65_finos_ccc/fixtures/
+  outputSchema: adapters/T65_finos_ccc/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T65
   evidenceArtifact: evidence/adapters/T65/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T65_finos_ccc: FINOS Common Cloud Controls catalog YAML; control evidence register CSV (controlId,
+    service, evidenceId, owner, assessor sign-off); cases happy, edge; operational outcome only. Not live verified: Not run,
+    and it cannot run here. CCC is a control catalog, not a running product. Live evidence means running CCC assessment requirements
+    against a real cloud object-storage service (for example through a CCC-aligned scanner), and that needs a cloud provider
+    account with credentials. No such account exists in this environment, and the rules forbid sending data off the machine.
+    The catalog layout was checked against the upstream structure by reading it only. It was not validated with an upstream
+    schema tool, because no pinned CCC validator is published as a package here..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: Not run, and it cannot run here. CCC is a control catalog, not a running product. Live evidence means running
+      CCC assessment requirements against a real cloud object-storage service (for example through a CCC-aligned scanner),
+      and that needs a cloud provider account with credentials. No such account exists in this environment, and the rules
+      forbid sending data off the machine. The catalog layout was checked against the upstream structure by reading it only.
+      It was not validated with an upstream schema tool, because no pinned CCC validator is published as a package here.
+    lastFailure: null
 - id: T66
   name: containerd
   connectionType: Ops
@@ -1596,18 +2207,29 @@ adapters:
   references:
   - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: v2.2.10-k3s1
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T66_containerd/fixtures/
+  outputSchema: adapters/T66_containerd/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T66
   evidenceArtifact: evidence/adapters/T66/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T66_containerd: CRI JSON from crictl (pods, ps -a, images -o json) against containerd, plus
+    the node name, collection time and the workloads'' declared images; cases happy, edge; effects in ontology ''operations''.
+    Live: service check against v2.2.10-k3s1.'
+  live:
+    kind: service
+    check: adapters/T66_containerd/live/compose.yml
+    version: v2.2.10-k3s1
+    verifiedAt: '2026-12-18T13:09:07Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T67
   name: KVM
   connectionType: Ops
@@ -1620,18 +2242,35 @@ adapters:
   references:
   - https://neo4j.com/docs/operations-manual/current/kubernetes/introduction/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: libvirt 11.9 domain XML; KVM/QEMU 9.2
+  license: GPL-2.0 (KVM, Linux kernel); LGPL-2.1-or-later (libvirt)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T67_kvm/fixtures/
+  outputSchema: adapters/T67_kvm/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T67
   evidenceArtifact: evidence/adapters/T67/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T67_kvm: Inventory JSON per hypervisor visit (hypervisor, zone, observedAt) carrying libvirt
+    domain XML (virsh dumpxml) with placement labels in <metadata>; cases happy, edge; effects in ontology ''operations''.
+    Not live verified: KVM needs Linux with /dev/kvm. This machine is an Apple silicon Mac: macOS has no KVM, and Docker Desktop''s
+    Linux VM does not expose /dev/kvm or nested virtualization to containers, so libvirtd cannot define or run a KVM domain
+    here (a libvirt container could only run QEMU TCG emulation, which is not KVM). Not attempted beyond that check; the fixture
+    is libvirt 11.9 domain XML..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: 'KVM needs Linux with /dev/kvm. This machine is an Apple silicon Mac: macOS has no KVM, and Docker Desktop''s
+      Linux VM does not expose /dev/kvm or nested virtualization to containers, so libvirtd cannot define or run a KVM domain
+      here (a libvirt container could only run QEMU TCG emulation, which is not KVM). Not attempted beyond that check; the
+      fixture is libvirt 11.9 domain XML.'
+    lastFailure: null
 - id: T68
   name: GCC / LLVM
   connectionType: Bridge
@@ -1644,18 +2283,28 @@ adapters:
   references:
   - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 21.0.0
+  license: Apache-2.0 WITH LLVM-exception (LLVM); GPL-3.0-or-later (GCC, binutils)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T68_gcc_llvm/fixtures/
+  outputSchema: adapters/T68_gcc_llvm/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T68
   evidenceArtifact: evidence/adapters/T68/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T68_gcc_llvm: JSON Compilation Database (compile_commands.json, clang -MJ / Bear); GNU readelf
+    --dynamic text; cases happy, edge; operational outcome only. Live: tool check against 21.0.0.'
+  live:
+    kind: tool
+    check: adapters/T68_gcc_llvm/contract.py (tool)
+    version: 21.0.0
+    verifiedAt: '2026-12-18T13:05:24Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T69
   name: Neo4j GraphRAG for Python
   connectionType: Direct
@@ -1668,18 +2317,22 @@ adapters:
   references:
   - https://neo4j.com/docs/neo4j-graphrag-python/current/index.html
   owner: null
-  upstreamVersion: '1.24.0'
+  upstreamVersion: 1.24.0
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T69
+  testCommand: uv run pytest -q tests/unit/test_retrieval.py tests/golden/test_scene_e.py
   evidenceArtifact: evidence/adapters/T69/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "neo4j-graphrag 1.24.0 Retriever, Embedder and TextSplitter interfaces behind POST /research/ask (services/retrieval, jobs/e_rag): paragraph chunks with offsets and hashes in a VECTOR index filtered on tenant, scope and observedAt; offline hashing embedder by default (others configurable, external inference refused unless allowed); extractive answers with source spans, abstention and gateway render filter. tests/golden/test_scene_e.py, make research-suite. Generative explanation (Claude) optional and off by default."
+  statusNote: 'neo4j-graphrag 1.24.0 Retriever, Embedder and TextSplitter interfaces behind POST /research/ask (services/retrieval,
+    jobs/e_rag): paragraph chunks with offsets and hashes in a VECTOR index filtered on tenant, scope and observedAt; offline
+    hashing embedder by default (others configurable, external inference refused unless allowed); extractive answers with
+    source spans, abstention and gateway render filter. tests/golden/test_scene_e.py, make research-suite. Generative explanation
+    (Claude) optional and off by default.'
 - id: T70
   name: Neo4j CDC
   connectionType: Direct
@@ -1693,18 +2346,28 @@ adapters:
   - https://neo4j.com/docs/cdc/current/
   - https://neo4j.com/docs/kafka/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 2026.11.0
+  license: 'Neo4j Enterprise: commercial licence (CDC is an Enterprise feature); Neo4j Python driver Apache-2.0'
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T70_neo4j_cdc/fixtures/
+  outputSchema: adapters/T70_neo4j_cdc/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T70
   evidenceArtifact: evidence/adapters/T70/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T70_neo4j_cdc: Neo4j CDC change events as returned by db.cdc.query (JSON lines), with a read
+    header per query; cases happy, edge; operational outcome only. Live: library check against 2026.11.0.'
+  live:
+    kind: library
+    check: adapters/T70_neo4j_cdc/contract.py (library)
+    version: 2026.11.0
+    verifiedAt: '2026-12-18T12:55:07Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T71
   name: Neo4j Graph Data Science
   connectionType: Direct
@@ -1728,7 +2391,7 @@ adapters:
   - NEO4J_gds_enterprise_license__file
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T71
+  testCommand: uv run pytest -q tests/golden/test_graph.py -k gds
   evidenceArtifact: evidence/adapters/T71/
   lastVerifiedCommit: null
   status: configured
@@ -1745,18 +2408,28 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 23.26.4.0.0
+  license: Oracle Free Use Terms and Conditions (Database Free); ojdbc11 under the Oracle Free Use licence
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T72_oracle/fixtures/
+  outputSchema: adapters/T72_oracle/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T72
   evidenceArtifact: evidence/adapters/T72/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T72_oracle: Oracle JDBC snapshot (ResultSetMetaData columns and rows of a query AS OF SCN),
+    JSON lines; cases happy, edge; effects in ontology ''core''. Live: service check against 23.26.4.0.0.'
+  live:
+    kind: service
+    check: adapters/T72_oracle/live/compose.yml
+    version: 23.26.4.0.0
+    verifiedAt: '2026-12-18T13:01:40Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T73
   name: IBM Db2
   connectionType: Bridge
@@ -1769,18 +2442,37 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: Db2 12.1 (LUW) JDBC metadata conventions; EBCDIC CCSID 37/500
+  license: 'IBM Db2: proprietary (Community Edition under IBM''s terms); IBM JDBC driver under IBM licence'
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T73_db2/fixtures/
+  outputSchema: adapters/T73_db2/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T73
   evidenceArtifact: evidence/adapters/T73/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T73_db2: Db2 JDBC extract: ResultSetMetaData columns with CCSIDs, CHAR FOR BIT DATA keys
+    as hex, DECIMAL as plain strings (JSON lines); cases happy, edge; effects in ontology ''core''. Not live verified: Not
+    attempted to run: IBM''s Db2 Community Edition image (icr.io/db2_community/db2, checked 12.1.4.0 with docker manifest
+    inspect) is published for linux/amd64, linux/ppc64le and linux/s390x only, with no arm64 build. This machine is Apple
+    silicon (arm64), so the image would run under emulation, and Db2 also needs a --privileged container and several GB of
+    memory for instance creation. A live check needs an x86_64 host (or a Db2 for z/OS or LUW test system) with the IBM JDBC
+    driver (com.ibm.db2:jcc from Maven Central)..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: 'Not attempted to run: IBM''s Db2 Community Edition image (icr.io/db2_community/db2, checked 12.1.4.0 with docker
+      manifest inspect) is published for linux/amd64, linux/ppc64le and linux/s390x only, with no arm64 build. This machine
+      is Apple silicon (arm64), so the image would run under emulation, and Db2 also needs a --privileged container and several
+      GB of memory for instance creation. A live check needs an x86_64 host (or a Db2 for z/OS or LUW test system) with the
+      IBM JDBC driver (com.ibm.db2:jcc from Maven Central).'
+    lastFailure: null
 - id: T74
   name: Databricks
   connectionType: Bridge
@@ -1805,7 +2497,8 @@ adapters:
   evidenceArtifact: evidence/adapters/T74/
   lastVerifiedCommit: null
   status: blocked
-  statusNote: "No Databricks workspace in this environment. jobs/c_exposure/job.py is the transformation a Databricks job would run unchanged (Spark 4.1 APIs only); stays blocked until a workspace and token are provided."
+  statusNote: No Databricks workspace in this environment. jobs/c_exposure/job.py is the transformation a Databricks job would
+    run unchanged (Spark 4.1 APIs only); stays blocked until a workspace and token are provided.
 - id: T75
   name: Snowflake
   connectionType: Bridge
@@ -1818,18 +2511,36 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: Snowflake unload to internal stage, Parquet (as documented in 2026); no product version was available to
+    check
+  license: 'Snowflake: proprietary SaaS (commercial terms)'
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T75_snowflake/fixtures/
+  outputSchema: adapters/T75_snowflake/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T75
   evidenceArtifact: evidence/adapters/T75/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: 'Contract adapters/T75_snowflake: Snowflake unload: COPY INTO @stage result, LIST @stage rows and the staged
+    Parquet files (JSON capture); cases happy, edge; operational outcome only. Not live verified: Snowflake is a hosted service
+    with no local or container edition; a live check needs a Snowflake account (trial or paid), a warehouse, a role with the
+    masking policy and an internal stage, and credentials. None are available to this demo, and creating an account is out
+    of scope. The contract covers the unload''s result format (COPY INTO result, LIST rows, Parquet with Snowflake''s unload
+    schema) only..'
+  live:
+    kind: null
+    check: null
+    version: null
+    verifiedAt: null
+    commit: null
+    dirtyTree: false
+    blocker: Snowflake is a hosted service with no local or container edition; a live check needs a Snowflake account (trial
+      or paid), a warehouse, a role with the masking policy and an internal stage, and credentials. None are available to
+      this demo, and creating an account is out of scope. The contract covers the unload's result format (COPY INTO result,
+      LIST rows, Parquet with Snowflake's unload schema) only.
+    lastFailure: null
 - id: T76
   name: Elasticsearch
   connectionType: Bridge
@@ -1843,18 +2554,30 @@ adapters:
   - https://neo4j.com/docs/python-manual/current/
   - https://neo4j.com/docs/neo4j-graphrag-python/current/index.html
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 9.6.0
+  license: AGPL-3.0, SSPL-1.0 or Elastic License 2.0 (the project's triple licence; the default distribution is under the
+    Elastic License 2.0)
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T76_elasticsearch/fixtures/
+  outputSchema: adapters/T76_elasticsearch/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T76
   evidenceArtifact: evidence/adapters/T76/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T76_elasticsearch: Elasticsearch REST responses (_search hits with _version and _source;
+    _bulk delete items), captured as JSON lines with the read time; cases happy, edge; effects in ontology ''core''. Live:
+    service check against 9.6.0.'
+  live:
+    kind: service
+    check: adapters/T76_elasticsearch/live/compose.yml
+    version: 9.6.0
+    verifiedAt: '2026-12-18T12:42:29Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null
 - id: T77
   name: Trino
   connectionType: Bridge
@@ -1876,11 +2599,15 @@ adapters:
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T77
+  testCommand: uv run pytest -q tests/golden/test_scene_f.py
   evidenceArtifact: evidence/adapters/T77/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Trino 484 (flagship profile): catalogs pg (PostgreSQL connector, read-only role) and lake (Iceberg, JDBC catalog in PostgreSQL, local file system). make federate publishes the run's pricing, CRM and holdings rows, reads only the selected rows back in queries pinned to the Iceberg snapshot ID, stamps each with sourceCatalog and reconciles lake, PostgreSQL and graph totals. The local profile applies the same rows from files; tests/golden/test_scene_f.py checks both build the same graph apart from sourceCatalog."
+  statusNote: 'Trino 484 (flagship profile): catalogs pg (PostgreSQL connector, read-only role) and lake (Iceberg, JDBC catalog
+    in PostgreSQL, local file system). make federate publishes the run''s pricing, CRM and holdings rows, reads only the selected
+    rows back in queries pinned to the Iceberg snapshot ID, stamps each with sourceCatalog and reconciles lake, PostgreSQL
+    and graph totals. The local profile applies the same rows from files; tests/golden/test_scene_f.py checks both build the
+    same graph apart from sourceCatalog.'
 - id: T78
   name: Denodo
   connectionType: Bridge
@@ -1922,18 +2649,21 @@ adapters:
   - https://github.com/datahub-project/datahub
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: 'v1.9.1'
+  upstreamVersion: v1.9.1
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T79
+  testCommand: uv run pytest -q tests/golden/test_scene_f.py
   evidenceArtifact: evidence/adapters/T79/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "DataHub v1.9.1 (GMS, MySQL, OpenSearch; make datahub-up, on the flagship Kafka). make catalog-sync publishes the run's catalog as metadata change proposals and imports it back through GraphQL as the same rows the file loader writes; soft-deleted entities and vanished lineage or ownership edges are retracted (effectiveTo), owner changes become the next version, and coverage gaps are reported (no column-level lineage in the fixture). tests/golden/test_scene_f.py, tests/unit/test_scene_f.py."
+  statusNote: DataHub v1.9.1 (GMS, MySQL, OpenSearch; make datahub-up, on the flagship Kafka). make catalog-sync publishes
+    the run's catalog as metadata change proposals and imports it back through GraphQL as the same rows the file loader writes;
+    soft-deleted entities and vanished lineage or ownership edges are retracted (effectiveTo), owner changes become the next
+    version, and coverage gaps are reported (no column-level lineage in the fixture). tests/golden/test_scene_f.py, tests/unit/test_scene_f.py.
 - id: T80
   name: OpenFGA
   connectionType: Bridge
@@ -1949,18 +2679,21 @@ adapters:
   - https://openfga.dev/docs
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: 'v1.23.1'
+  upstreamVersion: v1.23.1
   license: null
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T80
+  testCommand: uv run pytest -q tests/unit/test_scene_f.py tests/golden/test_scene_f.py
   evidenceArtifact: evidence/adapters/T80/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "OpenFGA v1.23.1 (local profile, PostgreSQL store, preshared key). The seed writes contracts/authz/openfga-model.json and the fixture grants (in_window conditions keep revocation times checkable), reads them back and copies them into Neo4j with store and model IDs; deletions in the change log close the copy. The gateway confirms every candidate path with Check and never shows a denied one. tests/golden/test_scene_f.py."
+  statusNote: OpenFGA v1.23.1 (local profile, PostgreSQL store, preshared key). The seed writes contracts/authz/openfga-model.json
+    and the fixture grants (in_window conditions keep revocation times checkable), reads them back and copies them into Neo4j
+    with store and model IDs; deletions in the change log close the copy. The gateway confirms every candidate path with Check
+    and never shows a denied one. tests/golden/test_scene_f.py.
 - id: T81
   name: Neo4j Ontology Graph Specification
   connectionType: Direct
@@ -1984,7 +2717,7 @@ adapters:
   configKeys: []
   inputSchema: contracts/ontology/schema/ogs-3.0.0.schema.json
   outputSchema: null
-  testCommand: make verify-adapter ID=T81
+  testCommand: uv run python -m graph.ontology && uv run pytest -q tests/unit/test_ontology.py
   evidenceArtifact: evidence/adapters/T81/
   lastVerifiedCommit: null
   status: configured
@@ -2006,7 +2739,7 @@ adapters:
   - https://ossie.apache.org/
   - https://neo4j.com/docs/ontology-graph-spec/
   owner: null
-  upstreamVersion: 'spec 0.3.0.dev0 (apache/ossie@42f87ad); converters apache/ossie-converters@a94596d'
+  upstreamVersion: spec 0.3.0.dev0 (apache/ossie@42f87ad); converters apache/ossie-converters@a94596d
   license: Apache-2.0
   supportedTargets: []
   dependencies: []
@@ -2017,7 +2750,13 @@ adapters:
   evidenceArtifact: evidence/adapters/T82/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: "Scene G. Two business definitions of control (cf-control@1 approved, @2 proposed) as Ossie ontology, semantic model and mapping documents in contracts/ossie, valid against the vendored pinned schemas and the pinned SDK. adapters/T82_ossie generates one T81 document per version (graph/generated/ontology), round-trips it, holds it in step with the main contract, and writes graph/generated/definitions.json for the gateway; the main contract's tools dispatch on the loaded definition. The semantic model goes through the dbt MetricFlow converter (ossie extra) and the metric, computed in PostgreSQL outside Neo4j, equals the graph for both versions (20%/50% on June 3, 50%/50% on June 1). Lossy steps are reported as exclusions. tests/unit/test_scene_g.py, tests/golden/test_scene_g.py."
+  statusNote: Scene G. Two business definitions of control (cf-control@1 approved, @2 proposed) as Ossie ontology, semantic
+    model and mapping documents in contracts/ossie, valid against the vendored pinned schemas and the pinned SDK. adapters/T82_ossie
+    generates one T81 document per version (graph/generated/ontology), round-trips it, holds it in step with the main contract,
+    and writes graph/generated/definitions.json for the gateway; the main contract's tools dispatch on the loaded definition.
+    The semantic model goes through the dbt MetricFlow converter (ossie extra) and the metric, computed in PostgreSQL outside
+    Neo4j, equals the graph for both versions (20%/50% on June 3, 50%/50% on June 1). Lossy steps are reported as exclusions.
+    tests/unit/test_scene_g.py, tests/golden/test_scene_g.py.
 - id: T83
   name: FIBO
   connectionType: Bridge
@@ -2032,15 +2771,26 @@ adapters:
   references:
   - https://spec.edmcouncil.org/fibo/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: master_2026Q3
+  license: MIT
   supportedTargets: []
   dependencies: []
   configKeys: []
-  inputSchema: null
-  outputSchema: null
+  inputSchema: adapters/T83_fibo/fixtures/
+  outputSchema: adapters/T83_fibo/schema/normalized.schema.json
   testCommand: make verify-adapter ID=T83
   evidenceArtifact: evidence/adapters/T83/
-  lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  lastVerifiedCommit: 9e579f5777b5
+  status: live verified
+  statusNote: 'Contract adapters/T83_fibo: FIBO OWL ontology modules (RDF/XML as published; Turtle excerpt for the fixtures),
+    Business Entities: LegalPersons, OwnershipParties, ControlParties, CorporateOwnership, CorporateControl; cases happy,
+    edge; operational outcome only. Live: library check against master_2026Q3.'
+  live:
+    kind: library
+    check: adapters/T83_fibo/contract.py (library)
+    version: master_2026Q3
+    verifiedAt: '2026-12-18T12:49:58Z'
+    commit: 9e579f5777b5
+    dirtyTree: true
+    blocker: null
+    lastFailure: null

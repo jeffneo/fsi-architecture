@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T21 normalized panel query: one PromQL target of a Grafana panel and the signal it measures",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["panel", "title", "type", "query", "datasource", "unit", "thresholds", "signal"],
+  "properties": {
+    "panel": {"type": "integer"},
+    "title": {"type": "string"},
+    "type": {"type": "string"},
+    "query": {"type": "string", "minLength": 1},
+    "datasource": {"type": ["string", "null"]},
+    "unit": {"type": ["string", "null"]},
+    "thresholds": {"type": "array", "items": {"type": "number"}},
+    "signal": {"enum": ["infra", "latency", "errors", "freshness", "other"]}
+  }
+}

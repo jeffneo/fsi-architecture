@@ -1,0 +1,56 @@
+{
+  "source": "Synthetic sanctions list updates with the verified screening feed's matches to register parties.",
+  "versions": [
+    {
+      "listVersion": "LV-2026-06",
+      "publishedAt": "2026-06-05T08:00:00Z",
+      "added": [
+        {
+          "entryId": "SV-SL-101",
+          "listedName": "Volkov Maritime Holdings",
+          "matches": [
+            {
+              "partyId": "SV-P-VOLKOV",
+              "confidence": 0.97,
+              "method": "LEI and name, analyst verified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "listVersion": "LV-2026-07",
+      "publishedAt": "2026-07-03T08:00:00Z",
+      "added": [
+        {
+          "entryId": "SV-SL-102",
+          "listedName": "Orlan Trading",
+          "matches": [
+            {
+              "partyId": "SV-P-ORLAN",
+              "confidence": 0.62,
+              "method": "name only, unverified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "listVersion": "LV-2026-08",
+      "publishedAt": "2026-08-01T08:00:00Z",
+      "added": [
+        {
+          "entryId": "SV-SL-103",
+          "listedName": "Sable Capital",
+          "matches": [
+            {
+              "partyId": "SV-P-SABLE",
+              "confidence": 0.95,
+              "method": "LEI and name, analyst verified"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

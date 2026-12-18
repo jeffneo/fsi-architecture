@@ -1,0 +1,45 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "accepted": true,
+      "claims": [],
+      "issuer": "T42-I0",
+      "name": "Example Group",
+      "parents": [],
+      "queryDepth": 2,
+      "queryFields": 10
+    },
+    {
+      "accepted": true,
+      "claims": [
+        {
+          "amount": "125000",
+          "currency": "EUR",
+          "id": "T42-C1"
+        },
+        {
+          "amount": "9007199254740993",
+          "currency": "EUR",
+          "id": "T42-C2"
+        }
+      ],
+      "issuer": "T42-I1",
+      "name": "Example Holdings plc",
+      "parents": [
+        "T42-I0"
+      ],
+      "queryDepth": 2,
+      "queryFields": 10
+    }
+  ],
+  "outcome": {
+    "accepted": 2,
+    "limits": {
+      "depth": 3,
+      "fields": 30
+    },
+    "rejected": [],
+    "responses": 2
+  }
+}

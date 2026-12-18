@@ -39,13 +39,32 @@
           "evidenceArtifact": {"type": "string"},
           "lastVerifiedCommit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$"},
           "status": {"enum": ["unbuilt", "configured", "fixture only", "live verified", "blocked", "failed"]},
-          "statusNote": {"type": ["string", "null"]}
+          "statusNote": {"type": ["string", "null"]},
+          "live": {
+            "description": "Live check of an adapter contract (docs/adr/006). Absent for adapters verified by their scene tests.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind", "blocker"],
+            "properties": {
+              "kind": {"enum": ["service", "library", "tool", null]},
+              "check": {"type": ["string", "null"]},
+              "version": {"type": ["string", "null"]},
+              "verifiedAt": {"type": ["string", "null"]},
+              "commit": {"type": ["string", "null"]},
+              "dirtyTree": {"type": "boolean"},
+              "blocker": {"type": ["string", "null"]},
+              "lastFailure": {"type": ["string", "null"]}
+            }
+          }
         },
         "allOf": [
           {"if": {"properties": {"status": {"const": "live verified"}}},
            "then": {"properties": {"upstreamVersion": {"type": "string"}, "lastVerifiedCommit": {"type": "string"}}}},
           {"if": {"properties": {"status": {"enum": ["blocked", "failed"]}}},
-           "then": {"properties": {"statusNote": {"type": "string", "minLength": 1}}}}
+           "then": {"properties": {"statusNote": {"type": "string", "minLength": 1}}}},
+          {"if": {"required": ["live"], "properties": {"status": {"const": "live verified"}}},
+           "then": {"properties": {"live": {"properties": {"kind": {"type": "string"}, "version": {"type": "string"},
+                                                           "verifiedAt": {"type": "string"}}}}}}
         ]
       }
     }

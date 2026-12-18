@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T61 normalized row change: one row of a Deephaven update cycle with its issuer flag",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["step", "change", "symbol", "issuer", "prevIssuer", "time", "priceMinor", "flagged", "delayed"],
+  "properties": {
+    "step": {"type": "integer", "minimum": 1},
+    "change": {"type": "string", "enum": ["added", "removed", "modified"]},
+    "symbol": {"type": "string", "minLength": 1},
+    "issuer": {"type": "string", "minLength": 1},
+    "prevIssuer": {"type": ["string", "null"]},
+    "time": {"type": "string", "format": "date-time"},
+    "priceMinor": {"type": "integer"},
+    "flagged": {"type": "boolean"},
+    "delayed": {"type": "boolean"}
+  }
+}

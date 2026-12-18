@@ -90,4 +90,10 @@ def test_manifest_status_rules():
     for r in m["adapters"]:
         if r["status"] in ("blocked", "failed"):
             assert r["statusNote"], r["id"]
-        assert r["status"] != "live verified", "nothing is live verified in Phase 0"
+        if r["status"] == "live verified":  # ADR-006: only from passing live evidence for the pinned version
+            live = r.get("live") or {}
+            assert live.get("kind") in ("service", "library", "tool"), r["id"]
+            assert live.get("version") == r["upstreamVersion"] and live.get("verifiedAt") and live.get("commit"), r["id"]
+            assert list(manifest.ROOT.glob(f"adapters/{r['id']}_*/contract.py")), r["id"]
+        if (r.get("live") or {}).get("kind") is None and r.get("live"):
+            assert r["live"]["blocker"], f"{r['id']}: a contract without a live check states its blocker"

@@ -1,0 +1,158 @@
+{
+  "scenario": "S35",
+  "question": "Which target executives have a credible introduction through prior portfolio relationships?",
+  "cases": {
+    "positive": {
+      "params": {
+        "targetId": "RS-P-QUILL",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-MHOLT",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": 897
+          }
+        ]
+      },
+      "graph": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-MHOLT",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": 897
+          }
+        ]
+      },
+      "baseline": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-ICALL",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": null
+          },
+          {
+            "executiveId": "RS-P-MHOLT",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": null
+          },
+          {
+            "executiveId": "RS-P-TWREN",
+            "partnerId": "RS-P-PCHO",
+            "viaCompanyId": "RS-P-LARK",
+            "overlapDays": null
+          }
+        ]
+      },
+      "why": "Maren Holt (Quill CEO since 2025-09-01, consent granted) sat on Orrin's board with partner Gideon Barr from 2020-01-15 to 2022-06-30: 897 days. Tobias Wren left Lark before Priya Cho joined (no overlap); Ines Calloway withdrew consent on 2026-03-01. The co-board export proposes all three."
+    },
+    "near_miss": {
+      "params": {
+        "targetId": "RS-P-VESP",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "introductions": []
+      },
+      "graph": {
+        "introductions": []
+      },
+      "baseline": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-SVOSS",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": null
+          }
+        ]
+      },
+      "why": "Selma Voss overlapped with Gideon Barr on Orrin's board for 61 days (2022-12-01 to 2023-01-31), under the 90 days a credible introduction needs."
+    },
+    "out_of_time": {
+      "params": {
+        "targetId": "RS-P-QUILL",
+        "asOf": "2025-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-ICALL",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": 757
+          }
+        ]
+      },
+      "graph": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-ICALL",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": 757
+          }
+        ]
+      },
+      "baseline": {
+        "introductions": [
+          {
+            "executiveId": "RS-P-ICALL",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": null
+          },
+          {
+            "executiveId": "RS-P-MHOLT",
+            "partnerId": "RS-P-GBARR",
+            "viaCompanyId": "RS-P-ORRIN",
+            "overlapDays": null
+          },
+          {
+            "executiveId": "RS-P-TWREN",
+            "partnerId": "RS-P-PCHO",
+            "viaCompanyId": "RS-P-LARK",
+            "overlapDays": null
+          }
+        ]
+      },
+      "why": "On 2025-06-01 Maren Holt was not yet Quill's CEO (2025-09-01) and Ines Calloway's consent was still in force: she and Gideon Barr overlapped at Orrin from 2021-01-04 to 2023-01-31 (757 days)."
+    },
+    "restricted": {
+      "params": {
+        "targetId": "RS-P-KILN",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "introductions": []
+      },
+      "graph": {
+        "introductions": []
+      },
+      "baseline": {
+        "introductions": []
+      },
+      "why": "Ravi Dutt's only overlap with a partner is a board seat held for the confidential Fund IV (fund-iv-confidential): a persona without that scope sees no path."
+    }
+  },
+  "comparison": {
+    "metric": "introductions proposed that are not credible, not authorized or not in force, and credible ones missed",
+    "graph": {
+      "notCredibleOrUnauthorized": 0,
+      "credibleMissed": 0
+    },
+    "baseline": {
+      "notCredibleOrUnauthorized": 5,
+      "credibleMissed": 0
+    }
+  }
+}

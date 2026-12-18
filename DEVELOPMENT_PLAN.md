@@ -27,8 +27,8 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Phase 4 · E (M4) | Built and committed 2026-12-17. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
 | Phase 5 · F (M5) | Built and committed 2026-12-18. `GET /incidents/PX7/impact`; OpenFGA in the local profile, Trino in flagship, DataHub on demand (`make datahub-up`); `make demo SCENE=F`, `make incident-baseline`. See the Phase 5 section. |
 | Phase 6 · G (M6) | Built and committed 2026-12-18. Two business definitions of control as Apache Ossie documents (`contracts/ossie`), the T82 bridge, `GET /ontology/diff`, the metric through dbt MetricFlow outside Neo4j (`ossie` extra), the manual-change baseline; `make demo SCENE=G`. T83 (FIBO) deferred. See the Phase 6 section. |
-| Phase 7 · Presenter (M7) | Built 2026-12-18, not committed. React console with NVL path viewers (`console/`), loopback presenter service with demo controls and fault injection (`services/presenter`), stale envelopes while ingestion is paused, `make rehearse` and a recorded fallback (`make record`). See the Phase 7 section. |
-| Phase 8 | Unbuilt |
+| Phase 7 · Presenter (M7) | Built and committed 2026-12-18. React console with NVL path viewers (`console/`), loopback presenter service with demo controls and fault injection (`services/presenter`), stale envelopes while ingestion is paused, `make rehearse` and a recorded fallback (`make record`). See the Phase 7 section. |
+| Phase 8 · Extension matrix (M8) | Built 2026-12-18, not committed. 79 of 83 IDs are fixture only or live verified. 61 of them have adapter contracts: 53 live verified (31 service, 12 library, 10 tool) and 8 fixture only with a stated live blocker. The other 18 are scene adapters verified by their scene tests. The remaining four: T71 and T81 configured, T74 and T78 blocked. All 40 scenarios are fixture only on Neo4j across 8 ontology bundles plus the core. `make report`. See the Phase 8 section and ADR-006. |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -444,10 +444,64 @@ Original task list:
 - Baseline toggle on every scene screen, showing the incumbent result from principle 2.
 - `make demo SCENE=A…G`, one-command rehearsal, fault injection (pause ingestion, remove filing), stale banners, recorded fallback with build and date.
 
-## Phase 8 · Extension matrix (→ M8)
+## Phase 8 · Extension matrix (→ M8) · built
+
+Original task list:
 
 - Work the manifest: each T-ID gets a contract test and either `fixture only`, `live verified` or a stated blocker.
 - Pick follow-on scenarios with the field team; reuse fixtures, extend the model only when needed.
+
+What was built (ADR-006; how-to in `docs/extension-matrix.md`):
+
+- **Adapter contracts** (`adapters/contract/`, `adapters/Txx_*/contract.py`): 60 new adapters plus T30 as the reference.
+  - Each has vendor-format fixtures, a happy case and the README acceptance check as the edge case, with reviewed `expected/` answers.
+  - Each has a JSON Schema for its normalized records and a graph effect checked against the core or a bundle, applied twice under a scratch tenant.
+  - `make verify-adapter ID=Txx [LIVE=1] [APPLY=1]`; evidence goes to `evidence/adapters/<id>/`.
+- **Live checks.** The happy fixture goes through the real product at a pinned version, and the result must equal `expected/happy.json`.
+  - Service: containers on loopback.
+  - Library: in process, or a Maven project for Java.
+  - Tool: a local CLI.
+  - `make verify-live [IDS=…]`. Live checks are not run in CI.
+- **Manifest from evidence.** `python -m adapters.tools.manifest contracts` sets status, version, licence and live info; `make report` writes `evidence/coverage.json`. Scene adapters keep their scene tests as `testCommand`.
+- **Ontology bundles** (`contracts/ontology/bundles/`): operations 0.2.0, payments, lending, insurance, supervision, trading, funds and research.
+  - Each adds domain labels to core v0.8.0 without redefining it, and has its own run `s-<bundle>` in the separate `scenarios` database. Loading bundles into the demo database had leaked funds data into scene E, because the core tools filter by tenant, not run.
+  - `graph.bundles --check` enforces the rules and finds collisions between bundles.
+- **Scenario comparators** (`jobs/scenarios/`): graph tools against the README's incumbent method, over answer keys written first (`seed/answers/scenarios/S*.json`, four cases each). S01, S02, S04 and S05 run read-only on demo42 with core tools. `make scenario [SCENARIO=|BUNDLE=]`; `contracts/scenarios.yaml` holds owner (buyer role), fieldOwner (unassigned), status and required adapters.
+- **Built by eight parallel agents**, each owning disjoint files, then integrated and re-verified: every contract and apply, every bundle run, and all 40 scenarios.
+
+Live blockers (stated in each contract):
+
+- T40 Angular: needs a browser test harness.
+- T46 Argo CD: needs an in-cluster Git server; k3s itself works here.
+- T50 OKD: needs a 4 vCPU / 10.75 GiB VM.
+- T63 Mifos: a static UI over Fineract, which T62 verifies live.
+- T65 CCC: needs a cloud account.
+- T67 KVM: there is no /dev/kvm on Apple silicon.
+- T73 Db2: the community image is amd64-only.
+- T75 Snowflake: needs an account.
+
+Deviations and limits:
+
+- Live checks were run before commit, so their evidence carries `dirtyTree: true` and the parent commit. Re-run `make verify-live` on a clean tree for a reproducible `lastVerifiedCommit`.
+- Some README metrics (minutes saved, fees, net flows, compute hours) are not simulated. Each comparator's note says which.
+- The "scoped PDFs" in research are scoped text documents.
+- Not every live check exercises the full behaviour:
+  - T17 Flink runs in batch mode, so late revisions are fixture only.
+  - T22 OpenSearch is constant-score, so BM25 ranking is not verified.
+  - T11 Docker depends on the local image digest.
+- Some baselines read raw source files, standing in for the incumbent tool. Examples are S18's log search and S29's repository search.
+
+Follow-ups found:
+
+- The core Party → FIBO `LegalEntity` reference moved in FIBO `master_2026Q3` to OMG Commons `Organizations/LegalEntity` (T83 reports it).
+- Proposed operations additions from the infrastructure adapters:
+  - Certificate SIGNED_BY;
+  - Host cluster role and certificate reference;
+  - a Release node for Argo CD;
+  - declared Istio calls;
+  - VM placement on a hypervisor.
+- `graph.bundles` migrate never drops constraints a bundle no longer declares.
+- The scaffold's naive plural produces table names like `legend_classs`.
 
 ## Laptop resource budget
 

@@ -1,0 +1,21 @@
+# T21 live check: a real Grafana (13.4.0). The check imports the happy dashboard and reads it back by uid.
+# Run as compose project cf-live-t21; removed with its volumes afterwards. Loopback port only; the admin login is a
+# generated dummy for this throwaway container.
+services:
+  grafana:
+    image: grafana/grafana:13.4.0
+    environment:
+      GF_SECURITY_ADMIN_USER: cf-admin
+      GF_SECURITY_ADMIN_PASSWORD: cf-live-only-1f6c
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+    ports:
+      - "127.0.0.1::3000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/api/health"]
+      interval: 3s
+      retries: 60
+    mem_limit: 512m

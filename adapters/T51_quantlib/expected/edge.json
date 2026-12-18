@@ -1,0 +1,953 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T51-T1",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "couponRate": 0.04,
+          "currency": "EUR",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "maturityYears": 5,
+          "notionalMinor": 100000000,
+          "observedAt": "2026-06-01T18:00:00Z",
+          "productType": "fixed-rate-bond",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-T1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-T2",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "couponRate": 0.03,
+          "currency": "EUR",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "maturityYears": 1,
+          "notionalMinor": 50000000,
+          "observedAt": "2026-06-01T18:00:00Z",
+          "productType": "fixed-rate-bond",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-T2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-T3",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "couponRate": 0.05,
+          "currency": "EUR",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "maturityYears": 4,
+          "notionalMinor": 20000000,
+          "observedAt": "2026-06-01T18:00:00Z",
+          "productType": "fixed-rate-bond",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-T3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-T4",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "couponRate": 0.035,
+          "currency": "EUR",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "maturityYears": 3,
+          "notionalMinor": 30000000,
+          "observedAt": "2026-06-01T18:00:00Z",
+          "productType": "fixed-rate-bond",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-T4",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-Q-EUR-10Y",
+          "tenant": "N"
+        },
+        "label": "MarketQuote",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "rate": 0.028,
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-Q-EUR-10Y",
+          "tenorYears": 10,
+          "ticker": "T51-Q-EUR-10Y",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-Q-EUR-1Y",
+          "tenant": "N"
+        },
+        "label": "MarketQuote",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "rate": 0.02,
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-Q-EUR-1Y",
+          "tenorYears": 1,
+          "ticker": "T51-Q-EUR-1Y",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-Q-EUR-2Y",
+          "tenant": "N"
+        },
+        "label": "MarketQuote",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "rate": 0.022,
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-Q-EUR-2Y",
+          "tenorYears": 2,
+          "ticker": "T51-Q-EUR-2Y",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-Q-EUR-5Y",
+          "tenant": "N"
+        },
+        "label": "MarketQuote",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "rate": 0.025,
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-Q-EUR-5Y",
+          "tenorYears": 5,
+          "ticker": "T51-Q-EUR-5Y",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-Q-EURA-SPRD",
+          "tenant": "N"
+        },
+        "label": "MarketQuote",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "rate": 0.012,
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-Q-EURA-SPRD",
+          "ticker": "T51-Q-EURA-SPRD",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-MOD-EUR",
+          "tenant": "N"
+        },
+        "label": "PricingModel",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "library": "QuantLib",
+          "modelName": "DiscountingBondEngine",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-MOD-EUR",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-MOD-EURA",
+          "tenant": "N"
+        },
+        "label": "PricingModel",
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "library": "QuantLib",
+          "modelName": "DiscountingBondEngine",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-MOD-EURA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-BK-1",
+          "tenant": "N"
+        },
+        "label": "TradingBook",
+        "props": {
+          "dependencyCoverage": "complete",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "name": "T51-BK-1",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-BK-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-BK-2",
+          "tenant": "N"
+        },
+        "label": "TradingBook",
+        "props": {
+          "dependencyCoverage": "incomplete",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "name": "T51-BK-2",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-BK-2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-CRV-EUR",
+          "tenant": "N"
+        },
+        "label": "YieldCurve",
+        "props": {
+          "currency": "EUR",
+          "curveType": "zero",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EUR",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T51-CRV-EURA",
+          "tenant": "N"
+        },
+        "label": "YieldCurve",
+        "props": {
+          "currency": "EUR",
+          "curveType": "spread",
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51",
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EURA",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T51-T1",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T1>T51-BK-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-BK-1",
+            "tenant": "N"
+          },
+          "label": "TradingBook"
+        },
+        "type": "BOOKED_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-T2",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T2>T51-BK-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-BK-1",
+            "tenant": "N"
+          },
+          "label": "TradingBook"
+        },
+        "type": "BOOKED_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-T3",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T3>T51-BK-2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-BK-2",
+            "tenant": "N"
+          },
+          "label": "TradingBook"
+        },
+        "type": "BOOKED_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-T4",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T4>T51-BK-2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-BK-2",
+            "tenant": "N"
+          },
+          "label": "TradingBook"
+        },
+        "type": "BOOKED_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-CRV-EURA",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EURA^T51-CRV-EUR",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-CRV-EUR",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "type": "BUILT_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-CRV-EUR",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EUR>T51-Q-EUR-10Y",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-Q-EUR-10Y",
+            "tenant": "N"
+          },
+          "label": "MarketQuote"
+        },
+        "type": "CALIBRATED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-CRV-EUR",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EUR>T51-Q-EUR-1Y",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-Q-EUR-1Y",
+            "tenant": "N"
+          },
+          "label": "MarketQuote"
+        },
+        "type": "CALIBRATED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-CRV-EUR",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EUR>T51-Q-EUR-2Y",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-Q-EUR-2Y",
+            "tenant": "N"
+          },
+          "label": "MarketQuote"
+        },
+        "type": "CALIBRATED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-CRV-EUR",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EUR>T51-Q-EUR-5Y",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-Q-EUR-5Y",
+            "tenant": "N"
+          },
+          "label": "MarketQuote"
+        },
+        "type": "CALIBRATED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-CRV-EURA",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-CRV-EURA>T51-Q-EURA-SPRD",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-Q-EURA-SPRD",
+            "tenant": "N"
+          },
+          "label": "MarketQuote"
+        },
+        "type": "CALIBRATED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-T1",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T1>T51-MOD-EUR",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-MOD-EUR",
+            "tenant": "N"
+          },
+          "label": "PricingModel"
+        },
+        "type": "PRICED_WITH"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-T2",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T2>T51-MOD-EUR",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-MOD-EUR",
+            "tenant": "N"
+          },
+          "label": "PricingModel"
+        },
+        "type": "PRICED_WITH"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-T3",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-T3>T51-MOD-EURA",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-MOD-EURA",
+            "tenant": "N"
+          },
+          "label": "PricingModel"
+        },
+        "type": "PRICED_WITH"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-MOD-EUR",
+            "tenant": "N"
+          },
+          "label": "PricingModel"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-MOD-EUR>T51-CRV-EUR",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-CRV-EUR",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "type": "USES_CURVE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T51-MOD-EURA",
+            "tenant": "N"
+          },
+          "label": "PricingModel"
+        },
+        "key": {
+          "source": "valuation-inputs",
+          "sourceId": "T51-MOD-EURA>T51-CRV-EURA",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-01T00:00:00Z",
+          "observedAt": "2026-06-01T18:00:00Z",
+          "run": "x-t51"
+        },
+        "to": {
+          "key": {
+            "id": "T51-CRV-EURA",
+            "tenant": "N"
+          },
+          "label": "YieldCurve"
+        },
+        "type": "USES_CURVE"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106888460,
+      "quote": "T51-Q-EUR-10Y",
+      "rate": 0.028,
+      "run": "base",
+      "tenorYears": 10,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106888460,
+      "quote": "T51-Q-EUR-1Y",
+      "rate": 0.02,
+      "run": "base",
+      "tenorYears": 1,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106888460,
+      "quote": "T51-Q-EUR-2Y",
+      "rate": 0.022,
+      "run": "base",
+      "tenorYears": 2,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106888460,
+      "quote": "T51-Q-EUR-5Y",
+      "rate": 0.025,
+      "run": "base",
+      "tenorYears": 5,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 50480232,
+      "quote": "T51-Q-EUR-1Y",
+      "rate": 0.02,
+      "run": "base",
+      "tenorYears": 1,
+      "trade": "T51-T2",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 50480232,
+      "quote": "T51-Q-EUR-5Y",
+      "rate": 0.025,
+      "run": "base",
+      "tenorYears": 5,
+      "trade": "T51-T2",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": "T51-CRV-EUR",
+      "book": "T51-BK-2",
+      "curve": "T51-CRV-EURA",
+      "model": "T51-MOD-EURA",
+      "npvMinor": 20984768,
+      "quote": "T51-Q-EURA-SPRD",
+      "rate": 0.012,
+      "run": "base",
+      "tenorYears": null,
+      "trade": "T51-T3",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-2",
+      "curve": "T51-CRV-EUR",
+      "model": null,
+      "npvMinor": 31011917,
+      "quote": "T51-Q-EUR-1Y",
+      "rate": 0.02,
+      "run": "base",
+      "tenorYears": 1,
+      "trade": "T51-T4",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106323071,
+      "quote": "T51-Q-EUR-10Y",
+      "rate": 0.028,
+      "run": "corrected",
+      "tenorYears": 10,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106323071,
+      "quote": "T51-Q-EUR-1Y",
+      "rate": 0.02,
+      "run": "corrected",
+      "tenorYears": 1,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106323071,
+      "quote": "T51-Q-EUR-2Y",
+      "rate": 0.022,
+      "run": "corrected",
+      "tenorYears": 2,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 106323071,
+      "quote": "T51-Q-EUR-5Y",
+      "rate": 0.0262,
+      "run": "corrected",
+      "tenorYears": 5,
+      "trade": "T51-T1",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 50480232,
+      "quote": "T51-Q-EUR-1Y",
+      "rate": 0.02,
+      "run": "corrected",
+      "tenorYears": 1,
+      "trade": "T51-T2",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-1",
+      "curve": "T51-CRV-EUR",
+      "model": "T51-MOD-EUR",
+      "npvMinor": 50480232,
+      "quote": "T51-Q-EUR-5Y",
+      "rate": 0.0262,
+      "run": "corrected",
+      "tenorYears": 5,
+      "trade": "T51-T2",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": "T51-CRV-EUR",
+      "book": "T51-BK-2",
+      "curve": "T51-CRV-EURA",
+      "model": "T51-MOD-EURA",
+      "npvMinor": 20925558,
+      "quote": "T51-Q-EURA-SPRD",
+      "rate": 0.012,
+      "run": "corrected",
+      "tenorYears": null,
+      "trade": "T51-T3",
+      "valuationDate": "2026-06-01"
+    },
+    {
+      "baseCurve": null,
+      "book": "T51-BK-2",
+      "curve": "T51-CRV-EUR",
+      "model": null,
+      "npvMinor": 30977133,
+      "quote": "T51-Q-EUR-1Y",
+      "rate": 0.02,
+      "run": "corrected",
+      "tenorYears": 1,
+      "trade": "T51-T4",
+      "valuationDate": "2026-06-01"
+    }
+  ],
+  "outcome": {
+    "candidates": [
+      "T51-T1",
+      "T51-T2",
+      "T51-T3"
+    ],
+    "changed": [
+      "T51-T1",
+      "T51-T3",
+      "T51-T4"
+    ],
+    "correctedQuotes": [
+      "T51-Q-EUR-5Y"
+    ],
+    "directListingWouldMiss": [
+      "T51-T3",
+      "T51-T4"
+    ],
+    "missedDependencies": [
+      "T51-T4"
+    ],
+    "npvMinor": {
+      "base": {
+        "T51-T1": 106888460,
+        "T51-T2": 50480232,
+        "T51-T3": 20984768,
+        "T51-T4": 31011917
+      },
+      "corrected": {
+        "T51-T1": 106323071,
+        "T51-T2": 50480232,
+        "T51-T3": 20925558,
+        "T51-T4": 30977133
+      }
+    },
+    "runs": [
+      "base",
+      "corrected"
+    ],
+    "trades": 4,
+    "unchangedCandidates": [
+      "T51-T2"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "controlId": "CCC.ObjStor.C01",
+      "evidenceId": null,
+      "owner": null,
+      "requirementId": "CCC.ObjStor.C01.TR01",
+      "service": "CCC.ObjStor",
+      "status": "no-evidence"
+    },
+    {
+      "controlId": "CCC.ObjStor.C01",
+      "evidenceId": null,
+      "owner": null,
+      "requirementId": "CCC.ObjStor.C01.TR02",
+      "service": "CCC.ObjStor",
+      "status": "no-evidence"
+    },
+    {
+      "controlId": "CCC.ObjStor.C02",
+      "evidenceId": null,
+      "owner": null,
+      "requirementId": "CCC.ObjStor.C02.TR01",
+      "service": "CCC.ObjStor",
+      "status": "no-evidence"
+    },
+    {
+      "controlId": "CCC.ObjStor.C03",
+      "evidenceId": null,
+      "owner": null,
+      "requirementId": "CCC.ObjStor.C03.TR01",
+      "service": "CCC.ObjStor",
+      "status": "no-evidence"
+    }
+  ],
+  "outcome": {
+    "controls": 3,
+    "demonstrated": 0,
+    "notDemonstrated": [
+      {
+        "owner": null,
+        "reason": "no evidence linked",
+        "requirementId": "CCC.ObjStor.C01.TR01"
+      },
+      {
+        "owner": null,
+        "reason": "no evidence linked",
+        "requirementId": "CCC.ObjStor.C01.TR02"
+      },
+      {
+        "owner": null,
+        "reason": "no evidence linked",
+        "requirementId": "CCC.ObjStor.C02.TR01"
+      },
+      {
+        "owner": null,
+        "reason": "no evidence linked",
+        "requirementId": "CCC.ObjStor.C03.TR01"
+      }
+    ],
+    "requirements": 4
+  }
+}

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- T49 live check: a tiny synthetic trading service build. Maven resolves the pinned Java driver and its transitive
+     dependencies; the pinned CycloneDX Maven plugin writes target/bom.json (reproducible: outputTimestamp fixed). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.trading</groupId>
+  <artifactId>trd-position-service</artifactId>
+  <version>1.4.0</version>
+  <packaging>jar</packaging>
+  <organization><name>Trading platform team</name></organization>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.build.outputTimestamp>2026-06-01T08:00:00Z</project.build.outputTimestamp>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.neo4j.driver</groupId>
+      <artifactId>neo4j-java-driver</artifactId>
+      <version>6.5.0</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>2.9.3</version>
+        <configuration>
+          <projectType>application</projectType>
+          <schemaVersion>1.6</schemaVersion>
+          <outputFormat>json</outputFormat>
+          <outputName>bom</outputName>
+          <includeLicenseText>false</includeLicenseText>
+          <outputDirectory>${project.basedir}/out</outputDirectory>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

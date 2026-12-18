@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T27 normalized ISO 20022 message: references, amount and its classification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["index", "messageType", "msgId", "endToEndId", "txId", "originalMsgId", "amountMinor", "currency",
+               "debtorAccount", "creditorAccount", "createdAt", "classification"],
+  "properties": {
+    "index": {"type": "integer", "minimum": 0},
+    "messageType": {"enum": ["pacs.008", "pacs.004"]},
+    "msgId": {"type": ["string", "null"]},
+    "endToEndId": {"type": ["string", "null"]},
+    "txId": {"type": ["string", "null"]},
+    "originalMsgId": {"type": ["string", "null"]},
+    "amountMinor": {"type": ["integer", "null"]},
+    "currency": {"type": ["string", "null"]},
+    "debtorAccount": {"type": ["string", "null"]},
+    "creditorAccount": {"type": ["string", "null"]},
+    "createdAt": {"type": ["string", "null"]},
+    "classification": {"enum": ["payment", "retry", "reversal", "held", "rejected"]}
+  }
+}

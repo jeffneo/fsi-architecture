@@ -1,0 +1,181 @@
+{
+ "uid": "cf-ops-graph-workflows",
+ "title": "Graph workflows (synthetic)",
+ "schemaVersion": 41,
+ "version": 3,
+ "tags": [
+  "cf",
+  "synthetic"
+ ],
+ "time": {
+  "from": "now-2d",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Graph hosts up",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "cf-prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "up{job=\"node\"}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "Workflow freshness",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "cf-prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "time() - cf_workflow_last_success_timestamp_seconds"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 93600
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "Reconciled data age: OW-PAYNET",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "cf-prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "time() - cf_workflow_watermark_seconds{workflow=\"OW-PAYNET\"}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 93600
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 4,
+   "type": "timeseries",
+   "title": "Reconciled data age: OW-TRDNET",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "cf-prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "time() - cf_workflow_watermark_seconds{workflow=\"OW-TRDNET\"}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 93600
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "Reconciled data age: OW-SARNET",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "cf-prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "time() - cf_workflow_watermark_seconds{workflow=\"OW-SARNET\"}"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 172800
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

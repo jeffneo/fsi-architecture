@@ -1,0 +1,175 @@
+{
+  "scenario": "S22",
+  "question": "Are multiple borrowers pledging related assets or relying on the same sponsor support?",
+  "cases": {
+    "positive": {
+      "params": {
+        "facilityId": "LN-PC-1",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "sharedAssets": [
+          {
+            "asset": "LN-TITLE-4471",
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "lienRank": 2,
+            "ownLienRank": 1
+          }
+        ],
+        "sharedSponsors": [
+          {
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "sponsor": "LN-P20"
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "sharedAssets": [
+          {
+            "asset": "LN-TITLE-4471",
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "lienRank": 2,
+            "ownLienRank": 1
+          }
+        ],
+        "sharedSponsors": [
+          {
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "sponsor": "LN-P20"
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "sharedAssets": [
+          {
+            "asset": "12 harbour road portside",
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "lienRank": 2,
+            "ownLienRank": 1
+          },
+          {
+            "asset": "12 harbour road portside",
+            "borrower": "LN-P13",
+            "facility": "LN-PC-3",
+            "lienRank": 1,
+            "ownLienRank": 1
+          }
+        ],
+        "sharedSponsors": [
+          {
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "sponsor": "LN-P20"
+          }
+        ]
+      },
+      "why": "Alder's LN-PC-1 (first lien) and Birchgate's LN-PC-2 (second lien) pledge the same registry title LN-TITLE-4471, recorded as '12 Harbour Road, Unit 4' and '12 HARBOUR RD UNIT 4'; both rely on Kestrel Capital as sponsor guarantor. The workout facility's third-lien pledge on the same title is out of scope. The spreadsheet also pairs LN-PC-3, a different unit (title 4480) in the same building: a false match."
+    },
+    "near_miss": {
+      "params": {
+        "facilityId": "LN-PC-3",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "sharedAssets": [],
+        "sharedSponsors": []
+      },
+      "graph": {
+        "visible": true,
+        "sharedAssets": [],
+        "sharedSponsors": []
+      },
+      "baseline": {
+        "visible": true,
+        "sharedAssets": [
+          {
+            "asset": "12 harbour road portside",
+            "borrower": "LN-P11",
+            "facility": "LN-PC-1",
+            "lienRank": 1,
+            "ownLienRank": 1
+          },
+          {
+            "asset": "12 harbour road portside",
+            "borrower": "LN-P12",
+            "facility": "LN-PC-2",
+            "lienRank": 2,
+            "ownLienRank": 1
+          }
+        ],
+        "sharedSponsors": []
+      },
+      "why": "Corran Marine's collateral is Unit 9 at 12 Harbour Road, a different registry title from Unit 4: a similar address, unrelated. The spreadsheet drops unit numbers and matches it to two facilities."
+    },
+    "out_of_time": {
+      "params": {
+        "facilityId": "LN-PC-5",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "sharedAssets": [],
+        "sharedSponsors": []
+      },
+      "graph": {
+        "visible": true,
+        "sharedAssets": [],
+        "sharedSponsors": []
+      },
+      "baseline": {
+        "visible": true,
+        "sharedAssets": [
+          {
+            "asset": "cobb industrial estate wexmoor",
+            "borrower": "LN-P14",
+            "facility": "LN-PC-4",
+            "lienRank": 1,
+            "ownLienRank": 1
+          }
+        ],
+        "sharedSponsors": []
+      },
+      "why": "Title LN-TITLE-5102 was pledged to LN-PC-4 until its release on 2026-02-28 and to LN-PC-5 from 2026-04-01: never both at once. The spreadsheet ignores effective dates and reports a duplicate."
+    },
+    "restricted": {
+      "params": {
+        "facilityId": "LN-PC-6",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "LN-PC-6 is a workout facility (scope workout); without the scope it is not visible, and its third-lien pledge on LN-TITLE-4471 does not appear in the positive case either."
+    }
+  },
+  "comparison": {
+    "metric": "duplicate pledges over the four cases: verified duplicates found and false matches",
+    "graph": {
+      "verifiedDuplicates": 1,
+      "falseMatches": 0
+    },
+    "baseline": {
+      "verifiedDuplicates": 1,
+      "falseMatches": 4
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T62 normalized Fineract record: a client, loan, guarantor or group, in its Connected Finance tenant",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kind", "fineractTenant", "tenant", "id"],
+  "properties": {
+    "kind": {"enum": ["client", "loan", "guarantor", "group"]},
+    "fineractTenant": {"type": "string", "minLength": 1},
+    "tenant": {"type": "string", "minLength": 1},
+    "id": {"type": "string", "minLength": 1},
+    "name": {"type": ["string", "null"]},
+    "partyType": {"enum": ["Company", "Person"]},
+    "office": {"type": ["string", "null"]},
+    "status": {"type": "string"},
+    "activatedOn": {"type": ["string", "null"], "format": "date"},
+    "clientId": {"type": "string"},
+    "product": {"type": ["string", "null"]},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "limitMinor": {"type": "integer", "minimum": 0},
+    "drawnMinor": {"type": "integer", "minimum": 0},
+    "submittedOn": {"type": "string", "format": "date"},
+    "loanId": {"type": "string"},
+    "guarantorId": {"type": "string"},
+    "guarantorType": {"enum": ["CUSTOMER", "STAFF", "EXTERNAL"]},
+    "members": {"type": "array", "items": {"type": "string"}}
+  },
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "client"}}},
+     "then": {"required": ["name", "partyType", "status", "activatedOn"]}},
+    {"if": {"properties": {"kind": {"const": "loan"}}},
+     "then": {"required": ["clientId", "status", "currency", "limitMinor", "drawnMinor", "submittedOn"]}},
+    {"if": {"properties": {"kind": {"const": "guarantor"}}},
+     "then": {"required": ["loanId", "guarantorId", "guarantorType", "submittedOn"]}},
+    {"if": {"properties": {"kind": {"const": "group"}}}, "then": {"required": ["name", "members", "activatedOn"]}}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T20 normalized series: one accepted Prometheus series (no identifier labels, no target labels)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metric", "labels", "value", "timestamp"],
+  "properties": {
+    "metric": {"type": "string", "pattern": "^[a-zA-Z_:][a-zA-Z0-9_:]*$"},
+    "labels": {"type": "object", "additionalProperties": {"type": "string"},
+               "propertyNames": {"not": {"enum": ["job", "instance", "account", "account_id", "customer", "customer_id",
+                                                  "party", "party_id", "client", "client_id", "iban", "user", "user_id"]}}},
+    "value": {"type": "number"},
+    "timestamp": {"type": ["integer", "null"]}
+  }
+}

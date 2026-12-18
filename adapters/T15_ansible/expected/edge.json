@@ -1,0 +1,82 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "certRef": "vault:kv/pki/graph-prod/t15-core-1",
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_primaries"
+      ],
+      "member": "t15-core-1.nw.test",
+      "role": "primary",
+      "zone": "eu-west-1a"
+    },
+    {
+      "certRef": null,
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_primaries"
+      ],
+      "member": "t15-core-2.nw.test",
+      "role": "primary",
+      "zone": "eu-west-1b"
+    },
+    {
+      "certRef": "vault:kv/pki/graph-prod/t15-core-3",
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_primaries"
+      ],
+      "member": "t15-core-3.nw.test",
+      "role": "primary",
+      "zone": "eu-west-1c"
+    }
+  ],
+  "outcome": {
+    "members": 3,
+    "membersWithoutCertRef": [
+      "t15-core-2.nw.test"
+    ],
+    "problems": [
+      "2 members change at once (rolling_serial 2)",
+      "no readiness check between batches",
+      "secrets kept in inventory",
+      "members without a certificate reference"
+    ],
+    "rollingPlan": {
+      "batches": [
+        [
+          "t15-core-1.nw.test",
+          "t15-core-2.nw.test"
+        ],
+        [
+          "t15-core-3.nw.test"
+        ]
+      ],
+      "readinessGate": false,
+      "serial": 2
+    },
+    "secretsInInventory": [
+      {
+        "hosts": [
+          "t15-core-1.nw.test",
+          "t15-core-2.nw.test",
+          "t15-core-3.nw.test"
+        ],
+        "var": "neo4j_password"
+      },
+      {
+        "hosts": [
+          "t15-core-2.nw.test"
+        ],
+        "var": "ssl_private_key"
+      }
+    ],
+    "vaultEncryptedVars": [
+      "neo4j_admin_token"
+    ]
+  }
+}

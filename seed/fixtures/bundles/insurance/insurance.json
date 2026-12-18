@@ -1,0 +1,1580 @@
+{
+ "extractedAt": "2026-06-30T06:00:00Z",
+ "parties": [
+  {
+   "id": "IN-P-A1",
+   "name": "Dorian Vell",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-A2",
+   "name": "Maeve Corran",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-A3",
+   "name": "Felix Abernathy",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-A4",
+   "name": "Sorcha Penn",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-A9",
+   "name": "Lyle Garrow",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-B1",
+   "name": "Hal Brightman",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-B2",
+   "name": "Petra Lindqvist-Moor",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-B3",
+   "name": "Jonah Ferrell",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-B4",
+   "name": "Clio Haverford",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-R1",
+   "name": "Crestway Autobody Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-R2",
+   "name": "Pinfold Motors Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-R3",
+   "name": "Metro Fleet Repairs Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M01",
+   "name": "Ada Fenn",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M02",
+   "name": "Barnaby Lisle",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M03",
+   "name": "Cerys Wyatt",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M04",
+   "name": "Dov Halloran",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M05",
+   "name": "Esme Trask",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M06",
+   "name": "Fintan Rook",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M07",
+   "name": "Greer Haddon",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M08",
+   "name": "Hugo Varley",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M09",
+   "name": "Isla Brennick",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M10",
+   "name": "Jory Calloway",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M11",
+   "name": "Kit Marchbank",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-M12",
+   "name": "Lorne Ashby",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-H1",
+   "name": "Saltmere Logistics Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-H2",
+   "name": "Corvane Fabrication Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-H3",
+   "name": "Bayfront Hardware Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-H4",
+   "name": "Coldharbour Foods Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-H5",
+   "name": "Eastholm Distribution Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-CED",
+   "name": "Harbourline Mutual Insurance Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-GRP",
+   "name": "Harbourline Group plc",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-RE1",
+   "name": "Northsea Re AG",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-NSG",
+   "name": "Northsea Holdings AG",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-RE2",
+   "name": "Tidewater Re Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-RE3",
+   "name": "Albion Casualty Re plc",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-RE4",
+   "name": "Harbourline Specialty Re Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-VEL",
+   "name": "Velmont Reinsurance Group SE",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-RE5",
+   "name": "Granite Re Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-C1",
+   "name": "Brookline Plumbing Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-C2",
+   "name": "Ashby Heating Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-C3",
+   "name": "Brookfield Plumbing & Gas Ltd",
+   "partyType": "Company",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W1",
+   "name": "Gwen Talbot",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W2",
+   "name": "Owain Price",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W3",
+   "name": "Rhea Mansell",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W4",
+   "name": "Silas Thorne",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W5",
+   "name": "Tess Ogilvie",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W6",
+   "name": "Ulric Dane",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W7",
+   "name": "Vera Hollis",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "id": "IN-P-W8",
+   "name": "Wade Kerrigan",
+   "partyType": "Person",
+   "effectiveFrom": "2024-01-01"
+  }
+ ],
+ "groupStructure": [
+  {
+   "child": "IN-P-CED",
+   "parent": "IN-P-GRP",
+   "stakeBps": 10000,
+   "effectiveFrom": "2020-01-01"
+  },
+  {
+   "child": "IN-P-RE1",
+   "parent": "IN-P-NSG",
+   "stakeBps": 10000,
+   "effectiveFrom": "2018-01-01"
+  },
+  {
+   "child": "IN-P-RE2",
+   "parent": "IN-P-GRP",
+   "stakeBps": 10000,
+   "effectiveFrom": "2025-11-01"
+  },
+  {
+   "child": "IN-P-RE4",
+   "parent": "IN-P-VEL",
+   "stakeBps": 10000,
+   "effectiveFrom": "2019-01-01"
+  }
+ ],
+ "payoutTokens": [
+  {
+   "token": "IN-PT-9",
+   "holder": "IN-P-A9",
+   "tokenType": "bank-account-token",
+   "effectiveFrom": "2025-12-01"
+  },
+  {
+   "token": "IN-PT-R3",
+   "holder": "IN-P-R3",
+   "tokenType": "bank-account-token",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "token": "IN-PT-B1",
+   "holder": "IN-P-B1",
+   "tokenType": "bank-account-token",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "token": "IN-PT-B2",
+   "holder": "IN-P-B2",
+   "tokenType": "bank-account-token",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "token": "IN-PT-B3",
+   "holder": "IN-P-B3",
+   "tokenType": "bank-account-token",
+   "effectiveFrom": "2024-01-01"
+  },
+  {
+   "token": "IN-PT-B4",
+   "holder": "IN-P-B4",
+   "tokenType": "bank-account-token",
+   "effectiveFrom": "2024-01-01"
+  }
+ ],
+ "vehicles": [
+  {
+   "id": "IN-VH-01",
+   "vin": "SYNVIN00000000001",
+   "make": "Lumen"
+  },
+  {
+   "id": "IN-VH-02",
+   "vin": "SYNVIN00000000002",
+   "make": "Corvid"
+  },
+  {
+   "id": "IN-VH-03",
+   "vin": "SYNVIN00000000003",
+   "make": "Lumen"
+  },
+  {
+   "id": "IN-VH-04",
+   "vin": "SYNVIN00000000004",
+   "make": "Astra-Vale"
+  },
+  {
+   "id": "IN-VH-77",
+   "vin": "SYNVIN00000000077",
+   "make": "Corvid"
+  },
+  {
+   "id": "IN-VH-08",
+   "vin": "SYNVIN00000000008",
+   "make": "Kestrel"
+  },
+  {
+   "id": "IN-VH-09",
+   "vin": "SYNVIN00000000009",
+   "make": "Lumen"
+  },
+  {
+   "id": "IN-VH-10",
+   "vin": "SYNVIN00000000010",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-11",
+   "vin": "SYNVIN00000000011",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-12",
+   "vin": "SYNVIN00000000012",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-13",
+   "vin": "SYNVIN00000000013",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-14",
+   "vin": "SYNVIN00000000014",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-15",
+   "vin": "SYNVIN00000000015",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-16",
+   "vin": "SYNVIN00000000016",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-17",
+   "vin": "SYNVIN00000000017",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-18",
+   "vin": "SYNVIN00000000018",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-19",
+   "vin": "SYNVIN00000000019",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-20",
+   "vin": "SYNVIN00000000020",
+   "make": "Fleetline"
+  },
+  {
+   "id": "IN-VH-21",
+   "vin": "SYNVIN00000000021",
+   "make": "Fleetline"
+  }
+ ],
+ "policies": [
+  {
+   "id": "IN-PO-01",
+   "holder": "IN-P-A1",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-06-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-02",
+   "holder": "IN-P-A2",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-07-15",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-03",
+   "holder": "IN-P-A3",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-05-03",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-04",
+   "holder": "IN-P-A4",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-08-20",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-05",
+   "holder": "IN-P-B1",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2026-01-20",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-06",
+   "holder": "IN-P-B2",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-09-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-08",
+   "holder": "IN-P-B3",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-04-11",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-09",
+   "holder": "IN-P-B4",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-03-09",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M01",
+   "holder": "IN-P-M01",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M02",
+   "holder": "IN-P-M02",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M03",
+   "holder": "IN-P-M03",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M04",
+   "holder": "IN-P-M04",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M05",
+   "holder": "IN-P-M05",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M06",
+   "holder": "IN-P-M06",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M07",
+   "holder": "IN-P-M07",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M08",
+   "holder": "IN-P-M08",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M09",
+   "holder": "IN-P-M09",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M10",
+   "holder": "IN-P-M10",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M11",
+   "holder": "IN-P-M11",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-M12",
+   "holder": "IN-P-M12",
+   "lineOfBusiness": "motor",
+   "limitMinor": 5000000,
+   "currency": "GBP",
+   "inception": "2025-02-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-101",
+   "holder": "IN-P-H1",
+   "lineOfBusiness": "property",
+   "limitMinor": 500000000,
+   "currency": "GBP",
+   "inception": "2026-01-01",
+   "expiry": "2027-01-01",
+   "sites": [
+    "IN-ST-01"
+   ],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-102",
+   "holder": "IN-P-H1",
+   "lineOfBusiness": "property",
+   "limitMinor": 300000000,
+   "currency": "GBP",
+   "inception": "2026-01-01",
+   "expiry": "2027-01-01",
+   "sites": [
+    "IN-ST-01"
+   ],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-103",
+   "holder": "IN-P-H2",
+   "lineOfBusiness": "property",
+   "limitMinor": 400000000,
+   "currency": "GBP",
+   "inception": "2026-01-01",
+   "expiry": "2027-01-01",
+   "sites": [
+    "IN-ST-02"
+   ],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-104",
+   "holder": "IN-P-H3",
+   "lineOfBusiness": "property",
+   "limitMinor": 100000000,
+   "currency": "GBP",
+   "inception": "2026-01-01",
+   "expiry": "2027-01-01",
+   "sites": [
+    "IN-ST-03"
+   ],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-105",
+   "holder": "IN-P-H4",
+   "lineOfBusiness": "property",
+   "limitMinor": 200000000,
+   "currency": "GBP",
+   "inception": "2026-01-01",
+   "expiry": "2027-01-01",
+   "sites": [
+    "IN-ST-04"
+   ],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-106",
+   "holder": "IN-P-H5",
+   "lineOfBusiness": "property",
+   "limitMinor": 250000000,
+   "currency": "GBP",
+   "inception": "2026-01-01",
+   "expiry": "2027-01-01",
+   "sites": [
+    "IN-ST-05"
+   ],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-31",
+   "holder": "IN-P-W1",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-32",
+   "holder": "IN-P-W2",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-33",
+   "holder": "IN-P-W3",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-34",
+   "holder": "IN-P-W4",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-35",
+   "holder": "IN-P-W5",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-36",
+   "holder": "IN-P-W6",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-37",
+   "holder": "IN-P-W7",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  },
+  {
+   "id": "IN-PO-38",
+   "holder": "IN-P-W8",
+   "lineOfBusiness": "property",
+   "limitMinor": 2500000,
+   "currency": "GBP",
+   "inception": "2025-01-01",
+   "expiry": "2027-01-01",
+   "sites": [],
+   "scope": null
+  }
+ ],
+ "sites": [
+  {
+   "id": "IN-ST-01",
+   "name": "Saltmere quay warehouse",
+   "region": "IN-RG-COAST",
+   "insuredValueMinor": 600000000,
+   "currency": "GBP"
+  },
+  {
+   "id": "IN-ST-02",
+   "name": "Corvane inland fabrication plant",
+   "region": "IN-RG-INLAND",
+   "insuredValueMinor": 700000000,
+   "currency": "GBP"
+  },
+  {
+   "id": "IN-ST-03",
+   "name": "Bayfront hardware store",
+   "region": "IN-RG-COAST",
+   "insuredValueMinor": 120000000,
+   "currency": "GBP"
+  },
+  {
+   "id": "IN-ST-04",
+   "name": "Coldharbour cold store",
+   "region": "IN-RG-COAST",
+   "insuredValueMinor": 250000000,
+   "currency": "GBP"
+  },
+  {
+   "id": "IN-ST-05",
+   "name": "Eastholm distribution depot",
+   "region": "IN-RG-EAST",
+   "insuredValueMinor": 300000000,
+   "currency": "GBP"
+  }
+ ],
+ "infrastructure": [
+  {
+   "id": "IN-IF-PORT1",
+   "kind": "port",
+   "name": "Port of Saltmere",
+   "region": "IN-RG-COAST"
+  },
+  {
+   "id": "IN-IF-GRID2",
+   "kind": "utility",
+   "name": "Saltmere Bay substation",
+   "region": "IN-RG-COAST"
+  },
+  {
+   "id": "IN-IF-SUP1",
+   "kind": "supplier",
+   "name": "Corvane Chemicals resin plant",
+   "region": "IN-RG-INLAND"
+  },
+  {
+   "id": "IN-IF-PORT2",
+   "kind": "port",
+   "name": "Port of Eastholm",
+   "region": "IN-RG-EAST"
+  },
+  {
+   "id": "IN-IF-GRID9",
+   "kind": "utility",
+   "name": "Eastholm grid control centre",
+   "region": "IN-RG-EAST",
+   "scope": "ci-confidential"
+  }
+ ],
+ "dependencies": [
+  {
+   "from": "IN-ST-01",
+   "to": "IN-IF-PORT1",
+   "grade": "A",
+   "dependency": "direct: import terminal contract",
+   "effectiveFrom": "2025-01-01",
+   "effectiveTo": null
+  },
+  {
+   "from": "IN-ST-02",
+   "to": "IN-IF-SUP1",
+   "grade": "B",
+   "dependency": "contingent: sole resin supplier (survey)",
+   "effectiveFrom": "2025-01-01",
+   "effectiveTo": null
+  },
+  {
+   "from": "IN-IF-SUP1",
+   "to": "IN-IF-PORT1",
+   "grade": "A",
+   "dependency": "ships all output through the port (contract)",
+   "effectiveFrom": "2025-01-01",
+   "effectiveTo": null
+  },
+  {
+   "from": "IN-ST-03",
+   "to": "IN-IF-GRID2",
+   "grade": "A",
+   "dependency": "direct: grid connection",
+   "effectiveFrom": "2025-01-01",
+   "effectiveTo": null
+  },
+  {
+   "from": "IN-ST-04",
+   "to": "IN-IF-PORT1",
+   "grade": "C",
+   "dependency": "inferred from proximity, not validated",
+   "effectiveFrom": "2025-01-01",
+   "effectiveTo": null
+  },
+  {
+   "from": "IN-ST-05",
+   "to": "IN-IF-PORT2",
+   "grade": "A",
+   "dependency": "direct: new terminal contract",
+   "effectiveFrom": "2026-09-01",
+   "effectiveTo": null
+  },
+  {
+   "from": "IN-ST-05",
+   "to": "IN-IF-GRID9",
+   "grade": "A",
+   "dependency": "direct: grid connection",
+   "effectiveFrom": "2025-01-01",
+   "effectiveTo": null
+  }
+ ],
+ "parts": [
+  {
+   "id": "IN-PART-V2-B17",
+   "partModel": "AquaSeal V2 isolation valve",
+   "batch": "2025-17",
+   "manufacturer": "Aquaseal Fittings"
+  },
+  {
+   "id": "IN-PART-H9",
+   "partModel": "Hearthline H9 braided hose",
+   "batch": "2025-03",
+   "manufacturer": "Hearthline"
+  },
+  {
+   "id": "IN-PART-T4",
+   "partModel": "Tidemark T4 bottle trap",
+   "batch": "2024-44",
+   "manufacturer": "Tidemark"
+  },
+  {
+   "id": "IN-PART-K2",
+   "partModel": "Kelso K2 shower mixer",
+   "batch": "2025-09",
+   "manufacturer": "Kelso"
+  }
+ ],
+ "claims": [
+  {
+   "claimId": "IN-CL-01",
+   "policyId": "IN-PO-01",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-A1",
+   "repairer": "IN-P-R1",
+   "vehicle": "IN-VH-01",
+   "payoutToken": "IN-PT-9",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-03-02",
+   "reportedAt": "2026-03-07",
+   "paidMinor": 420000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-03-07",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-02",
+   "policyId": "IN-PO-02",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-A2",
+   "repairer": "IN-P-R1",
+   "vehicle": "IN-VH-02",
+   "payoutToken": "IN-PT-9",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-03-20",
+   "reportedAt": "2026-03-24",
+   "paidMinor": 385000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-03-24",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-03",
+   "policyId": "IN-PO-03",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-A3",
+   "repairer": "IN-P-R1",
+   "vehicle": "IN-VH-03",
+   "payoutToken": "IN-PT-9",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-04-11",
+   "reportedAt": "2026-04-15",
+   "paidMinor": 410000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-04-15",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-04",
+   "policyId": "IN-PO-04",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-A4",
+   "repairer": "IN-P-R1",
+   "vehicle": "IN-VH-04",
+   "payoutToken": "IN-PT-9",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-04-28",
+   "reportedAt": "2026-05-02",
+   "paidMinor": 398000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-02",
+   "scope": "siu-sealed",
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-05",
+   "policyId": "IN-PO-05",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-B1",
+   "repairer": "IN-P-R2",
+   "vehicle": "IN-VH-77",
+   "payoutToken": "IN-PT-B1",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-02-10",
+   "reportedAt": "2026-02-14",
+   "paidMinor": 900000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-02-14",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-06",
+   "policyId": "IN-PO-06",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-B2",
+   "repairer": "IN-P-R2",
+   "vehicle": "IN-VH-77",
+   "payoutToken": "IN-PT-B2",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-04-30",
+   "reportedAt": "2026-05-03",
+   "paidMinor": 870000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-03",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-08",
+   "policyId": "IN-PO-08",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-B3",
+   "repairer": "IN-P-R2",
+   "vehicle": "IN-VH-08",
+   "payoutToken": "IN-PT-B3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-03-11",
+   "reportedAt": "2026-03-15",
+   "paidMinor": 300000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-03-15",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-09",
+   "policyId": "IN-PO-09",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-B4",
+   "repairer": "IN-P-R2",
+   "vehicle": "IN-VH-09",
+   "payoutToken": "IN-PT-B4",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-05-06",
+   "reportedAt": "2026-05-09",
+   "paidMinor": 260000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-09",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-10",
+   "policyId": "IN-PO-M01",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M01",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-10",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-04-01",
+   "reportedAt": "2026-05-16",
+   "paidMinor": 1850000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-16",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-11",
+   "policyId": "IN-PO-M02",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M02",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-11",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-02-11",
+   "reportedAt": "2026-02-13",
+   "paidMinor": 325000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-02-13",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-12",
+   "policyId": "IN-PO-M03",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M03",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-12",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-03-12",
+   "reportedAt": "2026-03-14",
+   "paidMinor": 350000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-03-14",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-13",
+   "policyId": "IN-PO-M04",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M04",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-13",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-04-13",
+   "reportedAt": "2026-04-15",
+   "paidMinor": 375000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-04-15",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-14",
+   "policyId": "IN-PO-M05",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M05",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-14",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-05-14",
+   "reportedAt": "2026-05-16",
+   "paidMinor": 400000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-16",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-15",
+   "policyId": "IN-PO-M06",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M06",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-15",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-01-15",
+   "reportedAt": "2026-01-17",
+   "paidMinor": 425000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-01-17",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-16",
+   "policyId": "IN-PO-M07",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M07",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-16",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-02-16",
+   "reportedAt": "2026-02-18",
+   "paidMinor": 450000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-02-18",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-17",
+   "policyId": "IN-PO-M08",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M08",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-17",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-03-17",
+   "reportedAt": "2026-03-19",
+   "paidMinor": 475000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-03-19",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-18",
+   "policyId": "IN-PO-M09",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M09",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-18",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-04-18",
+   "reportedAt": "2026-04-20",
+   "paidMinor": 500000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-04-20",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-19",
+   "policyId": "IN-PO-M10",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M10",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-19",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-05-19",
+   "reportedAt": "2026-05-21",
+   "paidMinor": 525000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-21",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-20",
+   "policyId": "IN-PO-M11",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M11",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-20",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-01-20",
+   "reportedAt": "2026-01-22",
+   "paidMinor": 550000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-01-22",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-21",
+   "policyId": "IN-PO-M12",
+   "lineOfBusiness": "motor",
+   "claimant": "IN-P-M12",
+   "repairer": "IN-P-R3",
+   "vehicle": "IN-VH-21",
+   "payoutToken": "IN-PT-R3",
+   "region": "IN-RG-WEST",
+   "lossDate": "2026-02-21",
+   "reportedAt": "2026-02-23",
+   "paidMinor": 575000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-02-23",
+   "scope": null,
+   "adjusterNote": ""
+  },
+  {
+   "claimId": "IN-CL-31",
+   "policyId": "IN-PO-31",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W1",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-01-20",
+   "reportedAt": "2026-01-22",
+   "paidMinor": 1240000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-02-10",
+   "scope": null,
+   "adjusterNote": "Leak from a new valve fitted by Brookline Plumbing last autumn.",
+   "incident": {
+    "id": "IN-INC-31",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-01-20",
+    "part": "IN-PART-V2-B17",
+    "contractor": "IN-P-C1",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C1-0451"
+   }
+  },
+  {
+   "claimId": "IN-CL-32",
+   "policyId": "IN-PO-32",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W2",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-02-11",
+   "reportedAt": "2026-02-12",
+   "paidMinor": 980000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-03-05",
+   "scope": null,
+   "adjusterNote": "Brookline Plumbing installed the valve; it failed after four months.",
+   "incident": {
+    "id": "IN-INC-32",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-02-11",
+    "part": "IN-PART-V2-B17",
+    "contractor": "IN-P-C1",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C1-0517"
+   }
+  },
+  {
+   "claimId": "IN-CL-33",
+   "policyId": "IN-PO-33",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W3",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-03-09",
+   "reportedAt": "2026-03-10",
+   "paidMinor": 640000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-04-01",
+   "scope": null,
+   "adjusterNote": "The insured's plumber fitted the hose; it burst under the sink.",
+   "incident": {
+    "id": "IN-INC-33",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-03-09",
+    "part": "IN-PART-H9",
+    "contractor": "IN-P-C1",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C1-0602"
+   }
+  },
+  {
+   "claimId": "IN-CL-34",
+   "policyId": "IN-PO-34",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W4",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-04-02",
+   "reportedAt": "2026-04-03",
+   "paidMinor": 1120000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-02",
+   "scope": null,
+   "adjusterNote": "Ashby Heating replaced the valve in December.",
+   "incident": {
+    "id": "IN-INC-34",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-04-02",
+    "part": "IN-PART-V2-B17",
+    "contractor": "IN-P-C2",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C2-0088"
+   }
+  },
+  {
+   "claimId": "IN-CL-35",
+   "policyId": "IN-PO-35",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W5",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-04-25",
+   "reportedAt": "2026-04-26",
+   "paidMinor": 450000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-05-20",
+   "scope": null,
+   "adjusterNote": "Insured says Brookline Plumbing did the bathroom refit.",
+   "incident": {
+    "id": "IN-INC-35",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-04-25",
+    "part": "IN-PART-T4",
+    "contractor": "IN-P-C3",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C3-0210"
+   }
+  },
+  {
+   "claimId": "IN-CL-36",
+   "policyId": "IN-PO-36",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W6",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-05-30",
+   "reportedAt": "2026-06-02",
+   "paidMinor": 1310000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-09-10",
+   "scope": null,
+   "adjusterNote": "Ashby Heating fitted the valve in the spring.",
+   "incident": {
+    "id": "IN-INC-36",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-05-30",
+    "part": "IN-PART-V2-B17",
+    "contractor": "IN-P-C2",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C2-0131"
+   }
+  },
+  {
+   "claimId": "IN-CL-37",
+   "policyId": "IN-PO-37",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W7",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-03-18",
+   "reportedAt": "2026-03-19",
+   "paidMinor": 870000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-04-15",
+   "scope": "siu",
+   "adjusterNote": "Brookline Plumbing fitted the valve.",
+   "incident": {
+    "id": "IN-INC-37",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-03-18",
+    "part": "IN-PART-V2-B17",
+    "contractor": "IN-P-C1",
+    "contractorEvidence": "invoice",
+    "invoiceId": "INV-C1-0533"
+   }
+  },
+  {
+   "claimId": "IN-CL-38",
+   "policyId": "IN-PO-38",
+   "lineOfBusiness": "property",
+   "claimant": "IN-P-W8",
+   "repairer": null,
+   "vehicle": null,
+   "payoutToken": null,
+   "region": "IN-RG-COAST",
+   "lossDate": "2026-03-28",
+   "reportedAt": "2026-03-30",
+   "paidMinor": 390000,
+   "currency": "GBP",
+   "status": "paid",
+   "paidAt": "2026-04-20",
+   "scope": null,
+   "adjusterNote": "Neighbour thinks Brookline Plumbing may have worked on the shower; no invoice found.",
+   "incident": {
+    "id": "IN-INC-38",
+    "incidentType": "escape of water",
+    "occurredOn": "2026-03-28",
+    "part": "IN-PART-K2",
+    "contractor": "IN-P-C1",
+    "contractorEvidence": "adjuster_note",
+    "invoiceId": null
+   }
+  }
+ ]
+}

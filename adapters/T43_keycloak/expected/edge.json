@@ -1,0 +1,159 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "accepted": false,
+      "aud": [
+        "account",
+        "cf-investigation-api"
+      ],
+      "audienceOk": true,
+      "azp": "cf-investigation-api",
+      "expired": false,
+      "groups": [
+        "/fincrime-analysts",
+        "/investigators",
+        "/risk-readers/ops-analysts"
+      ],
+      "iss": "http://kc.cf-live.test:8080/realms/cf-demo",
+      "mappedRoles": [
+        "investigator",
+        "reader"
+      ],
+      "roles": [
+        "default-roles-cf-demo",
+        "offline_access",
+        "pii-reader",
+        "risk-reader",
+        "uma_authorization"
+      ],
+      "signatureValid": false,
+      "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000001",
+      "ttlSeconds": 300,
+      "unmappedGroups": [
+        "/fincrime-analysts"
+      ],
+      "username": "t43-alice"
+    },
+    {
+      "accepted": false,
+      "aud": [
+        "account",
+        "cf-investigation-api"
+      ],
+      "audienceOk": true,
+      "azp": "cf-investigation-api",
+      "expired": true,
+      "groups": [
+        "/contractors"
+      ],
+      "iss": "http://kc.cf-live.test:8080/realms/cf-demo",
+      "mappedRoles": [],
+      "roles": [
+        "default-roles-cf-demo",
+        "offline_access",
+        "pii-reader",
+        "uma_authorization"
+      ],
+      "signatureValid": true,
+      "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000002",
+      "ttlSeconds": 300,
+      "unmappedGroups": [
+        "/contractors"
+      ],
+      "username": "t43-bob"
+    },
+    {
+      "accepted": false,
+      "aud": [
+        "account"
+      ],
+      "audienceOk": false,
+      "azp": "cf-investigation-api",
+      "expired": false,
+      "groups": [
+        "/investigators",
+        "/risk-readers/ops-analysts"
+      ],
+      "iss": "http://kc.cf-live.test:8080/realms/cf-demo",
+      "mappedRoles": [
+        "investigator",
+        "reader"
+      ],
+      "roles": [
+        "default-roles-cf-demo",
+        "offline_access",
+        "pii-reader",
+        "risk-reader",
+        "uma_authorization"
+      ],
+      "signatureValid": true,
+      "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000001",
+      "ttlSeconds": 300,
+      "unmappedGroups": [],
+      "username": "t43-alice"
+    },
+    {
+      "accepted": true,
+      "aud": [
+        "account",
+        "cf-investigation-api"
+      ],
+      "audienceOk": true,
+      "azp": "cf-investigation-api",
+      "expired": false,
+      "groups": [
+        "/contractors"
+      ],
+      "iss": "http://kc.cf-live.test:8080/realms/cf-demo",
+      "mappedRoles": [],
+      "roles": [
+        "default-roles-cf-demo",
+        "offline_access",
+        "pii-reader",
+        "uma_authorization"
+      ],
+      "signatureValid": true,
+      "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000002",
+      "ttlSeconds": 300,
+      "unmappedGroups": [
+        "/contractors"
+      ],
+      "username": "t43-bob"
+    }
+  ],
+  "outcome": {
+    "accepted": 1,
+    "rejected": [
+      {
+        "reasons": [
+          "audience"
+        ],
+        "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000001"
+      },
+      {
+        "reasons": [
+          "signature"
+        ],
+        "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000001"
+      },
+      {
+        "reasons": [
+          "expired"
+        ],
+        "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000002"
+      }
+    ],
+    "staleGroupClaims": [
+      {
+        "group": "/contractors",
+        "sub": "0b7e5a10-43c1-4d55-9c1e-7a1f00000002",
+        "windowSeconds": 240
+      }
+    ],
+    "tokens": 4,
+    "unmappedGroups": [
+      "/contractors"
+    ]
+  }
+}

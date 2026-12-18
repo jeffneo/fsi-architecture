@@ -1,0 +1,17 @@
+applicationId,lender,branch,market,broker,appraiser,buyer,propertyId,propertyAddress,priceMinor,appraisedMinor,currency,submittedAt,scope
+LN-MA-01,LN-LDR-A,Northbridge Central,NORTH,LN-P32,LN-P31,LN-P41,LN-PR-01,"3 Tanner Row, Northbridge",31000000,32500000,GBP,2026-02-03,
+LN-MA-02,LN-LDR-B,Northbridge West,NORTH,LN-P32,LN-P31,LN-P42,LN-PR-02,"18 Weir Lane, Northbridge",28500000,29800000,GBP,2026-03-11,
+LN-MA-03,LN-LDR-C,Northbridge Mall,NORTH,LN-P32,LN-P31,LN-P43,LN-PR-03,"7 Kiln Close, Northbridge",30000000,31400000,GBP,2026-04-20,
+LN-MA-04,LN-LDR-A,Northbridge Docks,NORTH,LN-P32,LN-P31,LN-P41,LN-PR-04,"41 Ferry Street, Northbridge",27000000,28300000,GBP,2026-05-15,
+LN-MA-05,LN-LDR-B,Northbridge West,NORTH,LN-P32,LN-P31,LN-P44,LN-PR-05,"9 Chandler Yard, Northbridge",29000000,30400000,GBP,2026-08-01,
+LN-MA-20,LN-LDR-C,Northbridge Mall,NORTH,LN-P32,LN-P31,LN-P45,LN-PR-06,"22 Rope Walk, Northbridge",26000000,27200000,GBP,2026-05-30,staff
+LN-MA-10,LN-LDR-A,Northbridge Central,NORTH,LN-P35,LN-P33,LN-P50,LN-PR-10,"5 Abbey Mews, Northbridge",40000000,40500000,GBP,2026-01-12,
+LN-MA-11,LN-LDR-A,Northbridge Central,NORTH,LN-P34,LN-P33,LN-P51,LN-PR-11,"14 Orchard Way, Northbridge",35000000,35200000,GBP,2026-01-20,
+LN-MA-12,LN-LDR-B,Northbridge West,NORTH,LN-P34,LN-P33,LN-P52,LN-PR-12,"2 Mill Race, Northbridge",33000000,33100000,GBP,2026-02-14,
+LN-MA-13,LN-LDR-A,Northbridge Docks,NORTH,LN-P34,LN-P33,LN-P53,LN-PR-13,"11 Granary Court, Northbridge",25000000,28000000,GBP,2026-03-02,
+LN-MA-14,LN-LDR-C,Northbridge Mall,NORTH,LN-P35,LN-P33,LN-P54,LN-PR-14,"30 Beacon Hill, Northbridge",45000000,45000000,GBP,2026-03-19,
+LN-MA-15,LN-LDR-B,Northbridge West,NORTH,LN-P36,LN-P33,LN-P55,LN-PR-15,"6 Lark Rise, Northbridge",38000000,37500000,GBP,2026-04-02,
+LN-MA-16,LN-LDR-C,Northbridge Mall,NORTH,LN-P35,LN-P33,LN-P56,LN-PR-16,"19 Cooper's Walk, Northbridge",31000000,31500000,GBP,2026-04-27,
+LN-MA-17,LN-LDR-A,Northbridge Central,NORTH,LN-P36,LN-P33,LN-P57,LN-PR-17,"8 Fuller Street, Northbridge",29500000,29500000,GBP,2026-05-08,
+LN-MA-18,LN-LDR-B,Northbridge West,NORTH,LN-P35,LN-P33,LN-P58,LN-PR-18,"27 Salt Lane, Northbridge",52000000,52500000,GBP,2026-05-21,
+LN-MA-19,LN-LDR-C,Northbridge Mall,NORTH,LN-P36,LN-P33,LN-P59,LN-PR-19,"4 Wharf End, Northbridge",34000000,34600000,GBP,2026-06-11,

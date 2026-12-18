@@ -1,0 +1,14 @@
+# T04 live check: k3s v1.35.12 (a CNCF-conformant Kubernetes) as a single privileged server, without its bundled
+# ingress, metrics, storage, DNS and network-policy add-ons. Compose project cf-live-t04; removed afterwards.
+services:
+  k3s:
+    image: rancher/k3s:v1.35.12-k3s1
+    command: ["server", "--disable=traefik,metrics-server,local-storage,coredns", "--disable-helm-controller",
+              "--disable-network-policy", "--node-name=t04-k3s", "--write-kubeconfig-mode=644"]
+    privileged: true
+    tmpfs: ["/run", "/var/run"]
+    healthcheck:
+      test: ["CMD", "kubectl", "get", "--raw", "/readyz"]
+      interval: 3s
+      retries: 60
+    mem_limit: 1536m

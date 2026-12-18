@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T18 normalized observation: one cf.device_obs row (account, device, day bucket, sighting, expiry)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["device", "account", "bucket", "expiresAt", "seenAt", "shared"],
+  "properties": {
+    "device": {"type": "string", "minLength": 1},
+    "account": {"type": "string", "minLength": 1},
+    "bucket": {"type": "string", "format": "date"},
+    "expiresAt": {"type": "string", "format": "date-time"},
+    "seenAt": {"type": "string", "format": "date-time"},
+    "shared": {"type": "boolean"}
+  }
+}

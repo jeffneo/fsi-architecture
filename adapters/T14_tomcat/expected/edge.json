@@ -1,0 +1,48 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "accountId": "T14-AC1",
+      "customerId": "T14-CU1",
+      "openCases": 1,
+      "relation": "joint-holder"
+    },
+    {
+      "accountId": "T14-AC2",
+      "customerId": "T14-CU1",
+      "openCases": 0,
+      "relation": "guarantor"
+    },
+    {
+      "accountId": "T14-AC3",
+      "customerId": "T14-CU2",
+      "openCases": 2,
+      "relation": "authorised-signatory"
+    }
+  ],
+  "outcome": {
+    "answered": 2,
+    "app": "/ops",
+    "duplicateRows": [
+      "T14-CU1->T14-AC1"
+    ],
+    "notFound": [
+      "T14-CU4"
+    ],
+    "poolReleasedOnRedeploy": false,
+    "redeploys": 1,
+    "relatedAccounts": 3,
+    "requests": 3,
+    "sessionsLeftOpen": [
+      {
+        "closed": 1,
+        "customerId": "T14-CU1",
+        "opened": 2
+      }
+    ],
+    "threadsLeftAfterRedeploy": [
+      "neo4j-driver-io-1-1",
+      "neo4j-driver-io-1-2"
+    ]
+  }
+}

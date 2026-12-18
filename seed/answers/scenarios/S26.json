@@ -1,0 +1,121 @@
+{
+  "scenario": "S26",
+  "question": "Which securitizations share servicers or underlying collateral after a disruption?",
+  "cases": {
+    "positive": {
+      "params": {
+        "servicerId": "FD-P-SVC1",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "deals": [
+          "FD-D1",
+          "FD-D2",
+          "FD-D3"
+        ],
+        "sharedAssets": [
+          "FD-A-77"
+        ]
+      },
+      "graph": {
+        "deals": [
+          "FD-D1",
+          "FD-D2",
+          "FD-D3"
+        ],
+        "sharedAssets": [
+          "FD-A-77"
+        ]
+      },
+      "baseline": {
+        "deals": [
+          "FD-D1"
+        ],
+        "sharedAssets": []
+      },
+      "why": "Carrow Loan Servicing is Albion's named servicer. Its latest trustee reports also show it (as 'Carrow LS' and 'CARROW LOAN SERVICING LIMITED') sub-servicing two Thamesbridge auto loans, and servicing loan A-77, which Kestrel CMBS shares with Albion. Deal-by-deal search on the named primary servicer finds Albion only."
+    },
+    "near_miss": {
+      "params": {
+        "servicerId": "FD-P-SVC2",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "deals": [
+          "FD-D4"
+        ],
+        "sharedAssets": []
+      },
+      "graph": {
+        "deals": [
+          "FD-D4"
+        ],
+        "sharedAssets": []
+      },
+      "baseline": {
+        "deals": [
+          "FD-D4"
+        ],
+        "sharedAssets": []
+      },
+      "why": "Carrow Capital Partners is a different company from Carrow Loan Servicing: only Harrier SME. Both methods agree."
+    },
+    "out_of_time": {
+      "params": {
+        "servicerId": "FD-P-SVC1",
+        "asOf": "2026-01-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "deals": [
+          "FD-D1"
+        ],
+        "sharedAssets": []
+      },
+      "graph": {
+        "deals": [
+          "FD-D1"
+        ],
+        "sharedAssets": []
+      },
+      "baseline": {
+        "deals": [
+          "FD-D1"
+        ],
+        "sharedAssets": []
+      },
+      "why": "As of 2026-01-15 the latest reports are the 2025-12-31 ones: the Thamesbridge transfers appear on 2026-03-31 and Kestrel CMBS was issued on 2026-02-15. Only Albion; both methods agree."
+    },
+    "restricted": {
+      "params": {
+        "servicerId": "FD-P-SVC3",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "deals": [],
+        "sharedAssets": []
+      },
+      "graph": {
+        "deals": [],
+        "sharedAssets": []
+      },
+      "baseline": {
+        "deals": [],
+        "sharedAssets": []
+      },
+      "why": "Penhallow services only the bilateral Lowther ABS, in the private-abs scope: nothing is visible."
+    }
+  },
+  "comparison": {
+    "metric": "affected deals missed",
+    "graph": {
+      "missedDeals": 0
+    },
+    "baseline": {
+      "missedDeals": 2
+    }
+  }
+}

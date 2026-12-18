@@ -1,0 +1,135 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T09:trd-position-service@c5b5c295257e",
+          "tenant": "N"
+        },
+        "label": "Build",
+        "props": {
+          "commit": "c5b5c295257ec0d37c6adcd6b9994d0d5cd98a5b",
+          "effectiveFrom": "2026-05-28T14:30:00Z",
+          "finishedAt": "2026-06-01T08:00:00Z",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "pipeline": "trd-position-service",
+          "release": "v1.4.0",
+          "repo": "trd-position-service",
+          "run": "x-t09",
+          "source": "git",
+          "sourceId": "trd-position-service@c5b5c295257ec0d37c6adcd6b9994d0d5cd98a5b",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T09:sha256:4f9c2a1d0b7e6c5a39281706f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6",
+          "tenant": "N"
+        },
+        "label": "Image",
+        "props": {
+          "digest": "sha256:4f9c2a1d0b7e6c5a39281706f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "trd-position-service",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "run": "x-t09",
+          "source": "git",
+          "sourceId": "sha256:4f9c2a1d0b7e6c5a39281706f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6",
+          "tag": "v1.4.0",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T09:sha256:4f9c2a1d0b7e6c5a39281706f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "key": {
+          "source": "git",
+          "sourceId": "sha256:4f9c2a1d0b7e6c5a39281706f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6<-c5b5c295257ec0d37c6adcd6b9994d0d5cd98a5b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "run": "x-t09"
+        },
+        "to": {
+          "key": {
+            "id": "T09:trd-position-service@c5b5c295257e",
+            "tenant": "N"
+          },
+          "label": "Build"
+        },
+        "type": "BUILT_BY"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "change": "M",
+      "file": "pom.xml",
+      "release": null,
+      "repo": "trd-position-service",
+      "sha": "46d48db9a461759e1185958bb3c904b97d9b8189"
+    },
+    {
+      "change": "M",
+      "file": "src/main/java/com/example/trading/Positions.java",
+      "release": null,
+      "repo": "trd-position-service",
+      "sha": "46d48db9a461759e1185958bb3c904b97d9b8189"
+    },
+    {
+      "change": "M",
+      "file": "pom.xml",
+      "release": "v1.4.0",
+      "repo": "trd-position-service",
+      "sha": "c5b5c295257ec0d37c6adcd6b9994d0d5cd98a5b"
+    },
+    {
+      "change": "M",
+      "file": "src/main/java/com/example/trading/Positions.java",
+      "release": "v1.4.0",
+      "repo": "trd-position-service",
+      "sha": "c5b5c295257ec0d37c6adcd6b9994d0d5cd98a5b"
+    },
+    {
+      "change": "M",
+      "file": "src/main/java/com/example/trading/Positions.java",
+      "release": null,
+      "repo": "trd-position-service",
+      "sha": "bb60e2edc9ac6aa6325bba9d600d9dac08096465"
+    },
+    {
+      "change": "M",
+      "file": "CHANGES.md",
+      "release": "v1.5.0-rc1",
+      "repo": "trd-position-service",
+      "sha": "68b3e4cab2d48cb9d9d5abc15832fc5844f6dcd3"
+    }
+  ],
+  "outcome": {
+    "branchHead": "68b3e4cab2d48cb9d9d5abc15832fc5844f6dcd3",
+    "commits": 4,
+    "deployed": [
+      {
+        "commit": "c5b5c295257ec0d37c6adcd6b9994d0d5cd98a5b",
+        "digest": "sha256:4f9c2a1d0b7e6c5a39281706f5e4d3c2b1a0f9e8d7c6b5a4f3e2d1c0b9a8f7e6",
+        "release": "v1.4.0"
+      }
+    ],
+    "headAheadOfDeployedBy": 2,
+    "headIsDeployed": false,
+    "releaseCandidatesWithoutDigest": [
+      "v1.5.0-rc1"
+    ],
+    "repo": "trd-position-service"
+  }
+}

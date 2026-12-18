@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T66 normalized container: what the runtime runs, where, from which digest and under which tags",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["node", "namespace", "pod", "workload", "container", "state", "requested", "digest", "tags", "createdAt"],
+  "properties": {
+    "node": {"type": "string"},
+    "namespace": {"type": "string"},
+    "pod": {"type": "string"},
+    "workload": {"type": ["string", "null"]},
+    "container": {"type": "string"},
+    "state": {"type": "string", "enum": ["created", "running", "exited", "unknown"]},
+    "requested": {"type": ["string", "null"]},
+    "digest": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "createdAt": {"type": "string", "format": "date-time"}
+  }
+}

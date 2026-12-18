@@ -17,7 +17,8 @@ PY      := uv run python
         rag-index research-suite federate datahub-up datahub-down catalog-sync catalog-import incident-baseline \
         ossie-validate ontology-diff metric-external definition-baseline \
         console console-install console-build console-dev console-test rehearse record \
-        test test-unit test-golden lint manifest-check inventory checksums verify-adapter
+        test test-unit test-golden lint manifest-check inventory checksums verify-adapter verify-live scenario \
+        scenarios-check report
 
 # ---------- environment ----------
 env:
@@ -118,7 +119,7 @@ datahub-up:
 	$(COMPOSE) --profile flagship --profile datahub up -d --wait kafka datahub-gms
 
 datahub-down:
-	$(COMPOSE) --profile datahub stop datahub-gms datahub-search datahub-mysql
+	$(COMPOSE) --profile flagship --profile datahub stop datahub-gms datahub-search datahub-mysql
 
 catalog-sync:
 	@$(PY) -m adapters.T79_datahub.catalog sync --run '$(RUN)'
@@ -207,8 +208,33 @@ manifest-check:
 inventory:
 	@$(PY) -m adapters.tools.manifest inventory
 
+# ---------- extension matrix (Phase 8, docs/adr/006) ----------
+# verify-adapter: the adapter's contract (fixtures, answer keys, ontology check); LIVE=1 adds the live check against
+# the real product (containers from adapters/<id>/live/compose.yml, started and removed one at a time). Adapters built
+# in scenes A–G run their own tests. verify-live: every adapter with a live check (or IDS="T19 T30").
 verify-adapter:
-	@echo "verify-adapter ID=$(ID): no adapter is built yet (Phase 1+). Status: see adapters/manifest.yaml"; exit 1
+	@test -n "$(ID)" || { echo "ID is required, e.g. make verify-adapter ID=T30 [LIVE=1]"; exit 2; }
+	@$(PY) -m adapters.contract verify '$(ID)' $(if $(LIVE),--live,) $(if $(APPLY),--apply,)
+
+verify-live:
+	@$(PY) -m adapters.contract live $(IDS)
+
+# Follow-on scenarios on Neo4j: load a bundle into its run (s-<bundle>) and run its comparators against the answer
+# keys. make scenario SCENARIO=S28 | BUNDLE=operations | (all built scenarios).
+scenario:
+	@$(PY) -m jobs.scenarios run $(if $(SCENARIO),--scenario '$(SCENARIO)',) $(if $(BUNDLE),--bundle '$(BUNDLE)',)
+
+scenarios-check:
+	@$(PY) -m graph.bundles --check
+	@$(PY) -m jobs.scenarios.catalog check
+
+# Fixture and live coverage, reported separately (README M8): evidence/coverage.json. Manifest statuses come from
+# the contract evidence first (docs/adr/006).
+report:
+	@$(PY) -m adapters.tools.manifest contracts
+	@$(PY) -m adapters.tools.manifest check
+	@$(PY) -m adapters.tools.manifest inventory
+	@$(PY) -m adapters.contract report
 
 # ---------- quality ----------
 lint:

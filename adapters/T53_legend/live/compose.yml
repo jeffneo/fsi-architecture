@@ -1,0 +1,22 @@
+# T53 live check: a real FINOS Legend Engine (legend-engine-server-http-server 5.6.2, amd64 image; runs under emulation
+# on Apple silicon). No SDLC, no Studio, no authentication: only the engine's grammar and compilation APIs are used.
+# Run by `make verify-adapter ID=T53 LIVE=1` as compose project cf-live-t53; removed with its volumes afterwards.
+services:
+  engine:
+    image: finos/legend-engine-server-http-server:5.6.2
+    platform: linux/amd64
+    entrypoint: ["java", "-XX:+ExitOnOutOfMemoryError", "-Xmx1g", "-Xss4M", "-Dfile.encoding=UTF8",
+                 "--add-opens=java.base/java.nio=ALL-UNNAMED", "-cp", "@/app/jib-classpath-file",
+                 "org.finos.legend.engine.server.Server"]
+    command: ["server", "/config/config.json"]
+    volumes:
+      - ./engine-config.json:/config/config.json:ro
+    ports:
+      - "127.0.0.1::6300"
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/6300 && printf \"GET /api/server/v1/info HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q 200 <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+      start_period: 60s

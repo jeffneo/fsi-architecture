@@ -1,0 +1,19 @@
+# T76 live check: a real Elasticsearch 9.6.0, single node, security off, loopback only, 512m heap.
+# Run by `make verify-adapter ID=T76 LIVE=1` as compose project cf-live-t76; removed with its volumes afterwards.
+services:
+  elasticsearch:
+    image: elastic/elasticsearch:9.6.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+      cluster.routing.allocation.disk.threshold_enabled: "false"
+    ports:
+      - "127.0.0.1::9200"
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 40

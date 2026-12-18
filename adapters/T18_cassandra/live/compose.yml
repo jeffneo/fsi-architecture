@@ -1,0 +1,20 @@
+# T18 live check: a real Apache Cassandra 5.0.5 node, heap capped. Run as compose project cf-live-t18 by
+# `make verify-adapter ID=T18 LIVE=1`; removed with its volumes afterwards. No ports are published: the check runs
+# cqlsh inside the container.
+services:
+  cassandra:
+    image: cassandra:5.0.5
+    environment:
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+      CASSANDRA_CLUSTER_NAME: cf-live
+      CASSANDRA_DC: dc1
+      CASSANDRA_ENDPOINT_SNITCH: GossipingPropertyFileSnitch
+      TZ: UTC
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'SELECT release_version FROM system.local' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 20s
+      retries: 30
+      start_period: 40s
+    mem_limit: 1536m

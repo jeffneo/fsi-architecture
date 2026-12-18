@@ -1,0 +1,714 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T62-K-C1",
+          "tenant": "K"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-09T00:00:00Z",
+          "name": "Corrie Lomax",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "partyType": "Person",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "coop2:client:1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-coop2-client-2",
+          "tenant": "K"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-12T00:00:00Z",
+          "name": "Dunmore Fishers Co-op",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "partyType": "Company",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "coop2:client:2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-K-L1",
+          "tenant": "K"
+        },
+        "label": "LoanFacility",
+        "props": {
+          "currency": "USD",
+          "drawnMinor": 3500050,
+          "effectiveFrom": "2026-01-22T00:00:00Z",
+          "lender": "fineract:coop2",
+          "limitMinor": 4000000,
+          "observedAt": "2026-03-01T06:00:00Z",
+          "office": "Head Office",
+          "product": "CF Term Loan",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "coop2:loan:1",
+          "status": "Active",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-K-L1/G/T62-K-C1",
+          "tenant": "K"
+        },
+        "label": "CreditGuarantee",
+        "props": {
+          "effectiveFrom": "2026-01-22T00:00:00Z",
+          "guarantorType": "CUSTOMER",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "coop2:guarantor:T62-K-L1/G/T62-K-C1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-C1",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-05T00:00:00Z",
+          "name": "Ardent Haulage Ltd",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "partyType": "Company",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:client:1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-C2",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-06T00:00:00Z",
+          "name": "Brisk Parcel Co",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "partyType": "Company",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:client:2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-C3",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-07T00:00:00Z",
+          "name": "Mara Quill",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "partyType": "Person",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:client:3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-L1",
+          "tenant": "N"
+        },
+        "label": "LoanFacility",
+        "props": {
+          "currency": "USD",
+          "drawnMinor": 20000000,
+          "effectiveFrom": "2026-01-20T00:00:00Z",
+          "lender": "fineract:default",
+          "limitMinor": 25000000,
+          "observedAt": "2026-03-01T06:00:00Z",
+          "office": "Head Office",
+          "product": "CF Term Loan",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:loan:1",
+          "status": "Active",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-L2",
+          "tenant": "N"
+        },
+        "label": "LoanFacility",
+        "props": {
+          "currency": "USD",
+          "drawnMinor": 0,
+          "effectiveFrom": "2026-02-10T00:00:00Z",
+          "lender": "fineract:default",
+          "limitMinor": 8000000,
+          "observedAt": "2026-03-01T06:00:00Z",
+          "office": "Head Office",
+          "product": "CF Term Loan",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:loan:2",
+          "status": "Approved",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-L1/G/T62-C2",
+          "tenant": "N"
+        },
+        "label": "CreditGuarantee",
+        "props": {
+          "effectiveFrom": "2026-01-20T00:00:00Z",
+          "guarantorType": "CUSTOMER",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:guarantor:T62-L1/G/T62-C2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-G1",
+          "tenant": "N"
+        },
+        "label": "LendingGroup",
+        "props": {
+          "effectiveFrom": "2026-01-15T00:00:00Z",
+          "groupType": "group",
+          "name": "Harbour Traders Circle",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:group:1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T62-G2",
+          "tenant": "N"
+        },
+        "label": "LendingGroup",
+        "props": {
+          "effectiveFrom": "2026-02-01T00:00:00Z",
+          "groupType": "group",
+          "name": "Quayside Savings Circle",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62",
+          "source": "fineract",
+          "sourceId": "default:group:2",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T62-coop2-client-2",
+            "tenant": "K"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "coop2:loan:1:borrower",
+          "tenant": "K",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-22T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "role": "borrower",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-K-L1",
+            "tenant": "K"
+          },
+          "label": "LoanFacility"
+        },
+        "type": "BORROWS_UNDER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-K-C1",
+            "tenant": "K"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "coop2:guarantor:T62-K-L1/G/T62-K-C1:by",
+          "tenant": "K",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-22T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-K-L1/G/T62-K-C1",
+            "tenant": "K"
+          },
+          "label": "CreditGuarantee"
+        },
+        "type": "PROVIDES_CREDIT_GUARANTEE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-K-L1/G/T62-K-C1",
+            "tenant": "K"
+          },
+          "label": "CreditGuarantee"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "coop2:guarantor:T62-K-L1/G/T62-K-C1:for",
+          "tenant": "K",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-22T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-K-L1",
+            "tenant": "K"
+          },
+          "label": "LoanFacility"
+        },
+        "type": "CREDIT_GUARANTEE_FOR"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:loan:1:borrower",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-20T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "role": "borrower",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-L1",
+            "tenant": "N"
+          },
+          "label": "LoanFacility"
+        },
+        "type": "BORROWS_UNDER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:loan:2:borrower",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-02-10T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "role": "borrower",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-L2",
+            "tenant": "N"
+          },
+          "label": "LoanFacility"
+        },
+        "type": "BORROWS_UNDER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:guarantor:T62-L1/G/T62-C2:by",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-20T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-L1/G/T62-C2",
+            "tenant": "N"
+          },
+          "label": "CreditGuarantee"
+        },
+        "type": "PROVIDES_CREDIT_GUARANTEE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-L1/G/T62-C2",
+            "tenant": "N"
+          },
+          "label": "CreditGuarantee"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:guarantor:T62-L1/G/T62-C2:for",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-20T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-L1",
+            "tenant": "N"
+          },
+          "label": "LoanFacility"
+        },
+        "type": "CREDIT_GUARANTEE_FOR"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:group:1:T62-C2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-15T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-G1",
+            "tenant": "N"
+          },
+          "label": "LendingGroup"
+        },
+        "type": "MEMBER_OF_LENDING_GROUP"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C3",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:group:1:T62-C3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-01-15T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-G1",
+            "tenant": "N"
+          },
+          "label": "LendingGroup"
+        },
+        "type": "MEMBER_OF_LENDING_GROUP"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:group:2:T62-C1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-02-01T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-G2",
+            "tenant": "N"
+          },
+          "label": "LendingGroup"
+        },
+        "type": "MEMBER_OF_LENDING_GROUP"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T62-C3",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "fineract",
+          "sourceId": "default:group:2:T62-C3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-02-01T00:00:00Z",
+          "observedAt": "2026-03-01T06:00:00Z",
+          "run": "x-t62"
+        },
+        "to": {
+          "key": {
+            "id": "T62-G2",
+            "tenant": "N"
+          },
+          "label": "LendingGroup"
+        },
+        "type": "MEMBER_OF_LENDING_GROUP"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "activatedOn": "2026-01-09",
+      "fineractTenant": "coop2",
+      "id": "T62-K-C1",
+      "kind": "client",
+      "name": "Corrie Lomax",
+      "office": "Head Office",
+      "partyType": "Person",
+      "status": "Active",
+      "tenant": "K"
+    },
+    {
+      "activatedOn": "2026-01-12",
+      "fineractTenant": "coop2",
+      "id": "T62-coop2-client-2",
+      "kind": "client",
+      "name": "Dunmore Fishers Co-op",
+      "office": "Head Office",
+      "partyType": "Company",
+      "status": "Active",
+      "tenant": "K"
+    },
+    {
+      "clientId": "T62-coop2-client-2",
+      "currency": "USD",
+      "drawnMinor": 3500050,
+      "fineractTenant": "coop2",
+      "id": "T62-K-L1",
+      "kind": "loan",
+      "limitMinor": 4000000,
+      "office": "Head Office",
+      "product": "CF Term Loan",
+      "status": "Active",
+      "submittedOn": "2026-01-22",
+      "tenant": "K"
+    },
+    {
+      "fineractTenant": "coop2",
+      "guarantorId": "T62-K-C1",
+      "guarantorType": "CUSTOMER",
+      "id": "T62-K-L1/G/T62-K-C1",
+      "kind": "guarantor",
+      "loanId": "T62-K-L1",
+      "name": null,
+      "submittedOn": "2026-01-22",
+      "tenant": "K"
+    },
+    {
+      "activatedOn": "2026-01-05",
+      "fineractTenant": "default",
+      "id": "T62-C1",
+      "kind": "client",
+      "name": "Ardent Haulage Ltd",
+      "office": "Head Office",
+      "partyType": "Company",
+      "status": "Active",
+      "tenant": "N"
+    },
+    {
+      "activatedOn": "2026-01-06",
+      "fineractTenant": "default",
+      "id": "T62-C2",
+      "kind": "client",
+      "name": "Brisk Parcel Co",
+      "office": "Head Office",
+      "partyType": "Company",
+      "status": "Active",
+      "tenant": "N"
+    },
+    {
+      "activatedOn": "2026-01-07",
+      "fineractTenant": "default",
+      "id": "T62-C3",
+      "kind": "client",
+      "name": "Mara Quill",
+      "office": "Head Office",
+      "partyType": "Person",
+      "status": "Active",
+      "tenant": "N"
+    },
+    {
+      "clientId": "T62-C1",
+      "currency": "USD",
+      "drawnMinor": 20000000,
+      "fineractTenant": "default",
+      "id": "T62-L1",
+      "kind": "loan",
+      "limitMinor": 25000000,
+      "office": "Head Office",
+      "product": "CF Term Loan",
+      "status": "Active",
+      "submittedOn": "2026-01-20",
+      "tenant": "N"
+    },
+    {
+      "clientId": "T62-C2",
+      "currency": "USD",
+      "drawnMinor": 0,
+      "fineractTenant": "default",
+      "id": "T62-L2",
+      "kind": "loan",
+      "limitMinor": 8000000,
+      "office": "Head Office",
+      "product": "CF Term Loan",
+      "status": "Approved",
+      "submittedOn": "2026-02-10",
+      "tenant": "N"
+    },
+    {
+      "fineractTenant": "default",
+      "guarantorId": "T62-C2",
+      "guarantorType": "CUSTOMER",
+      "id": "T62-L1/G/T62-C2",
+      "kind": "guarantor",
+      "loanId": "T62-L1",
+      "name": null,
+      "submittedOn": "2026-01-20",
+      "tenant": "N"
+    },
+    {
+      "activatedOn": "2026-01-15",
+      "fineractTenant": "default",
+      "id": "T62-G1",
+      "kind": "group",
+      "members": [
+        "T62-C2",
+        "T62-C3"
+      ],
+      "name": "Harbour Traders Circle",
+      "office": "Head Office",
+      "tenant": "N"
+    },
+    {
+      "activatedOn": "2026-02-01",
+      "fineractTenant": "default",
+      "id": "T62-G2",
+      "kind": "group",
+      "members": [
+        "T62-C1",
+        "T62-C3"
+      ],
+      "name": "Quayside Savings Circle",
+      "office": "Head Office",
+      "tenant": "N"
+    }
+  ],
+  "outcome": {
+    "accepted": {
+      "client": 5,
+      "group": 2,
+      "guarantor": 2,
+      "loan": 3
+    },
+    "drawnMinorByTenant": {
+      "K": 3500050,
+      "N": 20000000
+    },
+    "groupMembershipsNotEvidence": 4,
+    "rejected": [
+      {
+        "fineractTenant": "coop2",
+        "kind": "guarantor",
+        "reason": "guarantor client 3 is not a client of tenant coop2; never resolved in another tenant",
+        "ref": "T62-K-L1 entity 3"
+      },
+      {
+        "fineractTenant": "sandbox",
+        "kind": "tenant",
+        "reason": "Fineract tenant is not mapped to a Connected Finance tenant",
+        "ref": "sandbox"
+      }
+    ],
+    "tenants": {
+      "coop2": "K",
+      "default": "N"
+    }
+  }
+}

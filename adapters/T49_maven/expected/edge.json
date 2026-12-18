@@ -1,0 +1,206 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T49:pkg:maven/com.example.legacy/csv-export@1.0.3",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-02T07:30:00Z",
+          "name": "com.example.legacy:csv-export",
+          "observedAt": "2026-06-02T07:30:00Z",
+          "packageVersion": "1.0.3",
+          "purl": "pkg:maven/com.example.legacy/csv-export@1.0.3",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/com.example.legacy/csv-export@1.0.3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/com.example.legacy/graph-utils@2.1.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-02T07:30:00Z",
+          "name": "com.example.legacy:graph-utils",
+          "observedAt": "2026-06-02T07:30:00Z",
+          "packageVersion": "2.1.0",
+          "purl": "pkg:maven/com.example.legacy/graph-utils@2.1.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/com.example.legacy/graph-utils@2.1.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.driver/neo4j-java-driver@4.4.12",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-02T07:30:00Z",
+          "name": "org.neo4j.driver:neo4j-java-driver",
+          "observedAt": "2026-06-02T07:30:00Z",
+          "packageVersion": "4.4.12",
+          "purl": "pkg:maven/org.neo4j.driver/neo4j-java-driver@4.4.12",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.driver/neo4j-java-driver@4.4.12",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.driver/neo4j-java-driver@5.28.5",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-02T07:30:00Z",
+          "name": "org.neo4j.driver:neo4j-java-driver",
+          "observedAt": "2026-06-02T07:30:00Z",
+          "packageVersion": "5.28.5",
+          "purl": "pkg:maven/org.neo4j.driver/neo4j-java-driver@5.28.5",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.driver/neo4j-java-driver@5.28.5",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-02T07:30:00Z",
+          "name": "org.reactivestreams:reactive-streams",
+          "observedAt": "2026-06-02T07:30:00Z",
+          "packageVersion": "1.0.4",
+          "purl": "pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+          "version": 1
+        }
+      }
+    ],
+    "rels": []
+  },
+  "normalized": [
+    {
+      "depth": null,
+      "direct": false,
+      "group": "com.example.legacy",
+      "linkage": "dynamic",
+      "name": "csv-export",
+      "purl": "pkg:maven/com.example.legacy/csv-export@1.0.3",
+      "scope": "required",
+      "version": "1.0.3"
+    },
+    {
+      "depth": 1,
+      "direct": true,
+      "group": "com.example.legacy",
+      "linkage": "dynamic",
+      "name": "graph-utils",
+      "purl": "pkg:maven/com.example.legacy/graph-utils@2.1.0",
+      "scope": "required",
+      "version": "2.1.0"
+    },
+    {
+      "depth": 1,
+      "direct": true,
+      "group": "org.junit.jupiter",
+      "linkage": "dynamic",
+      "name": "junit-jupiter-api",
+      "purl": "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.12.2",
+      "scope": "excluded",
+      "version": "5.12.2"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.neo4j.driver",
+      "linkage": "bundled",
+      "name": "neo4j-java-driver",
+      "purl": "pkg:maven/org.neo4j.driver/neo4j-java-driver@4.4.12",
+      "scope": "required",
+      "version": "4.4.12"
+    },
+    {
+      "depth": 1,
+      "direct": true,
+      "group": "org.neo4j.driver",
+      "linkage": "dynamic",
+      "name": "neo4j-java-driver",
+      "purl": "pkg:maven/org.neo4j.driver/neo4j-java-driver@5.28.5",
+      "scope": "required",
+      "version": "5.28.5"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.reactivestreams",
+      "linkage": "dynamic",
+      "name": "reactive-streams",
+      "purl": "pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+      "scope": "required",
+      "version": "1.0.4"
+    }
+  ],
+  "outcome": {
+    "components": 6,
+    "dangling": [
+      "pkg:maven/org.apache.commons/commons-text@1.9"
+    ],
+    "direct": [
+      "pkg:maven/com.example.legacy/graph-utils@2.1.0",
+      "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.12.2",
+      "pkg:maven/org.neo4j.driver/neo4j-java-driver@5.28.5"
+    ],
+    "driverConflict": true,
+    "drivers": [
+      {
+        "depth": 2,
+        "linkage": "bundled",
+        "supported": false,
+        "version": "4.4.12"
+      },
+      {
+        "depth": 1,
+        "linkage": "dynamic",
+        "supported": true,
+        "version": "5.28.5"
+      }
+    ],
+    "excluded": [
+      "pkg:maven/org.junit.jupiter/junit-jupiter-api@5.12.2"
+    ],
+    "root": {
+      "group": "com.example.reporting",
+      "name": "rpt-exposure-batch",
+      "publisher": "Client reporting engineering",
+      "version": "2.0.1"
+    },
+    "transitive": 2,
+    "unreachable": [
+      "pkg:maven/com.example.legacy/csv-export@1.0.3"
+    ],
+    "unsupportedDrivers": [
+      "4.4.12"
+    ]
+  }
+}

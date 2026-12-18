@@ -1,0 +1,71 @@
+# T47 happy: mesh policy for the graph-backed case API. Only case-api may call graph-api; only graph-api may open
+# Bolt to Neo4j; mutual TLS is strict in both namespaces; graph-api routes have a timeout and safe retries.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: {name: default, namespace: graph}
+spec:
+  mtls: {mode: STRICT}
+---
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: {name: default, namespace: cases}
+spec:
+  mtls: {mode: STRICT}
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: {name: graph-api-allow, namespace: graph}
+spec:
+  selector:
+    matchLabels: {app: graph-api}
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/cases/sa/case-api"]
+      to:
+        - operation:
+            ports: ["8080"]
+            methods: ["GET", "POST"]
+---
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata: {name: neo4j-bolt-allow, namespace: graph}
+spec:
+  selector:
+    matchLabels: {app: neo4j}
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals: ["cluster.local/ns/graph/sa/graph-api"]
+      to:
+        - operation:
+            ports: ["7687"]
+---
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata: {name: graph-api, namespace: graph}
+spec:
+  hosts: ["graph-api.graph.svc.cluster.local"]
+  http:
+    - name: reads
+      match:
+        - method: {exact: GET}
+      timeout: 5s
+      retries: {attempts: 2, perTryTimeout: 2s, retryOn: "connect-failure,refused-stream,unavailable"}
+      route:
+        - destination: {host: graph-api.graph.svc.cluster.local, port: {number: 8080}}
+    - name: writes
+      timeout: 10s
+      retries: {attempts: 0}
+      route:
+        - destination: {host: graph-api.graph.svc.cluster.local, port: {number: 8080}}
+---
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: {name: neo4j, namespace: graph}
+spec:
+  host: neo4j.graph.svc.cluster.local
+  trafficPolicy:
+    tls: {mode: ISTIO_MUTUAL}

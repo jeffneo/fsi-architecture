@@ -1,0 +1,212 @@
+{
+  "normalized": [
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000001",
+      "at": "2026-06-03T09:00:00Z",
+      "sessionId": "T55-SES-E1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-blotter",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55HALV264",
+      "decision": "authorized",
+      "reason": null,
+      "lookup": {
+        "tool": "security_positions",
+        "tenant": "N",
+        "securityId": "T55-S-HALV26",
+        "partyId": null,
+        "asOf": "2026-06-03T09:00:00Z",
+        "portfolios": [
+          "T55-PF-CREDIT",
+          "T55-PF-EMD"
+        ]
+      }
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000002",
+      "at": "2026-06-03T09:10:00Z",
+      "sessionId": "T55-SES-E1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-blotter",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55HALV264",
+      "decision": "authorized",
+      "reason": null,
+      "lookup": {
+        "tool": "security_positions",
+        "tenant": "N",
+        "securityId": "T55-S-HALV26",
+        "partyId": null,
+        "asOf": "2026-06-03T09:10:00Z",
+        "portfolios": [
+          "T55-PF-CREDIT"
+        ]
+      }
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000003",
+      "at": "2026-06-03T09:12:00Z",
+      "sessionId": "T55-SES-E1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-pm-tool",
+      "messageType": "broadcastRequest",
+      "intent": null,
+      "contextType": "fdc3.portfolio",
+      "isin": null,
+      "decision": "context-only",
+      "reason": "a broadcast context is not an action",
+      "lookup": null
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000004",
+      "at": "2026-06-03T09:13:00Z",
+      "sessionId": "T55-SES-E1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-pm-tool",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55LUMN301",
+      "decision": "authorized",
+      "reason": null,
+      "lookup": {
+        "tool": "security_positions",
+        "tenant": "N",
+        "securityId": "T55-S-LUMN30",
+        "partyId": null,
+        "asOf": "2026-06-03T09:13:00Z",
+        "portfolios": [
+          "T55-PF-CREDIT"
+        ]
+      }
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000005",
+      "at": "2026-06-03T09:20:00Z",
+      "sessionId": "T55-SES-E1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-blotter",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewAnalysis",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55NORD284",
+      "decision": "denied",
+      "reason": "no issuer-risk grant in force at the action time",
+      "lookup": null
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000006",
+      "at": "2026-06-03T09:21:00Z",
+      "sessionId": "T55-SES-E2",
+      "user": null,
+      "app": "t55-blotter",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55HALV264",
+      "decision": "denied",
+      "reason": "no authenticated user on the desktop session",
+      "lookup": null
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000007",
+      "at": "2026-06-03T09:22:00Z",
+      "sessionId": "T55-SES-E3",
+      "user": "T55-U-ANALYST2",
+      "app": "t55-research",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": null,
+      "decision": "rejected",
+      "reason": "no fdc3.instrument with id.ISIN",
+      "lookup": null
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000008",
+      "at": "2026-06-03T09:23:00Z",
+      "sessionId": "T55-SES-E3",
+      "user": "T55-U-ANALYST2",
+      "app": "t55-research",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewAnalysis",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55NORD284",
+      "decision": "authorized",
+      "reason": null,
+      "lookup": {
+        "tool": "party_by_id",
+        "tenant": "N",
+        "securityId": null,
+        "partyId": "T55-P-NORD",
+        "asOf": "2026-06-03T09:23:00Z",
+        "portfolios": []
+      }
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000009",
+      "at": "2026-06-03T09:24:00Z",
+      "sessionId": "T55-SES-E3",
+      "user": "T55-U-ANALYST2",
+      "app": "t55-research",
+      "messageType": "raiseIntentRequest",
+      "intent": "StartChat",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55NORD284",
+      "decision": "rejected",
+      "reason": "unsupported intent StartChat",
+      "lookup": null
+    },
+    {
+      "requestUuid": "5d1f0c2a-5503-4000-8000-000000000010",
+      "at": "2026-06-03T09:25:00Z",
+      "sessionId": "T55-SES-E3",
+      "user": "T55-U-ANALYST2",
+      "app": "t55-research",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55UNKN996",
+      "decision": "rejected",
+      "reason": "unknown ISIN",
+      "lookup": null
+    }
+  ],
+  "effect": null,
+  "outcome": {
+    "messages": 10,
+    "actions": 9,
+    "authorizationChecks": 6,
+    "authorized": 4,
+    "denied": [
+      {
+        "requestUuid": "5d1f0c2a-5503-4000-8000-000000000005",
+        "reason": "no issuer-risk grant in force at the action time"
+      },
+      {
+        "requestUuid": "5d1f0c2a-5503-4000-8000-000000000006",
+        "reason": "no authenticated user on the desktop session"
+      }
+    ],
+    "rejected": [
+      {
+        "requestUuid": "5d1f0c2a-5503-4000-8000-000000000007",
+        "reason": "no fdc3.instrument with id.ISIN"
+      },
+      {
+        "requestUuid": "5d1f0c2a-5503-4000-8000-000000000009",
+        "reason": "unsupported intent StartChat"
+      },
+      {
+        "requestUuid": "5d1f0c2a-5503-4000-8000-000000000010",
+        "reason": "unknown ISIN"
+      }
+    ],
+    "contextOnly": 1,
+    "ignoredContextClaims": 2
+  }
+}

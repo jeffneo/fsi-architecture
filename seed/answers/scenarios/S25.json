@@ -1,0 +1,144 @@
+{
+  "scenario": "S25",
+  "question": "Which eligible advisers use related strategies elsewhere on an approved platform?",
+  "cases": {
+    "positive": {
+      "params": {
+        "productId": "FD-S-GEMF",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "contacts": [
+          {
+            "adviserId": "FD-P-ADV1",
+            "explanation": [
+              "FD-P-ADV1 advises professional clients at FD-P-FRM1, which uses FD-PL-1, where FD-S-GEMF is approved for professional clients; already uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "contacts": [
+          {
+            "adviserId": "FD-P-ADV1",
+            "explanation": [
+              "FD-P-ADV1 advises professional clients at FD-P-FRM1, which uses FD-PL-1, where FD-S-GEMF is approved for professional clients; already uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "contacts": [
+          {
+            "adviserId": "FD-P-ADV1",
+            "explanation": [
+              "CRM: uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          },
+          {
+            "adviserId": "FD-P-ADV2",
+            "explanation": [
+              "CRM: uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          },
+          {
+            "adviserId": "FD-P-ADV3",
+            "explanation": [
+              "CRM: uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          }
+        ]
+      },
+      "why": "The EM equity fund is approved on Meridian Wrap for professional clients from 2026-04-01. Imogen Pryce (professional, Larchmont, which uses Meridian) already uses a competing EM equity fund listed there. Callum Reyes advises retail clients; Sana Okafor's firm uses a platform where the fund is not approved. CRM targeting proposes all three."
+    },
+    "near_miss": {
+      "params": {
+        "productId": "FD-S-USVF",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "contacts": []
+      },
+      "graph": {
+        "contacts": []
+      },
+      "baseline": {
+        "contacts": [
+          {
+            "adviserId": "FD-P-ADV4",
+            "explanation": [
+              "CRM: uses FD-S-Q2 (FD-ST-USVAL)"
+            ]
+          }
+        ]
+      },
+      "why": "Theo Lindqvist uses a US value fund on Meridian, but the US value fund is approved there for retail clients only and he advises professional clients: outside the distribution permission."
+    },
+    "out_of_time": {
+      "params": {
+        "productId": "FD-S-GEMF",
+        "asOf": "2026-03-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "contacts": []
+      },
+      "graph": {
+        "contacts": []
+      },
+      "baseline": {
+        "contacts": [
+          {
+            "adviserId": "FD-P-ADV1",
+            "explanation": [
+              "CRM: uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          },
+          {
+            "adviserId": "FD-P-ADV2",
+            "explanation": [
+              "CRM: uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          },
+          {
+            "adviserId": "FD-P-ADV3",
+            "explanation": [
+              "CRM: uses FD-S-Q1 (FD-ST-EMEQ)"
+            ]
+          }
+        ]
+      },
+      "why": "On 2026-03-01 the Meridian approval (from 2026-04-01) was not yet in force: nobody is eligible."
+    },
+    "restricted": {
+      "params": {
+        "productId": "FD-S-INSTC",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "contacts": []
+      },
+      "graph": {
+        "contacts": []
+      },
+      "baseline": {
+        "contacts": []
+      },
+      "why": "The credit fund is approved only on the institutional portal, a platform in the institutional scope; a persona without it gets no contact and no sign of the adviser active there. The CRM hides that activity too."
+    }
+  },
+  "comparison": {
+    "metric": "contacts proposed outside the mandate and distribution permissions, and eligible contacts missed",
+    "graph": {
+      "ineligibleProposed": 0,
+      "eligibleMissed": 0
+    },
+    "baseline": {
+      "ineligibleProposed": 6,
+      "eligibleMissed": 0
+    }
+  }
+}

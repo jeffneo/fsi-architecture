@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Repository head of trading-dr (synthetic). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.trading</groupId>
+  <artifactId>trading-dr</artifactId>
+  <version>5.3.0-SNAPSHOT</version>
+  <organization><name>Trading platform team</name></organization>
+  <dependencies>
+    <dependency>
+      <groupId>com.example.fix</groupId>
+      <artifactId>fixengine</artifactId>
+      <version>5.1.0</version>
+    </dependency>
+  </dependencies>
+</project>

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T38 normalized guarantee: one accepted CSR entry (borrower, guarantor, cap in minor units)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["borrower", "guarantor", "capMinor", "exposureMinor", "capacityMinor"],
+  "properties": {
+    "borrower": {"type": "string", "pattern": "^T38-"},
+    "guarantor": {"type": "string", "pattern": "^T38-"},
+    "capMinor": {"type": "integer", "minimum": 0},
+    "exposureMinor": {"type": "integer", "minimum": 0},
+    "capacityMinor": {"type": "integer", "minimum": 0}
+  }
+}

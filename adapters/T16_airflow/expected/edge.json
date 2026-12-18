@@ -1,0 +1,78 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T16-positions@T16-r1",
+          "tenant": "N"
+        },
+        "label": "Snapshot",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T02:00:00Z",
+          "publishedAt": "2026-06-01T02:00:00Z",
+          "run": "x-t16",
+          "source": "airflow",
+          "sourceId": "t16_graph_load/T16-r1",
+          "version": 1
+        }
+      }
+    ],
+    "rels": []
+  },
+  "normalized": [
+    {
+      "dataset": "T16-positions",
+      "runId": "T16-r1",
+      "status": "success",
+      "watermark": "2026-06-01T00:00:00Z"
+    },
+    {
+      "dataset": "T16-positions",
+      "runId": "T16-r2",
+      "status": "failed",
+      "watermark": "2026-06-02T00:00:00Z"
+    },
+    {
+      "dataset": "T16-positions",
+      "runId": "T16-r3",
+      "status": "running",
+      "watermark": "2026-06-02T00:00:00Z"
+    },
+    {
+      "dataset": "T16-positions",
+      "runId": "T16-r4",
+      "status": "success",
+      "watermark": "2026-06-03T00:00:00Z"
+    }
+  ],
+  "outcome": {
+    "exposed": [
+      "T16-positions@T16-r1"
+    ],
+    "readableSnapshot": {
+      "T16-positions": {
+        "snapshotId": "T16-positions@T16-r1",
+        "watermark": "2026-06-01T00:00:00Z"
+      }
+    },
+    "runs": 4,
+    "withheld": [
+      {
+        "reason": "reconcile failed",
+        "runId": "T16-r2",
+        "runState": "failed"
+      },
+      {
+        "reason": "publish running",
+        "runId": "T16-r3",
+        "runState": "running"
+      },
+      {
+        "reason": "reconcile skipped",
+        "runId": "T16-r4",
+        "runState": "success"
+      }
+    ]
+  }
+}

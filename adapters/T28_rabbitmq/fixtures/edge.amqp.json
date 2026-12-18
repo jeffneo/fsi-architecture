@@ -1,0 +1,70 @@
+[
+  {
+    "payload_bytes": 106,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 2,
+    "properties": {
+      "message_id": "T28-EV-11",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-11\",\"payoutToken\":\"T28-TK-11\",\"eventId\":\"T28-EV-11\",\"changedAt\":\"2026-06-04T08:00:00Z\"}",
+    "payload_encoding": "string"
+  },
+  {
+    "payload_bytes": 106,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 1,
+    "properties": {
+      "message_id": "T28-EV-12",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-12\",\"payoutToken\":\"T28-TK-11\",\"eventId\":\"T28-EV-12\",\"changedAt\":\"2026-06-04T09:00:00Z\"}",
+    "payload_encoding": "string"
+  },
+  {
+    "payload_bytes": 106,
+    "redelivered": true,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 1,
+    "properties": {
+      "message_id": "T28-EV-12",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-12\",\"payoutToken\":\"T28-TK-11\",\"eventId\":\"T28-EV-12\",\"changedAt\":\"2026-06-04T09:00:00Z\"}",
+    "payload_encoding": "string"
+  },
+  {
+    "payload_bytes": 106,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 0,
+    "properties": {
+      "message_id": "T28-EV-13",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-13\",\"payoutToken\":\"T28-TK-12\",\"eventId\":\"T28-EV-13\",\"changedAt\":\"2026-06-04T10:00:00Z\"}",
+    "payload_encoding": "string"
+  }
+]

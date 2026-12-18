@@ -1,0 +1,16 @@
+# T28 live check: a real RabbitMQ broker (4.1.4, management plugin). Run as compose project cf-live-t28 by
+# `make verify-adapter ID=T28 LIVE=1`; removed with its volumes afterwards. Dummy loopback-only credentials.
+services:
+  rabbitmq:
+    image: rabbitmq:4.1.4-management
+    environment:
+      RABBITMQ_DEFAULT_USER: cf-live
+      RABBITMQ_DEFAULT_PASS: cf-live-dummy
+    ports:
+      - "127.0.0.1::15672"  # management HTTP API
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+    mem_limit: 512m

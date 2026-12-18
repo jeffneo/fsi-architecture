@@ -1,0 +1,9 @@
+# Datasets (core Dataset nodes in the bundle run), shared by S30 (resources expose them) and S40 (models train on them).
+datasets:
+  - {id: OS-DS-CUST, name: Customer master (PII)}
+  - {id: OS-DS-SAR, name: Suspicious activity reports}
+  - {id: OS-DS-TXN, name: Card and account transactions}
+  - {id: OS-DS-BUREAU, name: Credit bureau extracts}
+  - {id: OS-DS-APPS, name: Credit applications}
+  - {id: OS-DS-APPS-LEGACY, name: Credit applications (legacy system)}
+  - {id: OS-DS-COLL, name: Collections history}

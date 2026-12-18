@@ -1,0 +1,6 @@
+grantId,user,kind,target,grantSource,effectiveFrom,effectiveTo
+OGR-1,OU-ALICE,group,/risk-readers/ops-analysts,joiner workflow JML-1001,2026-01-15T00:00:00Z,
+OGR-2,OU-BOB,group,/contractors,contractor onboarding JML-1002,2026-02-01T00:00:00Z,
+OGR-3,OU-BOB,role,pii-reader,ticket IAM-2207,2026-02-01T00:00:00Z,
+OGR-4,OU-CAROL,exception,OR-CUSTDB,ticket IAM-2290 approved by Head of data protection,2026-05-01T00:00:00Z,2026-05-31T23:59:59Z
+OGR-5,OU-DAN,group,/fincrime-analysts,joiner workflow JML-1003,2026-03-01T00:00:00Z,

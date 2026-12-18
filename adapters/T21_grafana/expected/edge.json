@@ -1,0 +1,97 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "datasource": "cf-prom",
+      "panel": 1,
+      "query": "neo4j_dbms_bolt_connections_running",
+      "signal": "infra",
+      "thresholds": [],
+      "title": "Database: running Bolt connections",
+      "type": "stat",
+      "unit": "short"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 2,
+      "query": "cf_query_latency_p99_seconds{api=\"investigation\"}",
+      "signal": "latency",
+      "thresholds": [
+        0.25,
+        0.5
+      ],
+      "title": "Investigation API: query latency p99",
+      "type": "timeseries",
+      "unit": "s"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 3,
+      "query": "up{job=\"neo4j\"}",
+      "signal": "infra",
+      "thresholds": [],
+      "title": "Data freshness",
+      "type": "stat",
+      "unit": "short"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 4,
+      "query": "sum(rate(cf_api_errors_total{api=\"investigation\"}[5m]))",
+      "signal": "errors",
+      "thresholds": [
+        0.05
+      ],
+      "title": "Investigation API: failures",
+      "type": "timeseries",
+      "unit": "reqps"
+    },
+    {
+      "datasource": "cf-prom",
+      "panel": 5,
+      "query": "cf_feed_lag_seconds",
+      "signal": "freshness",
+      "thresholds": [],
+      "title": "Ingestion lag",
+      "type": "timeseries",
+      "unit": "s"
+    }
+  ],
+  "outcome": {
+    "bySignal": {
+      "errors": [
+        4
+      ],
+      "freshness": [
+        5
+      ],
+      "infra": [
+        1,
+        3
+      ],
+      "latency": [
+        2
+      ]
+    },
+    "dashboard": {
+      "title": "Graph service health (legacy)",
+      "uid": "cf-graph-health-v0"
+    },
+    "distinguishesStaleData": false,
+    "freshnessWithoutThreshold": [
+      {
+        "panel": 5,
+        "title": "Ingestion lag"
+      }
+    ],
+    "misleadingPanels": [
+      {
+        "measures": "infra",
+        "panel": 3,
+        "title": "Data freshness"
+      }
+    ],
+    "panels": 5,
+    "separatesReadsFromIngestion": false
+  }
+}

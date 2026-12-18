@@ -1,0 +1,65 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "asset": "T45-AS1",
+      "currency": "GBP",
+      "file": "servicer-a_liens_2026-11-30_part1.csv",
+      "lienAmount": 250000.0,
+      "lienRank": 1,
+      "obligor": "T45-OB1"
+    },
+    {
+      "asset": "T45-AS2",
+      "currency": "GBP",
+      "file": "servicer-a_liens_2026-11-30_part1.csv",
+      "lienAmount": 40000.0,
+      "lienRank": 2,
+      "obligor": "T45-OB1"
+    },
+    {
+      "asset": "T45-AS3",
+      "currency": "EUR",
+      "file": "servicer-a_liens_2026-11-30_part1.csv",
+      "lienAmount": 1200000.0,
+      "lienRank": 1,
+      "obligor": "T45-OB2"
+    },
+    {
+      "asset": "T45-AS4",
+      "currency": "GBP",
+      "file": "servicer-a_liens_2026-11-30_part2.csv",
+      "lienAmount": 90000.0,
+      "lienRank": 1,
+      "obligor": "T45-OB3"
+    },
+    {
+      "asset": "T45-AS5",
+      "currency": "USD",
+      "file": "servicer-a_liens_2026-11-30_part2.csv",
+      "lienAmount": 310000.5,
+      "lienRank": 1,
+      "obligor": "T45-OB4"
+    }
+  ],
+  "outcome": {
+    "drops": [
+      {
+        "accepted": [
+          "servicer-a_liens_2026-11-30_part1.csv",
+          "servicer-a_liens_2026-11-30_part2.csv"
+        ],
+        "duplicates": [],
+        "hostKey": "match",
+        "missing": [],
+        "receivedAt": "2026-12-01T06:00:00Z",
+        "rejected": [],
+        "server": "sftp.servicer-a.test:22",
+        "signature": "valid",
+        "status": "processed"
+      }
+    ],
+    "missingFiles": [],
+    "rows": 5
+  }
+}

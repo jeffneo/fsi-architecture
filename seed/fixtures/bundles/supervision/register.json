@@ -1,0 +1,500 @@
+{
+  "register": "Synthetic supervisory register (parties, identifiers, trading names, appointed representatives, customers of the reporting firm, open review cases). All names and codes are fictional.",
+  "parties": [
+    {
+      "id": "SV-P-ALDER",
+      "name": "Alder Bank plc",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVALDERBANK000000001",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-BIRCH",
+      "name": "Birch Bank AG",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVBIRCHBANK000000002",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-CEDAR",
+      "name": "Cedar Bank SA",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVCEDARBANK000000003",
+          "since": "2020-01-01"
+        },
+        {
+          "scheme": "BIC",
+          "value": "CEDRFRPPXXX",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-DUNMORE",
+      "name": "Dunmore Asset Management Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVDUNMOREAM000000004",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-DUNMOREP",
+      "name": "Dunmore Partners LLP",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVDUNMOREPL000000005",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-ATLAS",
+      "name": "Atlas Holdings plc",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVATLASHOLD000000010",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-ATLFUND",
+      "name": "Atlas Funding Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVATLASFUND000000011",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-ATLSHIP",
+      "name": "Atlas Shipping AS",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVATLASSHIP000000012",
+          "since": "2020-01-01"
+        },
+        {
+          "scheme": "NO-ORG",
+          "value": "918273645",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-ATLRV",
+      "name": "Atlas Resolution Vehicle Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVATLASRESV000000013",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01",
+      "restrictedScope": "sv-resolution"
+    },
+    {
+      "id": "SV-P-ATLSP",
+      "name": "Atlas Shipping Partners LLP",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVATLASSHPP000000014",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-BOREAL",
+      "name": "Boreal Energy plc",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVBOREALEN0000000020",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-BORFIN",
+      "name": "Boreal Finance BV",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVBOREALFIN000000021",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-CORVID",
+      "name": "Corvid Group plc",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVCORVIDGRP000000030",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-CORVFIN",
+      "name": "Corvid Finance Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVCORVIDFIN000000031",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-CORVLOOK",
+      "name": "Corvid Finance Partners LLP",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVCORVIDFPL000000032",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-VOLKOV",
+      "name": "Volkov Maritime Holdings Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVVOLKOVMAR000000040",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-NORDHAVN",
+      "name": "Nordhavn Shipping AS",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVNORDHAVN0000000041",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-KESTREL",
+      "name": "Kestrel Logistics Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVKESTRELLG000000042",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-LARKSPUR",
+      "name": "Larkspur Private Holdings Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVLARKSPUR0000000043",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-VOLKBAKE",
+      "name": "Volkov Bakery Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVVOLKOVBAK000000044",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-ORLAN",
+      "name": "Orlan Trading LLC",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVORLANTRD0000000045",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-PERGOLA",
+      "name": "Pergola Foods Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVPERGOLAFD000000046",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-SABLE",
+      "name": "Sable Capital Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVSABLECAP0000000047",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-TIDEWAY",
+      "name": "Tideway Marine Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVTIDEWAYMR000000048",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-HARBOR",
+      "name": "Harbor Consumer Finance Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVHARBORCF0000000060",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-EXPRESS",
+      "name": "QuickCash Express Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVQCEXPRESS000000061",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-MERIDIAN",
+      "name": "Meridian Credit Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVMERIDIAN0000000062",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    },
+    {
+      "id": "SV-P-SWIFT",
+      "name": "Swift Loan Brokers Ltd",
+      "partyType": "Company",
+      "identifiers": [
+        {
+          "scheme": "LEI",
+          "value": "SVSWIFTLB00000000063",
+          "since": "2020-01-01"
+        }
+      ],
+      "since": "2020-01-01"
+    }
+  ],
+  "brands": [
+    {
+      "id": "SV-B-QCD",
+      "brandName": "QuickCash Direct",
+      "periods": [
+        {
+          "licensee": "SV-P-HARBOR",
+          "from": "2025-01-01",
+          "to": null,
+          "recordedAt": "2025-01-02"
+        }
+      ]
+    },
+    {
+      "id": "SV-B-LW",
+      "brandName": "Lendwise",
+      "periods": [
+        {
+          "licensee": "SV-P-HARBOR",
+          "from": "2025-03-01",
+          "to": "2026-04-01",
+          "recordedAt": "2025-03-02"
+        },
+        {
+          "licensee": "SV-P-MERIDIAN",
+          "from": "2026-04-01",
+          "to": null,
+          "recordedAt": "2026-04-02"
+        }
+      ]
+    },
+    {
+      "id": "SV-B-QCE",
+      "brandName": "QuickCash Express",
+      "periods": [
+        {
+          "licensee": "SV-P-EXPRESS",
+          "from": "2024-01-01",
+          "to": null,
+          "recordedAt": "2024-01-02"
+        }
+      ]
+    },
+    {
+      "id": "SV-B-MC",
+      "brandName": "Meridian Credit",
+      "periods": [
+        {
+          "licensee": "SV-P-MERIDIAN",
+          "from": "2023-01-01",
+          "to": null,
+          "recordedAt": "2023-01-02"
+        }
+      ]
+    }
+  ],
+  "appointments": [
+    {
+      "broker": "SV-P-SWIFT",
+      "principal": "SV-P-HARBOR",
+      "from": "2025-06-01",
+      "to": null,
+      "recordedAt": "2025-06-02"
+    }
+  ],
+  "customers": [
+    {
+      "id": "SV-C-001",
+      "partyId": "SV-P-KESTREL",
+      "segment": "corporate",
+      "since": "2024-02-01"
+    },
+    {
+      "id": "SV-C-002",
+      "partyId": "SV-P-NORDHAVN",
+      "segment": "corporate",
+      "since": "2024-03-01"
+    },
+    {
+      "id": "SV-C-003",
+      "partyId": "SV-P-PERGOLA",
+      "segment": "corporate",
+      "since": "2024-04-01"
+    },
+    {
+      "id": "SV-C-004",
+      "partyId": "SV-P-TIDEWAY",
+      "segment": "corporate",
+      "since": "2024-05-01"
+    },
+    {
+      "id": "SV-C-005",
+      "partyId": "SV-P-VOLKBAKE",
+      "segment": "sme",
+      "since": "2024-06-01"
+    },
+    {
+      "id": "SV-C-006",
+      "partyId": "SV-P-LARKSPUR",
+      "segment": "private-banking",
+      "since": "2025-02-01",
+      "scope": "sv-pb"
+    }
+  ],
+  "reviewCases": [
+    {
+      "id": "SV-RC-11",
+      "customerId": "SV-C-001",
+      "status": "pending",
+      "openedAt": "2026-05-02T09:00:00Z",
+      "reason": "periodic review"
+    },
+    {
+      "id": "SV-RC-12",
+      "customerId": "SV-C-002",
+      "status": "closed",
+      "openedAt": "2025-11-10T09:00:00Z",
+      "reason": "periodic review"
+    }
+  ]
+}

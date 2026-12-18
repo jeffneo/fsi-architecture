@@ -1,0 +1,282 @@
+{
+ "node": "t66-node-a",
+ "collectedAt": "2026-12-18T13:08:00Z",
+ "declared": [
+  {
+   "namespace": "payments",
+   "workload": "ledger",
+   "image": "docker.io/library/busybox:1.36.1"
+  },
+  {
+   "namespace": "payments",
+   "workload": "reports",
+   "image": "docker.io/library/busybox:1.37"
+  },
+  {
+   "namespace": "payments",
+   "workload": "migrate",
+   "image": "docker.io/library/busybox:1.37.0"
+  },
+  {
+   "namespace": "payments",
+   "workload": "settlement",
+   "image": "docker.io/library/busybox:1.37.0"
+  }
+ ],
+ "pods": {
+  "items": [
+   {
+    "id": "426f5248e985fc8788858c75ef57398f83341968c9e89e895cf41bf06aef7373",
+    "metadata": {
+     "name": "ledger-0",
+     "uid": "9ee1fe0b-433e-4aeb-ace1-876c76352419",
+     "namespace": "payments",
+     "attempt": 0
+    },
+    "state": "SANDBOX_READY",
+    "createdAt": "1797599242303972761",
+    "labels": {
+     "app.kubernetes.io/name": "ledger",
+     "io.kubernetes.pod.name": "ledger-0",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "9ee1fe0b-433e-4aeb-ace1-876c76352419"
+    },
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"ledger\"},\"name\":\"ledger-0\",\"namespace\":\"payments\"},\"spec\":{\"containers\":[{\"command\":[\"sleep\",\"3600\"],\"image\":\"docker.io/library/busybox:1.37.0\",\"name\":\"main\"}],\"restartPolicy\":\"Always\",\"terminationGracePeriodSeconds\":0}}\n",
+     "kubernetes.io/config.seen": "2026-12-18T13:07:06.835990420Z",
+     "kubernetes.io/config.source": "api"
+    },
+    "runtimeHandler": ""
+   },
+   {
+    "id": "cb51cc22ec612c47f426b584a06cf926ac151d2ca486a5c5290fe1d2b754219c",
+    "metadata": {
+     "name": "migrate-0",
+     "uid": "0b2c5bcd-ec3c-4a9b-9f68-0c6de7d96e7b",
+     "namespace": "payments",
+     "attempt": 0
+    },
+    "state": "SANDBOX_NOTREADY",
+    "createdAt": "1797599241297484302",
+    "labels": {
+     "app.kubernetes.io/name": "migrate",
+     "io.kubernetes.pod.name": "migrate-0",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "0b2c5bcd-ec3c-4a9b-9f68-0c6de7d96e7b"
+    },
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"migrate\"},\"name\":\"migrate-0\",\"namespace\":\"payments\"},\"spec\":{\"containers\":[{\"command\":[\"true\"],\"image\":\"docker.io/library/busybox:1.37.0\",\"name\":\"main\"}],\"restartPolicy\":\"Never\",\"terminationGracePeriodSeconds\":0}}\n",
+     "kubernetes.io/config.seen": "2026-12-18T13:07:06.845202504Z",
+     "kubernetes.io/config.source": "api"
+    },
+    "runtimeHandler": ""
+   },
+   {
+    "id": "58d516e8369a59c870ae8e5a8b41e88f85346bb2bb085e69dbb105184b0ee36d",
+    "metadata": {
+     "name": "ledger-1",
+     "uid": "7872f629-0a09-447c-a25e-9b87b11edd5a",
+     "namespace": "payments",
+     "attempt": 0
+    },
+    "state": "SANDBOX_READY",
+    "createdAt": "1797599241292869969",
+    "labels": {
+     "app.kubernetes.io/name": "ledger",
+     "io.kubernetes.pod.name": "ledger-1",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "7872f629-0a09-447c-a25e-9b87b11edd5a"
+    },
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"ledger\"},\"name\":\"ledger-1\",\"namespace\":\"payments\"},\"spec\":{\"containers\":[{\"command\":[\"sleep\",\"3600\"],\"image\":\"docker.io/library/busybox:1.37.0\",\"name\":\"main\"}],\"restartPolicy\":\"Always\",\"terminationGracePeriodSeconds\":0}}\n",
+     "kubernetes.io/config.seen": "2026-12-18T13:07:06.839150795Z",
+     "kubernetes.io/config.source": "api"
+    },
+    "runtimeHandler": ""
+   },
+   {
+    "id": "5acd5062a052c7204345cb3d79ce166fd62f447da049f9acf963aa4bbb4facb0",
+    "metadata": {
+     "name": "reports-0",
+     "uid": "65385ad2-a07b-457d-ab9b-c1a64ea9596e",
+     "namespace": "payments",
+     "attempt": 0
+    },
+    "state": "SANDBOX_READY",
+    "createdAt": "1797599239055247968",
+    "labels": {
+     "app.kubernetes.io/name": "reports",
+     "io.kubernetes.pod.name": "reports-0",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "65385ad2-a07b-457d-ab9b-c1a64ea9596e"
+    },
+    "annotations": {
+     "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Pod\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"reports\"},\"name\":\"reports-0\",\"namespace\":\"payments\"},\"spec\":{\"containers\":[{\"command\":[\"sleep\",\"3600\"],\"image\":\"docker.io/library/busybox:1.37\",\"name\":\"main\"}],\"restartPolicy\":\"Always\",\"terminationGracePeriodSeconds\":0}}\n",
+     "kubernetes.io/config.seen": "2026-12-18T13:07:06.842076879Z",
+     "kubernetes.io/config.source": "api"
+    },
+    "runtimeHandler": ""
+   }
+  ]
+ },
+ "containers": {
+  "containers": [
+   {
+    "id": "f38ee164e58b2da07a6025db412457714b93b14e4755f6829e255c1a1541c3a3",
+    "podSandboxId": "426f5248e985fc8788858c75ef57398f83341968c9e89e895cf41bf06aef7373",
+    "metadata": {
+     "name": "main",
+     "attempt": 0
+    },
+    "image": {
+     "image": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+     "annotations": {},
+     "userSpecifiedImage": "docker.io/library/busybox:1.37.0",
+     "runtimeHandler": ""
+    },
+    "imageRef": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+    "state": "CONTAINER_RUNNING",
+    "createdAt": "1797599242353353386",
+    "labels": {
+     "io.kubernetes.container.name": "main",
+     "io.kubernetes.pod.name": "ledger-0",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "9ee1fe0b-433e-4aeb-ace1-876c76352419"
+    },
+    "annotations": {
+     "io.kubernetes.container.hash": "e8756bab",
+     "io.kubernetes.container.restartCount": "0",
+     "io.kubernetes.container.terminationMessagePath": "/dev/termination-log",
+     "io.kubernetes.container.terminationMessagePolicy": "File",
+     "io.kubernetes.pod.terminationGracePeriod": "0"
+    },
+    "imageId": ""
+   },
+   {
+    "id": "510f4a2a876bf45e3001faaa4a90be5e992836008621b239b7513016e91acd72",
+    "podSandboxId": "58d516e8369a59c870ae8e5a8b41e88f85346bb2bb085e69dbb105184b0ee36d",
+    "metadata": {
+     "name": "main",
+     "attempt": 0
+    },
+    "image": {
+     "image": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+     "annotations": {},
+     "userSpecifiedImage": "docker.io/library/busybox:1.37.0",
+     "runtimeHandler": ""
+    },
+    "imageRef": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+    "state": "CONTAINER_RUNNING",
+    "createdAt": "1797599241598084928",
+    "labels": {
+     "io.kubernetes.container.name": "main",
+     "io.kubernetes.pod.name": "ledger-1",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "7872f629-0a09-447c-a25e-9b87b11edd5a"
+    },
+    "annotations": {
+     "io.kubernetes.container.hash": "e8756bab",
+     "io.kubernetes.container.restartCount": "0",
+     "io.kubernetes.container.terminationMessagePath": "/dev/termination-log",
+     "io.kubernetes.container.terminationMessagePolicy": "File",
+     "io.kubernetes.pod.terminationGracePeriod": "0"
+    },
+    "imageId": ""
+   },
+   {
+    "id": "8dbaa2cade70b53ff694ab6d09658d34e3accfb5e9fd8cde96568348c7b225fe",
+    "podSandboxId": "cb51cc22ec612c47f426b584a06cf926ac151d2ca486a5c5290fe1d2b754219c",
+    "metadata": {
+     "name": "main",
+     "attempt": 0
+    },
+    "image": {
+     "image": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+     "annotations": {},
+     "userSpecifiedImage": "docker.io/library/busybox:1.37.0",
+     "runtimeHandler": ""
+    },
+    "imageRef": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+    "state": "CONTAINER_EXITED",
+    "createdAt": "1797599241597112719",
+    "labels": {
+     "io.kubernetes.container.name": "main",
+     "io.kubernetes.pod.name": "migrate-0",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "0b2c5bcd-ec3c-4a9b-9f68-0c6de7d96e7b"
+    },
+    "annotations": {
+     "io.kubernetes.container.hash": "e8756bab",
+     "io.kubernetes.container.restartCount": "0",
+     "io.kubernetes.container.terminationMessagePath": "/dev/termination-log",
+     "io.kubernetes.container.terminationMessagePolicy": "File",
+     "io.kubernetes.pod.terminationGracePeriod": "0"
+    },
+    "imageId": ""
+   },
+   {
+    "id": "24f91cb866422b2416280992b4be095f36f93055f877f96aab6d899463f3e184",
+    "podSandboxId": "5acd5062a052c7204345cb3d79ce166fd62f447da049f9acf963aa4bbb4facb0",
+    "metadata": {
+     "name": "main",
+     "attempt": 0
+    },
+    "image": {
+     "image": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+     "annotations": {},
+     "userSpecifiedImage": "docker.io/library/busybox:1.37",
+     "runtimeHandler": ""
+    },
+    "imageRef": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+    "state": "CONTAINER_RUNNING",
+    "createdAt": "1797599239863455093",
+    "labels": {
+     "io.kubernetes.container.name": "main",
+     "io.kubernetes.pod.name": "reports-0",
+     "io.kubernetes.pod.namespace": "payments",
+     "io.kubernetes.pod.uid": "65385ad2-a07b-457d-ab9b-c1a64ea9596e"
+    },
+    "annotations": {
+     "io.kubernetes.container.hash": "c0fd9e8d",
+     "io.kubernetes.container.restartCount": "0",
+     "io.kubernetes.container.terminationMessagePath": "/dev/termination-log",
+     "io.kubernetes.container.terminationMessagePolicy": "File",
+     "io.kubernetes.pod.terminationGracePeriod": "0"
+    },
+    "imageId": ""
+   }
+  ]
+ },
+ "images": {
+  "images": [
+   {
+    "id": "sha256:a820ce839666adbdb54a031b78aee98577c9156cafbe011c8fd0589b12ead7f5",
+    "repoTags": [
+     "docker.io/library/busybox:1.37",
+     "docker.io/library/busybox:1.37.0"
+    ],
+    "repoDigests": [
+     "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
+    ],
+    "size": "1911167",
+    "username": "",
+    "pinned": false
+   },
+   {
+    "id": "sha256:3884a337192318652b28de0de1aeb07f446a14f220feb5066f03e93f23ea3b60",
+    "repoTags": [
+     "docker.io/rancher/mirrored-pause:3.10.2"
+    ],
+    "repoDigests": [
+     "docker.io/rancher/mirrored-pause@sha256:f548e0e8e3dc1896ca956272154dde3314e8cc4fde0a57577ee9fa1c63f5baf4"
+    ],
+    "size": "268296",
+    "uid": {
+     "value": "65535"
+    },
+    "username": "",
+    "pinned": true
+   }
+  ]
+ }
+}

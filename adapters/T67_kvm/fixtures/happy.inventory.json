@@ -1,0 +1,30 @@
+[
+ {
+  "hypervisor": "t67-hv-a1",
+  "zone": "dc1-hall-a",
+  "observedAt": "2026-12-15T06:00:00Z",
+  "source": "virsh dumpxml (libvirt 11.9.0)",
+  "domains": [
+   "<domain type='kvm' id='72'>\n  <name>t67-graph-core-1</name>\n  <uuid>6b1f0c2e-67a0-4c3b-9d1e-000000000001</uuid>\n  <metadata>\n    <cf:placement xmlns:cf=\"https://connected-finance.example/xmlns/placement/1.0\" db=\"graph-prod\" role=\"primary\"/>\n  </metadata>\n  <memory unit='KiB'>33554432</memory>\n  <currentMemory unit='KiB'>33554432</currentMemory>\n  <vcpu placement='static'>8</vcpu>\n  <os>\n    <type arch='aarch64' machine='virt-9.2'>hvm</type>\n  </os>\n  <devices>\n    <disk type='block' device='disk'>\n      <driver name='qemu' type='raw' cache='none' io='native'/>\n      <source dev='/dev/vg_graph/t67-graph-core-1-data'/>\n      <target dev='vdb' bus='virtio'/>\n    </disk>\n  </devices>\n</domain>"
+  ]
+ },
+ {
+  "hypervisor": "t67-hv-b1",
+  "zone": "dc1-hall-b",
+  "observedAt": "2026-12-15T06:00:00Z",
+  "source": "virsh dumpxml (libvirt 11.9.0)",
+  "domains": [
+   "<domain type='kvm' id='88'>\n  <name>t67-graph-core-2</name>\n  <uuid>6b1f0c2e-67a0-4c3b-9d1e-000000000002</uuid>\n  <metadata>\n    <cf:placement xmlns:cf=\"https://connected-finance.example/xmlns/placement/1.0\" db=\"graph-prod\" role=\"primary\"/>\n  </metadata>\n  <memory unit='KiB'>33554432</memory>\n  <currentMemory unit='KiB'>33554432</currentMemory>\n  <vcpu placement='static'>8</vcpu>\n  <os>\n    <type arch='aarch64' machine='virt-9.2'>hvm</type>\n  </os>\n  <devices>\n    <disk type='block' device='disk'>\n      <driver name='qemu' type='raw' cache='none' io='native'/>\n      <source dev='/dev/vg_graph/t67-graph-core-2-data'/>\n      <target dev='vdb' bus='virtio'/>\n    </disk>\n  </devices>\n</domain>"
+  ]
+ },
+ {
+  "hypervisor": "t67-hv-c1",
+  "zone": "dc2-hall-a",
+  "observedAt": "2026-12-15T06:00:00Z",
+  "source": "virsh dumpxml (libvirt 11.9.0)",
+  "domains": [
+   "<domain type='kvm' id='43'>\n  <name>t67-graph-core-3</name>\n  <uuid>6b1f0c2e-67a0-4c3b-9d1e-000000000003</uuid>\n  <metadata>\n    <cf:placement xmlns:cf=\"https://connected-finance.example/xmlns/placement/1.0\" db=\"graph-prod\" role=\"primary\"/>\n  </metadata>\n  <memory unit='KiB'>33554432</memory>\n  <currentMemory unit='KiB'>33554432</currentMemory>\n  <vcpu placement='static'>8</vcpu>\n  <os>\n    <type arch='aarch64' machine='virt-9.2'>hvm</type>\n  </os>\n  <devices>\n    <disk type='block' device='disk'>\n      <driver name='qemu' type='raw' cache='none' io='native'/>\n      <source dev='/dev/vg_graph/t67-graph-core-3-data'/>\n      <target dev='vdb' bus='virtio'/>\n    </disk>\n  </devices>\n</domain>",
+   "<domain type='kvm' id='12'>\n  <name>t67-graph-dr-1</name>\n  <uuid>6b1f0c2e-67a0-4c3b-9d1e-000000000004</uuid>\n  <metadata>\n    <cf:placement xmlns:cf=\"https://connected-finance.example/xmlns/placement/1.0\" db=\"graph-prod\" role=\"recovery\"/>\n  </metadata>\n  <memory unit='KiB'>33554432</memory>\n  <currentMemory unit='KiB'>33554432</currentMemory>\n  <vcpu placement='static'>8</vcpu>\n  <os>\n    <type arch='aarch64' machine='virt-9.2'>hvm</type>\n  </os>\n  <devices>\n    <disk type='block' device='disk'>\n      <driver name='qemu' type='raw' cache='none' io='native'/>\n      <source dev='/dev/vg_graph/t67-graph-dr-1-data'/>\n      <target dev='vdb' bus='virtio'/>\n    </disk>\n  </devices>\n</domain>"
+  ]
+ }
+]

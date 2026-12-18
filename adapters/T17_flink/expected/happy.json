@@ -1,0 +1,53 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "account": "T17-ACC-1",
+      "count": 3,
+      "expiresAt": "2026-06-02T10:10:00Z",
+      "revision": 1,
+      "windowEnd": "2026-06-02T09:10:00Z"
+    },
+    {
+      "account": "T17-ACC-1",
+      "count": 1,
+      "expiresAt": "2026-06-02T10:20:00Z",
+      "revision": 1,
+      "windowEnd": "2026-06-02T09:20:00Z"
+    },
+    {
+      "account": "T17-ACC-2",
+      "count": 2,
+      "expiresAt": "2026-06-02T10:10:00Z",
+      "revision": 1,
+      "windowEnd": "2026-06-02T09:10:00Z"
+    }
+  ],
+  "outcome": {
+    "expired": [],
+    "records": 3,
+    "revisionsApplied": [],
+    "served": [
+      {
+        "account": "T17-ACC-1",
+        "count": 3,
+        "revision": 1,
+        "windowEnd": "2026-06-02T09:10:00Z"
+      },
+      {
+        "account": "T17-ACC-1",
+        "count": 1,
+        "revision": 1,
+        "windowEnd": "2026-06-02T09:20:00Z"
+      },
+      {
+        "account": "T17-ACC-2",
+        "count": 2,
+        "revision": 1,
+        "windowEnd": "2026-06-02T09:10:00Z"
+      }
+    ],
+    "staleRevisionsIgnored": [],
+    "watermark": "2026-06-02T09:20:00Z"
+  }
+}

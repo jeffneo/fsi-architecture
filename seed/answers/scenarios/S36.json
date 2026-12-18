@@ -1,0 +1,183 @@
+{
+  "scenario": "S36",
+  "question": "Which paid claims share a potentially liable contractor or defective part?",
+  "cases": {
+    "positive": {
+      "params": {
+        "claimId": "IN-CL-31",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "contractor",
+            "key": "IN-P-C1",
+            "claims": [
+              "IN-CL-32",
+              "IN-CL-33"
+            ]
+          },
+          {
+            "basis": "part",
+            "key": "IN-PART-V2-B17",
+            "claims": [
+              "IN-CL-32",
+              "IN-CL-34"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "contractor",
+            "key": "IN-P-C1",
+            "claims": [
+              "IN-CL-32",
+              "IN-CL-33"
+            ]
+          },
+          {
+            "basis": "part",
+            "key": "IN-PART-V2-B17",
+            "claims": [
+              "IN-CL-32",
+              "IN-CL-34"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "contractor",
+            "key": "Brookline Plumbing",
+            "claims": [
+              "IN-CL-32",
+              "IN-CL-35",
+              "IN-CL-38"
+            ]
+          }
+        ]
+      },
+      "why": "Brookline Plumbing's invoices put it on this claim and on IN-CL-32 and IN-CL-33 (whose note only says 'the insured's plumber'); the AquaSeal V2 batch 2025-17 valve failed here and in IN-CL-32 and IN-CL-34. IN-CL-38 names Brookline only in a note without an invoice; IN-CL-36 was paid after the as-of date; IN-CL-37 is under SIU. Note reading finds IN-CL-32 but also IN-CL-35 and IN-CL-38, and misses the rest."
+    },
+    "near_miss": {
+      "params": {
+        "claimId": "IN-CL-35",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "paid": true,
+        "leads": []
+      },
+      "graph": {
+        "visible": true,
+        "paid": true,
+        "leads": []
+      },
+      "baseline": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "contractor",
+            "key": "Brookline Plumbing",
+            "claims": [
+              "IN-CL-31",
+              "IN-CL-32",
+              "IN-CL-38"
+            ]
+          }
+        ]
+      },
+      "why": "The insured named Brookline Plumbing, but the invoice is from Brookfield Plumbing & Gas, a different firm with no other paid claims, and the trap batch is unique. No lead; note reading groups it with Brookline's claims."
+    },
+    "out_of_time": {
+      "params": {
+        "claimId": "IN-CL-34",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "part",
+            "key": "IN-PART-V2-B17",
+            "claims": [
+              "IN-CL-31",
+              "IN-CL-32"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "part",
+            "key": "IN-PART-V2-B17",
+            "claims": [
+              "IN-CL-31",
+              "IN-CL-32"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "paid": true,
+        "leads": [
+          {
+            "basis": "contractor",
+            "key": "Ashby Heating",
+            "claims": [
+              "IN-CL-36"
+            ]
+          }
+        ]
+      },
+      "why": "Ashby Heating's other invoiced claim (IN-CL-36) was paid on 2026-09-10, after the as-of date, so it must not count; the valve batch still links IN-CL-31 and IN-CL-32. Note reading offers only IN-CL-36."
+    },
+    "restricted": {
+      "params": {
+        "claimId": "IN-CL-37",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "IN-CL-37 is under special investigation (scope siu): not visible, and not part of the positive case's leads."
+    }
+  },
+  "comparison": {
+    "metric": "claims referred to recovery counsel over the four cases: correct and wrong referrals",
+    "graph": {
+      "correctReferrals": 5,
+      "wrongReferrals": 0
+    },
+    "baseline": {
+      "correctReferrals": 1,
+      "wrongReferrals": 6
+    }
+  }
+}

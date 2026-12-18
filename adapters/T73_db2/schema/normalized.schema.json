@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T73 normalized Db2 account row: decoded key plus the original stored bytes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["table", "accountId", "originalKeyHex", "holderId", "holderName", "balanceMinor", "currency"],
+  "properties": {
+    "table": {"type": "string", "minLength": 1},
+    "accountId": {"type": "string", "minLength": 1},
+    "originalKeyHex": {"type": "string", "pattern": "^[0-9A-F]+$"},
+    "holderId": {"type": "string", "minLength": 1},
+    "holderName": {"type": "string"},
+    "balanceMinor": {"type": "integer"},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+  }
+}

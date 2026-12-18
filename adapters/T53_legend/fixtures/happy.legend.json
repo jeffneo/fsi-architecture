@@ -1,0 +1,544 @@
+{
+  "_type": "data",
+  "elements": [
+    {
+      "_type": "profile",
+      "name": "Release",
+      "package": "T53::governance",
+      "stereotypes": [],
+      "tags": [
+        {
+          "value": "version"
+        },
+        {
+          "value": "releasedOn"
+        },
+        {
+          "value": "status"
+        }
+      ]
+    },
+    {
+      "_type": "class",
+      "constraints": [],
+      "name": "SupervisoryFiling",
+      "originalMilestonedProperties": [],
+      "package": "T53::supervision",
+      "properties": [
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "String"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "filingId",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "StrictDate"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "reportDate",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "Integer"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "revision",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "DateTime"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "submittedAt",
+          "stereotypes": [],
+          "taggedValues": []
+        }
+      ],
+      "qualifiedProperties": [],
+      "stereotypes": [],
+      "superTypes": [],
+      "taggedValues": [
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "version"
+          },
+          "value": "1.4.0"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "releasedOn"
+          },
+          "value": "2026-05-20"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "status"
+          },
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "_type": "class",
+      "constraints": [],
+      "name": "FiledExposure",
+      "originalMilestonedProperties": [],
+      "package": "T53::supervision",
+      "properties": [
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "Integer"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "amountMinor",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "String"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "currency",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "String"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "exposureType",
+          "stereotypes": [],
+          "taggedValues": []
+        }
+      ],
+      "qualifiedProperties": [],
+      "stereotypes": [],
+      "superTypes": [],
+      "taggedValues": [
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "version"
+          },
+          "value": "1.4.0"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "releasedOn"
+          },
+          "value": "2026-05-20"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "status"
+          },
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "_type": "relational",
+      "filters": [],
+      "includedStores": [],
+      "joins": [],
+      "name": "SupervisionDb",
+      "package": "T53::store",
+      "schemas": [
+        {
+          "name": "reg",
+          "tables": [
+            {
+              "columns": [
+                {
+                  "name": "FILING_ID",
+                  "nullable": false,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 40
+                  }
+                },
+                {
+                  "name": "REPORT_DT",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Date"
+                  }
+                },
+                {
+                  "name": "REV",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Integer"
+                  }
+                },
+                {
+                  "name": "SUBMITTED_TS",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Timestamp"
+                  }
+                }
+              ],
+              "milestoning": [],
+              "name": "FILING",
+              "primaryKey": [
+                "FILING_ID"
+              ]
+            },
+            {
+              "columns": [
+                {
+                  "name": "EXPOSURE_ID",
+                  "nullable": false,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 40
+                  }
+                },
+                {
+                  "name": "FILING_ID",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 40
+                  }
+                },
+                {
+                  "name": "AMT_MINOR",
+                  "nullable": true,
+                  "type": {
+                    "_type": "BigInt"
+                  }
+                },
+                {
+                  "name": "CCY",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 3
+                  }
+                },
+                {
+                  "name": "EXP_TYPE",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 8
+                  }
+                }
+              ],
+              "milestoning": [],
+              "name": "EXPOSURE",
+              "primaryKey": [
+                "EXPOSURE_ID"
+              ]
+            }
+          ],
+          "tabularFunctions": [],
+          "views": []
+        }
+      ],
+      "stereotypes": []
+    },
+    {
+      "_type": "mapping",
+      "associationMappings": [],
+      "classMappings": [
+        {
+          "_type": "relational",
+          "class": "T53::supervision::SupervisoryFiling",
+          "distinct": false,
+          "groupBy": [],
+          "mainTable": {
+            "_type": "Table",
+            "database": "T53::store::SupervisionDb",
+            "mainTableDb": "T53::store::SupervisionDb",
+            "schema": "reg",
+            "table": "FILING"
+          },
+          "primaryKey": [],
+          "propertyMappings": [
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::SupervisoryFiling",
+                "property": "filingId"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "FILING_ID",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::SupervisionDb",
+                  "mainTableDb": "T53::store::SupervisionDb",
+                  "schema": "reg",
+                  "table": "FILING"
+                },
+                "tableAlias": "FILING"
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::SupervisoryFiling",
+                "property": "reportDate"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "REPORT_DT",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::SupervisionDb",
+                  "mainTableDb": "T53::store::SupervisionDb",
+                  "schema": "reg",
+                  "table": "FILING"
+                },
+                "tableAlias": "FILING"
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::SupervisoryFiling",
+                "property": "revision"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "REV",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::SupervisionDb",
+                  "mainTableDb": "T53::store::SupervisionDb",
+                  "schema": "reg",
+                  "table": "FILING"
+                },
+                "tableAlias": "FILING"
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::SupervisoryFiling",
+                "property": "submittedAt"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "SUBMITTED_TS",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::SupervisionDb",
+                  "mainTableDb": "T53::store::SupervisionDb",
+                  "schema": "reg",
+                  "table": "FILING"
+                },
+                "tableAlias": "FILING"
+              }
+            }
+          ],
+          "root": false
+        },
+        {
+          "_type": "relational",
+          "class": "T53::supervision::FiledExposure",
+          "distinct": false,
+          "groupBy": [],
+          "mainTable": {
+            "_type": "Table",
+            "database": "T53::store::SupervisionDb",
+            "mainTableDb": "T53::store::SupervisionDb",
+            "schema": "reg",
+            "table": "EXPOSURE"
+          },
+          "primaryKey": [],
+          "propertyMappings": [
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::FiledExposure",
+                "property": "amountMinor"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "AMT_MINOR",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::SupervisionDb",
+                  "mainTableDb": "T53::store::SupervisionDb",
+                  "schema": "reg",
+                  "table": "EXPOSURE"
+                },
+                "tableAlias": "EXPOSURE"
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::FiledExposure",
+                "property": "currency"
+              },
+              "relationalOperation": {
+                "_type": "dynaFunc",
+                "funcName": "toUpper",
+                "parameters": [
+                  {
+                    "_type": "column",
+                    "column": "CCY",
+                    "table": {
+                      "_type": "Table",
+                      "database": "T53::store::SupervisionDb",
+                      "mainTableDb": "T53::store::SupervisionDb",
+                      "schema": "reg",
+                      "table": "EXPOSURE"
+                    },
+                    "tableAlias": "EXPOSURE"
+                  }
+                ]
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::FiledExposure",
+                "property": "exposureType"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "EXP_TYPE",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::SupervisionDb",
+                  "mainTableDb": "T53::store::SupervisionDb",
+                  "schema": "reg",
+                  "table": "EXPOSURE"
+                },
+                "tableAlias": "EXPOSURE"
+              }
+            }
+          ],
+          "root": false
+        }
+      ],
+      "enumerationMappings": [],
+      "includedMappings": [],
+      "name": "SupervisionMapping",
+      "package": "T53::mapping",
+      "tests": []
+    },
+    {
+      "_type": "sectionIndex",
+      "name": "SectionIndex",
+      "package": "__internal__",
+      "sections": [
+        {
+          "_type": "importAware",
+          "elements": [],
+          "imports": [],
+          "parserName": "Pure"
+        },
+        {
+          "_type": "importAware",
+          "elements": [
+            "T53::governance::Release",
+            "T53::supervision::SupervisoryFiling",
+            "T53::supervision::FiledExposure"
+          ],
+          "imports": [],
+          "parserName": "Pure"
+        },
+        {
+          "_type": "default",
+          "elements": [
+            "T53::store::SupervisionDb"
+          ],
+          "parserName": "Relational"
+        },
+        {
+          "_type": "importAware",
+          "elements": [
+            "T53::mapping::SupervisionMapping"
+          ],
+          "imports": [],
+          "parserName": "Mapping"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "scenario": "S40",
+  "question": "Which decisions need reassessment after a training dataset or feature is corrected?",
+  "cases": {
+    "positive": {
+      "params": {
+        "correctedId": "OS-DS-TXN",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "items": [
+          {
+            "process": "OSDP-CLI",
+            "modelVersion": "OSMV-CL-3",
+            "endpoint": "OSEP-CL-PROD",
+            "override": false
+          },
+          {
+            "process": "OSDP-PFS",
+            "modelVersion": "OSMV-FS-4",
+            "endpoint": "OSEP-FS-PROD",
+            "override": true
+          }
+        ]
+      },
+      "graph": {
+        "items": [
+          {
+            "process": "OSDP-CLI",
+            "modelVersion": "OSMV-CL-3",
+            "endpoint": "OSEP-CL-PROD",
+            "override": false
+          },
+          {
+            "process": "OSDP-PFS",
+            "modelVersion": "OSMV-FS-4",
+            "endpoint": "OSEP-FS-PROD",
+            "override": true
+          }
+        ]
+      },
+      "baseline": {
+        "items": [
+          {
+            "process": "OSDP-PFS",
+            "modelVersion": "OSMV-FS-5",
+            "endpoint": null,
+            "override": null
+          }
+        ]
+      },
+      "why": "Transactions train fraud-score v4 and v5, but only v4 is served (OSEP-FS-PROD, released under a validation override); v5 is pending and unserved. credit-limit v3 is trained on bureau data but uses the 30-day velocity feature derived from transaction amount and booked_at (column lineage), and is served to credit limit increases. collections-priority v2 uses a 7-day velocity feature from the same columns but no endpoint serves it. The register points at the latest fraud-score version and has no lineage."
+    },
+    "near_miss": {
+      "params": {
+        "correctedId": "OSFE-VEL7",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "items": []
+      },
+      "graph": {
+        "items": []
+      },
+      "baseline": {
+        "items": [
+          {
+            "process": "OSDP-COLL",
+            "modelVersion": "OSMV-CP-2",
+            "endpoint": null,
+            "override": null
+          }
+        ]
+      },
+      "why": "collections-priority v2 uses the 7-day velocity feature, and the register says collections prioritisation uses that model, but the process actually decides through a rules engine endpoint that serves no model. No decision needs reassessment."
+    },
+    "out_of_time": {
+      "params": {
+        "correctedId": "OS-DS-APPS",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "items": []
+      },
+      "graph": {
+        "items": []
+      },
+      "baseline": {
+        "items": [
+          {
+            "process": "OSDP-ONB",
+            "modelVersion": "OSMV-OR-2",
+            "endpoint": null,
+            "override": null
+          }
+        ]
+      },
+      "why": "onboarding-risk v2 (trained on the corrected applications dataset) is registered but goes live only on 2026-06-10; on 2026-06-05 the endpoint serves v1, trained on the legacy applications dataset."
+    },
+    "restricted": {
+      "params": {
+        "correctedId": "OS-DS-SAR",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "items": []
+      },
+      "graph": {
+        "items": []
+      },
+      "baseline": {
+        "items": []
+      },
+      "why": "sar-triage v1 is trained on the SAR dataset and served to SAR triage, all in scope fincrime; a reviewer without it sees nothing. Both apply the scope."
+    }
+  },
+  "comparison": {
+    "metric": "missed / false (process, model version) pairs",
+    "graph": {
+      "missed": 0,
+      "false": 0
+    },
+    "baseline": {
+      "missed": 2,
+      "false": 3
+    }
+  }
+}

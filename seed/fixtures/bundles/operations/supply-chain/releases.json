@@ -1,0 +1,63 @@
+[
+ {
+  "build": "OS-B-TRD-1",
+  "repo": "trading-api",
+  "release": "v5.2.0",
+  "commit": "5d0c1e7a9b2f4c6d8e0a1b3c5d7e9f1a2b4c6d8e",
+  "finishedAt": "2026-05-19T16:00:00Z",
+  "image": "OS-I-TRD-1",
+  "digest": "sha256:a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+  "sbom": "sboms/trading-api-5.2.0.cdx.json"
+ },
+ {
+  "build": "OS-B-TRDDR-1",
+  "repo": "trading-dr",
+  "release": "v5.2.0",
+  "commit": "6e1d2f8b0c3a5d7e9f1b2c4d6e8f0a1b3c5d7e9f",
+  "finishedAt": "2026-05-19T16:10:00Z",
+  "image": "OS-I-TRDDR-1",
+  "digest": "sha256:a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+  "sbom": "sboms/trading-dr-5.2.0.cdx.json"
+ },
+ {
+  "build": "OS-B-PAY-1",
+  "repo": "payments-api",
+  "release": "v3.4.0",
+  "commit": "7f2e3a9c1d4b6e8f0a2c3d5e7f9a1b2c4d6e8f0a",
+  "finishedAt": "2026-04-28T10:00:00Z",
+  "image": "OS-I-PAY-1",
+  "digest": "sha256:b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+  "sbom": "sboms/payments-api-3.4.0.cdx.json"
+ },
+ {
+  "build": "OS-B-PAYDR-1",
+  "repo": "payments-dr",
+  "release": "v3.3.0",
+  "commit": "8a3f4b0d2e5c7f9a1b3d4e6f8a0b2c3d5e7f9a1b",
+  "finishedAt": "2026-03-30T10:00:00Z",
+  "image": "OS-I-PAYDR-1",
+  "digest": "sha256:b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+  "sbom": "sboms/payments-dr-3.3.0.cdx.json"
+ },
+ {
+  "build": "OS-B-PAYDR-2",
+  "repo": "payments-dr",
+  "release": "v3.4.0",
+  "commit": "9b4a5c1e3f6d8a0b2c4e5f7a9b1c3d4e6f8a0b2c",
+  "finishedAt": "2026-05-31T18:00:00Z",
+  "image": "OS-I-PAYDR-2",
+  "digest": "sha256:b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+  "sbom": "sboms/payments-dr-3.4.0.cdx.json"
+ },
+ {
+  "build": "OS-B-SCR-1",
+  "repo": "screening-api",
+  "release": "v1.1.0",
+  "commit": "0c5b6d2f4a7e9b1c3d5f6a8b0c2d4e5f7a9b1c3d",
+  "finishedAt": "2026-04-30T09:00:00Z",
+  "image": "OS-I-SCR-1",
+  "digest": "sha256:c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+  "sbom": "sboms/screening-api-1.1.0.cdx.json",
+  "scope": "fincrime"
+ }
+]

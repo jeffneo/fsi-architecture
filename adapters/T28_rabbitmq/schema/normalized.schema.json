@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T28 normalized delivery: one AMQP delivery of a merchant change event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["merchant", "payoutToken", "eventId", "changedAt", "redelivered"],
+  "properties": {
+    "merchant": {"type": "string", "minLength": 1},
+    "payoutToken": {"type": "string", "minLength": 1},
+    "eventId": {"type": "string", "minLength": 1},
+    "changedAt": {"type": "string", "format": "date-time"},
+    "redelivered": {"type": "boolean"}
+  }
+}

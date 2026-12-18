@@ -1,0 +1,245 @@
+{
+  "scenario": "S13",
+  "question": "Where can borrowers accumulate separate limits despite common control or guarantees?",
+  "cases": {
+    "positive": {
+      "params": {
+        "facilityId": "LN-F01",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "borrower": "LN-P02",
+        "group": [
+          "LN-P01",
+          "LN-P02",
+          "LN-P03",
+          "LN-P04"
+        ],
+        "links": [
+          [
+            "LN-P01",
+            "control",
+            "LN-P03"
+          ],
+          [
+            "LN-P01",
+            "ownership",
+            "LN-P02"
+          ],
+          [
+            "LN-P02",
+            "guarantee",
+            "LN-P04"
+          ]
+        ],
+        "dependents": [
+          "LN-P05"
+        ],
+        "facilities": [
+          "LN-F01",
+          "LN-F03",
+          "LN-F04"
+        ],
+        "limitMinor": 1050000000,
+        "drawnMinor": 550000000,
+        "guaranteedLimitMinor": 150000000
+      },
+      "graph": {
+        "visible": true,
+        "borrower": "LN-P02",
+        "group": [
+          "LN-P01",
+          "LN-P02",
+          "LN-P03",
+          "LN-P04"
+        ],
+        "links": [
+          [
+            "LN-P01",
+            "control",
+            "LN-P03"
+          ],
+          [
+            "LN-P01",
+            "ownership",
+            "LN-P02"
+          ],
+          [
+            "LN-P02",
+            "guarantee",
+            "LN-P04"
+          ]
+        ],
+        "dependents": [
+          "LN-P05"
+        ],
+        "facilities": [
+          "LN-F01",
+          "LN-F03",
+          "LN-F04"
+        ],
+        "limitMinor": 1050000000,
+        "drawnMinor": 550000000,
+        "guaranteedLimitMinor": 150000000
+      },
+      "baseline": {
+        "visible": true,
+        "borrower": "LN-P02",
+        "group": [
+          "LN-P01",
+          "LN-P02",
+          "LN-P07"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F01",
+          "LN-F07"
+        ],
+        "limitMinor": 750000000,
+        "drawnMinor": 500000000,
+        "guaranteedLimitMinor": 0
+      },
+      "why": "Northgate Holdings owns 80% of Northgate Logistics (LN-F01) and controls Brightwater Freight through a verified management agreement with only 30%; Northgate Logistics guarantees Calder Storage's LN-F04. One group: facilities F01, F03 and F04, limits 10.5m and drawn 5.5m (USD, minor units). The 1.5m guaranteed limit is reported separately, not added to drawn. Ostrava Packaging depends on Northgate Logistics for 70% of revenue: listed as a dependant, not grouped. An unverified press claim of control over Ostrava and Fineract group membership with Fenwick are not evidence. The workout facility LN-F02B is out of scope. The hierarchy misses Brightwater and Calder and already includes Harlow Cranes, whose acquisition completes on 2026-09-01."
+    },
+    "near_miss": {
+      "params": {
+        "facilityId": "LN-F06",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "borrower": "LN-P06",
+        "group": [
+          "LN-P06"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F06"
+        ],
+        "limitMinor": 60000000,
+        "drawnMinor": 10000000,
+        "guaranteedLimitMinor": 0
+      },
+      "graph": {
+        "visible": true,
+        "borrower": "LN-P06",
+        "group": [
+          "LN-P06"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F06"
+        ],
+        "limitMinor": 60000000,
+        "drawnMinor": 10000000,
+        "guaranteedLimitMinor": 0
+      },
+      "baseline": {
+        "visible": true,
+        "borrower": "LN-P06",
+        "group": [
+          "LN-P06"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F06"
+        ],
+        "limitMinor": 60000000,
+        "drawnMinor": 10000000,
+        "guaranteedLimitMinor": 0
+      },
+      "why": "Fenwick Tools is 20% owned by Northgate Holdings and sits in a Fineract group with Northgate Logistics: a minority stake and group membership do not make a credit group. Both methods keep it alone."
+    },
+    "out_of_time": {
+      "params": {
+        "facilityId": "LN-F07",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "borrower": "LN-P07",
+        "group": [
+          "LN-P07"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F07"
+        ],
+        "limitMinor": 250000000,
+        "drawnMinor": 200000000,
+        "guaranteedLimitMinor": 0
+      },
+      "graph": {
+        "visible": true,
+        "borrower": "LN-P07",
+        "group": [
+          "LN-P07"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F07"
+        ],
+        "limitMinor": 250000000,
+        "drawnMinor": 200000000,
+        "guaranteedLimitMinor": 0
+      },
+      "baseline": {
+        "visible": true,
+        "borrower": "LN-P07",
+        "group": [
+          "LN-P01",
+          "LN-P02",
+          "LN-P07"
+        ],
+        "links": [],
+        "dependents": [],
+        "facilities": [
+          "LN-F01",
+          "LN-F07"
+        ],
+        "limitMinor": 750000000,
+        "drawnMinor": 500000000,
+        "guaranteedLimitMinor": 0
+      },
+      "why": "Northgate Holdings' 60% of Harlow Cranes is effective from 2026-09-01. As of 2026-06-30 Harlow stands alone; the hierarchy, maintained in its current state, already groups it with Northgate."
+    },
+    "restricted": {
+      "params": {
+        "facilityId": "LN-F02B",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "LN-F02B is a Workout Restructure loan, visible only with the workout scope. Without it the facility is not visible, and the positive case's totals do not include it."
+    }
+  },
+  "comparison": {
+    "metric": "group members missed (limits accumulating unseen) and parties wrongly grouped, over the four cases",
+    "graph": {
+      "missedMembers": 0,
+      "wronglyGrouped": 0
+    },
+    "baseline": {
+      "missedMembers": 2,
+      "wronglyGrouped": 3
+    }
+  }
+}

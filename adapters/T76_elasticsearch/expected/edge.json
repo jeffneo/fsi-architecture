@@ -1,0 +1,143 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T76-N1",
+          "tenant": "N"
+        },
+        "label": "Document",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-06-02T09:00:00Z",
+          "published": "2026-05-20",
+          "run": "x-t76",
+          "scope": "fraud",
+          "source": "elasticsearch",
+          "sourceId": "t76-notes/T76-N1",
+          "version": 2
+        }
+      },
+      {
+        "key": {
+          "id": "T76-N2",
+          "tenant": "N"
+        },
+        "label": "Document",
+        "props": {
+          "effectiveFrom": "2026-05-22T00:00:00Z",
+          "effectiveTo": "2026-06-03T09:00:00Z",
+          "observedAt": "2026-06-03T09:00:00Z",
+          "published": "2026-05-22",
+          "run": "x-t76",
+          "scope": "fraud",
+          "source": "elasticsearch",
+          "sourceId": "t76-notes/T76-N2",
+          "version": 2
+        }
+      }
+    ],
+    "rels": []
+  },
+  "normalized": [
+    {
+      "acl": [
+        "research"
+      ],
+      "docId": "T76-N1",
+      "offset": 120,
+      "op": "index",
+      "partyId": "T76-P1",
+      "result": "hit",
+      "version": 1
+    },
+    {
+      "acl": [
+        "fraud"
+      ],
+      "docId": "T76-N1",
+      "offset": 120,
+      "op": "index",
+      "partyId": "T76-P1",
+      "result": "hit",
+      "version": 2
+    },
+    {
+      "acl": [
+        "fraud"
+      ],
+      "docId": "T76-N2",
+      "offset": 44,
+      "op": "index",
+      "partyId": "T76-P2",
+      "result": "hit",
+      "version": 1
+    },
+    {
+      "acl": [],
+      "docId": "T76-N2",
+      "offset": null,
+      "op": "delete",
+      "partyId": null,
+      "result": "deleted",
+      "version": 2
+    },
+    {
+      "acl": [
+        "fraud",
+        "research"
+      ],
+      "docId": "T76-N4",
+      "offset": 0,
+      "op": "index",
+      "partyId": "T76-P3",
+      "result": "hit",
+      "version": 1
+    },
+    {
+      "acl": [],
+      "docId": "T76-N9",
+      "offset": null,
+      "op": "delete",
+      "partyId": null,
+      "result": "not_found",
+      "version": 1
+    }
+  ],
+  "outcome": {
+    "aclRevised": [
+      {
+        "docId": "T76-N1",
+        "from": [
+          "research"
+        ],
+        "to": [
+          "fraud"
+        ],
+        "version": 2
+      }
+    ],
+    "deleteNotApplied": [
+      {
+        "docId": "T76-N9",
+        "result": "not_found"
+      }
+    ],
+    "deleted": [
+      "T76-N2"
+    ],
+    "documents": 2,
+    "partyIds": [
+      "T76-P1",
+      "T76-P2",
+      "T76-P3"
+    ],
+    "records": 6,
+    "rejected": [
+      {
+        "docId": "T76-N4",
+        "reason": "acl ['fraud', 'research'] does not map to exactly one scope"
+      }
+    ]
+  }
+}

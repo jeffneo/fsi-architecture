@@ -1,0 +1,50 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:3f1c0a52-0001-4b6e-9a10-000000000006",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "type": "library",
+     "group": "org.cyclonedx",
+     "name": "cyclonedx-maven-plugin",
+     "version": "2.9.3"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "bom-ref": "pkg:maven/com.example.screening/screening-api@1.1.0?type=jar",
+   "publisher": "Financial crime engineering",
+   "group": "com.example.screening",
+   "name": "screening-api",
+   "version": "1.1.0",
+   "purl": "pkg:maven/com.example.screening/screening-api@1.1.0?type=jar"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.example.fincrime/namematch@0.8.0?type=jar",
+   "group": "com.example.fincrime",
+   "name": "namematch",
+   "version": "0.8.0",
+   "scope": "required",
+   "purl": "pkg:maven/com.example.fincrime/namematch@0.8.0?type=jar"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "pkg:maven/com.example.screening/screening-api@1.1.0?type=jar",
+   "dependsOn": [
+    "pkg:maven/com.example.fincrime/namematch@0.8.0?type=jar"
+   ]
+  },
+  {
+   "ref": "pkg:maven/com.example.fincrime/namematch@0.8.0?type=jar",
+   "dependsOn": []
+  }
+ ]
+}

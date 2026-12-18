@@ -1,0 +1,14 @@
+# T29 live check: HAProxy 3.2.29 (LTS) with live/haproxy.cfg. The check reads /stats;json and the replicas' readiness
+# JSON. Compose project cf-live-t29; removed afterwards.
+services:
+  haproxy:
+    image: haproxy:3.2.29-alpine
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    ports:
+      - "127.0.0.1::8404"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8404/stats"]
+      interval: 2s
+      retries: 15
+    mem_limit: 64m

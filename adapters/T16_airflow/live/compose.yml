@@ -1,0 +1,27 @@
+# T16 live check: a real Apache Airflow 3.4.1 (`airflow standalone`: SQLite metadata DB, LocalExecutor), with the
+# t16_graph_load DAG mounted read-only. Loopback only; the simple auth manager treats every caller as admin, which is
+# acceptable only because the API is bound to 127.0.0.1 and the container is removed after the check.
+# Run by `make verify-adapter ID=T16 LIVE=1` as compose project cf-live-t16; removed with its volumes afterwards.
+services:
+  airflow:
+    image: apache/airflow:slim-3.4.1
+    command: ["standalone"]
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__API__WORKERS: "1"
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "5"
+      AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    volumes:
+      - ./dags:/opt/airflow/dags:ro
+    ports:
+      - "127.0.0.1::8080"
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:8080/api/v2/monitor/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s

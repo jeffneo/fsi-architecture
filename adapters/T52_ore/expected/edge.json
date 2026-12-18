@@ -1,0 +1,600 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T52-FXF-1",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "productType": "FxForward",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-FXF-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-FXF-2",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "productType": "FxForward",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-FXF-2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-FXF-3",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "productType": "FxForward",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-FXF-3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-FXF-4",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "productType": "FxForward",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-FXF-4",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-FXF-5",
+          "tenant": "N"
+        },
+        "label": "BookedTrade",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "productType": "FxForward",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-FXF-5",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-RUN-20260601",
+          "tenant": "N"
+        },
+        "label": "ExposureRun",
+        "props": {
+          "asOfDate": "2026-06-01",
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "engine": "ORE",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52",
+          "runId": "T52-RUN-20260601",
+          "source": "ore",
+          "sourceId": "T52-RUN-20260601",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-RUN-20260602",
+          "tenant": "N"
+        },
+        "label": "ExposureRun",
+        "props": {
+          "asOfDate": "2026-06-02",
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "engine": "ORE",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52",
+          "runId": "T52-RUN-20260602",
+          "source": "ore",
+          "sourceId": "T52-RUN-20260602",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-NS-LYRA-9",
+          "tenant": "N"
+        },
+        "label": "NettingSet",
+        "props": {
+          "csa": false,
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "legallyReviewed": false,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-NS-LYRA-9",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-NS-ORION-1",
+          "tenant": "N"
+        },
+        "label": "NettingSet",
+        "props": {
+          "csa": true,
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "legallyReviewed": true,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-NS-ORION-2",
+          "tenant": "N"
+        },
+        "label": "NettingSet",
+        "props": {
+          "csa": false,
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "legallyReviewed": true,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-CP-LYRA",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "T52-CP-LYRA",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "partyType": "Company",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-CP-LYRA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T52-CP-ORION",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "T52-CP-ORION",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "partyType": "Company",
+          "run": "x-t52",
+          "source": "ore",
+          "sourceId": "T52-CP-ORION",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-LYRA-9",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-LYRA-9@T52-RUN-20260602",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "currency": "EUR",
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "epeMinor": 1550000,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-RUN-20260602",
+            "tenant": "N"
+          },
+          "label": "ExposureRun"
+        },
+        "type": "EXPOSURE_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-ORION-1",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-1@T52-RUN-20260601",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "currency": "EUR",
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "epeMinor": 4125075,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-RUN-20260601",
+            "tenant": "N"
+          },
+          "label": "ExposureRun"
+        },
+        "type": "EXPOSURE_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-ORION-1",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-1@T52-RUN-20260602",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "currency": "EUR",
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "epeMinor": 4301020,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-RUN-20260602",
+            "tenant": "N"
+          },
+          "label": "ExposureRun"
+        },
+        "type": "EXPOSURE_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-ORION-2",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-2@T52-RUN-20260602",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "currency": "EUR",
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "epeMinor": 11800000,
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-RUN-20260602",
+            "tenant": "N"
+          },
+          "label": "ExposureRun"
+        },
+        "type": "EXPOSURE_IN"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-FXF-1",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-FXF-1>T52-NS-ORION-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-NS-ORION-1",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "type": "IN_NETTING_SET"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-FXF-2",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-FXF-2>T52-NS-ORION-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-NS-ORION-1",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "type": "IN_NETTING_SET"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-FXF-3",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-FXF-3>T52-NS-ORION-2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-NS-ORION-2",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "type": "IN_NETTING_SET"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-FXF-5",
+            "tenant": "N"
+          },
+          "label": "BookedTrade"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-FXF-5>T52-NS-LYRA-9",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-NS-LYRA-9",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "type": "IN_NETTING_SET"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-LYRA-9",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-LYRA-9>T52-CP-LYRA",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-CP-LYRA",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "type": "WITH_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-ORION-1",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-1>T52-CP-ORION",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-CP-ORION",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "type": "WITH_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T52-NS-ORION-2",
+            "tenant": "N"
+          },
+          "label": "NettingSet"
+        },
+        "key": {
+          "source": "ore",
+          "sourceId": "T52-NS-ORION-2>T52-CP-ORION",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-02T18:00:00Z",
+          "run": "x-t52"
+        },
+        "to": {
+          "key": {
+            "id": "T52-CP-ORION",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "type": "WITH_COUNTERPARTY"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "activeCsa": true,
+      "asOfDate": "2026-06-01",
+      "currency": "EUR",
+      "legallyReviewed": true,
+      "nettingSetId": "T52-NS-ORION-1",
+      "peakEpeMinor": 4125075,
+      "runId": "T52-RUN-20260601",
+      "trades": [
+        "T52-FXF-1",
+        "T52-FXF-2"
+      ]
+    },
+    {
+      "activeCsa": false,
+      "asOfDate": "2026-06-02",
+      "currency": "EUR",
+      "legallyReviewed": false,
+      "nettingSetId": "T52-NS-LYRA-9",
+      "peakEpeMinor": 1550000,
+      "runId": "T52-RUN-20260602",
+      "trades": [
+        "T52-FXF-5"
+      ]
+    },
+    {
+      "activeCsa": true,
+      "asOfDate": "2026-06-02",
+      "currency": "EUR",
+      "legallyReviewed": true,
+      "nettingSetId": "T52-NS-ORION-1",
+      "peakEpeMinor": 4301020,
+      "runId": "T52-RUN-20260602",
+      "trades": [
+        "T52-FXF-1",
+        "T52-FXF-2"
+      ]
+    },
+    {
+      "activeCsa": false,
+      "asOfDate": "2026-06-02",
+      "currency": "EUR",
+      "legallyReviewed": true,
+      "nettingSetId": "T52-NS-ORION-2",
+      "peakEpeMinor": 11800000,
+      "runId": "T52-RUN-20260602",
+      "trades": [
+        "T52-FXF-3"
+      ]
+    }
+  ],
+  "outcome": {
+    "nettingSets": 3,
+    "nettingSetsByCounterparty": {
+      "T52-CP-LYRA": [
+        "T52-NS-LYRA-9"
+      ],
+      "T52-CP-ORION": [
+        "T52-NS-ORION-1",
+        "T52-NS-ORION-2"
+      ]
+    },
+    "notLegallyReviewed": [
+      "T52-NS-LYRA-9"
+    ],
+    "runs": [
+      "T52-RUN-20260601",
+      "T52-RUN-20260602"
+    ],
+    "standaloneTrades": [
+      "T52-FXF-4"
+    ],
+    "trades": 5
+  }
+}

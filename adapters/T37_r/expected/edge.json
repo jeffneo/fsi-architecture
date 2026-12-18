@@ -1,0 +1,104 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "exposureMinor": 120000,
+      "group": "T37-PORT-A",
+      "policyId": "T37-P1",
+      "region": "T37-NORTH",
+      "siteId": "T37-S1"
+    },
+    {
+      "exposureMinor": 70000,
+      "group": "T37-PORT-A ",
+      "policyId": "T37-P4",
+      "region": "T37-NORTH",
+      "siteId": "T37-S4"
+    },
+    {
+      "exposureMinor": 30000,
+      "group": null,
+      "policyId": "T37-P5",
+      "region": "T37-SOUTH",
+      "siteId": "T37-S5"
+    }
+  ],
+  "outcome": {
+    "accepted": 3,
+    "byGroup": [
+      {
+        "exposureMinor": 120000,
+        "group": "T37-PORT-A",
+        "policies": 1,
+        "regions": [
+          "T37-NORTH"
+        ],
+        "sites": 1
+      },
+      {
+        "exposureMinor": 70000,
+        "group": "T37-PORT-A ",
+        "policies": 1,
+        "regions": [
+          "T37-NORTH"
+        ],
+        "sites": 1
+      }
+    ],
+    "byRegion": [
+      {
+        "exposureMinor": 190000,
+        "region": "T37-NORTH"
+      },
+      {
+        "exposureMinor": 30000,
+        "region": "T37-SOUTH"
+      }
+    ],
+    "crossRegionGroups": [],
+    "levelCollisions": {
+      "group": [
+        [
+          "T37-PORT-A",
+          "T37-PORT-A "
+        ]
+      ],
+      "region": []
+    },
+    "levels": {
+      "group": [
+        "T37-PORT-A",
+        "T37-GRID-B",
+        "T37-RAIL-C",
+        "T37-PORT-A "
+      ],
+      "region": [
+        "T37-NORTH",
+        "T37-SOUTH"
+      ]
+    },
+    "rejected": [
+      {
+        "policyId": "T37-P2",
+        "reason": "missing siteId",
+        "row": 1,
+        "siteId": null
+      },
+      {
+        "policyId": null,
+        "reason": "missing policyId",
+        "row": 2,
+        "siteId": "T37-S3"
+      }
+    ],
+    "rows": 5,
+    "unassignedExposureMinor": 30000,
+    "unusedLevels": {
+      "group": [
+        "T37-GRID-B",
+        "T37-RAIL-C"
+      ],
+      "region": []
+    }
+  }
+}

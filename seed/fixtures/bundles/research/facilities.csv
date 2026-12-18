@@ -1,0 +1,8 @@
+id,name,country,scope,source,observedAt,effectiveFrom,effectiveTo
+RS-SITE-HALLE,Halle (Saale) extrusion plant,DE,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SITE-BREMEN,Bremen distribution centre,DE,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SITE-IZMIR,Izmir moulding plant,TR,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SITE-LYON,Lyon moulding plant,FR,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SITE-TAINAN,Tainan fab 2,TW,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SITE-MALMO,Malmo biologics plant,SE,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SITE-OSLO,Oslo sensor line,NO,,supplier-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,

@@ -1,0 +1,59 @@
+{
+  "filingId": "SV-FIL-BIRCH-Q1",
+  "revision": 1,
+  "predecessor": null,
+  "reporter": {
+    "scheme": "LEI",
+    "value": "SVBIRCHBANK000000002"
+  },
+  "reportDate": "2026-03-31",
+  "submittedAt": "2026-04-20T09:00:00Z",
+  "currency": "EUR",
+  "exposures": [
+    {
+      "line": 1,
+      "counterparty": {
+        "scheme": "NO-ORG",
+        "value": "918273645"
+      },
+      "amountMinor": 3000000000,
+      "exposureType": "lending"
+    },
+    {
+      "line": 2,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVATLASSHPP000000014"
+      },
+      "amountMinor": 1200000000,
+      "exposureType": "lending"
+    },
+    {
+      "line": 3,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVBOREALFIN000000021"
+      },
+      "amountMinor": 800000000,
+      "exposureType": "funding"
+    },
+    {
+      "line": 4,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVCORVIDFPL000000032"
+      },
+      "amountMinor": 400000000,
+      "exposureType": "lending"
+    },
+    {
+      "line": 5,
+      "counterparty": {
+        "scheme": "LEI",
+        "value": "SVCORVIDGRP000000030"
+      },
+      "amountMinor": 700000000,
+      "exposureType": "lending"
+    }
+  ]
+}

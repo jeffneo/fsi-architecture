@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T68 normalized dependency edge: one input of a compile or link step, or one NEEDED library of an ELF binary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["binary", "input", "relation", "inventory"],
+  "properties": {
+    "binary": {"type": "string", "minLength": 1},
+    "input": {"type": "string", "minLength": 1},
+    "relation": {"enum": ["compile", "object", "static", "dynamic"]},
+    "inventory": {"enum": ["build-metadata", "elf-dynamic"]}
+  }
+}

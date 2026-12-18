@@ -1,0 +1,125 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "acl": [
+        "research"
+      ],
+      "docId": "T22-C1",
+      "entityIds": [
+        "T22-P1",
+        "T22-R1"
+      ],
+      "score": 7.2314
+    },
+    {
+      "acl": [
+        "research"
+      ],
+      "docId": "T22-C1",
+      "entityIds": [
+        "T22-P1",
+        "T22-R1"
+      ],
+      "score": 7.2314
+    },
+    {
+      "acl": [
+        "fraud"
+      ],
+      "docId": "T22-C3",
+      "entityIds": [
+        "T22-P9"
+      ],
+      "score": 6.9013
+    },
+    {
+      "acl": [
+        "fraud",
+        "research"
+      ],
+      "docId": "T22-C4",
+      "entityIds": [
+        "T22-P4",
+        "T22-R1"
+      ],
+      "score": 3.5
+    },
+    {
+      "acl": [
+        "fraud",
+        "research"
+      ],
+      "docId": "T22-C4",
+      "entityIds": [
+        "T22-P4",
+        "T22-R1"
+      ],
+      "score": 3.5
+    }
+  ],
+  "outcome": {
+    "deletionsKnown": [
+      "T22-C1"
+    ],
+    "searches": [
+      {
+        "at": "2026-06-01T09:00:00Z",
+        "droppedDeleted": [],
+        "hits": 3,
+        "permitted": [
+          {
+            "docId": "T22-C1",
+            "entityIds": [
+              "T22-P1",
+              "T22-R1"
+            ],
+            "score": 7.2314
+          },
+          {
+            "docId": "T22-C4",
+            "entityIds": [
+              "T22-P4",
+              "T22-R1"
+            ],
+            "score": 3.5
+          }
+        ],
+        "scopes": [
+          "research"
+        ],
+        "traverseFrom": [
+          "T22-P1",
+          "T22-P4",
+          "T22-R1"
+        ],
+        "withheld": 1
+      },
+      {
+        "at": "2026-06-02T09:00:05Z",
+        "droppedDeleted": [
+          "T22-C1"
+        ],
+        "hits": 2,
+        "permitted": [
+          {
+            "docId": "T22-C4",
+            "entityIds": [
+              "T22-P4",
+              "T22-R1"
+            ],
+            "score": 3.5
+          }
+        ],
+        "scopes": [
+          "research"
+        ],
+        "traverseFrom": [
+          "T22-P4",
+          "T22-R1"
+        ],
+        "withheld": 0
+      }
+    ]
+  }
+}

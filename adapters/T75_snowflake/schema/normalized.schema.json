@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T75 normalized holding weight from a staged Snowflake unload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["file", "portfolio", "issuer", "weightBps", "masked"],
+  "properties": {
+    "file": {"type": "string", "minLength": 1},
+    "portfolio": {"type": "string", "minLength": 1},
+    "issuer": {"type": ["string", "null"]},
+    "weightBps": {"type": "integer", "minimum": 0, "maximum": 10000},
+    "masked": {"type": "boolean"}
+  }
+}

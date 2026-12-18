@@ -1,0 +1,13 @@
+# T56 live check: QuickFIX C++ 1.15.1 in a container built from ./Dockerfile (Debian trixie libquickfix-dev).
+# Run by `make verify-live IDS=T56` as compose project cf-live-t56; removed with its volumes afterwards.
+# No ports: the check pipes the fixture through `docker compose exec`.
+services:
+  quickfix:
+    build: .
+    image: cf-live-t56-quickfix:1.15.1
+    healthcheck:
+      test: ["CMD", "test", "-x", "/opt/t56/check"]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+    mem_limit: 256m

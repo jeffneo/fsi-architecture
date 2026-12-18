@@ -52,6 +52,15 @@ def convert(value: str, prop: dict, where: str):
                 raise ValueError("missing timezone")
         elif t == "DATE":
             v = date.fromisoformat(value)
+        elif t == "FLOAT":
+            v = float(value)
+        elif t.startswith("LIST<") and t[5:-1] in ("STRING", "INTEGER", "FLOAT"):
+            # a list cell is a JSON array, e.g. ["a","b"] or [1,2]
+            v = json.loads(value)
+            inner = {"STRING": str, "INTEGER": int, "FLOAT": (int, float)}[t[5:-1]]
+            if not isinstance(v, list) or not all(isinstance(x, inner) and not isinstance(x, bool) for x in v):
+                raise ValueError("not a JSON array of " + t[5:-1])
+            v = [float(x) for x in v] if t == "LIST<FLOAT>" else v
         else:
             raise LoadError(f"{where}: loader does not support type {t}")
     except ValueError as e:

@@ -1,0 +1,343 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T10-9f037d9194fca6aa",
+          "tenant": "N"
+        },
+        "label": "Certificate",
+        "props": {
+          "effectiveFrom": "2026-01-01T00:00:00Z",
+          "issuer": "C=GB,O=Northwind Test Bank,CN=Northwind Test Root CA",
+          "notAfter": "2031-01-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "9f037d9194fca6aa3241c7af32f0f81bb3fcd64de29d0d6d393837f16b86eb64",
+          "subject": "C=GB,O=Northwind Test Bank,CN=Northwind Platform Issuing CA 2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-c1ce9e9c9af15af1",
+          "tenant": "N"
+        },
+        "label": "Certificate",
+        "props": {
+          "effectiveFrom": "2026-09-01T00:00:00Z",
+          "issuer": "C=GB,O=Northwind Test Bank,CN=Northwind Platform Issuing CA 2",
+          "notAfter": "2027-09-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "c1ce9e9c9af15af100584fb8d09dbe27175a2537ac149a69d72526a6eba89608",
+          "subject": "O=Northwind Test Bank,CN=ledger.nw.test",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-c265e81830ad9ae4",
+          "tenant": "N"
+        },
+        "label": "Certificate",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "issuer": "C=GB,O=Northwind Test Bank,CN=Northwind Payments Issuing CA 1",
+          "notAfter": "2027-06-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "c265e81830ad9ae4bab5419550ddc989b58952ec3b923a20e32eb97db2202d49",
+          "subject": "O=Northwind Test Bank,CN=payments-api.nw.test",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-f7cc6eef129ad4db",
+          "tenant": "N"
+        },
+        "label": "Certificate",
+        "props": {
+          "effectiveFrom": "2024-12-15T00:00:00Z",
+          "issuer": "C=GB,O=Northwind Test Bank,CN=Northwind Test Root CA",
+          "notAfter": "2026-12-20T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "f7cc6eef129ad4dbee44e4b032cfd690d8f10526f51c47dde3a827d94e8008fc",
+          "subject": "C=GB,O=Northwind Test Bank,CN=Northwind Payments Issuing CA 1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-ff0d57c174459a0f",
+          "tenant": "N"
+        },
+        "label": "Certificate",
+        "props": {
+          "effectiveFrom": "2026-03-01T00:00:00Z",
+          "issuer": "C=GB,O=Northwind Test Bank,CN=Northwind Payments Issuing CA 1",
+          "notAfter": "2027-03-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "ff0d57c174459a0fa73352d32d34a596a974892164101f6ea0a82a9dafecc7a9",
+          "subject": "O=Northwind Test Bank,CN=payments-gw.nw.test",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-ledger.nw.test:443",
+          "tenant": "N"
+        },
+        "label": "Endpoint",
+        "props": {
+          "address": "ledger.nw.test:443",
+          "effectiveFrom": "2026-12-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "protocol": "https",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "ledger.nw.test:443",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-payments-api.nw.test:443",
+          "tenant": "N"
+        },
+        "label": "Endpoint",
+        "props": {
+          "address": "payments-api.nw.test:443",
+          "effectiveFrom": "2026-12-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "protocol": "https",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "payments-api.nw.test:443",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T10-payments-gw.nw.test:443",
+          "tenant": "N"
+        },
+        "label": "Endpoint",
+        "props": {
+          "address": "payments-gw.nw.test:443",
+          "effectiveFrom": "2026-12-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "protocol": "https",
+          "run": "x-t10",
+          "source": "x509",
+          "sourceId": "payments-gw.nw.test:443",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T10-ledger.nw.test:443",
+            "tenant": "N"
+          },
+          "label": "Endpoint"
+        },
+        "key": {
+          "source": "x509",
+          "sourceId": "ledger.nw.test:443#c1ce9e9c9af15af1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10"
+        },
+        "to": {
+          "key": {
+            "id": "T10-c1ce9e9c9af15af1",
+            "tenant": "N"
+          },
+          "label": "Certificate"
+        },
+        "type": "PRESENTS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T10-payments-api.nw.test:443",
+            "tenant": "N"
+          },
+          "label": "Endpoint"
+        },
+        "key": {
+          "source": "x509",
+          "sourceId": "payments-api.nw.test:443#c265e81830ad9ae4",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10"
+        },
+        "to": {
+          "key": {
+            "id": "T10-c265e81830ad9ae4",
+            "tenant": "N"
+          },
+          "label": "Certificate"
+        },
+        "type": "PRESENTS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T10-payments-gw.nw.test:443",
+            "tenant": "N"
+          },
+          "label": "Endpoint"
+        },
+        "key": {
+          "source": "x509",
+          "sourceId": "payments-gw.nw.test:443#ff0d57c174459a0f",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-01T00:00:00Z",
+          "observedAt": "2026-12-01T00:00:00Z",
+          "run": "x-t10"
+        },
+        "to": {
+          "key": {
+            "id": "T10-ff0d57c174459a0f",
+            "tenant": "N"
+          },
+          "label": "Certificate"
+        },
+        "type": "PRESENTS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "depth": 0,
+      "endpoint": "ledger.nw.test:443",
+      "fingerprint": "c1ce9e9c9af15af100584fb8d09dbe27175a2537ac149a69d72526a6eba89608",
+      "issuer": "Northwind Platform Issuing CA 2",
+      "notAfter": "2027-09-01T00:00:00Z",
+      "notBefore": "2026-09-01T00:00:00Z",
+      "sans": [
+        "ledger.nw.test"
+      ],
+      "subject": "ledger.nw.test"
+    },
+    {
+      "depth": 1,
+      "endpoint": "ledger.nw.test:443",
+      "fingerprint": "9f037d9194fca6aa3241c7af32f0f81bb3fcd64de29d0d6d393837f16b86eb64",
+      "issuer": "Northwind Test Root CA",
+      "notAfter": "2031-01-01T00:00:00Z",
+      "notBefore": "2026-01-01T00:00:00Z",
+      "sans": [],
+      "subject": "Northwind Platform Issuing CA 2"
+    },
+    {
+      "depth": 0,
+      "endpoint": "payments-api.nw.test:443",
+      "fingerprint": "c265e81830ad9ae4bab5419550ddc989b58952ec3b923a20e32eb97db2202d49",
+      "issuer": "Northwind Payments Issuing CA 1",
+      "notAfter": "2027-06-01T00:00:00Z",
+      "notBefore": "2026-06-01T00:00:00Z",
+      "sans": [
+        "payments-api.nw.test"
+      ],
+      "subject": "payments-api.nw.test"
+    },
+    {
+      "depth": 1,
+      "endpoint": "payments-api.nw.test:443",
+      "fingerprint": "f7cc6eef129ad4dbee44e4b032cfd690d8f10526f51c47dde3a827d94e8008fc",
+      "issuer": "Northwind Test Root CA",
+      "notAfter": "2026-12-20T00:00:00Z",
+      "notBefore": "2024-12-15T00:00:00Z",
+      "sans": [],
+      "subject": "Northwind Payments Issuing CA 1"
+    },
+    {
+      "depth": 0,
+      "endpoint": "payments-gw.nw.test:443",
+      "fingerprint": "ff0d57c174459a0fa73352d32d34a596a974892164101f6ea0a82a9dafecc7a9",
+      "issuer": "Northwind Payments Issuing CA 1",
+      "notAfter": "2027-03-01T00:00:00Z",
+      "notBefore": "2026-03-01T00:00:00Z",
+      "sans": [
+        "gw.nw.test",
+        "payments-gw.nw.test"
+      ],
+      "subject": "payments-gw.nw.test"
+    },
+    {
+      "depth": 1,
+      "endpoint": "payments-gw.nw.test:443",
+      "fingerprint": "f7cc6eef129ad4dbee44e4b032cfd690d8f10526f51c47dde3a827d94e8008fc",
+      "issuer": "Northwind Test Root CA",
+      "notAfter": "2026-12-20T00:00:00Z",
+      "notBefore": "2024-12-15T00:00:00Z",
+      "sans": [],
+      "subject": "Northwind Payments Issuing CA 1"
+    }
+  ],
+  "outcome": {
+    "asOf": "2026-12-01T00:00:00Z",
+    "certificates": 5,
+    "endpoints": 3,
+    "expiringChains": [
+      {
+        "endpoints": [
+          "payments-api.nw.test:443",
+          "payments-gw.nw.test:443"
+        ],
+        "issuer": "Northwind Payments Issuing CA 1",
+        "notAfter": "2026-12-20T00:00:00Z"
+      }
+    ],
+    "hostnameMismatches": [],
+    "privateKeysRejected": 0,
+    "untrusted": [],
+    "verdicts": [
+      {
+        "chainOk": true,
+        "endpoint": "ledger.nw.test:443",
+        "hostnameOk": true,
+        "leafNotAfter": "2027-09-01T00:00:00Z",
+        "reason": null
+      },
+      {
+        "chainOk": true,
+        "endpoint": "payments-api.nw.test:443",
+        "hostnameOk": true,
+        "leafNotAfter": "2027-06-01T00:00:00Z",
+        "reason": null
+      },
+      {
+        "chainOk": true,
+        "endpoint": "payments-gw.nw.test:443",
+        "hostnameOk": true,
+        "leafNotAfter": "2027-03-01T00:00:00Z",
+        "reason": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T54 normalized CDM lifecycle event: one BusinessEvent with its prior and resulting trade states",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "intent", "eventQualifier", "eventDate", "before", "after"],
+  "$defs": {
+    "position": {"enum": ["Executed", "Formed", "Settled", "Cancelled", "Closed"]},
+    "party": {
+      "type": "object", "additionalProperties": false, "required": ["role", "lei"],
+      "properties": {"role": {"enum": ["Party1", "Party2"]}, "lei": {"type": "string", "pattern": "^[0-9A-Z]{20}$"}}
+    }
+  },
+  "properties": {
+    "eventId": {"type": "string", "minLength": 1},
+    "intent": {"type": ["string", "null"]},
+    "eventQualifier": {"type": ["string", "null"]},
+    "eventDate": {"type": "string", "format": "date"},
+    "before": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["uti", "positionState"],
+        "properties": {"uti": {"type": "string", "minLength": 1}, "positionState": {"$ref": "#/$defs/position"}}
+      }
+    },
+    "after": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["uti", "positionState", "closedState", "notional", "currency", "predecessor", "parties"],
+        "properties": {
+          "uti": {"type": "string", "minLength": 1},
+          "positionState": {"$ref": "#/$defs/position"},
+          "closedState": {"enum": [null, "Allocated", "Cancelled", "Exercised", "Expired", "Matured", "Novated",
+                                   "Terminated"]},
+          "notional": {"type": ["number", "null"], "minimum": 0},
+          "currency": {"type": ["string", "null"], "pattern": "^[A-Z]{3}$"},
+          "predecessor": {"type": ["string", "null"]},
+          "parties": {"type": "array", "items": {"$ref": "#/$defs/party"}}
+        }
+      }
+    }
+  }
+}

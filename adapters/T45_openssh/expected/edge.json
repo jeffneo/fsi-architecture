@@ -1,0 +1,62 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "asset": "T45-AS6",
+      "currency": "GBP",
+      "file": "servicer-a_liens_2026-11-30_part3.csv",
+      "lienAmount": 75000.0,
+      "lienRank": 1,
+      "obligor": "T45-OB5"
+    },
+    {
+      "asset": "T45-AS6",
+      "currency": "GBP",
+      "file": "servicer-a_liens_2026-11-30_part3.csv",
+      "lienAmount": 15000.0,
+      "lienRank": 2,
+      "obligor": "T45-OB5"
+    }
+  ],
+  "outcome": {
+    "drops": [
+      {
+        "filesUnread": 3,
+        "hostKey": "mismatch",
+        "receivedAt": "2026-12-02T06:00:00Z",
+        "server": "sftp.servicer-a.test:22",
+        "status": "rejected: host key does not match known_hosts; files not read"
+      },
+      {
+        "accepted": [
+          "servicer-a_liens_2026-11-30_part3.csv"
+        ],
+        "duplicates": [
+          "servicer-a_liens_2026-11-30_part1.csv"
+        ],
+        "hostKey": "match",
+        "missing": [
+          "servicer-a_liens_2026-11-30_part5.csv"
+        ],
+        "receivedAt": "2026-12-03T06:00:00Z",
+        "rejected": [
+          {
+            "file": "readme.txt",
+            "reason": "not in the signed manifest"
+          },
+          {
+            "file": "servicer-a_liens_2026-11-30_part4.csv",
+            "reason": "SHA-256 differs from the signed manifest"
+          }
+        ],
+        "server": "sftp.servicer-a.test:22",
+        "signature": "valid",
+        "status": "processed"
+      }
+    ],
+    "missingFiles": [
+      "servicer-a_liens_2026-11-30_part5.csv"
+    ],
+    "rows": 2
+  }
+}

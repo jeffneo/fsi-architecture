@@ -1,0 +1,1224 @@
+{
+  "bomFormat" : "CycloneDX",
+  "specVersion" : "1.6",
+  "serialNumber" : "urn:uuid:47ab8fc0-14c7-36b1-91a6-13b990731d6e",
+  "version" : 1,
+  "metadata" : {
+    "lifecycles" : [
+      {
+        "phase" : "build"
+      }
+    ],
+    "tools" : {
+      "components" : [
+        {
+          "type" : "library",
+          "author" : "OWASP Foundation",
+          "group" : "org.cyclonedx",
+          "name" : "cyclonedx-maven-plugin",
+          "version" : "2.9.3",
+          "description" : "CycloneDX Maven plugin",
+          "hashes" : [
+            {
+              "alg" : "MD5",
+              "content" : "e7c87ab327b65b23c681fc9dc8bb620b"
+            },
+            {
+              "alg" : "SHA-1",
+              "content" : "fa3f0f04f4d5077b5e085d4d09aa2e68aeba5260"
+            },
+            {
+              "alg" : "SHA-256",
+              "content" : "c452d5eebe28bc86bef2e7c72d129f04f60877bef843eac8120f01fb655be293"
+            },
+            {
+              "alg" : "SHA-512",
+              "content" : "ec0344ed2ffe62d565aaf936a37140d04c7fffa8669a666be0366cd44eec3195232d79841cdec47030b79068216ac7e1a8c805255758e3d418dae32a4b9b9beb"
+            },
+            {
+              "alg" : "SHA-384",
+              "content" : "3df26b2a00d87fe090851975ebcc30217f98634e7c47d07128e148f325ebfe3bc0790b2f52ad4591734b7b0de738f003"
+            },
+            {
+              "alg" : "SHA3-384",
+              "content" : "470c1b4962379b5b6494c75bd1475da3519bbe2543999c95f26b4021164d3d05419b0c3f704443162fe5433a204250e9"
+            },
+            {
+              "alg" : "SHA3-256",
+              "content" : "900e9c4edb18940ed3c4a4ba6946957fa613ef0d4b0c380551638f229206373c"
+            },
+            {
+              "alg" : "SHA3-512",
+              "content" : "5e36433e18ae24f7460902da27818874df5d1d73df1a97e49e7369335f7cc61ca595466a2d37789fba7eaa7f7f251b29216c3d7a78910b2ec38e2ed68ea84876"
+            }
+          ]
+        }
+      ]
+    },
+    "component" : {
+      "type" : "application",
+      "bom-ref" : "pkg:maven/com.example.trading/trd-position-service@1.4.0?type=jar",
+      "publisher" : "Trading platform team",
+      "group" : "com.example.trading",
+      "name" : "trd-position-service",
+      "version" : "1.4.0",
+      "purl" : "pkg:maven/com.example.trading/trd-position-service@1.4.0?type=jar"
+    },
+    "properties" : [
+      {
+        "name" : "maven.goal",
+        "value" : "makeBom"
+      },
+      {
+        "name" : "maven.scopes",
+        "value" : "compile,provided,runtime,system"
+      },
+      {
+        "name" : "cdx:reproducible",
+        "value" : "enabled"
+      }
+    ]
+  },
+  "components" : [
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0?type=jar",
+      "group" : "org.neo4j.driver",
+      "name" : "neo4j-java-driver",
+      "version" : "6.5.0",
+      "description" : "Access to the Neo4j graph database through Java",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "0bc6680a3d8eb8f731baa4a4ee1b9a46"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "8453f9b85ef3fbe52527cc4b6972fcaa707bbe51"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "25dc42d511bfa55d35c78ab9adf6d7563a4964f65a60b2709ea548a2424335fd"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "6c80539f0e63c242f6499ac4eeeeb0c8514a0c6b329585acff388c07f603cd4ba28d0ff56487e6afb10a40160c233ee305f337e3f51fd5ce28903c5bb6bd0295"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "4f1b6a043384e602b71d07b7230cec0d48cb4ea9741f0b57d9ba54d5384dfbacb08cd771b5920ad32ecf5bda96a09292"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "822891bad2521928b8b8cac85cea975096cfa43ebcb1b3ccec13ffb557f2de3cf886f29ee46b1b5050193068be76de45"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "24c0502e6c0cd14624fe2550efb43cc7e4bf781b1725dda92800943d850bcac4"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "24dfb2597b2599bba59f01b9eb5fea91dafcf065efd8f0ce59508b34009fa327e7de0b07925bab13e107843235d9dd43758d6db634031c20fa6af7bc414304d9"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/neo4j/neo4j-java-driver"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/neo4j/neo4j-java-driver"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar",
+      "group" : "org.neo4j.bolt",
+      "name" : "neo4j-bolt-connection",
+      "version" : "12.3.0",
+      "description" : "A project for building Neo4j Bolt Connection based on Bolt protocol.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "653222162488f052b6c1b428ca558ada"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "dedfaba7f82e621c04216ef19c25d06270c3339b"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "184a0be3e0d660e9a3cdbf26e6b387f16ae5384eaf5dfa33854949e7ddee4724"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "084b5a4e6466ab5ff7fdebd9ccb6768b9f7c7d50bf8a52fe81f3232d1ebda16a5006c721eb468e7b195ccb67e67d21f8e32cf750b0b2188cf1e8c42e19ba01c1"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "cd4caa19e431e45b5992c2c80bca2e9db96c34d02e838dd3cfb8da69f107a239cebac3af61c29e8c31385be4d9823de2"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "2953a7a345a9fe2c2c4e42eb4dd03a86014cbaa05719e2cb60066263277dc87432c7a2f4437a66bc94ff9f948c3e98fd"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "e2e264045236e0a2c1f26978cd3e99bce90e28984c1619c5494dc1c8550921d3"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "d74016b0085ff02c6d4a8b22348430e9262f258a7f7e6ee080e72349d2623aa729db0063b785e05d1c8049f98c0e26e4606511be18be78a036373f4afdcdaab8"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0?type=jar",
+      "group" : "org.neo4j.bolt",
+      "name" : "neo4j-bolt-connection-codec",
+      "version" : "12.3.0",
+      "description" : "A project for building Neo4j Bolt Connection based on Bolt protocol.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "b41069135ce810df0a0c1ff2e4fc7e3a"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "89f7ffef579f9f987040aa72f396be0b0d51d971"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "cd3c12cd80086533704552411d088f5a67b725ccf688a0dbdcaf4916fcbb8a1b"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "c2a32d18ec8fb3583b805a46014337b268b3761c92b16afaeaf9b52920a78bc4eef501e634033010c446f777a0b4e272f16c844a266af20f2d1e13d05f6a06e9"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "1c7e409f02735ad7a0f6aafb5be70e032b70bab2d03411b2625ca0b78d830d149731a6a218e2edc77fdba66bcabc45c0"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "43fc9a2a6c94ed68a1c579dd9970aa4df8cbf6b68862ebeb64467090c95e1c32fc7f78805e530f2e9ba9cf783fd1d73e"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "366a8db1bb8a51bdb283bf75d9e3ba26cd3001db14e6905f6517af965d384f5f"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "9b6ad2db500e8e6a4a161ab1248ba51b914462ce451e299570d40b3d33370d7f40e03b9537c560de5138ffc123d689f17d862fd7b56de22bbc3c150abad1934f"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-codec"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-codec"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0?type=jar",
+      "group" : "org.neo4j.bolt",
+      "name" : "neo4j-bolt-connection-netty",
+      "version" : "12.3.0",
+      "description" : "Implements a provider that supports `bolt`, `bolt+s` and `bolt+ssc` schemes.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "5fa2788a5d6a932d0e80b573b2444a1f"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "6148bc6de913a7f3f16306ecb6dd8042a4c4d0ec"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "8e04a79fd2a5b5ae21a1ae65d05b02d0ce916339af08db2140b313771d844065"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "e8359e438e953efc92aee2461a9cb632feac0957821b26125d1337c603983abe406eca71b1e8c8958d8fa343cd0a0bf7b7866b27783898a976768943605821b2"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "9e11e2f2c5b25d886ed1c7b7c59483b17815c6f523d329083324790594a9b08d7e8e8e2090fa9983d5a88e8c668d5807"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "d29da7e13c0c7a3fdbecb0de8ecb792679de4e846a81e4fb9770f007f735da10d4a087c5e5eebf7bb98ddfa0d9071b7a"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "afced52438b1be8a76e47aaaa1346a64f4ed0cffc72b1cbde84d3c3b5894990b"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "379ec3545886088b5bbe910fd3fbb9282fb0035bebe2e89be333cdf7f3623c7165fbb2a2ee17e09688df43d06180600b4d2fd6479155ce79b62b3e7a1e38ed72"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-netty"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-netty"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-handler@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-handler",
+      "version" : "4.2.19.Final",
+      "description" : "Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "ebe2d43768d8396f33de09a948451473"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "6cfc1334a230b3c4c8325417fada299067648672"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "8b469cf23ddf21ba84291f4dff470d2277a28deac95e7084b0ff2ce853e58276"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "20497e2cf609d612b720dc9918caabb520de915722aa0a11b8f1d02ae7f16ec8f4896600ae7c1a16282848610dae6e8321d5ff9f408d004c63b653111fb86430"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "30792f27561db08347465b843532c2cd3f79d05a24cb4230bb4fbb3ae996212e00cc16ac66293afd9a2b1fe0aa8b3815"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "0d9db5e18c7b0c79653ea8f9f715bbc17044ce1baee89cc3ada0173765e5c255b28036ddbb636bccada1ee1bd7a99aaa"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "00b70da8816fa78d372647eb9b58a83ce2b1af0d212c027e2520c38b12222543"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "2e2a39927c8e50164adefe22c16ef1d70df010e1c76946bda8aa9ed2d71fc6a697a7c05bcdcf7b74fe36354e7987a0eec638ec2eac79f21d7e4cd6f4229fd07a"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-handler@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-handler/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-handler"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-common",
+      "version" : "4.2.19.Final",
+      "description" : "Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "728e6110b2a25fd100b722baa750d926"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "aae16e793dd13a63fc9a9935ff11fa19d0de7885"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "22fa74761f6e35c8c88972f35cf65664566b922dd73d3424528e97c34278fa79"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "3400d1af36ab6694b5436f06b5645826676d481ddc998f1b1917fb0ae74f402dfdaf2010f01a53b91c3a18f08a96b6acb5595bb51b0a37b27e6aa4cf1bb96c1b"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "ae5f1ad3cded74daa5287d5b920921a4bc5f8f4f64f5260bd58acd38a47b4d2e4e4bb95cd1cb3c500f39466bdc8aa581"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "7932518979e6cd7bed25bd628bdb45e481f1a197fff28e188a73ed30bf10134e8052ee484931464200f17595959ded8e"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "052efca23b5ef26c0c99d48c102f96c02969661e0d2b224e7d40ec30d45724a6"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "96b71b32b93b14c995a4bdc434bc8a3d1e91d7a5d3e1fd7c8dfd88c9bc6cb13f16205012a7411e19417d4a9c03690883f9cb84427cc04482d05615dc70ff3b9a"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-common/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-common"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-resolver@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-resolver",
+      "version" : "4.2.19.Final",
+      "description" : "Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "e0059e2e2139584b9788f9225f0d63bd"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "58689765eb4fc7176aaa7e48b5350c34526d9887"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "3ded47536faeb3c4c544a84871d82f461511589afb2a892a180ca425f281363e"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "e01853ea9dbf940d83ac08913e7db5b458d9b2ed24c475ea47a50fd1fa9c9c60c64c329097ec1a82d0a2129dc79fa71273730a6a233e1913dccd463540ae0a29"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "1d36f413612ddd0e7d634b6cf2d2327e85825dca976151a03685a3c7b65c6e269259504ac7509606111d52c7ff0092d8"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "e528caccbb7aee591042aeea60e095d3b96496b0b9136345597750c309512cf309da774aa2c6a075ab4c2e29b2110b38"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "ae4d21d64c24352fe1494bd16ab702366453c0a647e384d9f6e8c04158a4ac90"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "f5b4c5bb8b52a3396ff25551b3c7a26dad38e402093f2756abf3e991a3ad97697925eec698cb3ae0588a9c4982d7816d529d8c01e40ee900aaedbc742e70c464"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-resolver@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-resolver/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-resolver"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-buffer",
+      "version" : "4.2.19.Final",
+      "description" : "Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "d0bb55da73eb917496596aa77c133437"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "c00e1256ce4f9c4ed44947bd8596be01d58141db"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "863f09b46cfe7d83872c9499086b9681cd9878c30a319d9f1f3a681bbfb0b12f"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "a1051bf3163e3efdef9e8c8bf9dd912cc5355b8be0a4dfed21b0364275fe2dcf144b696997f07015af063396c2341bb815988fc95cfedfd62ffd2866c5580378"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "ffa6eea50bef1cd731e7f1e124b3f33d0d6a9d2a5ae9a0aaf3a7f55b07698ddcbd86570beffb06eef46f609c63a7a785"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "8a8d6c246f446952007faca522a6a6ce30c0116b8de1ad7895deaa94f82ad92770e379f02da6000271d620e9e931147e"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "6ee8a32b407e2cd66f9609eb63da3207c725fc561ee38b5bb16bd485c8a60735"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "63eb2c1ca78aade41a21469392d6b20e2475563b50e40e6e2706dabf2cba9f35ef5d694c0a47e5d862b423c5943aebd41d772cda3351e4f7426593db7d43181d"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-buffer/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-buffer"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-transport@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-transport",
+      "version" : "4.2.19.Final",
+      "description" : "Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "e78d0aa9032182a817da765ccabebeb7"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "52c2306d4b71cfbfc8a6ab9de1d083d2978c3b83"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "d82d4e200456b8c5d8a1647a3724603f80616e5b35b9ada6e7a20d048f175075"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "5a0301b61dfcb6cb8fd18d8382ff141891b7e5e3cced5da6ee5e397f214ceea8f780a5bd5c8c46f449d88c90672ba08ca46594e58113dd5517d0e66fe3b9d615"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "66e13719e1dcab74e050582a8d5cebdaad3a1d91a95bb2643502e2f5079a88d9f5154a68a3e6e3e4ad40e7ac0aac971d"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "e900de651b5cf5d30334d5d0ca4541c04c1f973153181f2cb7a7c1d5f84d1e2e9a651038a67e73647791d29621212e2a"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "5078e3c872b60e0f93a4003a1888edd25b5bc720f427f76667906d07f14d8755"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "a3974acbc355739951b584bfe1b664cf50a58e0adc7baf333479095e897578f76b556d3728443c0af1c72eaa602a75cb0b0f5b6165ee8947002e786317badb5c"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-transport@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-transport/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-transport"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-transport-native-unix-common",
+      "version" : "4.2.19.Final",
+      "description" : "Static library which contains common unix utilities.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "d589fb2934e86c3aca0abec2894bda89"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "8ca98433d3ff179b2aab7f526a16435cb4242b7e"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "341e91b8e69e6b7d92c353c845ffd91f34e921b7186254c176a64c7089b3e721"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "83a911ba59dfba907972235e604a403e118e28367ed0f28f151323b237c1793755592bdd192afbf0fa160be6d5a3d7f285c95c71373aae26dba559ea9c60d2e4"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "d61273b3eb43c8b2b516ae58602437a90e6eedd6f6adda559f50b04ff5da0fb8ada4df2af9edf08ede4f84b0d6c8e715"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "24a8829c138fdf452dc88931c44aa3d9aa7465a0f5a12010bf2571a388709ce657019e7bcfdd90817c4a07f59e92b75b"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "c1332223d3e5ad4451fed428b12f401087b824c41592a4e192e9d4014e2ea1be"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "2d186542c1c1ab741f5f8ab59e225594e4c6fad35bfde7550e752dd4921599c10f91383668195a85ddfc649b7f2a836fbba841fd1e0dff27d9dc8d4df43b8038"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-transport-native-unix-common/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-transport-native-unix-common"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-codec-base@4.2.19.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-codec-base",
+      "version" : "4.2.19.Final",
+      "description" : "Netty is an asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers and clients.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "6b336140d0915fe0823afa9551207923"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "abc65e2d8ff180f8f68bdefadb861f0e07b0a457"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "5702c8097cc81e939dd12e5b39ac2e81f83737c320f6f4d88553577842f9ceb6"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "78be99c3ee76eb45e45e94cf1c181673a3e8bf76930852cd13df89b725a846b601b351efdd77bec775e027889a483ae7a50a24a687098080b6d65b56f2c7b205"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "18340a70ca4fce91d3bc54d74b0def02a52cfc2ee6e875d7fab6896788076713a1469732330d54c3345d9a6c411a72b5"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "6445e4ff9215e184c73ae2e8a4a39d1c7d409ef2a8d107fbdb6343367a49693347498e22c82f941a985c14db90606143"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "a7a0e65387ce293157155b3c4e3cf16132d9c34e494f8891b692506b481412ed"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "0e2b570b72429114d36bbfdb97c43284bc611c40134a93fc1e8697742f80602dc8a7e591302f0ad6d266ef3a86aad110b6f735dc6738fd35011971c364496bd0"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-codec-base@4.2.19.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://netty.io/netty-codec-base/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty/netty-codec-base"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final?type=jar",
+      "publisher" : "The Netty Project",
+      "group" : "io.netty",
+      "name" : "netty-tcnative-classes",
+      "version" : "2.0.84.Final",
+      "description" : "A Mavenized fork of Tomcat Native which incorporates various patches. This artifact is dynamically linked to OpenSSL and Apache APR.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "6779bba2d822f4bd89bd461f9bb1cf80"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "30d95c719f174c33e5146f923cda62d7bdb65650"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "7a4437abf98b0cec053af4443fe321177d2cfccfec7bcad4e7d8b75571bbec4d"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "934e84a0e91a1e43820d5b35a61f78913a9039f8d163e3ab04381f1bff928ff864fe47a9309bd0ce9431836fab8492773c804b49b845d965127c180e082051b3"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "c6ad63015c8dc656240ea0c6e4fcbc3a14b27c8f69038575d1fb1419c3db5ee3dec7f777ad2916042c2fff260653b2ec"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "a549db689ff11c194e05fc4ac5dfe9b08bb40ec541c493e8f4fe8897e105ddb04682bde276c82f0d6946a75ecad8bc14"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "8463c70d29413a5ad34574190a880f6044460f38420e3d70f82428afa626cc5f"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "0981532ca19fc2894a3526cdb67ce0895604ffcfc169dc608a1cf29d8a6a2c02144f8d56d26ac4fb6e591953d328043237bbdce5664bea8b06fadcb03f548994"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/netty/netty-tcnative/netty-tcnative-classes/"
+        },
+        {
+          "type" : "distribution-intake",
+          "url" : "https://oss.sonatype.org/service/local/staging/deploy/maven2/"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/netty/netty-tcnative/netty-tcnative-classes"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0?type=jar",
+      "group" : "org.neo4j.bolt",
+      "name" : "neo4j-bolt-connection-pooled",
+      "version" : "12.3.0",
+      "description" : "A project for building Neo4j Bolt Connection based on Bolt protocol.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "79803493e75462434b97cc4156322e7d"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "cb85dda7d7ad9bfea0bf55797271e80c8263ae5a"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "8775ec715249e23e6d0c1eab1e1db6f4fe46477a780cf4ab8caf1640f4004c9c"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "e6b8ff463165dab50e2ad937c02077b005c04ad684b4b93fe201cb16d2e3f8374dca4ae6bf14b918b983d082abd26dc7266f9cae8718f9ccb17af65e8f4503ff"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "38b3d591605ba02474af85fbd3475a6745b1c37ec63d6a16b16802f8000b075528e15ccfa0d9c2d202aca0791308ead5"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "f8b034190a4d72f34f1c5f4e8c74db36f637a756c54b6b346f08ed92da62b601c43bbd022c0574a62fbae156e91c2d9d"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "a0064690abca68e149532f35c22cc90ac65564ccc52f92cc98b37319dcfe2e87"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "8f8c41a9b1a990c698ced45207ac18e30c7b4bb595342020216c3bda6b6c23047e675b23f80bf59654fd4090772ec4fd087a6c837e85fb284fbe7de77c403561"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-pooled"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-pooled"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0?type=jar",
+      "group" : "org.neo4j.bolt",
+      "name" : "neo4j-bolt-connection-routed",
+      "version" : "12.3.0",
+      "description" : "A project for building Neo4j Bolt Connection based on Bolt protocol.",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "72b53b7fabdc5d88b5f3e007d64355bb"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "0058a0fea26996fb545c8102cc3ad745ade9bb06"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "c401437bd559a10cd9d2f6e17182755a07af08901aa582a846e7f8a678043adc"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "5ad52e6d7f0ac28cf433a4f05e4431a5ce3580c341d67fcfeae04f809356bb2bb29144fb6521b254a70007d2cd79a8b35920f942495f1cb715140589718e4fd4"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "d1e0af21023b76a3cb82aa370baba6ecf90c79d10b58ca1f125a8eb999acf5f170cbe14acff718632e66ac253668e327"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "36c7ec9bb5cc4cdf296c070a2721ec63d89fcaa69eee658549bf4413e6b5be84965af3f0f1ee4160a65ae58001b043c2"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "f1be0367c936d9de5a8006a63a9fd6e71c507f383c0f2192727930d124afedcc"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "a5ba46bb1fb8c5fc58877507c6ab22f6bf5b5fc82c2cc314ac7e5b37a0cd59cfe86b850e094e62441812cfef8482696f41a74f3e52e8351f85e8e0306802fc07"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0",
+            "url" : "https://www.apache.org/licenses/LICENSE-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-routed"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/neo4j/bolt-connection-java/neo4j-bolt-connection-routed"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
+      "group" : "org.reactivestreams",
+      "name" : "reactive-streams",
+      "version" : "1.0.4",
+      "description" : "A Protocol for Asynchronous Non-Blocking Data Sequence",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "eda7978509c32d99166745cc144c99cd"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "3864a1320d97d7b045f729a326e1e077661f31b7"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "cdab6bd156f39106cd6bbfd47df1f4b0a89dc4aa28c68c31ef12a463193c688897e415f01b8d7f0d487b0e6b5bd2f19044bf8605704b024f26d6aa1f4f9a2471"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "ce787a93e3993dca02d7ccb8a65b2922bc94bfaf5a521ffb5567300a9abc3c222ebbfffed28f5219934ceb3da5b3e9c8"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "68daf9498232897989ee91c1ad47c28796c028658cfe023c2907152cd64ac303a3bd961e5d33d952be7441bee7ff5f14"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "0c2165ea39330d7cccf05aa60067dc8562a15db7f23690c8d4fc71cd3e49fdd8"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "19c2d866a6c4d7c61ceb63d3b98324928eac880c8f23d84202c1145b4779438b1b275f1d20c74b06ecb0fbfe83baaecce3b4366ead0f7cc8b7b6916a8910c944"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "MIT-0",
+            "url" : "https://github.com/aws/mit-0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "http://www.reactive-streams.org/"
+        }
+      ]
+    },
+    {
+      "type" : "library",
+      "bom-ref" : "pkg:maven/io.projectreactor/reactor-core@3.7.19?type=jar",
+      "publisher" : "reactor",
+      "group" : "io.projectreactor",
+      "name" : "reactor-core",
+      "version" : "3.7.19",
+      "description" : "Non-Blocking Reactive Foundation for the JVM",
+      "scope" : "required",
+      "hashes" : [
+        {
+          "alg" : "MD5",
+          "content" : "5072a66d02c9dd97abec44e7c60e3eed"
+        },
+        {
+          "alg" : "SHA-1",
+          "content" : "4b4c09f49a6fa2fa122554453c2d71b5bf2077ef"
+        },
+        {
+          "alg" : "SHA-256",
+          "content" : "50390c15320c578784f60ea9d4d3f7a3eff9ba90c6567f38c6cce5c9f1f69faa"
+        },
+        {
+          "alg" : "SHA-512",
+          "content" : "f25dbf97bdabb2e3e4f42fdcd5c980f57a740eea5fb10c3971115200448cd3696b1ff5dfc6f0958dc7e8e14b99f6dccace3d01f0382c5e92e98e2d28d8477003"
+        },
+        {
+          "alg" : "SHA-384",
+          "content" : "0865fe6a2415624eafa3b1bdc83bcac769bc6647d1e80fbefd6cc37a1d7618fc0f599bb6b04a18e1967f693dfa866dde"
+        },
+        {
+          "alg" : "SHA3-384",
+          "content" : "fccddab48424436e31a5f0b0084b9f77ebb9048d85fd8b52f934d4d2631987fcbba50fa5c63ae513b671ed9a3206803b"
+        },
+        {
+          "alg" : "SHA3-256",
+          "content" : "49ca9de572a4d5266493ceb6d15cc57b466ea60f2d6826b417dfa37765791309"
+        },
+        {
+          "alg" : "SHA3-512",
+          "content" : "08b72a427f1e7ee37c2e2fd940dfafb3fb2564fd5c8ec9f4116709a0d58005e73fc63d958b60cd1ec0a1ec705b39935ff21911ef702e4e996c64e31a41310f1f"
+        }
+      ],
+      "licenses" : [
+        {
+          "license" : {
+            "id" : "Apache-2.0"
+          }
+        }
+      ],
+      "purl" : "pkg:maven/io.projectreactor/reactor-core@3.7.19?type=jar",
+      "externalReferences" : [
+        {
+          "type" : "website",
+          "url" : "https://github.com/reactor/reactor-core"
+        },
+        {
+          "type" : "issue-tracker",
+          "url" : "https://github.com/reactor/reactor-core/issues"
+        },
+        {
+          "type" : "vcs",
+          "url" : "https://github.com/reactor/reactor-core"
+        }
+      ]
+    }
+  ],
+  "dependencies" : [
+    {
+      "ref" : "pkg:maven/com.example.trading/trd-position-service@1.4.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar",
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0?type=jar",
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0?type=jar",
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0?type=jar",
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0?type=jar",
+        "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
+        "pkg:maven/io.projectreactor/reactor-core@3.7.19?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-handler@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final?type=jar",
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar",
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-handler@4.2.19.Final?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-resolver@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-transport@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-codec-base@4.2.19.Final?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-resolver@4.2.19.Final?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-transport@4.2.19.Final?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-resolver@4.2.19.Final?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-transport@4.2.19.Final?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-codec-base@4.2.19.Final?type=jar",
+      "dependsOn" : [
+        "pkg:maven/io.netty/netty-common@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-buffer@4.2.19.Final?type=jar",
+        "pkg:maven/io.netty/netty-transport@4.2.19.Final?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0?type=jar"
+      ]
+    },
+    {
+      "ref" : "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
+      "dependsOn" : [ ]
+    },
+    {
+      "ref" : "pkg:maven/io.projectreactor/reactor-core@3.7.19?type=jar",
+      "dependsOn" : [
+        "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "destination": "graph-api",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "namespace": "graph",
+      "paths": [],
+      "policy": "graph-api-allow",
+      "ports": [
+        "8080"
+      ],
+      "source": "cluster.local/ns/cases/sa/case-api"
+    },
+    {
+      "destination": "neo4j",
+      "methods": [],
+      "namespace": "graph",
+      "paths": [],
+      "policy": "neo4j-bolt-allow",
+      "ports": [
+        "7687"
+      ],
+      "source": "cluster.local/ns/graph/sa/graph-api"
+    }
+  ],
+  "outcome": {
+    "bypassCaseApi": [],
+    "databaseTls": [
+      {
+        "host": "neo4j.graph.svc.cluster.local",
+        "meshTls": "ISTIO_MUTUAL",
+        "verdict": "mesh mTLS only: validate Neo4j's own TLS independently"
+      }
+    ],
+    "grants": 2,
+    "mtls": {
+      "cases": "STRICT",
+      "graph": "STRICT"
+    },
+    "openAllowRules": [],
+    "routes": [
+      {
+        "retryAttempts": 2,
+        "route": "reads",
+        "timeout": "5s",
+        "unsafeRetry": false,
+        "virtualService": "graph/graph-api"
+      },
+      {
+        "retryAttempts": 0,
+        "route": "writes",
+        "timeout": "10s",
+        "unsafeRetry": false,
+        "virtualService": "graph/graph-api"
+      }
+    ],
+    "routesWithoutTimeout": [],
+    "unsafeRetries": []
+  }
+}

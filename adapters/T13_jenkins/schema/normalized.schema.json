@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T13 normalized test case: one golden-path or historical-case check of a release build",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["build", "suite", "test", "status", "durationMs", "budgetMs", "failedPath", "message"],
+  "properties": {
+    "build": {"type": ["string", "null"]},
+    "suite": {"type": "string"},
+    "test": {"type": "string"},
+    "status": {"type": "string", "enum": ["passed", "failed", "skipped"]},
+    "durationMs": {"type": "integer", "minimum": 0},
+    "budgetMs": {"type": ["integer", "null"], "minimum": 1},
+    "failedPath": {"type": ["string", "null"]},
+    "message": {"type": ["string", "null"]}
+  }
+}

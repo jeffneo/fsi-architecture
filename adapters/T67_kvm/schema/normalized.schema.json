@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T67 normalized VM placement: a guest at its latest observed hypervisor and zone",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["vm", "uuid", "hypervisor", "zone", "observedAt", "db", "role", "vcpu", "memoryMiB", "previousHypervisor"],
+  "properties": {
+    "vm": {"type": "string"},
+    "uuid": {"type": "string", "pattern": "^[0-9a-f-]{36}$"},
+    "hypervisor": {"type": "string"},
+    "zone": {"type": "string"},
+    "observedAt": {"type": "string", "format": "date-time"},
+    "db": {"type": ["string", "null"]},
+    "role": {"type": ["string", "null"], "enum": ["primary", "secondary", "recovery", null]},
+    "vcpu": {"type": "integer", "minimum": 1},
+    "memoryMiB": {"type": "integer", "minimum": 1},
+    "previousHypervisor": {"type": ["string", "null"]}
+  }
+}

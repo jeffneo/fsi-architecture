@@ -1,0 +1,611 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T04-CL1",
+          "tenant": "N"
+        },
+        "label": "Cluster",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "name": "graph-platform",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "platform": "kubernetes",
+          "platformVersion": "v1.35.12",
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "T04-CL1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-t04-node-a",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "hostname": "t04-node-a",
+          "kernel": "6.12.55",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "os": "Bottlerocket OS 1.50.0 (aws-k8s-1.35)",
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "t04-node-a",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-t04-node-b",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "hostname": "t04-node-b",
+          "kernel": "6.12.55",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "os": "Bottlerocket OS 1.50.0 (aws-k8s-1.35)",
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "t04-node-b",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-9713fd248aaecad2",
+          "tenant": "N"
+        },
+        "label": "Image",
+        "props": {
+          "digest": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "name": "neo4j",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+          "tag": "2026.11.0-enterprise",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-graph-graph",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "name": "graph",
+          "namespace": "graph",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "replicas": 3,
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "graph/graph",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-graph-reports",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "name": "reports",
+          "namespace": "graph",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "replicas": 2,
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "graph/reports",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-eu-west-1a",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "name": "eu-west-1a",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "region": "eu-west-1",
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "eu-west-1a",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T04-eu-west-1b",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "name": "eu-west-1b",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "region": "eu-west-1",
+          "run": "x-t04",
+          "source": "kubernetes",
+          "sourceId": "eu-west-1b",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T04-t04-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "t04-node-a@eu-west-1a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-eu-west-1a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-t04-node-b",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "t04-node-b@eu-west-1b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-eu-west-1b",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-t04-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "t04-node-a@T04-CL1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-CL1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "MEMBER_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-t04-node-b",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "t04-node-b@T04-CL1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-CL1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "MEMBER_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-graph",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "T04-graph-graph->T04-9713fd248aaecad2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-9713fd248aaecad2",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-reports",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "T04-graph-reports->T04-9713fd248aaecad2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-9713fd248aaecad2",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-graph",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "T04-graph-graph@T04-CL1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-CL1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "SCHEDULED_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-reports",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "T04-graph-reports@T04-CL1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-CL1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "SCHEDULED_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-graph",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "graph-server-1-0@t04-node-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-t04-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "SCHEDULED_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-graph",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "graph-server-2-0@t04-node-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-t04-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "SCHEDULED_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T04-graph-reports",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "kubernetes",
+          "sourceId": "reports-0@t04-node-b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T08:40:00Z",
+          "observedAt": "2026-12-15T08:40:00Z",
+          "run": "x-t04"
+        },
+        "to": {
+          "key": {
+            "id": "T04-t04-node-b",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "SCHEDULED_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "clustered": true,
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageDigest": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "member": "server-1",
+      "namespace": "graph",
+      "node": "t04-node-a",
+      "phase": "Running",
+      "pod": "graph-server-1-0",
+      "pvc": "data-graph-server-1-0",
+      "pvcPhase": "Bound",
+      "ready": true,
+      "services": [
+        "graph"
+      ],
+      "storageClass": "zonal-ssd",
+      "workload": "graph",
+      "zone": "eu-west-1a"
+    },
+    {
+      "clustered": true,
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageDigest": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "member": "server-2",
+      "namespace": "graph",
+      "node": "t04-node-a",
+      "phase": "Running",
+      "pod": "graph-server-2-0",
+      "pvc": "data-graph-server-2-0",
+      "pvcPhase": "Bound",
+      "ready": true,
+      "services": [
+        "graph"
+      ],
+      "storageClass": "zonal-ssd",
+      "workload": "graph",
+      "zone": "eu-west-1a"
+    },
+    {
+      "clustered": true,
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageDigest": null,
+      "member": "server-3",
+      "namespace": "graph",
+      "node": null,
+      "phase": "Pending",
+      "pod": "graph-server-3-0",
+      "pvc": "data-graph-server-3-0",
+      "pvcPhase": "Bound",
+      "ready": false,
+      "services": [
+        "graph"
+      ],
+      "storageClass": "zonal-ssd",
+      "workload": "graph",
+      "zone": null
+    },
+    {
+      "clustered": false,
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageDigest": "docker.io/library/neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878",
+      "member": "reports-0",
+      "namespace": "graph",
+      "node": "t04-node-b",
+      "phase": "Running",
+      "pod": "reports-0",
+      "pvc": "data-reports-0",
+      "pvcPhase": "Bound",
+      "ready": true,
+      "services": [
+        "reports"
+      ],
+      "storageClass": "zonal-ssd",
+      "workload": "reports",
+      "zone": "eu-west-1b"
+    },
+    {
+      "clustered": false,
+      "image": "neo4j:2026.11.0-enterprise",
+      "imageDigest": null,
+      "member": "reports-1",
+      "namespace": "graph",
+      "node": null,
+      "phase": "Pending",
+      "pod": "reports-1",
+      "pvc": "data-reports-1",
+      "pvcPhase": "Pending",
+      "ready": false,
+      "services": [
+        "reports"
+      ],
+      "storageClass": "zonal-ssd",
+      "workload": "reports",
+      "zone": null
+    }
+  ],
+  "outcome": {
+    "pendingMembers": [
+      {
+        "pod": "graph-server-3-0",
+        "pvc": "data-graph-server-3-0",
+        "pvcPhase": "Bound",
+        "restorable": true
+      },
+      {
+        "pod": "reports-1",
+        "pvc": "data-reports-1",
+        "pvcPhase": "Pending",
+        "restorable": false
+      }
+    ],
+    "pods": 5,
+    "replicatedNotClustered": [
+      "reports"
+    ],
+    "unboundClaims": [
+      "graph/data-reports-1"
+    ],
+    "workloads": [
+      {
+        "available": 2,
+        "clustered": true,
+        "members": 3,
+        "survivesZoneLoss": false,
+        "workload": "graph",
+        "zoneLossBreaksQuorum": [
+          "eu-west-1a"
+        ],
+        "zones": {
+          "eu-west-1a": [
+            "server-1",
+            "server-2"
+          ]
+        }
+      },
+      {
+        "available": 1,
+        "clustered": false,
+        "members": 2,
+        "survivesZoneLoss": false,
+        "workload": "reports",
+        "zoneLossBreaksQuorum": [
+          "eu-west-1b"
+        ],
+        "zones": {
+          "eu-west-1b": [
+            "reports-0"
+          ]
+        }
+      }
+    ]
+  }
+}

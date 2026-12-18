@@ -1,0 +1,156 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "payments-api"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "00000000000000000000000000000065",
+       "spanId": "0000000000000065",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780395107000000000",
+       "endTimeUnixNano": "1780395107020000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "ledger-svc"
+         }
+        },
+        {
+         "key": "db.statement",
+         "value": {
+          "stringValue": "SELECT balance FROM accounts WHERE account_id = 'A1000'"
+         }
+        },
+        {
+         "key": "url.full",
+         "value": {
+          "stringValue": "https://ledger.internal/v1/balance?account=A1000&pin=0000"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "00000000000000000000000000000066",
+       "spanId": "0000000000000066",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780395114000000000",
+       "endTimeUnixNano": "1780395114021000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "ledger-svc"
+         }
+        },
+        {
+         "key": "db.statement",
+         "value": {
+          "stringValue": "SELECT balance FROM accounts WHERE account_id = 'A1001'"
+         }
+        },
+        {
+         "key": "url.full",
+         "value": {
+          "stringValue": "https://ledger.internal/v1/balance?account=A1001&pin=0000"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "reports-svc"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "00000000000000000000000000000067",
+       "spanId": "0000000000000067",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780395121000000000",
+       "endTimeUnixNano": "1780395121250000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "ledger-svc"
+         }
+        }
+       ],
+       "traceState": "ot=th:c"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "batch-runner"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "00000000000000000000000000000068",
+       "spanId": "0000000000000068",
+       "name": "call",
+       "kind": 3,
+       "startTimeUnixNano": "1780395300000000000",
+       "endTimeUnixNano": "1780395300003000000",
+       "attributes": [
+        {
+         "key": "db.system",
+         "value": {
+          "stringValue": "postgresql"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

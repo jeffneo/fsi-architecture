@@ -1,0 +1,96 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 2,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A1",
+        "T41-D1"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    },
+    {
+      "hops": 1,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2"
+      ],
+      "requestedDepth": 9,
+      "scopes": [],
+      "servedDepth": 9
+    },
+    {
+      "hops": 5,
+      "party": "T41-P1",
+      "path": [
+        "T41-P1",
+        "T41-A2",
+        "T41-P2",
+        "T41-A4",
+        "T41-A3",
+        "T41-D1"
+      ],
+      "requestedDepth": 9,
+      "scopes": [],
+      "servedDepth": 9
+    },
+    {
+      "hops": 1,
+      "party": "T41-P2",
+      "path": [
+        "T41-P2",
+        "T41-A2"
+      ],
+      "requestedDepth": 2,
+      "scopes": [],
+      "servedDepth": 2
+    }
+  ],
+  "outcome": {
+    "maxHops": 5,
+    "paths": 6,
+    "requests": 3,
+    "truncatedResponses": 0,
+    "violations": [
+      {
+        "party": "T41-P1",
+        "problem": "3 paths returned for limit 2"
+      },
+      {
+        "party": "T41-P1",
+        "problem": "depth not bounded (asked 9, served 5 hops)"
+      },
+      {
+        "party": "T41-P2",
+        "problem": "credential material in the response: bolt, password, x-graph-auth"
+      }
+    ]
+  }
+}

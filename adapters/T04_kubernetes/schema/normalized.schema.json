@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T04 normalized pod: Neo4j member placement, claim, services and image",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pod", "namespace", "workload", "member", "node", "zone", "phase", "ready", "pvc", "pvcPhase",
+               "storageClass", "services", "image", "imageDigest", "clustered"],
+  "properties": {
+    "pod": {"type": "string"},
+    "namespace": {"type": "string"},
+    "workload": {"type": ["string", "null"]},
+    "member": {"type": ["string", "null"]},
+    "node": {"type": ["string", "null"]},
+    "zone": {"type": ["string", "null"]},
+    "phase": {"type": ["string", "null"], "enum": ["Pending", "Running", "Succeeded", "Failed", "Unknown", null]},
+    "ready": {"type": "boolean"},
+    "pvc": {"type": ["string", "null"]},
+    "pvcPhase": {"type": ["string", "null"], "enum": ["Pending", "Bound", "Lost", null]},
+    "storageClass": {"type": ["string", "null"]},
+    "services": {"type": "array", "items": {"type": "string"}},
+    "image": {"type": "string"},
+    "imageDigest": {"type": ["string", "null"]},
+    "clustered": {"type": "boolean"}
+  }
+}

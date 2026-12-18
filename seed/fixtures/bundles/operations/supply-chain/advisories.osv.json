@@ -1,0 +1,87 @@
+[
+ {
+  "schema_version": "1.6.0",
+  "id": "OV-2026-0001",
+  "published": "2026-05-15T00:00:00Z",
+  "modified": "2026-05-15T00:00:00Z",
+  "summary": "Entity expansion in fastxml-parser allows memory exhaustion (synthetic)",
+  "database_specific": {
+   "severity": "HIGH"
+  },
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Maven",
+     "name": "com.example.xml:fastxml-parser"
+    },
+    "versions": [
+     "2.3.0",
+     "2.3.1"
+    ]
+   }
+  ]
+ },
+ {
+  "schema_version": "1.6.0",
+  "id": "OV-2026-0002",
+  "published": "2026-05-18T00:00:00Z",
+  "modified": "2026-05-18T00:00:00Z",
+  "summary": "tinyjson deserializes untrusted class names (synthetic)",
+  "database_specific": {
+   "severity": "CRITICAL"
+  },
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Maven",
+     "name": "com.example.json:tinyjson"
+    },
+    "versions": [
+     "1.9.0"
+    ]
+   }
+  ]
+ },
+ {
+  "schema_version": "1.6.0",
+  "id": "OV-2026-0003",
+  "published": "2026-05-10T00:00:00Z",
+  "modified": "2026-05-10T00:00:00Z",
+  "summary": "pdfgen template injection (synthetic)",
+  "database_specific": {
+   "severity": "HIGH"
+  },
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Maven",
+     "name": "com.example.report:pdfgen"
+    },
+    "versions": [
+     "3.1.0"
+    ]
+   }
+  ]
+ },
+ {
+  "schema_version": "1.6.0",
+  "id": "OV-2026-0004",
+  "published": "2026-05-12T00:00:00Z",
+  "modified": "2026-05-12T00:00:00Z",
+  "summary": "namematch regular expression denial of service (synthetic)",
+  "database_specific": {
+   "severity": "MEDIUM"
+  },
+  "affected": [
+   {
+    "package": {
+     "ecosystem": "Maven",
+     "name": "com.example.fincrime:namematch"
+    },
+    "versions": [
+     "0.8.0"
+    ]
+   }
+  ]
+ }
+]

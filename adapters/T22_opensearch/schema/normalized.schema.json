@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T22 normalized hit: docId, score, entityIds, acl",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["docId", "score", "entityIds", "acl"],
+  "properties": {
+    "docId": {"type": "string", "minLength": 1},
+    "score": {"type": "number", "minimum": 0},
+    "entityIds": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "acl": {"type": "array", "items": {"type": "string", "minLength": 1}}
+  }
+}

@@ -1,0 +1,1 @@
+{"customerId": "T14-CU1", "asOf": "2026-12-15T09:00:00Z", "relatedAccounts": [{"accountId": "T14-AC1", "relation": "joint-holder", "openCases": 1}, {"accountId": "T14-AC2", "relation": "guarantor", "openCases": 0}], "driverSessions": {"opened": 1, "closed": 1}}

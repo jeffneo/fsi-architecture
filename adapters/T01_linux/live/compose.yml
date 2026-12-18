@@ -1,0 +1,62 @@
+# T01 live check: five Debian 13.8 containers labelled like the happy fixture's hosts, each with a /data volume.
+# The check runs os-release, uname, lsblk -J, df -PT inside each. Compose project cf-live-t01; removed afterwards.
+x-host: &host
+  image: debian:13.8-slim
+  command: ["sleep", "infinity"]
+  healthcheck:
+    test: ["CMD", "test", "-d", "/data"]
+    interval: 2s
+    retries: 10
+  mem_limit: 32m
+services:
+  h1:
+    <<: *host
+    hostname: T01-H1
+    environment:
+      ZONE: eu-west-1a
+      DB: graph-prod
+      MEMBER: primary-1
+    volumes:
+      - data1:/data
+  h2:
+    <<: *host
+    hostname: T01-H2
+    environment:
+      ZONE: eu-west-1b
+      DB: graph-prod
+      MEMBER: primary-2
+    volumes:
+      - data2:/data
+  h3:
+    <<: *host
+    hostname: T01-H3
+    environment:
+      ZONE: eu-west-1c
+      DB: graph-prod
+      MEMBER: primary-3
+    volumes:
+      - data3:/data
+  h4:
+    <<: *host
+    hostname: T01-H4
+    environment:
+      ZONE: eu-west-1a
+      DB: graph-analytics
+      MEMBER: secondary-1
+    volumes:
+      - data4:/data
+  h5:
+    <<: *host
+    hostname: T01-H5
+    environment:
+      ZONE: eu-west-1a
+      DB: graph-analytics
+      MEMBER: secondary-2
+    volumes:
+      - data5:/data
+volumes:
+  data1: {}
+  data2: {}
+  data3: {}
+  data4: {}
+  data5: {}

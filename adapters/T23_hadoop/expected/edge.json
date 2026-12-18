@@ -1,0 +1,215 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T23-OB1",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2018-01-01T00:00:00Z",
+          "name": "Harbor Freight Lines",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "partyType": "Company",
+          "run": "x-t23",
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-OB1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T23-F0",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2018-01-01T00:00:00Z",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "run": "x-t23",
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-F0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T23-F1",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2022-01-01T00:00:00Z",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "run": "x-t23",
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-F1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T23-F2",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2024-01-01T00:00:00Z",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "run": "x-t23",
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-F2",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T23-OB1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-OB1>T23-F0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2018-01-01T00:00:00Z",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "run": "x-t23"
+        },
+        "to": {
+          "key": {
+            "id": "T23-F0",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T23-OB1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-OB1>T23-F1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2022-01-01T00:00:00Z",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "run": "x-t23"
+        },
+        "to": {
+          "key": {
+            "id": "T23-F1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T23-OB1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "hdfs-loan-book",
+          "sourceId": "T23-OB1>T23-F2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2024-01-01T00:00:00Z",
+          "observedAt": "2026-05-31T00:00:00Z",
+          "run": "x-t23"
+        },
+        "to": {
+          "key": {
+            "id": "T23-F2",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "facility": "T23-F8",
+      "gap": true,
+      "obligor": "L-0022",
+      "resolvedObligor": null,
+      "vintage": 2017
+    },
+    {
+      "facility": "T23-F0",
+      "gap": false,
+      "obligor": "L-0017",
+      "resolvedObligor": "T23-OB1",
+      "vintage": 2018
+    },
+    {
+      "facility": "T23-F1",
+      "gap": false,
+      "obligor": "T23-OB1",
+      "resolvedObligor": "T23-OB1",
+      "vintage": 2022
+    },
+    {
+      "facility": "T23-F2",
+      "gap": false,
+      "obligor": "T23-OB1",
+      "resolvedObligor": "T23-OB1",
+      "vintage": 2024
+    }
+  ],
+  "outcome": {
+    "coverage": {
+      "coveredBps": 8000,
+      "gapMinor": 200000000,
+      "totalMinor": 1000000000
+    },
+    "coverageGaps": [
+      {
+        "amountMinor": 200000000,
+        "facility": "T23-F8",
+        "legacyObligor": "L-0022",
+        "vintage": 2017
+      }
+    ],
+    "facilities": 3,
+    "obligors": 1,
+    "recurring": [
+      {
+        "obligor": "T23-OB1",
+        "viaLegacyIds": [
+          "L-0017"
+        ],
+        "vintages": [
+          2018,
+          2022,
+          2024
+        ]
+      }
+    ],
+    "rows": 4
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://connected-finance.local/contracts/schemas/scenarios.schema.json",
+  "title": "Scenario catalog",
+  "type": "object",
+  "required": ["catalogVersion", "bundles", "scenarios"],
+  "additionalProperties": false,
+  "properties": {
+    "catalogVersion": {"const": 1},
+    "bundles": {"type": "object", "additionalProperties": {"type": "string"}},
+    "scenarios": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "sector", "title", "owner", "question", "dataPath", "demo", "compare", "stack", "bundle",
+                     "run", "requiredAdapters", "optionalAdapters", "fieldOwner", "status", "statusNote"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^S\\d{2}$"},
+          "sector": {"type": "string"},
+          "title": {"type": "string"},
+          "owner": {"type": "string", "minLength": 1},
+          "question": {"type": "string"},
+          "dataPath": {"type": "string"},
+          "demo": {"type": "string"},
+          "compare": {"type": "string"},
+          "stack": {"type": "array", "items": {"type": "string", "pattern": "^T\\d{2}$"}},
+          "bundle": {"enum": ["core", "payments", "lending", "insurance", "supervision", "trading", "funds",
+                              "research", "operations"]},
+          "run": {"type": "string", "pattern": "^[a-z][a-z0-9-]{2,31}$"},
+          "requiredAdapters": {"type": "array", "items": {"type": "string", "pattern": "^T\\d{2}$"}},
+          "optionalAdapters": {"type": "array", "items": {"type": "string", "pattern": "^T\\d{2}$"}},
+          "fieldOwner": {"type": ["string", "null"]},
+          "status": {"enum": ["unbuilt", "fixture only", "blocked"]},
+          "statusNote": {"type": ["string", "null"]}
+        },
+        "allOf": [{"if": {"properties": {"status": {"const": "blocked"}}},
+                   "then": {"properties": {"statusNote": {"type": "string", "minLength": 1}}}}]
+      }
+    }
+  }
+}

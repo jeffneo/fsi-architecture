@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T17 normalized velocity summary: one keyed window summary as received from Kafka",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account", "windowEnd", "count", "revision", "expiresAt"],
+  "properties": {
+    "account": {"type": "string", "minLength": 1},
+    "windowEnd": {"type": "string", "format": "date-time"},
+    "count": {"type": "integer", "minimum": 0},
+    "revision": {"type": "integer", "minimum": 1},
+    "expiresAt": {"type": "string", "format": "date-time"}
+  }
+}

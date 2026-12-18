@@ -1,0 +1,74 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "labels": {
+        "db": "neo4j",
+        "feed": "payments"
+      },
+      "metric": "cf_feed_lag_seconds",
+      "timestamp": null,
+      "value": 12.0
+    },
+    {
+      "labels": {
+        "db": "neo4j",
+        "feed": "positions"
+      },
+      "metric": "cf_feed_lag_seconds",
+      "timestamp": null,
+      "value": 41.0
+    },
+    {
+      "labels": {
+        "db": "neo4j",
+        "feed": "reference"
+      },
+      "metric": "cf_feed_lag_seconds",
+      "timestamp": null,
+      "value": 3.0
+    },
+    {
+      "labels": {
+        "api": "investigation",
+        "db": "neo4j"
+      },
+      "metric": "cf_query_latency_p99_seconds",
+      "timestamp": null,
+      "value": 0.084
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_database_neo4j_transaction_active_read",
+      "timestamp": null,
+      "value": 3.0
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_database_neo4j_transaction_committed_total",
+      "timestamp": null,
+      "value": 182044.0
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_dbms_bolt_connections_running",
+      "timestamp": null,
+      "value": 4.0
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_dbms_page_cache_hit_ratio",
+      "timestamp": null,
+      "value": 0.987
+    }
+  ],
+  "outcome": {
+    "databaseHealthy": true,
+    "editionCheck": "enterprise metrics present",
+    "hiddenStall": false,
+    "missingRequired": [],
+    "rejected": [],
+    "series": 8,
+    "staleFeeds": []
+  }
+}

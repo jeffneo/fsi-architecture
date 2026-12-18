@@ -1,0 +1,18 @@
+{
+  "knownHosts": "sftp.servicer-a.test ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQColtmfZx9CmmBvR9fgLxqXAonSpCFSsP4YM8iIKPRriEWjtfGZLRpw6OiO6DvFUcEbsXbKSJocsbYo/vLO4xjnIbT6RQCbd/F78MiOoyIUNhc9UjYxw5Wf1VZR3y9zg3gTomWMWC4UlPQbPp2Fu29yXMTtp8wDOz9JCXWFeao4WHPBEqnHOjvfd50AlE1dlZGaeHz7DkO2MnlpRrJVHLmuMncxVCx88O89fNNUABkrAZPWDSUD7hBL3KzIau9rv5HF3v4nAjd1BpHvhBLDA2Qv7achdObwEfD3MpDGwXEoAxFJ1rSfflJE2o5dMkAej7m2aenpIfgwOhahIslI6H/v\n",
+  "allowedSigners": "servicer-a@nw.test ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCl3iLvSiik3XkEGdd8cxfEeEl7Z1zdgTP+q8z/CW097pECT3bsjJLOgo+lINKZD0fcsUoAB5dlk4IiwfrorKg/pAbkOwBn0r9P4wW2ud/P1ZnIRvxJxKYF8J2USqExXIVVNhwHp+mXc3nQgMYChE8/CrGZ6ZwoAqBVejg4zQXwq6GGkJAYln3XSK3MPGWroiap2Vd+9q9brI1GsmyWHx+iYxOmmfjIRtEoP9YX8917kfqqe5q9ynbMd1ggd/qqtz4Wi3Km2YQpL9Sk7j9jpUSG7wFDLvGmR9Q8zIs2IShYwk1zZfr+DllfyzBCmrAhcBjh832rL5OkjsDyAD67e9gp\n",
+  "namespace": "file",
+  "drops": [
+    {
+      "server": "sftp.servicer-a.test:22",
+      "receivedAt": "2026-12-01T06:00:00Z",
+      "presentedHostKey": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQColtmfZx9CmmBvR9fgLxqXAonSpCFSsP4YM8iIKPRriEWjtfGZLRpw6OiO6DvFUcEbsXbKSJocsbYo/vLO4xjnIbT6RQCbd/F78MiOoyIUNhc9UjYxw5Wf1VZR3y9zg3gTomWMWC4UlPQbPp2Fu29yXMTtp8wDOz9JCXWFeao4WHPBEqnHOjvfd50AlE1dlZGaeHz7DkO2MnlpRrJVHLmuMncxVCx88O89fNNUABkrAZPWDSUD7hBL3KzIau9rv5HF3v4nAjd1BpHvhBLDA2Qv7achdObwEfD3MpDGwXEoAxFJ1rSfflJE2o5dMkAej7m2aenpIfgwOhahIslI6H/v",
+      "files": {
+        "MANIFEST.sha256": "22a0a569a31f1af551fbac77d829196e73a26a3edf3eaf0975299c52224e77f5  servicer-a_liens_2026-11-30_part1.csv\nf794af60061c4c0696e6879c88a66016ca5f7d3019152b043adc248d0be24224  servicer-a_liens_2026-11-30_part2.csv\n",
+        "MANIFEST.sha256.sig": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAARcAAAAHc3NoLXJzYQAAAAMBAAEAAAEBAKXeIu9KKKTdeQQZ13xzF8\nR4SXtnXN2BM/6rzP8JbT3ukQJPduyMks6Cj6Ug0pkPR9yxSgAHl2WTgiLB+uisqD+kBuQ7\nAGfSv0/jBba538/VmchG/EnEpgXwnZRKoTFchVU2HAen6ZdzedCAxgKETz8KsZnpnCgCoF\nV6ODjNBfCroYaQkBiWfddIrcw8ZauiJqnZV372r1usjUaybJYfH6JjE6aZ+MhG0Sg/1hfz\n3XuR+qp7mr3Kdsx3WCB3+qq3PhaLcqbZhCkv1KTuP2OlRIbvAUMu8aZH1DzMizYhKFjCTX\nNl+v4OWV/LMEKasCFwGOHzfasvk6SOwPIAPrt72CkAAAAEZmlsZQAAAAAAAAAGc2hhNTEy\nAAABFAAAAAxyc2Etc2hhMi01MTIAAAEAPEhxn0mGhN+eMfruWDVisy37CTMP9LyyLGXktx\nZSuIkKsD2aGpXfh4CTUGhS7ohQEQAPW36KI8eSvKmxai56Yo5cyGCk5ZJs8bIOnFmOzZlQ\nrFF+ZzeezvC18ebS+e6/LDiDzhbSQBjjmH5mIFqbtnzmU3CcSfW8EskmjJSF/UtxAGyMwL\nhcMy5ZMB3Z7/lDrLHhC5U9tdz4p5BtE3nvneArpC4xaB1XlQ46iWGvUefMoKNP9jX0zpOj\nEdBjdl9eiC7rSMdMJ4V/tx/zUluU26n0KPMr0412MbCDkbCsb1tW9irSy0weXCrLOUcgtY\n8wI1eXPREPeOivFt9e4Md71g==\n-----END SSH SIGNATURE-----\n",
+        "servicer-a_liens_2026-11-30_part1.csv": "obligor_id,asset_id,lien_rank,lien_amount,currency\nT45-OB1,T45-AS1,1,250000.00,GBP\nT45-OB1,T45-AS2,2,40000.00,GBP\nT45-OB2,T45-AS3,1,1200000.00,EUR\n",
+        "servicer-a_liens_2026-11-30_part2.csv": "obligor_id,asset_id,lien_rank,lien_amount,currency\nT45-OB3,T45-AS4,1,90000.00,GBP\nT45-OB4,T45-AS5,1,310000.50,USD\n"
+      }
+    }
+  ]
+}

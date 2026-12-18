@@ -1,0 +1,6 @@
+processId,name,owner,endpoint,scope
+OSDP-CLI,Credit limit increase,Head of retail credit,OSEP-CL-PROD,
+OSDP-PFS,Payment fraud screening,Head of fraud operations,OSEP-FS-PROD,
+OSDP-COLL,Collections prioritisation,Head of collections,OSEP-COLL-RULES,
+OSDP-ONB,Onboarding risk decision,Head of onboarding,OSEP-OR-PROD,
+OSDP-SAR,SAR triage,Head of financial crime,OSEP-ST-PROD,fincrime

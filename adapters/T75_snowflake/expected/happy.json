@@ -1,0 +1,61 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": "T75-ISS-A",
+      "masked": false,
+      "portfolio": "T75-PF1",
+      "weightBps": 4000
+    },
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": "T75-ISS-B",
+      "masked": false,
+      "portfolio": "T75-PF1",
+      "weightBps": 3500
+    },
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": "T75-ISS-C",
+      "masked": false,
+      "portfolio": "T75-PF1",
+      "weightBps": 2500
+    },
+    {
+      "file": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+      "issuer": "T75-ISS-A",
+      "masked": false,
+      "portfolio": "T75-PF2",
+      "weightBps": 10000
+    }
+  ],
+  "outcome": {
+    "files": [
+      {
+        "lastModified": "2026-06-01T06:00:00Z",
+        "name": "t75_stage/holdings/data_0_0_0.snappy.parquet",
+        "rows": 4,
+        "status": "read"
+      }
+    ],
+    "masked": [],
+    "portfolios": {
+      "T75-PF1": {
+        "issuers": 3,
+        "unattributedBps": 0,
+        "weightBps": 10000
+      },
+      "T75-PF2": {
+        "issuers": 1,
+        "unattributedBps": 0,
+        "weightBps": 10000
+      }
+    },
+    "problems": [],
+    "readyForPipeline": true,
+    "rejected": [],
+    "rowsRead": 4,
+    "rowsUnloaded": 4
+  }
+}

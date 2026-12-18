@@ -1,0 +1,135 @@
+{
+  "$schema": "https://calm.finos.org/release/1.0/meta/calm.json",
+  "unique-id": "cf-payments-architecture-v0",
+  "name": "Payments service (declared, inconsistent ids)",
+  "description": "Synthetic: the same service as declared by another team with inconsistent identifiers, annotated with observed calls from trace aggregates (OTLP, T30).",
+  "nodes": [
+    {
+      "unique-id": "Payments_API",
+      "node-type": "service",
+      "name": "Payments API",
+      "description": "Primary payments application."
+    },
+    {
+      "unique-id": "payments-dr",
+      "node-type": "service",
+      "name": "Payments recovery",
+      "description": "Recovery instance."
+    },
+    {
+      "unique-id": "Ledger Svc",
+      "node-type": "service",
+      "name": "Ledger",
+      "description": "General ledger postings.",
+      "controls": {
+        "segregation": {
+          "description": "Only the payments services may call the ledger.",
+          "requirements": [
+            {
+              "requirement-url": "https://controls.example.test/cf/segregation-of-callers.json",
+              "config": {
+                "allowed-callers": [
+                  "payments-api",
+                  "payments-dr"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "unique-id": "auth-svc",
+      "node-type": "service",
+      "name": "Authentication",
+      "description": "Token service, primary zone."
+    },
+    {
+      "unique-id": "reports-svc",
+      "node-type": "service",
+      "name": "Client reporting",
+      "description": "Report generation."
+    },
+    {
+      "unique-id": "payments_api",
+      "node-type": "service",
+      "name": "Payments API (duplicate entry)",
+      "description": "Same application, second id."
+    }
+  ],
+  "relationships": [
+    {
+      "unique-id": "pay-to-ledger",
+      "description": "Primary path posts to the ledger.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "Payments_API"
+          },
+          "destination": {
+            "node": "Ledger Svc"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "pay2-to-ledger",
+      "description": "Duplicate declaration.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments_api"
+          },
+          "destination": {
+            "node": "Ledger Svc"
+          }
+        }
+      }
+    },
+    {
+      "unique-id": "dr-to-ledger",
+      "description": "Recovery path posts to the ledger.",
+      "protocol": "HTTPS",
+      "relationship-type": {
+        "connects": {
+          "source": {
+            "node": "payments-dr"
+          },
+          "destination": {
+            "node": "Ledger Svc"
+          }
+        }
+      }
+    }
+  ],
+  "metadata": [
+    {
+      "effective-from": "2026-06-01T00:00:00Z",
+      "owner": "Head of payments operations"
+    },
+    {
+      "observed-calls": [
+        {
+          "source": "payments-api",
+          "destination": "ledger-svc",
+          "evidence": "otlp",
+          "spans": 2
+        },
+        {
+          "source": "payments-dr",
+          "destination": "auth-svc",
+          "evidence": "otlp",
+          "spans": 3
+        },
+        {
+          "source": "reports-svc",
+          "destination": "ledger-svc",
+          "evidence": "otlp",
+          "spans": 1
+        }
+      ]
+    }
+  ]
+}

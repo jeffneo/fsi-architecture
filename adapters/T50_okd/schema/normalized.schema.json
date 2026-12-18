@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T50 normalized release: the Helm values' storage, identity and routes next to the platform's policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["release", "namespace", "storageClass", "storageClassExists", "volumeBindingMode", "runAsUser", "fsGroup",
+               "uidRange", "routes", "boltService", "distribution", "version"],
+  "properties": {
+    "release": {"type": "string"},
+    "namespace": {"type": "string"},
+    "storageClass": {"type": ["string", "null"]},
+    "storageClassExists": {"type": "boolean"},
+    "volumeBindingMode": {"type": ["string", "null"]},
+    "runAsUser": {"type": ["integer", "null"]},
+    "fsGroup": {"type": ["integer", "null"]},
+    "uidRange": {"type": ["string", "null"]},
+    "routes": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+               "required": ["name", "targetPort", "termination"],
+               "properties": {"name": {"type": "string"}, "targetPort": {"type": "string"},
+                              "termination": {"type": ["string", "null"]}}}},
+    "boltService": {"type": "string"},
+    "distribution": {"type": "string"},
+    "version": {"type": "string"}
+  }
+}

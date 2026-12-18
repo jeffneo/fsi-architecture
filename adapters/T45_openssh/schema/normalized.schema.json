@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T45 normalized lien row: one CSV row of a servicer file that passed host key, signature and hash checks",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["file", "obligor", "asset", "lienRank", "lienAmount", "currency"],
+  "properties": {
+    "file": {"type": "string", "minLength": 1},
+    "obligor": {"type": "string", "minLength": 1},
+    "asset": {"type": "string", "minLength": 1},
+    "lienRank": {"type": "integer", "minimum": 1},
+    "lienAmount": {"type": "number", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"}
+  }
+}

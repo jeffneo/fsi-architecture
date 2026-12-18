@@ -1,0 +1,189 @@
+{
+  "source": "Synthetic trade repository submissions (each counterparty reports its side).",
+  "reports": [
+    {
+      "submissionId": "SV-TR-01",
+      "uti": "SV-UTI-002",
+      "action": "NEWT",
+      "submittedAt": "2026-06-02T10:00:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVCEDARBANK000000003"
+      }
+    },
+    {
+      "submissionId": "SV-TR-02",
+      "uti": "SV-UTI-001",
+      "action": "NEWT",
+      "submittedAt": "2026-06-02T10:05:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVCEDARBANK000000003"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      }
+    },
+    {
+      "submissionId": "SV-TR-03",
+      "uti": "SV-UTI-001",
+      "action": "MODI",
+      "submittedAt": "2026-06-02T10:10:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      }
+    },
+    {
+      "submissionId": "SV-TR-04",
+      "uti": "SV-UTI-020",
+      "action": "MODI",
+      "submittedAt": "2026-06-02T11:00:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      },
+      "otherCounterparty": {
+        "scheme": "BIC",
+        "value": "CEDRFRPPXXX"
+      }
+    },
+    {
+      "submissionId": "SV-TR-05",
+      "uti": "SV-UTI-020",
+      "action": "MODI",
+      "submittedAt": "2026-06-02T11:05:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVCEDARBANK000000003"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      }
+    },
+    {
+      "submissionId": "SV-TR-06",
+      "uti": "SV-UTI-030",
+      "action": "MODI",
+      "submittedAt": "2026-06-02T12:00:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      }
+    },
+    {
+      "submissionId": "SV-TR-07",
+      "uti": "SV-UTI-030",
+      "action": "MODI",
+      "submittedAt": "2026-06-02T12:05:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      }
+    },
+    {
+      "submissionId": "SV-TR-08",
+      "uti": "SV-UTI-040",
+      "action": "MODI",
+      "submittedAt": "2026-06-03T10:00:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVCEDARBANK000000003"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVDUNMOREPL000000005"
+      }
+    },
+    {
+      "submissionId": "SV-TR-09",
+      "uti": "SV-UTI-040",
+      "action": "MODI",
+      "submittedAt": "2026-06-03T10:05:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVDUNMOREAM000000004"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVCEDARBANK000000003"
+      }
+    },
+    {
+      "submissionId": "SV-TR-10",
+      "uti": "SV-UTI-051",
+      "action": "NEWT",
+      "submittedAt": "2026-06-04T10:00:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVDUNMOREAM000000004"
+      }
+    },
+    {
+      "submissionId": "SV-TR-11",
+      "uti": "SV-UTI-050",
+      "action": "MODI",
+      "submittedAt": "2026-06-04T10:05:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVDUNMOREAM000000004"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      }
+    },
+    {
+      "submissionId": "SV-TR-12",
+      "uti": "SV-UTI-060",
+      "action": "NEWT",
+      "submittedAt": "2026-06-05T10:00:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      },
+      "scope": "sv-mar"
+    },
+    {
+      "submissionId": "SV-TR-13",
+      "uti": "SV-UTI-060",
+      "action": "NEWT",
+      "submittedAt": "2026-06-05T10:05:00Z",
+      "reportingCounterparty": {
+        "scheme": "LEI",
+        "value": "SVBIRCHBANK000000002"
+      },
+      "otherCounterparty": {
+        "scheme": "LEI",
+        "value": "SVALDERBANK000000001"
+      },
+      "scope": "sv-mar"
+    }
+  ]
+}

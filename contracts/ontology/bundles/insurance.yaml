@@ -1,0 +1,3569 @@
+# Bundle insurance (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: insurance
+name: 'Connected Finance bundle: insurance'
+description: 'Insurance bundle (README fixture bundle: JSON claim, vehicle, repairer, payoutToken, site and policy, plus a
+  treaty layer CSV). Scenarios S03, S23, S24, S36.'
+nodes:
+  insurance_policy:
+    labels:
+      identifier: InsurancePolicy
+    description: An insurance policy. Money in minor units.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InsurancePolicy identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      lineOfBusiness:
+        type: STRING
+        must_exist: true
+      limitMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+    constraints:
+      insurance_policy_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: insurance_policy_key
+    extensions:
+      indexes:
+        insurance_policy_run:
+          type: RANGE
+          labels:
+          - InsurancePolicy
+          properties:
+          - run
+          name: insurance_policy_run
+  insured_site:
+    labels:
+      identifier: InsuredSite
+    description: An insured location.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InsuredSite identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+      region:
+        type: STRING
+        must_exist: true
+      insuredValueMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+    constraints:
+      insured_site_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: insured_site_key
+    extensions:
+      indexes:
+        insured_site_run:
+          type: RANGE
+          labels:
+          - InsuredSite
+          properties:
+          - run
+          name: insured_site_run
+  insurance_claim:
+    labels:
+      identifier: InsuranceClaim
+    description: A claim; effectiveFrom is when it was reported.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InsuranceClaim identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      lineOfBusiness:
+        type: STRING
+        must_exist: true
+      region:
+        type: STRING
+      lossDate:
+        type: DATE
+      paidMinor:
+        type: INTEGER
+      currency:
+        type: STRING
+      status:
+        type: STRING
+        must_exist: true
+        one_of:
+        - open
+        - paid
+        - declined
+      paidAt:
+        type: ZONED DATETIME
+      adjusterNote:
+        type: STRING
+    constraints:
+      insurance_claim_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: insurance_claim_key
+    extensions:
+      indexes:
+        insurance_claim_run:
+          type: RANGE
+          labels:
+          - InsuranceClaim
+          properties:
+          - run
+          name: insurance_claim_run
+  insured_vehicle:
+    labels:
+      identifier: InsuredVehicle
+    description: A vehicle named in motor claims, keyed by its (synthetic) VIN.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InsuredVehicle identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      vin:
+        type: STRING
+        must_exist: true
+      make:
+        type: STRING
+    constraints:
+      insured_vehicle_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: insured_vehicle_key
+    extensions:
+      indexes:
+        insured_vehicle_run:
+          type: RANGE
+          labels:
+          - InsuredVehicle
+          properties:
+          - run
+          name: insured_vehicle_run
+  payout_token:
+    labels:
+      identifier: PayoutToken
+    description: A tokenized payout destination (never the account number itself).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PayoutToken identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      tokenType:
+        type: STRING
+    constraints:
+      payout_token_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: payout_token_key
+    extensions:
+      indexes:
+        payout_token_run:
+          type: RANGE
+          labels:
+          - PayoutToken
+          properties:
+          - run
+          name: payout_token_run
+  cat_infrastructure:
+    labels:
+      identifier: CatInfrastructure
+    description: A port, utility or critical supplier insured sites depend on.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CatInfrastructure identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      kind:
+        type: STRING
+        must_exist: true
+        one_of:
+        - port
+        - utility
+        - supplier
+      name:
+        type: STRING
+      region:
+        type: STRING
+        must_exist: true
+    constraints:
+      cat_infrastructure_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: cat_infrastructure_key
+    extensions:
+      indexes:
+        cat_infrastructure_run:
+          type: RANGE
+          labels:
+          - CatInfrastructure
+          properties:
+          - run
+          name: cat_infrastructure_run
+  reinsurance_program:
+    labels:
+      identifier: ReinsuranceProgram
+    description: 'A ceded reinsurance programme: retention and top of the tower.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ReinsuranceProgram identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+      retentionMinor:
+        type: INTEGER
+        must_exist: true
+      topMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+    constraints:
+      reinsurance_program_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: reinsurance_program_key
+    extensions:
+      indexes:
+        reinsurance_program_run:
+          type: RANGE
+          labels:
+          - ReinsuranceProgram
+          properties:
+          - run
+          name: reinsurance_program_run
+  treaty_layer:
+    labels:
+      identifier: TreatyLayer
+    description: 'One layer of a treaty in a programme: attachment and limit, in force from inception (effectiveFrom) to expiry
+      (effectiveTo).'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: TreatyLayer identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      treatyId:
+        type: STRING
+        must_exist: true
+      attachmentMinor:
+        type: INTEGER
+        must_exist: true
+      limitMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+    constraints:
+      treaty_layer_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: treaty_layer_key
+    extensions:
+      indexes:
+        treaty_layer_run:
+          type: RANGE
+          labels:
+          - TreatyLayer
+          properties:
+          - run
+          name: treaty_layer_run
+  loss_incident:
+    labels:
+      identifier: LossIncident
+    description: The incident behind a property claim.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: LossIncident identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      incidentType:
+        type: STRING
+      occurredOn:
+        type: DATE
+    constraints:
+      loss_incident_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: loss_incident_key
+    extensions:
+      indexes:
+        loss_incident_run:
+          type: RANGE
+          labels:
+          - LossIncident
+          properties:
+          - run
+          name: loss_incident_run
+  installed_part:
+    labels:
+      identifier: InstalledPart
+    description: A part model and production batch installed at insured properties.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InstalledPart identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      partModel:
+        type: STRING
+        must_exist: true
+      batch:
+        type: STRING
+      manufacturer:
+        type: STRING
+    constraints:
+      installed_part_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: installed_part_key
+    extensions:
+      indexes:
+        installed_part_run:
+          type: RANGE
+          labels:
+          - InstalledPart
+          properties:
+          - run
+          name: installed_part_run
+relationships:
+  policy_held_by_insurance_policy_party:
+    type: POLICY_HELD_BY
+    from:
+      node: insurance_policy
+    to:
+      node: party
+    description: The policyholder.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      policy_held_by_insurance_policy_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_policy_held_by_key
+  policy_covers_site_insurance_policy_insured_site:
+    type: POLICY_COVERS_SITE
+    from:
+      node: insurance_policy
+    to:
+      node: insured_site
+    description: The policy covers the site.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      policy_covers_site_insurance_policy_insured_site_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_policy_covers_site_key
+  claim_under_policy_insurance_claim_insurance_policy:
+    type: CLAIM_UNDER_POLICY
+    from:
+      node: insurance_claim
+    to:
+      node: insurance_policy
+    description: The claim is made under the policy.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      claim_under_policy_insurance_claim_insurance_policy_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_claim_under_policy_key
+  claim_by_claimant_insurance_claim_party:
+    type: CLAIM_BY_CLAIMANT
+    from:
+      node: insurance_claim
+    to:
+      node: party
+    description: The claimant.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      claim_by_claimant_insurance_claim_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_claim_by_claimant_key
+  claim_repaired_by_insurance_claim_party:
+    type: CLAIM_REPAIRED_BY
+    from:
+      node: insurance_claim
+    to:
+      node: party
+    description: The repairer or provider on the claim.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      claim_repaired_by_insurance_claim_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_claim_repaired_by_key
+  claim_vehicle_insurance_claim_insured_vehicle:
+    type: CLAIM_VEHICLE
+    from:
+      node: insurance_claim
+    to:
+      node: insured_vehicle
+    description: The vehicle the claim is about.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      claim_vehicle_insurance_claim_insured_vehicle_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_claim_vehicle_key
+  claim_paid_to_insurance_claim_payout_token:
+    type: CLAIM_PAID_TO
+    from:
+      node: insurance_claim
+    to:
+      node: payout_token
+    description: The payout destination token.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      claim_paid_to_insurance_claim_payout_token_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_claim_paid_to_key
+  payout_token_holder_payout_token_party:
+    type: PAYOUT_TOKEN_HOLDER
+    from:
+      node: payout_token
+    to:
+      node: party
+    description: Who the payout token belongs to (from the payments vault).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      payout_token_holder_payout_token_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_payout_token_holder_key
+  cat_depends_on_site:
+    type: CAT_DEPENDS_ON
+    from:
+      node: insured_site
+    to:
+      node: cat_infrastructure
+    description: 'The site depends on the infrastructure (direct or contingent business interruption), with an evidence grade:
+      A contract, B survey, C inferred.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      grade:
+        type: STRING
+        must_exist: true
+        one_of:
+        - A
+        - B
+        - C
+      dependency:
+        type: STRING
+    constraints:
+      cat_depends_on_site_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_cat_depends_on_key
+  cat_depends_on_infra:
+    type: CAT_DEPENDS_ON
+    from:
+      node: cat_infrastructure
+    to:
+      node: cat_infrastructure
+    description: The infrastructure depends on other infrastructure (a supplier shipping through a port), with an evidence
+      grade.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      grade:
+        type: STRING
+        must_exist: true
+        one_of:
+        - A
+        - B
+        - C
+      dependency:
+        type: STRING
+    constraints:
+      cat_depends_on_infra_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_cat_depends_on_key
+  program_ceded_by_reinsurance_program_party:
+    type: PROGRAM_CEDED_BY
+    from:
+      node: reinsurance_program
+    to:
+      node: party
+    description: The ceding company.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      program_ceded_by_reinsurance_program_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_program_ceded_by_key
+  layer_of_program_treaty_layer_reinsurance_program:
+    type: LAYER_OF_PROGRAM
+    from:
+      node: treaty_layer
+    to:
+      node: reinsurance_program
+    description: The layer belongs to the programme.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      layer_of_program_treaty_layer_reinsurance_program_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_layer_of_program_key
+  layer_placed_with_treaty_layer_party:
+    type: LAYER_PLACED_WITH
+    from:
+      node: treaty_layer
+    to:
+      node: party
+    description: A reinsurer's share of the layer.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      shareBps:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      layer_placed_with_treaty_layer_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_layer_placed_with_key
+  insurance_group_parent_party_party:
+    type: INSURANCE_GROUP_PARENT
+    from:
+      node: party
+    to:
+      node: party
+    description: Corporate parent of a cedent or reinsurer.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      stakeBps:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      insurance_group_parent_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_insurance_group_parent_key
+  claim_incident_insurance_claim_loss_incident:
+    type: CLAIM_INCIDENT
+    from:
+      node: insurance_claim
+    to:
+      node: loss_incident
+    description: The incident the claim pays for.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      claim_incident_insurance_claim_loss_incident_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_claim_incident_key
+  incident_part_loss_incident_installed_part:
+    type: INCIDENT_PART
+    from:
+      node: loss_incident
+    to:
+      node: installed_part
+    description: The installed part involved in the incident.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      incident_part_loss_incident_installed_part_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_incident_part_key
+  incident_work_by_loss_incident_party:
+    type: INCIDENT_WORK_BY
+    from:
+      node: loss_incident
+    to:
+      node: party
+    description: 'The contractor whose installation work is involved, with the evidence for the link: an invoice, or only
+      the adjuster''s note.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      evidence:
+        type: STRING
+        must_exist: true
+        one_of:
+        - invoice
+        - adjuster_note
+      invoiceId:
+        type: STRING
+    constraints:
+      incident_work_by_loss_incident_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_incident_work_by_key
+extensions:
+  data_source_tables:
+    in_parties:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py); core Party rows
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    insurance_policys:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: lineOfBusiness
+        type: string
+        nullable: true
+      - name: limitMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    insured_sites:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: region
+        type: string
+        nullable: true
+      - name: insuredValueMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    insurance_claims:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: lineOfBusiness
+        type: string
+        nullable: true
+      - name: region
+        type: string
+        nullable: true
+      - name: lossDate
+        type: string
+        nullable: true
+      - name: paidMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: status
+        type: string
+        nullable: true
+      - name: paidAt
+        type: string
+        nullable: true
+      - name: adjusterNote
+        type: string
+        nullable: true
+    insured_vehicles:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: vin
+        type: string
+        nullable: true
+      - name: make
+        type: string
+        nullable: true
+    payout_tokens:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: tokenType
+        type: string
+        nullable: true
+    cat_infrastructures:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: kind
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: region
+        type: string
+        nullable: true
+    reinsurance_programs:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: retentionMinor
+        type: string
+        nullable: true
+      - name: topMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    treaty_layers:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: treatyId
+        type: string
+        nullable: true
+      - name: attachmentMinor
+        type: string
+        nullable: true
+      - name: limitMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    loss_incidents:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: incidentType
+        type: string
+        nullable: true
+      - name: occurredOn
+        type: string
+        nullable: true
+    installed_parts:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: partModel
+        type: string
+        nullable: true
+      - name: batch
+        type: string
+        nullable: true
+      - name: manufacturer
+        type: string
+        nullable: true
+    rel_policy_held_by_insurance_policy_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_policy_covers_site_insurance_policy_insured_site:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_claim_under_policy_insurance_claim_insurance_policy:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_claim_by_claimant_insurance_claim_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_claim_repaired_by_insurance_claim_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_claim_vehicle_insurance_claim_insured_vehicle:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_claim_paid_to_insurance_claim_payout_token:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_payout_token_holder_payout_token_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_cat_depends_on_site:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: grade
+        type: string
+        nullable: true
+      - name: dependency
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_cat_depends_on_infra:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: grade
+        type: string
+        nullable: true
+      - name: dependency
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_program_ceded_by_reinsurance_program_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_layer_of_program_treaty_layer_reinsurance_program:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_layer_placed_with_treaty_layer_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: shareBps
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_insurance_group_parent_party_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_claim_incident_insurance_claim_loss_incident:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_incident_part_loss_incident_installed_part:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_incident_work_by_loss_incident_party:
+      source: seed/fixtures/bundles/insurance (prepared by jobs/scenarios/insurance.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: evidence
+        type: string
+        nullable: true
+      - name: invoiceId
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+  tools:
+    ins_claim_links:
+      name: ins_claim_links
+      type: CANONICAL_READ_QUERY
+      description: 'S03: other claims, by a different claimant, that share this claim''s payout token (unless the token belongs
+        to the claim''s own repairer or claimant) or its vehicle, in force and visible as of a time, with the repairer''s
+        claim volume in the claim''s region. No rows: the claim is not visible or not yet reported.'
+      parameters:
+        tenant: &id001
+          type: STRING
+          description: Tenant.
+        claimId:
+          type: STRING
+          description: Insurance claim.
+        asOf: &id002
+          type: STRING
+          description: ISO-8601 instant.
+        scopes: &id003
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (c:InsuranceClaim {tenant: $tenant, id: $claimId})\nWHERE c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo\
+        \ IS NULL OR c.effectiveTo > datetime($asOf)) AND (c.scope IS NULL OR c.scope IN $scopes)\nMATCH (c)-[rr:CLAIM_REPAIRED_BY]->(rep:Party),\
+        \ (c)-[rc:CLAIM_BY_CLAIMANT]->(cl:Party)\nWHERE rr.effectiveFrom <= datetime($asOf) AND (rr.effectiveTo IS NULL OR\
+        \ rr.effectiveTo > datetime($asOf)) AND rc.effectiveFrom <= datetime($asOf) AND (rc.effectiveTo IS NULL OR rc.effectiveTo\
+        \ > datetime($asOf))\nCALL (c, rep) {\n  MATCH (o:InsuranceClaim)-[x:CLAIM_REPAIRED_BY]->(rep)\n  WHERE o.region =\
+        \ c.region AND o.effectiveFrom <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf)) AND\
+        \ x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)) AND (o.scope IS\
+        \ NULL OR o.scope IN $scopes)\n  RETURN count(o) AS repairerVolume\n}\nOPTIONAL CALL (c, rep, cl) {\n  MATCH (c)-[p1:CLAIM_PAID_TO]->(t:PayoutToken)<-[p2:CLAIM_PAID_TO]-(o:InsuranceClaim)-[oc:CLAIM_BY_CLAIMANT]->(ocl:Party)\n\
+        \  WHERE o <> c AND ocl <> cl AND p1.effectiveFrom <= datetime($asOf) AND (p1.effectiveTo IS NULL OR p1.effectiveTo\
+        \ > datetime($asOf)) AND t.effectiveFrom <= datetime($asOf) AND (t.effectiveTo IS NULL OR t.effectiveTo > datetime($asOf))\
+        \ AND p2.effectiveFrom <= datetime($asOf) AND (p2.effectiveTo IS NULL OR p2.effectiveTo > datetime($asOf)) AND o.effectiveFrom\
+        \ <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf)) AND oc.effectiveFrom <= datetime($asOf)\
+        \ AND (oc.effectiveTo IS NULL OR oc.effectiveTo > datetime($asOf)) AND (t.scope IS NULL OR t.scope IN $scopes) AND\
+        \ (o.scope IS NULL OR o.scope IN $scopes)\n    AND NOT EXISTS { MATCH (t)-[h:PAYOUT_TOKEN_HOLDER]->(holder:Party)\
+        \ WHERE (holder = rep OR holder = cl) AND h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo IS NULL OR h.effectiveTo\
+        \ > datetime($asOf)) }\n  OPTIONAL MATCH (o)-[orr:CLAIM_REPAIRED_BY]->(orep:Party)\n  RETURN 'payoutToken' AS via,\
+        \ t.id AS key, o.id AS other, orep.id AS otherRepairer\n  UNION\n  MATCH (c)-[v1:CLAIM_VEHICLE]->(v:InsuredVehicle)<-[v2:CLAIM_VEHICLE]-(o:InsuranceClaim)-[oc:CLAIM_BY_CLAIMANT]->(ocl:Party)\n\
+        \  WHERE o <> c AND ocl <> cl AND v1.effectiveFrom <= datetime($asOf) AND (v1.effectiveTo IS NULL OR v1.effectiveTo\
+        \ > datetime($asOf)) AND v.effectiveFrom <= datetime($asOf) AND (v.effectiveTo IS NULL OR v.effectiveTo > datetime($asOf))\
+        \ AND v2.effectiveFrom <= datetime($asOf) AND (v2.effectiveTo IS NULL OR v2.effectiveTo > datetime($asOf)) AND o.effectiveFrom\
+        \ <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf)) AND oc.effectiveFrom <= datetime($asOf)\
+        \ AND (oc.effectiveTo IS NULL OR oc.effectiveTo > datetime($asOf)) AND (v.scope IS NULL OR v.scope IN $scopes) AND\
+        \ (o.scope IS NULL OR o.scope IN $scopes)\n  OPTIONAL MATCH (o)-[orr:CLAIM_REPAIRED_BY]->(orep:Party)\n  RETURN 'vehicle'\
+        \ AS via, v.id AS key, o.id AS other, orep.id AS otherRepairer\n}\nRETURN c.id AS claimId, rep.id AS repairer, c.region\
+        \ AS region, repairerVolume,\n       collect(CASE WHEN via IS NOT NULL THEN {via: via, key: key, other: other, otherRepairer:\
+        \ otherRepairer} END) AS links"
+    ins_cat_accumulation:
+      name: ins_cat_accumulation
+      type: CANONICAL_READ_QUERY
+      description: 'S23: insured sites that depend on a port, utility or supplier directly or contingently (up to three dependency
+        hops), each with its best evidence grade, its path, its insured value and the largest limit among the in-force policies
+        covering it (overlapping limits are not added). No rows: the infrastructure is not visible or not in force.'
+      parameters:
+        tenant: *id001
+        infraId:
+          type: STRING
+          description: Port, utility or supplier.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (i:CatInfrastructure {tenant: $tenant, id: $infraId})\nWHERE i.effectiveFrom <= datetime($asOf) AND (i.effectiveTo\
+        \ IS NULL OR i.effectiveTo > datetime($asOf)) AND (i.scope IS NULL OR i.scope IN $scopes)\nOPTIONAL CALL (i) {\n \
+        \ MATCH p = (s:InsuredSite)-[:CAT_DEPENDS_ON]->(:CatInfrastructure)-[:CAT_DEPENDS_ON]->{0,2}(i)\n  WHERE all(x IN\
+        \ nodes(p) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf))\
+        \ AND (x.scope IS NULL OR x.scope IN $scopes)) AND all(r IN relationships(p) WHERE r.effectiveFrom <= datetime($asOf)\
+        \ AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)))\n  WITH s, p, reduce(g = 'A', r IN relationships(p)\
+        \ | CASE WHEN r.grade > g THEN r.grade ELSE g END) AS grade\n  ORDER BY grade, length(p)\n  WITH s, collect({grade:\
+        \ grade, via: [n IN nodes(p) | n.id]})[0] AS best\n  CALL (s) {\n    OPTIONAL MATCH (pol:InsurancePolicy)-[c:POLICY_COVERS_SITE]->(s)\n\
+        \    WHERE pol.effectiveFrom <= datetime($asOf) AND (pol.effectiveTo IS NULL OR pol.effectiveTo > datetime($asOf))\
+        \ AND c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo IS NULL OR c.effectiveTo > datetime($asOf)) AND (pol.scope\
+        \ IS NULL OR pol.scope IN $scopes)\n    RETURN max(pol.limitMinor) AS maxLimitMinor, collect(pol.id) AS policies\n\
+        \  }\n  RETURN s.id AS site, s.insuredValueMinor AS insuredValueMinor, best.grade AS grade, best.via AS via,\n   \
+        \      maxLimitMinor, policies\n}\nRETURN i.id AS infraId, i.region AS region,\n       collect(CASE WHEN site IS NOT\
+        \ NULL THEN {site: site, insuredValueMinor: insuredValueMinor, grade: grade,\n               via: via, maxLimitMinor:\
+        \ maxLimitMinor, policies: policies} END) AS sites"
+    ins_treaty_program:
+      name: ins_treaty_program
+      type: CANONICAL_READ_QUERY
+      description: 'S24: a reinsurance programme''s in-force layers with attachment, limit and placements, each reinsurer''s
+        corporate group (up to four parents) and the cedent''s group, as of a time. No rows: the programme is not visible
+        or not in force.'
+      parameters:
+        tenant: *id001
+        programId:
+          type: STRING
+          description: Reinsurance programme.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (p:ReinsuranceProgram {tenant: $tenant, id: $programId})\nWHERE p.effectiveFrom <= datetime($asOf) AND\
+        \ (p.effectiveTo IS NULL OR p.effectiveTo > datetime($asOf)) AND (p.scope IS NULL OR p.scope IN $scopes)\nMATCH (p)-[pc:PROGRAM_CEDED_BY]->(ced:Party)\n\
+        WHERE pc.effectiveFrom <= datetime($asOf) AND (pc.effectiveTo IS NULL OR pc.effectiveTo > datetime($asOf))\nCALL (ced)\
+        \ {\n  MATCH q = (ced)-[:INSURANCE_GROUP_PARENT]->{0,4}(g:Party)\n  WHERE all(r IN relationships(q) WHERE r.effectiveFrom\
+        \ <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)))\n  RETURN collect(DISTINCT g.id)\
+        \ AS cedentGroup\n}\nOPTIONAL CALL (p) {\n  MATCH (l:TreatyLayer)-[lo:LAYER_OF_PROGRAM]->(p), (l)-[pw:LAYER_PLACED_WITH]->(re:Party)\n\
+        \  WHERE l.effectiveFrom <= datetime($asOf) AND (l.effectiveTo IS NULL OR l.effectiveTo > datetime($asOf)) AND lo.effectiveFrom\
+        \ <= datetime($asOf) AND (lo.effectiveTo IS NULL OR lo.effectiveTo > datetime($asOf)) AND pw.effectiveFrom <= datetime($asOf)\
+        \ AND (pw.effectiveTo IS NULL OR pw.effectiveTo > datetime($asOf)) AND (l.scope IS NULL OR l.scope IN $scopes)\n \
+        \ CALL (re) {\n    MATCH q = (re)-[:INSURANCE_GROUP_PARENT]->{0,4}(g:Party)\n    WHERE all(r IN relationships(q) WHERE\
+        \ r.effectiveFrom <= datetime($asOf) AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)))\n    RETURN collect(DISTINCT\
+        \ g.id) AS reinsurerGroup\n  }\n  RETURN l.id AS layer, l.treatyId AS treaty, l.attachmentMinor AS attachmentMinor,\
+        \ l.limitMinor AS limitMinor,\n         re.id AS reinsurer, pw.shareBps AS shareBps, reinsurerGroup\n}\nRETURN p.id\
+        \ AS programId, ced.id AS cedent, p.retentionMinor AS retentionMinor, p.topMinor AS topMinor, cedentGroup,\n     \
+        \  collect(CASE WHEN layer IS NOT NULL THEN {layer: layer, treaty: treaty, attachmentMinor: attachmentMinor,\n   \
+        \            limitMinor: limitMinor, reinsurer: reinsurer, shareBps: shareBps, reinsurerGroup: reinsurerGroup} END)\n\
+        \         AS placements"
+    ins_subrogation_leads:
+      name: ins_subrogation_leads
+      type: CANONICAL_READ_QUERY
+      description: 'S36: other claims paid by asOf that share this claim''s installed part batch or its contractor, where
+        the contractor link on both sides is supported by an invoice (adjuster notes alone do not count). No rows: the claim
+        is not visible or not in force.'
+      parameters:
+        tenant: *id001
+        claimId:
+          type: STRING
+          description: Insurance claim.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (c:InsuranceClaim {tenant: $tenant, id: $claimId})\nWHERE c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo\
+        \ IS NULL OR c.effectiveTo > datetime($asOf)) AND (c.scope IS NULL OR c.scope IN $scopes)\nOPTIONAL CALL (c) {\n \
+        \ MATCH (c)-[a1:CLAIM_INCIDENT]->(i:LossIncident)-[w1:INCIDENT_WORK_BY]->(k:Party)<-[w2:INCIDENT_WORK_BY]-(j:LossIncident)<-[a2:CLAIM_INCIDENT]-(o:InsuranceClaim)\n\
+        \  WHERE o <> c AND w1.evidence = 'invoice' AND w2.evidence = 'invoice' AND a1.effectiveFrom <= datetime($asOf) AND\
+        \ (a1.effectiveTo IS NULL OR a1.effectiveTo > datetime($asOf)) AND i.effectiveFrom <= datetime($asOf) AND (i.effectiveTo\
+        \ IS NULL OR i.effectiveTo > datetime($asOf)) AND w1.effectiveFrom <= datetime($asOf) AND (w1.effectiveTo IS NULL\
+        \ OR w1.effectiveTo > datetime($asOf)) AND w2.effectiveFrom <= datetime($asOf) AND (w2.effectiveTo IS NULL OR w2.effectiveTo\
+        \ > datetime($asOf)) AND j.effectiveFrom <= datetime($asOf) AND (j.effectiveTo IS NULL OR j.effectiveTo > datetime($asOf))\
+        \ AND a2.effectiveFrom <= datetime($asOf) AND (a2.effectiveTo IS NULL OR a2.effectiveTo > datetime($asOf)) AND o.effectiveFrom\
+        \ <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf))\n    AND (i.scope IS NULL OR i.scope\
+        \ IN $scopes) AND (j.scope IS NULL OR j.scope IN $scopes) AND (o.scope IS NULL OR o.scope IN $scopes) AND o.status\
+        \ = 'paid' AND o.paidAt <= datetime($asOf)\n  RETURN 'contractor' AS basis, k.id AS key, o.id AS other\n  UNION\n\
+        \  MATCH (c)-[a1:CLAIM_INCIDENT]->(i:LossIncident)-[n1:INCIDENT_PART]->(pt:InstalledPart)<-[n2:INCIDENT_PART]-(j:LossIncident)<-[a2:CLAIM_INCIDENT]-(o:InsuranceClaim)\n\
+        \  WHERE o <> c AND a1.effectiveFrom <= datetime($asOf) AND (a1.effectiveTo IS NULL OR a1.effectiveTo > datetime($asOf))\
+        \ AND i.effectiveFrom <= datetime($asOf) AND (i.effectiveTo IS NULL OR i.effectiveTo > datetime($asOf)) AND n1.effectiveFrom\
+        \ <= datetime($asOf) AND (n1.effectiveTo IS NULL OR n1.effectiveTo > datetime($asOf)) AND pt.effectiveFrom <= datetime($asOf)\
+        \ AND (pt.effectiveTo IS NULL OR pt.effectiveTo > datetime($asOf)) AND n2.effectiveFrom <= datetime($asOf) AND (n2.effectiveTo\
+        \ IS NULL OR n2.effectiveTo > datetime($asOf)) AND j.effectiveFrom <= datetime($asOf) AND (j.effectiveTo IS NULL OR\
+        \ j.effectiveTo > datetime($asOf)) AND a2.effectiveFrom <= datetime($asOf) AND (a2.effectiveTo IS NULL OR a2.effectiveTo\
+        \ > datetime($asOf)) AND o.effectiveFrom <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf))\n\
+        \    AND (i.scope IS NULL OR i.scope IN $scopes) AND (j.scope IS NULL OR j.scope IN $scopes) AND (o.scope IS NULL\
+        \ OR o.scope IN $scopes) AND o.status = 'paid' AND o.paidAt <= datetime($asOf)\n  RETURN 'part' AS basis, pt.id AS\
+        \ key, o.id AS other\n}\nRETURN c.id AS claimId, c.status = 'paid' AND c.paidAt <= datetime($asOf) AS paid,\n    \
+        \   collect(CASE WHEN basis IS NOT NULL THEN {basis: basis, key: key, other: other} END) AS links"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_in_party
+      node: party
+      table: in_parties
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_insurance_policy
+      node: insurance_policy
+      table: insurance_policys
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        lineOfBusiness:
+          column: lineOfBusiness
+        limitMinor:
+          column: limitMinor
+        currency:
+          column: currency
+    - type: NODE
+      id: map_insured_site
+      node: insured_site
+      table: insured_sites
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        region:
+          column: region
+        insuredValueMinor:
+          column: insuredValueMinor
+        currency:
+          column: currency
+    - type: NODE
+      id: map_insurance_claim
+      node: insurance_claim
+      table: insurance_claims
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        lineOfBusiness:
+          column: lineOfBusiness
+        region:
+          column: region
+        lossDate:
+          column: lossDate
+        paidMinor:
+          column: paidMinor
+        currency:
+          column: currency
+        status:
+          column: status
+        paidAt:
+          column: paidAt
+        adjusterNote:
+          column: adjusterNote
+    - type: NODE
+      id: map_insured_vehicle
+      node: insured_vehicle
+      table: insured_vehicles
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        vin:
+          column: vin
+        make:
+          column: make
+    - type: NODE
+      id: map_payout_token
+      node: payout_token
+      table: payout_tokens
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        tokenType:
+          column: tokenType
+    - type: NODE
+      id: map_cat_infrastructure
+      node: cat_infrastructure
+      table: cat_infrastructures
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        kind:
+          column: kind
+        name:
+          column: name
+        region:
+          column: region
+    - type: NODE
+      id: map_reinsurance_program
+      node: reinsurance_program
+      table: reinsurance_programs
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        retentionMinor:
+          column: retentionMinor
+        topMinor:
+          column: topMinor
+        currency:
+          column: currency
+    - type: NODE
+      id: map_treaty_layer
+      node: treaty_layer
+      table: treaty_layers
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        treatyId:
+          column: treatyId
+        attachmentMinor:
+          column: attachmentMinor
+        limitMinor:
+          column: limitMinor
+        currency:
+          column: currency
+    - type: NODE
+      id: map_loss_incident
+      node: loss_incident
+      table: loss_incidents
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        incidentType:
+          column: incidentType
+        occurredOn:
+          column: occurredOn
+    - type: NODE
+      id: map_installed_part
+      node: installed_part
+      table: installed_parts
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        partModel:
+          column: partModel
+        batch:
+          column: batch
+        manufacturer:
+          column: manufacturer
+    - type: RELATIONSHIP
+      id: map_policy_held_by_insurance_policy_party
+      relationship: policy_held_by_insurance_policy_party
+      table: rel_policy_held_by_insurance_policy_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_policy_covers_site_insurance_policy_insured_site
+      relationship: policy_covers_site_insurance_policy_insured_site
+      table: rel_policy_covers_site_insurance_policy_insured_site
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_claim_under_policy_insurance_claim_insurance_policy
+      relationship: claim_under_policy_insurance_claim_insurance_policy
+      table: rel_claim_under_policy_insurance_claim_insurance_policy
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_claim_by_claimant_insurance_claim_party
+      relationship: claim_by_claimant_insurance_claim_party
+      table: rel_claim_by_claimant_insurance_claim_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_claim_repaired_by_insurance_claim_party
+      relationship: claim_repaired_by_insurance_claim_party
+      table: rel_claim_repaired_by_insurance_claim_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_claim_vehicle_insurance_claim_insured_vehicle
+      relationship: claim_vehicle_insurance_claim_insured_vehicle
+      table: rel_claim_vehicle_insurance_claim_insured_vehicle
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_claim_paid_to_insurance_claim_payout_token
+      relationship: claim_paid_to_insurance_claim_payout_token
+      table: rel_claim_paid_to_insurance_claim_payout_token
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_payout_token_holder_payout_token_party
+      relationship: payout_token_holder_payout_token_party
+      table: rel_payout_token_holder_payout_token_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_cat_depends_on_site
+      relationship: cat_depends_on_site
+      table: rel_cat_depends_on_site
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        grade:
+          column: grade
+        dependency:
+          column: dependency
+    - type: RELATIONSHIP
+      id: map_cat_depends_on_infra
+      relationship: cat_depends_on_infra
+      table: rel_cat_depends_on_infra
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        grade:
+          column: grade
+        dependency:
+          column: dependency
+    - type: RELATIONSHIP
+      id: map_program_ceded_by_reinsurance_program_party
+      relationship: program_ceded_by_reinsurance_program_party
+      table: rel_program_ceded_by_reinsurance_program_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_layer_of_program_treaty_layer_reinsurance_program
+      relationship: layer_of_program_treaty_layer_reinsurance_program
+      table: rel_layer_of_program_treaty_layer_reinsurance_program
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_layer_placed_with_treaty_layer_party
+      relationship: layer_placed_with_treaty_layer_party
+      table: rel_layer_placed_with_treaty_layer_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        shareBps:
+          column: shareBps
+    - type: RELATIONSHIP
+      id: map_insurance_group_parent_party_party
+      relationship: insurance_group_parent_party_party
+      table: rel_insurance_group_parent_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        stakeBps:
+          column: stakeBps
+    - type: RELATIONSHIP
+      id: map_claim_incident_insurance_claim_loss_incident
+      relationship: claim_incident_insurance_claim_loss_incident
+      table: rel_claim_incident_insurance_claim_loss_incident
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_incident_part_loss_incident_installed_part
+      relationship: incident_part_loss_incident_installed_part
+      table: rel_incident_part_loss_incident_installed_part
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_incident_work_by_loss_incident_party
+      relationship: incident_work_by_loss_incident_party
+      table: rel_incident_work_by_loss_incident_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        evidence:
+          column: evidence
+        invoiceId:
+          column: invoiceId

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T16 normalized DAG run: dataset, runId, watermark, status",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dataset", "runId", "watermark", "status"],
+  "properties": {
+    "dataset": {"type": ["string", "null"]},
+    "runId": {"type": "string", "minLength": 1},
+    "watermark": {"type": ["string", "null"]},
+    "status": {"enum": ["queued", "running", "success", "failed"]}
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T59 normalized sensitivity row: trade, curve, marketDataId, convention versions, PV and PV01",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run", "trade", "curve", "marketDataId", "curveVersion", "conventionVersion", "pvMinor",
+               "sensitivityMinor", "dependency"],
+  "properties": {
+    "run": {"type": "string", "minLength": 1},
+    "trade": {"type": "string", "minLength": 1},
+    "curve": {"type": "string", "minLength": 1},
+    "marketDataId": {"type": "string", "minLength": 1},
+    "curveVersion": {"type": "string", "minLength": 1},
+    "conventionVersion": {"type": "string", "minLength": 1},
+    "pvMinor": {"type": "integer"},
+    "sensitivityMinor": {"type": "integer"},
+    "dependency": {"type": "boolean"}
+  }
+}

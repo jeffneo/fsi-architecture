@@ -1,0 +1,244 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "auth-svc",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "name": "auth-svc",
+          "observedAt": "2026-06-02T10:01:10.018000Z",
+          "run": "x-t30",
+          "source": "otlp",
+          "sourceId": "auth-svc",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "ledger-svc",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "name": "ledger-svc",
+          "observedAt": "2026-06-02T10:01:10.018000Z",
+          "run": "x-t30",
+          "source": "otlp",
+          "sourceId": "ledger-svc",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "payments-api",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "name": "payments-api",
+          "observedAt": "2026-06-02T10:01:10.018000Z",
+          "run": "x-t30",
+          "source": "otlp",
+          "sourceId": "payments-api",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "payments-dr",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "name": "payments-dr",
+          "observedAt": "2026-06-02T10:01:10.018000Z",
+          "run": "x-t30",
+          "source": "otlp",
+          "sourceId": "payments-dr",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "payments-api",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "otlp",
+          "sourceId": "payments-api->auth-svc@2026-06-02",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "evidence": "trace",
+          "observedAt": "2026-06-02T10:00:28.040000Z",
+          "p99Ms": 40.0,
+          "run": "x-t30",
+          "spanCount": 4
+        },
+        "to": {
+          "key": {
+            "id": "auth-svc",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "payments-api",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "otlp",
+          "sourceId": "payments-api->ledger-svc@2026-06-02",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "evidence": "trace",
+          "observedAt": "2026-06-02T10:00:49.030000Z",
+          "p99Ms": 30.0,
+          "run": "x-t30",
+          "spanCount": 3
+        },
+        "to": {
+          "key": {
+            "id": "ledger-svc",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "payments-dr",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "otlp",
+          "sourceId": "payments-dr->auth-svc@2026-06-02",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "evidence": "trace",
+          "observedAt": "2026-06-02T10:01:10.018000Z",
+          "p99Ms": 18.0,
+          "run": "x-t30",
+          "spanCount": 3
+        },
+        "to": {
+          "key": {
+            "id": "auth-svc",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "day": "2026-06-02",
+      "durationMs": 12.5,
+      "peer": "auth-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000001"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 14.0,
+      "peer": "auth-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000002"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 11.25,
+      "peer": "auth-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000003"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 40.0,
+      "peer": "auth-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000004"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 22.0,
+      "peer": "ledger-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000005"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 25.5,
+      "peer": "ledger-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000006"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 30.0,
+      "peer": "ledger-svc",
+      "service": "payments-api",
+      "traceId": "00000000000000000000000000000007"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 13.0,
+      "peer": "auth-svc",
+      "service": "payments-dr",
+      "traceId": "00000000000000000000000000000008"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 15.5,
+      "peer": "auth-svc",
+      "service": "payments-dr",
+      "traceId": "00000000000000000000000000000009"
+    },
+    {
+      "day": "2026-06-02",
+      "durationMs": 18.0,
+      "peer": "auth-svc",
+      "service": "payments-dr",
+      "traceId": "0000000000000000000000000000000a"
+    }
+  ],
+  "outcome": {
+    "droppedAttributes": 0,
+    "edges": 3,
+    "possiblyIncomplete": [],
+    "sampledEdges": 0,
+    "spans": 10
+  }
+}

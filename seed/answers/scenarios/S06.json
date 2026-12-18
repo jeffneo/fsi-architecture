@@ -1,0 +1,145 @@
+{
+  "scenario": "S06",
+  "question": "Could one supplier interruption affect several portfolio companies under different vendor names?",
+  "cases": {
+    "positive": {
+      "params": {
+        "siteId": "RS-SITE-HALLE",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affectedCompanies": 3,
+        "owners": [
+          "ops-consumer",
+          "ops-healthcare",
+          "ops-industrials"
+        ],
+        "ultimateParents": [
+          "RS-P-CORV"
+        ]
+      },
+      "graph": {
+        "affectedCompanies": 3,
+        "owners": [
+          "ops-consumer",
+          "ops-healthcare",
+          "ops-industrials"
+        ],
+        "ultimateParents": [
+          "RS-P-CORV"
+        ]
+      },
+      "baseline": {
+        "affectedCompanies": 1,
+        "owners": [
+          "ops-industrials"
+        ],
+        "ultimateParents": []
+      },
+      "why": "The Halle plant is run by Corvane Plastics and, since 2026-03-01, by Polymerwerk Saale (a Corvane company since 2026-02-01). Ardent invoices 'CORVANE PLASTICS GMBH', Bellhaven 'Corvane Plastics', Calder 'Polymerwerk Saale': three companies, one parent. Eskdale also buys from Corvane Plastics but sits behind an information barrier (pending sale) and is not counted. Name matching finds only Ardent."
+    },
+    "near_miss": {
+      "params": {
+        "siteId": "RS-SITE-IZMIR",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affectedCompanies": 1,
+        "owners": [
+          "ops-consumer"
+        ],
+        "ultimateParents": [
+          "RS-P-CPAS"
+        ]
+      },
+      "graph": {
+        "affectedCompanies": 1,
+        "owners": [
+          "ops-consumer"
+        ],
+        "ultimateParents": [
+          "RS-P-CPAS"
+        ]
+      },
+      "baseline": {
+        "affectedCompanies": 1,
+        "owners": [
+          "ops-consumer"
+        ],
+        "ultimateParents": []
+      },
+      "why": "Corvan Plastik A.S. looks like Corvane Plastics but is unrelated: an Izmir outage touches Fallow Brewing only, and none of the Corvane customers."
+    },
+    "out_of_time": {
+      "params": {
+        "siteId": "RS-SITE-HALLE",
+        "asOf": "2026-01-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affectedCompanies": 2,
+        "owners": [
+          "ops-consumer",
+          "ops-industrials"
+        ],
+        "ultimateParents": [
+          "RS-P-CORV"
+        ]
+      },
+      "graph": {
+        "affectedCompanies": 2,
+        "owners": [
+          "ops-consumer",
+          "ops-industrials"
+        ],
+        "ultimateParents": [
+          "RS-P-CORV"
+        ]
+      },
+      "baseline": {
+        "affectedCompanies": 1,
+        "owners": [
+          "ops-industrials"
+        ],
+        "ultimateParents": []
+      },
+      "why": "On 2026-01-15 Polymerwerk Saale did not yet operate at Halle (2026-03-01), so Calder was not exposed: two companies."
+    },
+    "restricted": {
+      "params": {
+        "siteId": "RS-SITE-LYON",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affectedCompanies": 0,
+        "owners": [],
+        "ultimateParents": []
+      },
+      "graph": {
+        "affectedCompanies": 0,
+        "owners": [],
+        "ultimateParents": []
+      },
+      "baseline": {
+        "affectedCompanies": 0,
+        "owners": [],
+        "ultimateParents": []
+      },
+      "why": "Only Eskdale, behind the deal-eskdale barrier, buys from the Lyon plant's operator: the persona sees no exposure, not even a count of one."
+    }
+  },
+  "comparison": {
+    "metric": "affected portfolio companies missed or over-counted (masked counts)",
+    "graph": {
+      "companiesMissed": 0,
+      "companiesOvercounted": 0
+    },
+    "baseline": {
+      "companiesMissed": 3,
+      "companiesOvercounted": 0
+    }
+  }
+}

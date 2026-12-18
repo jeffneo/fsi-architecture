@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T19 normalized cache entry: one cached graph feature",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entity", "version", "asOf", "score", "ttl", "fanOut"],
+  "properties": {
+    "entity": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "minLength": 1},
+    "asOf": {"type": "string", "format": "date-time"},
+    "score": {"type": "number"},
+    "ttl": {"type": "integer", "minimum": 1},
+    "fanOut": {"type": "integer", "minimum": 0}
+  }
+}

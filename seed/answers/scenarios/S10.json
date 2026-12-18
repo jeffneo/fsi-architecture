@@ -1,0 +1,165 @@
+{
+  "scenario": "S10",
+  "question": "How often do investigators reopen the same network in separate alerts?",
+  "cases": {
+    "positive": {
+      "params": {
+        "alertId": "PB-AL-1",
+        "asOf": "2026-06-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "alerts": [
+          [
+            "PB-AL-2",
+            "PB-A-21",
+            2,
+            200000
+          ]
+        ],
+        "cases": [
+          [
+            "PB-C-1",
+            "PB-A-22",
+            1,
+            300000
+          ]
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "alerts": [
+          [
+            "PB-AL-2",
+            "PB-A-21",
+            2,
+            200000
+          ]
+        ],
+        "cases": [
+          [
+            "PB-C-1",
+            "PB-A-22",
+            1,
+            300000
+          ]
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "alerts": [],
+        "cases": []
+      },
+      "why": "PB-A-20 sent two transfers (EUR 1,200.00 and 800.00) to PB-A-21, which already has open alert PB-AL-2, and received EUR 3,000.00 from PB-A-22, confirmed in reviewed case PB-C-1, all within 30 days before the alert. A second case on PB-AL-2 would reopen the same network. The 5 June transfer to PB-A-23 came after the alert and its alert PB-AL-3 does not exist yet. One case per alert on the subject account alone sees neither link."
+    },
+    "near_miss": {
+      "params": {
+        "alertId": "PB-AL-4",
+        "asOf": "2026-06-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "alerts": [
+          [
+            "PB-AL-6",
+            "PB-A-24",
+            0,
+            0
+          ]
+        ],
+        "cases": []
+      },
+      "graph": {
+        "visible": true,
+        "alerts": [
+          [
+            "PB-AL-6",
+            "PB-A-24",
+            0,
+            0
+          ]
+        ],
+        "cases": []
+      },
+      "baseline": {
+        "visible": true,
+        "alerts": [
+          [
+            "PB-AL-6",
+            "PB-A-24",
+            0,
+            0
+          ]
+        ],
+        "cases": []
+      },
+      "why": "PB-A-24 paid PB-A-25 (alert PB-AL-5) on 1 April, outside the 30-day window before the alert: not a temporally feasible link. The only link is the earlier alert PB-AL-6 on the same account, which both methods group."
+    },
+    "out_of_time": {
+      "params": {
+        "alertId": "PB-AL-7",
+        "asOf": "2026-06-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "alerts": [],
+        "cases": []
+      },
+      "graph": {
+        "visible": true,
+        "alerts": [],
+        "cases": []
+      },
+      "baseline": {
+        "visible": true,
+        "alerts": [],
+        "cases": [
+          [
+            "PB-C-3",
+            "PB-A-26",
+            0,
+            0
+          ]
+        ]
+      },
+      "why": "Case PB-C-2 (counterparty PB-A-27) and case PB-C-3 (the subject itself) were confirmed on 10 and 12 June, after asOf: they were not reviewed links on 4 June. The case system shows today's state and links PB-C-3."
+    },
+    "restricted": {
+      "params": {
+        "alertId": "PB-AL-8",
+        "asOf": "2026-06-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "alerts": [],
+        "cases": []
+      },
+      "graph": {
+        "visible": true,
+        "alerts": [],
+        "cases": []
+      },
+      "baseline": {
+        "visible": true,
+        "alerts": [],
+        "cases": []
+      },
+      "why": "The counterparty PB-A-29 carries alert PB-AL-9 in the sar scope; a persona without it learns nothing about it, not even that a link exists."
+    }
+  },
+  "comparison": {
+    "metric": "network links (other alerts that would reopen the network, prior reviewed cases): found / false",
+    "graph": {
+      "found": 3,
+      "false": 0
+    },
+    "baseline": {
+      "found": 1,
+      "false": 1
+    }
+  }
+}

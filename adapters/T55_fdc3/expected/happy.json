@@ -1,0 +1,74 @@
+{
+  "normalized": [
+    {
+      "requestUuid": "5d1f0c2a-5502-4000-8000-000000000001",
+      "at": "2026-06-02T09:00:00Z",
+      "sessionId": "T55-SES-H1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-blotter",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewHoldings",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55HALV264",
+      "decision": "authorized",
+      "reason": null,
+      "lookup": {
+        "tool": "security_positions",
+        "tenant": "N",
+        "securityId": "T55-S-HALV26",
+        "partyId": null,
+        "asOf": "2026-06-02T09:00:00Z",
+        "portfolios": [
+          "T55-PF-CREDIT",
+          "T55-PF-EMD"
+        ]
+      }
+    },
+    {
+      "requestUuid": "5d1f0c2a-5502-4000-8000-000000000002",
+      "at": "2026-06-02T09:01:00Z",
+      "sessionId": "T55-SES-H1",
+      "user": "T55-U-TRADER1",
+      "app": "t55-news",
+      "messageType": "broadcastRequest",
+      "intent": null,
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55LUMN301",
+      "decision": "context-only",
+      "reason": "a broadcast context is not an action",
+      "lookup": null
+    },
+    {
+      "requestUuid": "5d1f0c2a-5502-4000-8000-000000000003",
+      "at": "2026-06-02T09:02:00Z",
+      "sessionId": "T55-SES-H2",
+      "user": "T55-U-ANALYST2",
+      "app": "t55-research",
+      "messageType": "raiseIntentRequest",
+      "intent": "ViewAnalysis",
+      "contextType": "fdc3.instrument",
+      "isin": "ZZT55NORD284",
+      "decision": "authorized",
+      "reason": null,
+      "lookup": {
+        "tool": "party_by_id",
+        "tenant": "N",
+        "securityId": null,
+        "partyId": "T55-P-NORD",
+        "asOf": "2026-06-02T09:02:00Z",
+        "portfolios": []
+      }
+    }
+  ],
+  "effect": null,
+  "outcome": {
+    "messages": 3,
+    "actions": 2,
+    "authorizationChecks": 2,
+    "authorized": 2,
+    "denied": [],
+    "rejected": [],
+    "contextOnly": 1,
+    "ignoredContextClaims": 0
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "concept": "ControlledParty",
+      "definition": "person or organization over which some party exercises some form of authority",
+      "dropped": [],
+      "fiboIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/ControlledParty",
+      "isA": [
+        "fibo-fnd-oac-ctl:ControlledThing"
+      ],
+      "label": "controlled party",
+      "legalDetermination": false,
+      "match": "exact",
+      "referenceIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/ControlledParty",
+      "slots": []
+    },
+    {
+      "concept": "ControllingParty",
+      "definition": null,
+      "dropped": [],
+      "fiboIri": null,
+      "isA": [],
+      "label": null,
+      "legalDetermination": false,
+      "match": "none",
+      "referenceIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/EntityControllingParty",
+      "slots": []
+    },
+    {
+      "concept": "Owner",
+      "definition": "owner that owns, or holds an ownership interest in, a formal business organization",
+      "dropped": [
+        "DisjointWith: fibo-be-oac-cpty:ControlledParty"
+      ],
+      "fiboIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwner",
+      "isA": [
+        "fibo-fnd-oac-own:Owner"
+      ],
+      "label": "entity owner",
+      "legalDetermination": false,
+      "match": "exact",
+      "referenceIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwner",
+      "slots": []
+    },
+    {
+      "concept": "OwnershipAssertion",
+      "definition": "ownership by some party of an interest in some non-governmental formal organization",
+      "dropped": [
+        "SubClassOf: fibo-be-oac-opty:hasOwningEntity some (fibo-be-le-lp:LegalPerson or fibo-fnd-aap-ppl:Person)"
+      ],
+      "fiboIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwnership",
+      "isA": [
+        "fibo-fnd-oac-own:Ownership"
+      ],
+      "label": "entity ownership",
+      "legalDetermination": false,
+      "match": "exact",
+      "referenceIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/EntityOwnership",
+      "slots": [
+        {
+          "cardinality": "max 1",
+          "property": "fibo-be-le-lei:hasOwnershipPercentage",
+          "range": "xsd:decimal"
+        }
+      ]
+    },
+    {
+      "concept": "Party",
+      "definition": "legal person that is a partnership, corporation, or other organization having the capacity to negotiate contracts, assume financial obligations, and pay off debts",
+      "dropped": [
+        "EquivalentTo: (fibo-be-le-lp:LegalPerson and fibo-fnd-org-fm:FormalOrganization)"
+      ],
+      "fiboIri": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegalEntity",
+      "isA": [
+        "fibo-be-le-lp:LegalPerson"
+      ],
+      "label": "legal entity",
+      "legalDetermination": false,
+      "match": "exact",
+      "referenceIri": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegalEntity",
+      "slots": []
+    },
+    {
+      "concept": "UltimateParent",
+      "definition": null,
+      "dropped": [],
+      "fiboIri": null,
+      "isA": [],
+      "label": null,
+      "legalDetermination": false,
+      "match": "none",
+      "referenceIri": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/GlobalUltimateParent",
+      "slots": []
+    }
+  ],
+  "outcome": {
+    "caveat": "A FIBO class match aligns vocabulary only. It is never a legal determination that a party owns or controls an entity; that needs the source documents and a person (scene B).",
+    "concepts": 6,
+    "droppedAxioms": 3,
+    "matched": {
+      "exact": 4,
+      "moved": 0,
+      "none": 2
+    },
+    "modules": [
+      {
+        "ontology": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/",
+        "versionIri": "https://spec.edmcouncil.org/fibo/ontology/BE/20200301/LegalEntities/LegalPersons/"
+      }
+    ],
+    "needsReview": [
+      {
+        "concept": "ControllingParty",
+        "from": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/EntityControllingParty",
+        "match": "none",
+        "to": null
+      },
+      {
+        "concept": "UltimateParent",
+        "from": "https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/GlobalUltimateParent",
+        "match": "none",
+        "to": null
+      }
+    ]
+  }
+}

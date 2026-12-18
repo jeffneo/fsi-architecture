@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T40 normalized path: one path the claims graph component may render",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["claimId", "pathIndex", "nodeIds", "relTypes", "hops"],
+  "properties": {
+    "claimId": {"type": "string"},
+    "pathIndex": {"type": "integer", "minimum": 0},
+    "nodeIds": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "relTypes": {"type": "array", "items": {"type": "string"}},
+    "hops": {"type": "integer", "minimum": 0}
+  }
+}

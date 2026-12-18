@@ -1,0 +1,762 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission",
+          "tenant": "N"
+        },
+        "label": "LegendClass",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "name": "TradeReportSubmission",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyLabel": "TradeReportSubmission",
+          "package": "T53::supervision",
+          "path": "T53::supervision::TradeReportSubmission",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission.action",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "legendType": "T53::supervision::ReportAction",
+          "multiplicity": "1..1",
+          "name": "action",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyType": "STRING",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.action@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission.notionalMinor",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "legendType": "Integer",
+          "multiplicity": "0..1",
+          "name": "notionalMinor",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyType": null,
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.notionalMinor@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission.reportDate",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "legendType": "StrictDate",
+          "multiplicity": "1..1",
+          "name": "reportDate",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyType": "DATE",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.reportDate@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission.reporterLei",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "legendType": "String",
+          "multiplicity": "1..1",
+          "name": "reporterLei",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyType": null,
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.reporterLei@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission.submittedAt",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "legendType": "StrictDate",
+          "multiplicity": "1..1",
+          "name": "submittedAt",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyType": "ZONED DATETIME",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.submittedAt@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::TradeReportSubmission.uti",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "legendType": "String",
+          "multiplicity": "1..1",
+          "name": "uti",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "ontologyType": "STRING",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.uti@2.0.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::ReportingDb.reg.TRADE_REPORT.ACTION_CD",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "ACTION_CD",
+          "columnType": "Varchar",
+          "database": "T53::store::ReportingDb",
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::ReportingDb.reg.TRADE_REPORT.ACTION_CD",
+          "tableName": "TRADE_REPORT",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::ReportingDb.reg.TRADE_REPORT.REPORTER_LEI",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "REPORTER_LEI",
+          "columnType": "Varchar",
+          "database": "T53::store::ReportingDb",
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::ReportingDb.reg.TRADE_REPORT.REPORTER_LEI",
+          "tableName": "TRADE_REPORT",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::ReportingDb.reg.TRADE_REPORT.RPT_DATE",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "RPT_DATE",
+          "columnType": "Date",
+          "database": "T53::store::ReportingDb",
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::ReportingDb.reg.TRADE_REPORT.RPT_DATE",
+          "tableName": "TRADE_REPORT",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::ReportingDb.reg.TRADE_REPORT.SUBMITTED_AT",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "SUBMITTED_AT",
+          "columnType": "Date",
+          "database": "T53::store::ReportingDb",
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::ReportingDb.reg.TRADE_REPORT.SUBMITTED_AT",
+          "tableName": "TRADE_REPORT",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::ReportingDb.reg.TRADE_REPORT.UTI",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "UTI",
+          "columnType": "Varchar",
+          "database": "T53::store::ReportingDb",
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::ReportingDb.reg.TRADE_REPORT.UTI",
+          "tableName": "TRADE_REPORT",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::ReportingDb.reg.TRADE_REPORT.UTI_PREFIX",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "UTI_PREFIX",
+          "columnType": "Varchar",
+          "database": "T53::store::ReportingDb",
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::ReportingDb.reg.TRADE_REPORT.UTI_PREFIX",
+          "tableName": "TRADE_REPORT",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.action",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.action<T53::store::ReportingDb.reg.TRADE_REPORT.ACTION_CD@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "expression": "EnumerationMapping ReportActionMap(TRADE_REPORT.ACTION_CD)",
+          "mapping": "T53::mapping::ReportingMapping",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "transform": "manual"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::ReportingDb.reg.TRADE_REPORT.ACTION_CD",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.reportDate",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.reportDate<T53::store::ReportingDb.reg.TRADE_REPORT.RPT_DATE@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::ReportingMapping",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::ReportingDb.reg.TRADE_REPORT.RPT_DATE",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.reporterLei",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.reporterLei<T53::store::ReportingDb.reg.TRADE_REPORT.REPORTER_LEI@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "expression": "name match reporterLei ~ TRADE_REPORT.REPORTER_LEI",
+          "mapping": "T53::mapping::ReportingMapping",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "transform": "inferred"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::ReportingDb.reg.TRADE_REPORT.REPORTER_LEI",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.submittedAt",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.submittedAt<T53::store::ReportingDb.reg.TRADE_REPORT.SUBMITTED_AT@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "expression": "name match submittedAt ~ TRADE_REPORT.SUBMITTED_AT",
+          "mapping": "T53::mapping::ReportingMapping",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "transform": "inferred"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::ReportingDb.reg.TRADE_REPORT.SUBMITTED_AT",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.uti",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.uti<T53::store::ReportingDb.reg.TRADE_REPORT.UTI@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "expression": "concat(TRADE_REPORT.UTI_PREFIX, TRADE_REPORT.UTI)",
+          "mapping": "T53::mapping::ReportingMapping",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "transform": "manual"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::ReportingDb.reg.TRADE_REPORT.UTI",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.uti",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.uti<T53::store::ReportingDb.reg.TRADE_REPORT.UTI_PREFIX@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "expression": "concat(TRADE_REPORT.UTI_PREFIX, TRADE_REPORT.UTI)",
+          "mapping": "T53::mapping::ReportingMapping",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53",
+          "transform": "manual"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::ReportingDb.reg.TRADE_REPORT.UTI_PREFIX",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.action",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.action@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.notionalMinor",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.notionalMinor@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.reportDate",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.reportDate@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.reporterLei",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.reporterLei@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.submittedAt",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.submittedAt@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission.uti",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::TradeReportSubmission.uti@2.0.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-10T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::TradeReportSubmission",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "class": "T53::supervision::TradeReportSubmission",
+      "expression": "EnumerationMapping ReportActionMap(TRADE_REPORT.ACTION_CD)",
+      "legendType": "T53::supervision::ReportAction",
+      "mapping": "T53::mapping::ReportingMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "TradeReportSubmission",
+      "ontologyType": "STRING",
+      "property": "action",
+      "release": "2.0.0",
+      "releasedOn": "2026-06-10",
+      "sourceColumns": [
+        "T53::store::ReportingDb.reg.TRADE_REPORT.ACTION_CD"
+      ],
+      "transform": "manual",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::TradeReportSubmission",
+      "expression": null,
+      "legendType": "Integer",
+      "mapping": "T53::mapping::ReportingMapping",
+      "multiplicity": "0..1",
+      "ontologyLabel": "TradeReportSubmission",
+      "ontologyType": null,
+      "property": "notionalMinor",
+      "release": "2.0.0",
+      "releasedOn": "2026-06-10",
+      "sourceColumns": [],
+      "transform": "unmapped",
+      "typeMatch": null
+    },
+    {
+      "class": "T53::supervision::TradeReportSubmission",
+      "expression": null,
+      "legendType": "StrictDate",
+      "mapping": "T53::mapping::ReportingMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "TradeReportSubmission",
+      "ontologyType": "DATE",
+      "property": "reportDate",
+      "release": "2.0.0",
+      "releasedOn": "2026-06-10",
+      "sourceColumns": [
+        "T53::store::ReportingDb.reg.TRADE_REPORT.RPT_DATE"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::TradeReportSubmission",
+      "expression": "name match reporterLei ~ TRADE_REPORT.REPORTER_LEI",
+      "legendType": "String",
+      "mapping": "T53::mapping::ReportingMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "TradeReportSubmission",
+      "ontologyType": null,
+      "property": "reporterLei",
+      "release": "2.0.0",
+      "releasedOn": "2026-06-10",
+      "sourceColumns": [
+        "T53::store::ReportingDb.reg.TRADE_REPORT.REPORTER_LEI"
+      ],
+      "transform": "inferred",
+      "typeMatch": null
+    },
+    {
+      "class": "T53::supervision::TradeReportSubmission",
+      "expression": "name match submittedAt ~ TRADE_REPORT.SUBMITTED_AT",
+      "legendType": "StrictDate",
+      "mapping": "T53::mapping::ReportingMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "TradeReportSubmission",
+      "ontologyType": "ZONED DATETIME",
+      "property": "submittedAt",
+      "release": "2.0.0",
+      "releasedOn": "2026-06-10",
+      "sourceColumns": [
+        "T53::store::ReportingDb.reg.TRADE_REPORT.SUBMITTED_AT"
+      ],
+      "transform": "inferred",
+      "typeMatch": false
+    },
+    {
+      "class": "T53::supervision::TradeReportSubmission",
+      "expression": "concat(TRADE_REPORT.UTI_PREFIX, TRADE_REPORT.UTI)",
+      "legendType": "String",
+      "mapping": "T53::mapping::ReportingMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "TradeReportSubmission",
+      "ontologyType": "STRING",
+      "property": "uti",
+      "release": "2.0.0",
+      "releasedOn": "2026-06-10",
+      "sourceColumns": [
+        "T53::store::ReportingDb.reg.TRADE_REPORT.UTI",
+        "T53::store::ReportingDb.reg.TRADE_REPORT.UTI_PREFIX"
+      ],
+      "transform": "manual",
+      "typeMatch": true
+    }
+  ],
+  "outcome": {
+    "byTransform": {
+      "direct": 1,
+      "inferred": 2,
+      "manual": 2,
+      "unmapped": 1
+    },
+    "classes": 1,
+    "inferred": [
+      "T53::supervision::TradeReportSubmission.reporterLei",
+      "T53::supervision::TradeReportSubmission.submittedAt"
+    ],
+    "manual": [
+      "T53::supervision::TradeReportSubmission.action",
+      "T53::supervision::TradeReportSubmission.uti"
+    ],
+    "ontology": {
+      "labels": {
+        "T53::supervision::TradeReportSubmission": "TradeReportSubmission"
+      },
+      "notDeclared": [
+        "T53::supervision::TradeReportSubmission.notionalMinor",
+        "T53::supervision::TradeReportSubmission.reporterLei"
+      ],
+      "typeMismatches": [
+        {
+          "legendType": "StrictDate",
+          "ontologyType": "ZONED DATETIME",
+          "property": "T53::supervision::TradeReportSubmission.submittedAt"
+        }
+      ]
+    },
+    "properties": 6,
+    "skippedClasses": [
+      {
+        "class": "T53::supervision::ComplaintCase",
+        "status": "draft",
+        "version": "2.1.0-SNAPSHOT"
+      }
+    ],
+    "unmapped": [
+      "T53::supervision::TradeReportSubmission.notionalMinor"
+    ]
+  }
+}

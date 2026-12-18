@@ -1,0 +1,8 @@
+{
+  "name": "cf-t64-calm-live",
+  "private": true,
+  "description": "T64 live check: the pinned FINOS CALM CLI validates the adapter's architecture fixture.",
+  "dependencies": {
+    "@finos/calm-cli": "1.76.0"
+  }
+}

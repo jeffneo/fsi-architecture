@@ -1,0 +1,183 @@
+{
+  "scenario": "S34",
+  "question": "Do different financing arrangements depend on a single clearing group?",
+  "cases": {
+    "positive": {
+      "params": {
+        "groupId": "FD-P-ALD",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "agreements": [
+          "FD-AGR1",
+          "FD-AGR2",
+          "FD-AGR3"
+        ],
+        "funds": [
+          "FD-PF-ALPHA",
+          "FD-PF-BETA"
+        ],
+        "positions": [
+          "FD-POS-A1",
+          "FD-POS-B1"
+        ],
+        "financedMinor": 700000000
+      },
+      "graph": {
+        "agreements": [
+          "FD-AGR1",
+          "FD-AGR2",
+          "FD-AGR3"
+        ],
+        "funds": [
+          "FD-PF-ALPHA",
+          "FD-PF-BETA"
+        ],
+        "positions": [
+          "FD-POS-A1",
+          "FD-POS-B1"
+        ],
+        "financedMinor": 700000000
+      },
+      "baseline": {
+        "agreements": [
+          "FD-AGR1"
+        ],
+        "funds": [
+          "FD-PF-ALPHA"
+        ],
+        "positions": [
+          "FD-POS-A1"
+        ],
+        "financedMinor": 500000000
+      },
+      "why": "Aldane's prime broker finances position A1; Pellow Securities, an independent broker, finances A1 again (repo) and B1, and has cleared through Aldane Clearing since 2026-04-01. Two paths reach A1: it counts once (EUR 5m + 2m = 7m). The A2 agreement starts 2026-07-01. Broker totals by stated group see Aldane's own agreement only."
+    },
+    "near_miss": {
+      "params": {
+        "groupId": "FD-P-ROOK",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "agreements": [
+          "FD-AGR4"
+        ],
+        "funds": [
+          "FD-PF-BETA"
+        ],
+        "positions": [
+          "FD-POS-B2"
+        ],
+        "financedMinor": 300000000
+      },
+      "graph": {
+        "agreements": [
+          "FD-AGR4"
+        ],
+        "funds": [
+          "FD-PF-BETA"
+        ],
+        "positions": [
+          "FD-POS-B2"
+        ],
+        "financedMinor": 300000000
+      },
+      "baseline": {
+        "agreements": [
+          "FD-AGR4"
+        ],
+        "funds": [
+          "FD-PF-BETA"
+        ],
+        "positions": [
+          "FD-POS-B2"
+        ],
+        "financedMinor": 300000000
+      },
+      "why": "Rookwood is its own group and clears through Tessan: one agreement, which broker totals also show."
+    },
+    "out_of_time": {
+      "params": {
+        "groupId": "FD-P-ALD",
+        "asOf": "2026-03-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "agreements": [
+          "FD-AGR1"
+        ],
+        "funds": [
+          "FD-PF-ALPHA"
+        ],
+        "positions": [
+          "FD-POS-A1"
+        ],
+        "financedMinor": 500000000
+      },
+      "graph": {
+        "agreements": [
+          "FD-AGR1"
+        ],
+        "funds": [
+          "FD-PF-ALPHA"
+        ],
+        "positions": [
+          "FD-POS-A1"
+        ],
+        "financedMinor": 500000000
+      },
+      "baseline": {
+        "agreements": [
+          "FD-AGR1"
+        ],
+        "funds": [
+          "FD-PF-ALPHA"
+        ],
+        "positions": [
+          "FD-POS-A1"
+        ],
+        "financedMinor": 500000000
+      },
+      "why": "Before 2026-04-01 Pellow cleared through Tessan: only Aldane's own agreement depended on the group. Both methods agree."
+    },
+    "restricted": {
+      "params": {
+        "groupId": "FD-P-KESS",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "agreements": [],
+        "funds": [],
+        "positions": [],
+        "financedMinor": 0
+      },
+      "graph": {
+        "agreements": [],
+        "funds": [],
+        "positions": [],
+        "financedMinor": 0
+      },
+      "baseline": {
+        "agreements": [],
+        "funds": [],
+        "positions": [],
+        "financedMinor": 0
+      },
+      "why": "Kessel's securities-lending agreement is treasury-restricted: a persona without that scope sees no dependency and no amount."
+    }
+  },
+  "comparison": {
+    "metric": "agreements depending on the group that the method does not attribute to it, and the financed value misstated",
+    "graph": {
+      "uncoveredAgreements": 0,
+      "financedMinorError": 0
+    },
+    "baseline": {
+      "uncoveredAgreements": 2,
+      "financedMinorError": 200000000
+    }
+  }
+}

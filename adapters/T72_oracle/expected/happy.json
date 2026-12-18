@@ -1,0 +1,310 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T72-B1",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Larkspur Freight Ltd",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "partyType": "Company",
+          "run": "x-t72",
+          "source": "oracle",
+          "sourceId": "T72-B1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-B2",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Moorgate Bakery Co",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "partyType": "Company",
+          "run": "x-t72",
+          "source": "oracle",
+          "sourceId": "T72-B2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-B3",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Quillon Dental LLP",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "partyType": "Company",
+          "run": "x-t72",
+          "source": "oracle",
+          "sourceId": "T72-B3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F1",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F2",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F3",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F4",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F4",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T72-B1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B1>T72-F1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T72-B1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B1>T72-F2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F2",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T72-B2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B2>T72-F3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F3",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T72-B3",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B3>T72-F4",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F4",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "amountMinor": 125000000,
+      "asOfDate": "2026-06-01",
+      "book": "COMMERCIAL",
+      "borrowerId": "T72-B1",
+      "borrowerName": "Larkspur Freight Ltd",
+      "currency": "USD",
+      "facilityId": "T72-F1",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 8500050,
+      "asOfDate": "2026-06-01",
+      "book": "RETAIL",
+      "borrowerId": "T72-B1",
+      "borrowerName": "Larkspur Freight Ltd",
+      "currency": "USD",
+      "facilityId": "T72-F2",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 42000000,
+      "asOfDate": "2026-06-01",
+      "book": "COMMERCIAL",
+      "borrowerId": "T72-B2",
+      "borrowerName": "Moorgate Bakery Co",
+      "currency": "USD",
+      "facilityId": "T72-F3",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 6000075,
+      "asOfDate": "2026-06-01",
+      "book": "RETAIL",
+      "borrowerId": "T72-B3",
+      "borrowerName": "Quillon Dental LLP",
+      "currency": "USD",
+      "facilityId": "T72-F4",
+      "table": "T72_FACILITY"
+    }
+  ],
+  "outcome": {
+    "borrowers": {
+      "T72-B1": {
+        "books": [
+          "COMMERCIAL",
+          "RETAIL"
+        ],
+        "totalMinor": 133500050
+      },
+      "T72-B2": {
+        "books": [
+          "COMMERCIAL"
+        ],
+        "totalMinor": 42000000
+      },
+      "T72-B3": {
+        "books": [
+          "RETAIL"
+        ],
+        "totalMinor": 6000075
+      }
+    },
+    "borrowersSpanningBooks": [
+      "T72-B1"
+    ],
+    "equivalence": [],
+    "rejected": [],
+    "snapshots": [
+      {
+        "rows": 4,
+        "scn": 3184417,
+        "snapshot": 0,
+        "table": "T72_FACILITY",
+        "totalMinor": 181500125
+      }
+    ]
+  }
+}

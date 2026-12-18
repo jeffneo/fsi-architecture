@@ -1,0 +1,299 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T26-ACC-1",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-03T09:00:00Z",
+          "observedAt": "2026-06-03T09:00:01Z",
+          "run": "x-t26",
+          "source": "core-banking",
+          "sourceId": "T26-ACC-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T26-ACC-2",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-03T09:00:00Z",
+          "observedAt": "2026-06-03T09:00:01Z",
+          "run": "x-t26",
+          "source": "core-banking",
+          "sourceId": "T26-ACC-2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T26-ACC-3",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-03T10:00:00Z",
+          "observedAt": "2026-06-03T10:00:01Z",
+          "run": "x-t26",
+          "source": "core-banking",
+          "sourceId": "T26-ACC-3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T26-ACC-4",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-03T10:00:00Z",
+          "observedAt": "2026-06-03T10:00:01Z",
+          "run": "x-t26",
+          "source": "core-banking",
+          "sourceId": "T26-ACC-4",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "source": "core-banking",
+          "sourceId": "T26-PAY-11",
+          "tenant": "N",
+          "version": 1
+        },
+        "label": "Payment",
+        "props": {
+          "amountMinor": 50000,
+          "currency": "EUR",
+          "effectiveFrom": "2026-06-03T09:00:00Z",
+          "effectiveTo": null,
+          "eventId": "T26-EV-11",
+          "id": "T26-PAY-11",
+          "observedAt": "2026-06-03T09:00:01Z",
+          "run": "x-t26",
+          "type": "payment_posted"
+        }
+      },
+      {
+        "key": {
+          "source": "core-banking",
+          "sourceId": "T26-PAY-13",
+          "tenant": "N",
+          "version": 1
+        },
+        "label": "Payment",
+        "props": {
+          "amountMinor": 7000,
+          "currency": "EUR",
+          "effectiveFrom": "2026-06-03T10:00:00Z",
+          "effectiveTo": null,
+          "eventId": "T26-EV-13",
+          "id": "T26-PAY-13",
+          "observedAt": "2026-06-03T10:00:01Z",
+          "run": "x-t26",
+          "type": "payment_posted"
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T26-ACC-1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "key": {
+          "source": "core-banking",
+          "sourceId": "T26-PAY-11",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-03T09:00:00Z",
+          "effectiveTo": null,
+          "observedAt": "2026-06-03T09:00:01Z",
+          "run": "x-t26"
+        },
+        "to": {
+          "key": {
+            "source": "core-banking",
+            "sourceId": "T26-PAY-11",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "type": "SENT"
+      },
+      {
+        "from": {
+          "key": {
+            "source": "core-banking",
+            "sourceId": "T26-PAY-11",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "key": {
+          "source": "core-banking",
+          "sourceId": "T26-PAY-11",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-03T09:00:00Z",
+          "effectiveTo": null,
+          "observedAt": "2026-06-03T09:00:01Z",
+          "run": "x-t26"
+        },
+        "to": {
+          "key": {
+            "id": "T26-ACC-2",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "TO"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T26-ACC-3",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "key": {
+          "source": "core-banking",
+          "sourceId": "T26-PAY-13",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-03T10:00:00Z",
+          "effectiveTo": null,
+          "observedAt": "2026-06-03T10:00:01Z",
+          "run": "x-t26"
+        },
+        "to": {
+          "key": {
+            "source": "core-banking",
+            "sourceId": "T26-PAY-13",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "type": "SENT"
+      },
+      {
+        "from": {
+          "key": {
+            "source": "core-banking",
+            "sourceId": "T26-PAY-13",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "key": {
+          "source": "core-banking",
+          "sourceId": "T26-PAY-13",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-03T10:00:00Z",
+          "effectiveTo": null,
+          "observedAt": "2026-06-03T10:00:01Z",
+          "run": "x-t26"
+        },
+        "to": {
+          "key": {
+            "id": "T26-ACC-4",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "TO"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "amountMinor": 50000,
+      "currency": "EUR",
+      "effectiveFrom": "2026-06-03T09:00:00Z",
+      "eventId": "T26-EV-11",
+      "observedAt": "2026-06-03T09:00:01Z",
+      "payee": "T26-ACC-2",
+      "payer": "T26-ACC-1",
+      "schemaVersion": 2,
+      "source": "core-banking",
+      "sourceId": "T26-PAY-11",
+      "tenant": "N",
+      "type": "payment_posted",
+      "version": 1
+    },
+    {
+      "amountMinor": 7000,
+      "currency": "EUR",
+      "effectiveFrom": "2026-06-03T10:00:00Z",
+      "eventId": "T26-EV-13",
+      "observedAt": "2026-06-03T10:00:01Z",
+      "payee": "T26-ACC-4",
+      "payer": "T26-ACC-3",
+      "schemaVersion": 2,
+      "source": "core-banking",
+      "sourceId": "T26-PAY-13",
+      "tenant": "N",
+      "type": "payment_posted",
+      "version": 1
+    }
+  ],
+  "outcome": {
+    "accepted": 2,
+    "compatibility": {
+      "compatible": false,
+      "droppedWriterFields": [
+        "channel"
+      ],
+      "problems": [
+        "payee: writer union branch null has no match in reader string",
+        "type: writer symbols ['payment_returned'] unknown to the reader enum"
+      ]
+    },
+    "links": [
+      [
+        "T26-ACC-1",
+        "T26-ACC-2"
+      ],
+      [
+        "T26-ACC-3",
+        "T26-ACC-4"
+      ]
+    ],
+    "rejected": [
+      {
+        "eventId": "T26-EV-12",
+        "reason": "schema mismatch: ['null', 'string'] not found in string"
+      },
+      {
+        "eventId": "T26-EV-14",
+        "reason": "payment_returned not found in reader symbol list finance.connected.payments.v1.PaymentEventType, known symbols: ['payment_posted', 'payment_reversed']"
+      }
+    ],
+    "reversed": [],
+    "schemaVersion": 2
+  }
+}

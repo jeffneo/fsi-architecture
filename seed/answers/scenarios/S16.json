@@ -1,0 +1,205 @@
+{
+  "scenario": "S16",
+  "question": "Which fails share a broken instruction, custodian or earlier allocation?",
+  "cases": {
+    "positive": {
+      "params": {
+        "failId": "TR-FAIL-1",
+        "asOf": "2026-06-06T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "cause": {
+          "kind": "instruction",
+          "ids": [
+            "TR-SSI-ALPHA-1",
+            "TR-SSI-ALPHA-2"
+          ]
+        },
+        "fails": [
+          "TR-FAIL-1",
+          "TR-FAIL-2",
+          "TR-FAIL-3"
+        ],
+        "feesMinor": 54000,
+        "owners": [
+          "TR-TEAM-SSI"
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "cause": {
+          "kind": "instruction",
+          "ids": [
+            "TR-SSI-ALPHA-1",
+            "TR-SSI-ALPHA-2"
+          ]
+        },
+        "fails": [
+          "TR-FAIL-1",
+          "TR-FAIL-2",
+          "TR-FAIL-3"
+        ],
+        "feesMinor": 54000,
+        "owners": [
+          "TR-TEAM-SSI"
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "cause": {
+          "kind": "instruction",
+          "ids": [
+            "TR-SSI-ALPHA-1"
+          ]
+        },
+        "fails": [
+          "TR-FAIL-1",
+          "TR-FAIL-2"
+        ],
+        "feesMinor": 36000,
+        "owners": [
+          "TR-TEAM-SSI"
+        ]
+      },
+      "why": "TR-FAIL-1/2 settle via TR-SSI-ALPHA-1; TR-FAIL-3's allocation was made under the amended version TR-SSI-ALPHA-2 (AMENDS ALPHA-1), so all three share one broken instruction. TR-FAIL-6 was resolved on 2026-06-05 and TR-FAIL-5 is prime-brokerage restricted. Exact-ID grouping splits off TR-FAIL-3."
+    },
+    "near_miss": {
+      "params": {
+        "failId": "TR-FAIL-4",
+        "asOf": "2026-06-06T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "cause": {
+          "kind": null,
+          "ids": []
+        },
+        "fails": [
+          "TR-FAIL-4"
+        ],
+        "feesMinor": 5000,
+        "owners": [
+          "TR-TEAM-OPS"
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "cause": {
+          "kind": null,
+          "ids": []
+        },
+        "fails": [
+          "TR-FAIL-4"
+        ],
+        "feesMinor": 5000,
+        "owners": [
+          "TR-TEAM-OPS"
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "cause": {
+          "kind": null,
+          "ids": []
+        },
+        "fails": [
+          "TR-FAIL-4"
+        ],
+        "feesMinor": 5000,
+        "owners": [
+          "TR-TEAM-OPS"
+        ]
+      },
+      "why": "TR-FAIL-4 is insufficient securities on TR-SSI-GAMMA-1: no shared instruction, allocation or custodian cause. Both methods leave it alone."
+    },
+    "out_of_time": {
+      "params": {
+        "failId": "TR-FAIL-1",
+        "asOf": "2026-06-04T18:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "cause": {
+          "kind": "instruction",
+          "ids": [
+            "TR-SSI-ALPHA-1",
+            "TR-SSI-ALPHA-2"
+          ]
+        },
+        "fails": [
+          "TR-FAIL-1",
+          "TR-FAIL-2",
+          "TR-FAIL-6"
+        ],
+        "feesMinor": 43000,
+        "owners": [
+          "TR-TEAM-SSI"
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "cause": {
+          "kind": "instruction",
+          "ids": [
+            "TR-SSI-ALPHA-1",
+            "TR-SSI-ALPHA-2"
+          ]
+        },
+        "fails": [
+          "TR-FAIL-1",
+          "TR-FAIL-2",
+          "TR-FAIL-6"
+        ],
+        "feesMinor": 43000,
+        "owners": [
+          "TR-TEAM-SSI"
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "cause": {
+          "kind": "instruction",
+          "ids": [
+            "TR-SSI-ALPHA-1"
+          ]
+        },
+        "fails": [
+          "TR-FAIL-1",
+          "TR-FAIL-2",
+          "TR-FAIL-6"
+        ],
+        "feesMinor": 43000,
+        "owners": [
+          "TR-TEAM-SSI"
+        ]
+      },
+      "why": "At 2026-06-04T18:00Z TR-FAIL-3 does not exist yet and TR-FAIL-6 is still open: the group is FAIL-1, -2, -6. The amended ALPHA-2 is already in force and part of the cause lineage; the ticket view names only ALPHA-1."
+    },
+    "restricted": {
+      "params": {
+        "failId": "TR-FAIL-5",
+        "asOf": "2026-06-06T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "TR-FAIL-5 carries scope prime-brokerage; the persona has no scopes."
+    }
+  },
+  "comparison": {
+    "metric": "cases answered exactly (cause, grouped fails, fees, owners)",
+    "graph": 4,
+    "baseline": 2
+  }
+}

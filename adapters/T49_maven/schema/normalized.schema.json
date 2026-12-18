@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T49 normalized component: one CycloneDX component of a Maven build, with its place in the dependency graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["group", "name", "version", "purl", "scope", "depth", "direct", "linkage"],
+  "properties": {
+    "group": {"type": "string"},
+    "name": {"type": "string", "minLength": 1},
+    "version": {"type": "string"},
+    "purl": {"type": "string", "pattern": "^pkg:maven/[^?]+@[^?]+$"},
+    "scope": {"enum": ["required", "optional", "excluded"]},
+    "depth": {"type": ["integer", "null"], "minimum": 1},
+    "direct": {"type": "boolean"},
+    "linkage": {"enum": ["dynamic", "bundled"]}
+  }
+}

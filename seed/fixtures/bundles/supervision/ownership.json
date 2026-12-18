@@ -1,0 +1,127 @@
+{
+  "source": "Synthetic dated control evidence: one record per version of an ownership assertion; a later version supersedes the earlier one (core OwnershipAssertion model, scene B).",
+  "assertions": [
+    {
+      "id": "SV-OA-01",
+      "version": 1,
+      "owner": "SV-P-ATLAS",
+      "owned": "SV-P-ATLFUND",
+      "stakeBps": 10000,
+      "verifiedControl": true,
+      "docId": "SV-DOC-01",
+      "effectiveFrom": "2024-01-01T00:00:00Z",
+      "observedAt": "2024-01-05T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-02",
+      "version": 1,
+      "owner": "SV-P-ATLFUND",
+      "owned": "SV-P-ATLSHIP",
+      "stakeBps": 8000,
+      "verifiedControl": true,
+      "docId": "SV-DOC-02",
+      "effectiveFrom": "2024-06-01T00:00:00Z",
+      "observedAt": "2024-06-03T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-03",
+      "version": 1,
+      "owner": "SV-P-ATLAS",
+      "owned": "SV-P-ATLRV",
+      "stakeBps": 10000,
+      "verifiedControl": true,
+      "docId": "SV-DOC-03",
+      "effectiveFrom": "2025-09-01T00:00:00Z",
+      "observedAt": "2025-09-02T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-04",
+      "version": 1,
+      "owner": "SV-P-BOREAL",
+      "owned": "SV-P-BORFIN",
+      "stakeBps": 10000,
+      "verifiedControl": true,
+      "docId": "SV-DOC-04",
+      "effectiveFrom": "2026-05-15T00:00:00Z",
+      "observedAt": "2026-05-16T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-05",
+      "version": 1,
+      "owner": "SV-P-CORVID",
+      "owned": "SV-P-CORVFIN",
+      "stakeBps": 7500,
+      "verifiedControl": true,
+      "docId": "SV-DOC-05",
+      "effectiveFrom": "2023-01-01T00:00:00Z",
+      "observedAt": "2023-01-03T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-10",
+      "version": 1,
+      "owner": "SV-P-VOLKOV",
+      "owned": "SV-P-NORDHAVN",
+      "stakeBps": 6000,
+      "verifiedControl": true,
+      "docId": "SV-DOC-10",
+      "effectiveFrom": "2025-11-01T00:00:00Z",
+      "observedAt": "2025-11-03T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-11",
+      "version": 1,
+      "owner": "SV-P-NORDHAVN",
+      "owned": "SV-P-KESTREL",
+      "stakeBps": 4000,
+      "verifiedControl": false,
+      "docId": "SV-DOC-11A",
+      "effectiveFrom": "2025-10-01T00:00:00Z",
+      "observedAt": "2025-10-01T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-11",
+      "version": 2,
+      "owner": "SV-P-NORDHAVN",
+      "owned": "SV-P-KESTREL",
+      "stakeBps": 7500,
+      "verifiedControl": true,
+      "docId": "SV-DOC-11B",
+      "effectiveFrom": "2025-12-01T00:00:00Z",
+      "observedAt": "2025-12-02T00:00:00Z",
+      "supersedesVersion": 1
+    },
+    {
+      "id": "SV-OA-12",
+      "version": 1,
+      "owner": "SV-P-VOLKOV",
+      "owned": "SV-P-LARKSPUR",
+      "stakeBps": 5100,
+      "verifiedControl": true,
+      "docId": "SV-DOC-12",
+      "effectiveFrom": "2026-01-15T00:00:00Z",
+      "observedAt": "2026-01-16T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-13",
+      "version": 1,
+      "owner": "SV-P-ORLAN",
+      "owned": "SV-P-PERGOLA",
+      "stakeBps": 3000,
+      "verifiedControl": false,
+      "docId": "SV-DOC-13",
+      "effectiveFrom": "2025-05-01T00:00:00Z",
+      "observedAt": "2025-05-02T00:00:00Z"
+    },
+    {
+      "id": "SV-OA-14",
+      "version": 1,
+      "owner": "SV-P-SABLE",
+      "owned": "SV-P-TIDEWAY",
+      "stakeBps": 6500,
+      "verifiedControl": true,
+      "docId": "SV-DOC-14",
+      "effectiveFrom": "2026-09-01T00:00:00Z",
+      "observedAt": "2026-08-20T00:00:00Z"
+    }
+  ]
+}

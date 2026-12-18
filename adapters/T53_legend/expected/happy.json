@@ -1,0 +1,875 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T53::supervision::FiledExposure",
+          "tenant": "N"
+        },
+        "label": "LegendClass",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "name": "FiledExposure",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyLabel": "FiledExposure",
+          "package": "T53::supervision",
+          "path": "T53::supervision::FiledExposure",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::SupervisoryFiling",
+          "tenant": "N"
+        },
+        "label": "LegendClass",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "name": "SupervisoryFiling",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyLabel": "SupervisoryFiling",
+          "package": "T53::supervision",
+          "path": "T53::supervision::SupervisoryFiling",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::FiledExposure.amountMinor",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "Integer",
+          "multiplicity": "1..1",
+          "name": "amountMinor",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "INTEGER",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.amountMinor@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::FiledExposure.currency",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "String",
+          "multiplicity": "1..1",
+          "name": "currency",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "STRING",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.currency@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::FiledExposure.exposureType",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "String",
+          "multiplicity": "1..1",
+          "name": "exposureType",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "STRING",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.exposureType@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::SupervisoryFiling.filingId",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "String",
+          "multiplicity": "1..1",
+          "name": "filingId",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "STRING",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.filingId@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::SupervisoryFiling.reportDate",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "StrictDate",
+          "multiplicity": "1..1",
+          "name": "reportDate",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "DATE",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.reportDate@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::SupervisoryFiling.revision",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "Integer",
+          "multiplicity": "1..1",
+          "name": "revision",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "INTEGER",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.revision@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::supervision::SupervisoryFiling.submittedAt",
+          "tenant": "N"
+        },
+        "label": "LegendProperty",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "legendType": "DateTime",
+          "multiplicity": "1..1",
+          "name": "submittedAt",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "ontologyType": "ZONED DATETIME",
+          "run": "x-t53",
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.submittedAt@1.4.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.EXPOSURE.AMT_MINOR",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "AMT_MINOR",
+          "columnType": "BigInt",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.EXPOSURE.AMT_MINOR",
+          "tableName": "EXPOSURE",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.EXPOSURE.CCY",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "CCY",
+          "columnType": "Varchar",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.EXPOSURE.CCY",
+          "tableName": "EXPOSURE",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.EXPOSURE.EXP_TYPE",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "EXP_TYPE",
+          "columnType": "Varchar",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.EXPOSURE.EXP_TYPE",
+          "tableName": "EXPOSURE",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.FILING.FILING_ID",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "FILING_ID",
+          "columnType": "Varchar",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.FILING.FILING_ID",
+          "tableName": "FILING",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.FILING.REPORT_DT",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "REPORT_DT",
+          "columnType": "Date",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.FILING.REPORT_DT",
+          "tableName": "FILING",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.FILING.REV",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "REV",
+          "columnType": "Integer",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.FILING.REV",
+          "tableName": "FILING",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T53::store::SupervisionDb.reg.FILING.SUBMITTED_TS",
+          "tenant": "N"
+        },
+        "label": "LegendSourceColumn",
+        "props": {
+          "columnName": "SUBMITTED_TS",
+          "columnType": "Timestamp",
+          "database": "T53::store::SupervisionDb",
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "schemaName": "reg",
+          "source": "legend",
+          "sourceId": "T53::store::SupervisionDb.reg.FILING.SUBMITTED_TS",
+          "tableName": "FILING",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::FiledExposure.amountMinor",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.amountMinor<T53::store::SupervisionDb.reg.EXPOSURE.AMT_MINOR@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.EXPOSURE.AMT_MINOR",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::FiledExposure.currency",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.currency<T53::store::SupervisionDb.reg.EXPOSURE.CCY@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": "toUpper(EXPOSURE.CCY)",
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "manual"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.EXPOSURE.CCY",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::FiledExposure.exposureType",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.exposureType<T53::store::SupervisionDb.reg.EXPOSURE.EXP_TYPE@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.EXPOSURE.EXP_TYPE",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.filingId",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.filingId<T53::store::SupervisionDb.reg.FILING.FILING_ID@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.FILING.FILING_ID",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.reportDate",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.reportDate<T53::store::SupervisionDb.reg.FILING.REPORT_DT@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.FILING.REPORT_DT",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.revision",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.revision<T53::store::SupervisionDb.reg.FILING.REV@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.FILING.REV",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.submittedAt",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.submittedAt<T53::store::SupervisionDb.reg.FILING.SUBMITTED_TS@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "expression": null,
+          "mapping": "T53::mapping::SupervisionMapping",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53",
+          "transform": "direct"
+        },
+        "to": {
+          "key": {
+            "id": "T53::store::SupervisionDb.reg.FILING.SUBMITTED_TS",
+            "tenant": "N"
+          },
+          "label": "LegendSourceColumn"
+        },
+        "type": "LEGEND_DERIVED_FROM"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::FiledExposure.amountMinor",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.amountMinor@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::FiledExposure",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::FiledExposure.currency",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.currency@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::FiledExposure",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::FiledExposure.exposureType",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::FiledExposure.exposureType@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::FiledExposure",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.filingId",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.filingId@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.reportDate",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.reportDate@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.revision",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.revision@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling.submittedAt",
+            "tenant": "N"
+          },
+          "label": "LegendProperty"
+        },
+        "key": {
+          "source": "legend",
+          "sourceId": "T53::supervision::SupervisoryFiling.submittedAt@1.4.0",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-05-20T00:00:00Z",
+          "run": "x-t53"
+        },
+        "to": {
+          "key": {
+            "id": "T53::supervision::SupervisoryFiling",
+            "tenant": "N"
+          },
+          "label": "LegendClass"
+        },
+        "type": "LEGEND_PROPERTY_OF"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "class": "T53::supervision::FiledExposure",
+      "expression": null,
+      "legendType": "Integer",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "FiledExposure",
+      "ontologyType": "INTEGER",
+      "property": "amountMinor",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.EXPOSURE.AMT_MINOR"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::FiledExposure",
+      "expression": "toUpper(EXPOSURE.CCY)",
+      "legendType": "String",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "FiledExposure",
+      "ontologyType": "STRING",
+      "property": "currency",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.EXPOSURE.CCY"
+      ],
+      "transform": "manual",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::FiledExposure",
+      "expression": null,
+      "legendType": "String",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "FiledExposure",
+      "ontologyType": "STRING",
+      "property": "exposureType",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.EXPOSURE.EXP_TYPE"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::SupervisoryFiling",
+      "expression": null,
+      "legendType": "String",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "SupervisoryFiling",
+      "ontologyType": "STRING",
+      "property": "filingId",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.FILING.FILING_ID"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::SupervisoryFiling",
+      "expression": null,
+      "legendType": "StrictDate",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "SupervisoryFiling",
+      "ontologyType": "DATE",
+      "property": "reportDate",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.FILING.REPORT_DT"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::SupervisoryFiling",
+      "expression": null,
+      "legendType": "Integer",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "SupervisoryFiling",
+      "ontologyType": "INTEGER",
+      "property": "revision",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.FILING.REV"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    },
+    {
+      "class": "T53::supervision::SupervisoryFiling",
+      "expression": null,
+      "legendType": "DateTime",
+      "mapping": "T53::mapping::SupervisionMapping",
+      "multiplicity": "1..1",
+      "ontologyLabel": "SupervisoryFiling",
+      "ontologyType": "ZONED DATETIME",
+      "property": "submittedAt",
+      "release": "1.4.0",
+      "releasedOn": "2026-05-20",
+      "sourceColumns": [
+        "T53::store::SupervisionDb.reg.FILING.SUBMITTED_TS"
+      ],
+      "transform": "direct",
+      "typeMatch": true
+    }
+  ],
+  "outcome": {
+    "byTransform": {
+      "direct": 6,
+      "manual": 1
+    },
+    "classes": 2,
+    "inferred": [],
+    "manual": [
+      "T53::supervision::FiledExposure.currency"
+    ],
+    "ontology": {
+      "labels": {
+        "T53::supervision::FiledExposure": "FiledExposure",
+        "T53::supervision::SupervisoryFiling": "SupervisoryFiling"
+      },
+      "notDeclared": [],
+      "typeMismatches": []
+    },
+    "properties": 7,
+    "skippedClasses": [],
+    "unmapped": []
+  }
+}

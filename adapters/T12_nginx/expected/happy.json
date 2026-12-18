@@ -1,0 +1,131 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C1",
+      "correlationId": "c-001",
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u1",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 200,
+      "upstream": "127.0.0.1:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C2",
+      "correlationId": "c-002",
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u1",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 200,
+      "upstream": "127.0.0.1:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C1",
+      "correlationId": "c-003",
+      "limit": "PASSED",
+      "method": "GET",
+      "portalUser": "u1",
+      "route": "/api/cases/{caseId}/related",
+      "status": 200,
+      "upstream": "127.0.0.1:8081"
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C3",
+      "correlationId": "c-004",
+      "limit": "REJECTED",
+      "method": "GET",
+      "portalUser": "u1",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 429,
+      "upstream": null
+    },
+    {
+      "bodyBytes": 0,
+      "caseId": "T12-C3",
+      "correlationId": "c-005",
+      "limit": "REJECTED",
+      "method": "GET",
+      "portalUser": "u1",
+      "route": "/api/cases/{caseId}/paths",
+      "status": 429,
+      "upstream": null
+    },
+    {
+      "bodyBytes": 120,
+      "caseId": null,
+      "correlationId": "c-006",
+      "limit": "PASSED",
+      "method": "POST",
+      "portalUser": "u2",
+      "route": "/api/cases/search",
+      "status": 200,
+      "upstream": "127.0.0.1:8081"
+    },
+    {
+      "bodyBytes": 8192,
+      "caseId": null,
+      "correlationId": "c-007",
+      "limit": null,
+      "method": "POST",
+      "portalUser": "u2",
+      "route": "/api/cases/search",
+      "status": 413,
+      "upstream": null
+    }
+  ],
+  "outcome": {
+    "blockedDatabaseAccess": [],
+    "boltExposure": [],
+    "byStatus": {
+      "200": 4,
+      "413": 1,
+      "429": 2
+    },
+    "missingCorrelationId": 0,
+    "rateLimited": [
+      {
+        "count": 2,
+        "portalUser": "u1",
+        "route": "/api/cases/{caseId}/paths"
+      }
+    ],
+    "requests": 7,
+    "routeLoad": [
+      {
+        "rejected": 2,
+        "requests": 4,
+        "route": "/api/cases/{caseId}/paths",
+        "slow": 0,
+        "upstreamErrors": 0
+      },
+      {
+        "rejected": 1,
+        "requests": 2,
+        "route": "/api/cases/search",
+        "slow": 0,
+        "upstreamErrors": 0
+      },
+      {
+        "rejected": 0,
+        "requests": 1,
+        "route": "/api/cases/{caseId}/related",
+        "slow": 0,
+        "upstreamErrors": 0
+      }
+    ],
+    "slowRequests": [],
+    "tooLarge": [
+      {
+        "count": 1,
+        "portalUser": "u2",
+        "route": "/api/cases/search"
+      }
+    ]
+  }
+}

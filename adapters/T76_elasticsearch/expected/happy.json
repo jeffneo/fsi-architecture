@@ -1,0 +1,105 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T76-N1",
+          "tenant": "N"
+        },
+        "label": "Document",
+        "props": {
+          "effectiveFrom": "2026-05-20T00:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "published": "2026-05-20",
+          "run": "x-t76",
+          "scope": "fraud",
+          "source": "elasticsearch",
+          "sourceId": "t76-notes/T76-N1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T76-N2",
+          "tenant": "N"
+        },
+        "label": "Document",
+        "props": {
+          "effectiveFrom": "2026-05-22T00:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "published": "2026-05-22",
+          "run": "x-t76",
+          "scope": "fraud",
+          "source": "elasticsearch",
+          "sourceId": "t76-notes/T76-N2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T76-N3",
+          "tenant": "N"
+        },
+        "label": "Document",
+        "props": {
+          "effectiveFrom": "2026-05-25T00:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "published": "2026-05-25",
+          "run": "x-t76",
+          "scope": "research",
+          "source": "elasticsearch",
+          "sourceId": "t76-notes/T76-N3",
+          "version": 1
+        }
+      }
+    ],
+    "rels": []
+  },
+  "normalized": [
+    {
+      "acl": [
+        "fraud"
+      ],
+      "docId": "T76-N1",
+      "offset": 120,
+      "op": "index",
+      "partyId": "T76-P1",
+      "result": "hit",
+      "version": 1
+    },
+    {
+      "acl": [
+        "fraud"
+      ],
+      "docId": "T76-N2",
+      "offset": 44,
+      "op": "index",
+      "partyId": "T76-P2",
+      "result": "hit",
+      "version": 1
+    },
+    {
+      "acl": [
+        "research"
+      ],
+      "docId": "T76-N3",
+      "offset": 8,
+      "op": "index",
+      "partyId": "T76-P1",
+      "result": "hit",
+      "version": 1
+    }
+  ],
+  "outcome": {
+    "aclRevised": [],
+    "deleteNotApplied": [],
+    "deleted": [],
+    "documents": 3,
+    "partyIds": [
+      "T76-P1",
+      "T76-P2"
+    ],
+    "records": 3,
+    "rejected": []
+  }
+}

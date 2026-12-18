@@ -1,0 +1,166 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T18-ACC-11",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t18",
+          "source": "cassandra",
+          "sourceId": "T18-ACC-11",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T18-ACC-12",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-02T10:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t18",
+          "source": "cassandra",
+          "sourceId": "T18-ACC-12",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T18-DEV-11",
+          "tenant": "N"
+        },
+        "label": "Device",
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t18",
+          "shared": false,
+          "source": "cassandra",
+          "sourceId": "T18-DEV-11",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T18-ACC-11",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "key": {
+          "source": "cassandra",
+          "sourceId": "T18-ACC-11>T18-DEV-11@2026-06-01",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "effectiveTo": "2026-06-30T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t18",
+          "seenAt": "2026-06-01T08:00:00Z"
+        },
+        "to": {
+          "key": {
+            "id": "T18-DEV-11",
+            "tenant": "N"
+          },
+          "label": "Device"
+        },
+        "type": "USED"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T18-ACC-12",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "key": {
+          "source": "cassandra",
+          "sourceId": "T18-ACC-12>T18-DEV-11@2026-06-02",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T10:00:00Z",
+          "effectiveTo": "2026-06-30T00:00:00Z",
+          "observedAt": "2026-06-10T00:00:00Z",
+          "run": "x-t18",
+          "seenAt": "2026-06-02T10:00:00Z"
+        },
+        "to": {
+          "key": {
+            "id": "T18-DEV-11",
+            "tenant": "N"
+          },
+          "label": "Device"
+        },
+        "type": "USED"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "account": "T18-ACC-11",
+      "bucket": "2026-06-01",
+      "device": "T18-DEV-11",
+      "expiresAt": "2026-06-30T00:00:00Z",
+      "seenAt": "2026-06-01T08:00:00Z",
+      "shared": false
+    },
+    {
+      "account": "T18-ACC-11",
+      "bucket": "2026-06-01",
+      "device": "T18-DEV-12",
+      "expiresAt": "2026-06-05T00:00:00Z",
+      "seenAt": "2026-06-01T09:00:00Z",
+      "shared": false
+    },
+    {
+      "account": "T18-ACC-12",
+      "bucket": "2026-06-02",
+      "device": "T18-DEV-11",
+      "expiresAt": "2026-06-30T00:00:00Z",
+      "seenAt": "2026-06-02T10:00:00Z",
+      "shared": false
+    }
+  ],
+  "outcome": {
+    "alert": true,
+    "asOf": "2026-06-10T00:00:00Z",
+    "edges": 2,
+    "expired": [
+      {
+        "account": "T18-ACC-11",
+        "bucket": "2026-06-01",
+        "device": "T18-DEV-12",
+        "expiresAt": "2026-06-05T00:00:00Z"
+      }
+    ],
+    "incompletePartitions": [
+      {
+        "account": "T18-ACC-11",
+        "bucket": "2026-06-02",
+        "expected": 1,
+        "found": 0
+      }
+    ],
+    "job": "T18-J2",
+    "partitionsPlanned": 3,
+    "partitionsRead": 2,
+    "rows": 3,
+    "unplannedPartitions": []
+  }
+}

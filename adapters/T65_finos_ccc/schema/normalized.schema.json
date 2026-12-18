@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T65 normalized control record: one assessment requirement or evidence row and whether it is demonstrated",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["controlId", "requirementId", "service", "evidenceId", "owner", "status"],
+  "properties": {
+    "controlId": {"type": "string", "minLength": 1},
+    "requirementId": {"type": "string", "minLength": 1},
+    "service": {"type": "string", "minLength": 1},
+    "evidenceId": {"type": ["string", "null"]},
+    "owner": {"type": ["string", "null"]},
+    "status": {"enum": ["no-evidence", "demonstrated", "document-only", "expired"]}
+  }
+}

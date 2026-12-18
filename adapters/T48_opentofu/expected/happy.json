@@ -1,0 +1,82 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "terraform_data.graph_auth",
+      "cidr": null,
+      "kind": "secret-ref",
+      "role": "primary",
+      "routeTable": null,
+      "sensitivePaths": [],
+      "zone": "eu-west-1a"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "terraform_data.net_backup",
+      "cidr": "10.20.0.0/20",
+      "kind": "network",
+      "role": "backup",
+      "routeTable": "rt-graph-backup",
+      "sensitivePaths": [],
+      "zone": "eu-west-1b"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "terraform_data.net_primary",
+      "cidr": "10.10.0.0/20",
+      "kind": "network",
+      "role": "primary",
+      "routeTable": "rt-graph-primary",
+      "sensitivePaths": [],
+      "zone": "eu-west-1a"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "terraform_data.vol_backup",
+      "cidr": null,
+      "kind": "volume",
+      "role": "backup",
+      "routeTable": null,
+      "sensitivePaths": [],
+      "zone": "eu-west-1b"
+    },
+    {
+      "actions": [
+        "create"
+      ],
+      "address": "terraform_data.vol_primary",
+      "cidr": null,
+      "kind": "volume",
+      "role": "primary",
+      "routeTable": null,
+      "sensitivePaths": [],
+      "zone": "eu-west-1a"
+    }
+  ],
+  "outcome": {
+    "changes": {
+      "create": 5
+    },
+    "formatVersion": "1.2",
+    "networkIndependence": {
+      "backup": "terraform_data.net_backup",
+      "independent": true,
+      "primary": "terraform_data.net_primary",
+      "reasons": []
+    },
+    "persistentDeletes": [],
+    "safeToApply": true,
+    "secretsInState": [],
+    "sensitiveVariablesInPlan": [],
+    "tofuVersion": "1.10.7"
+  }
+}

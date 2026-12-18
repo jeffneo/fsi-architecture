@@ -1,0 +1,14 @@
+# readelf --dynamic --wide trd-pricer (GNU readelf 2.42, x86-64 Linux build of the same binary; synthetic)
+
+Dynamic section at offset 0x2dc8 contains 29 entries:
+  Tag        Type                         Name/Value
+ 0x0000000000000001 (NEEDED)             Shared library: [libz.so.1]
+ 0x0000000000000001 (NEEDED)             Shared library: [libssl.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcrypto.so.3]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN/../lib/plugins]
+ 0x000000000000000c (INIT)               0x1000
+ 0x000000000000000d (FINI)               0x1d54
+ 0x000000006ffffffb (FLAGS_1)            Flags: PIE
+ 0x0000000000000000 (NULL)               0x0

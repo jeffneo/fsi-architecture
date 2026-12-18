@@ -1,0 +1,1202 @@
+# Scenario catalog: one record per README scenario. README-owned fields are refreshed by
+# `python -m jobs.scenarios.catalog sync`; bundle, adapter roles, status and notes are edited here.
+# owner is the buyer role the README names; fieldOwner is the field-team owner (README M8), not yet
+# assigned. Status: unbuilt, fixture only (comparator passes on the bundle fixture in Neo4j), blocked.
+catalogVersion: 1
+bundles:
+  core: Core walkthrough (tiny A–G dataset)
+  payments: Payments and retail banking
+  lending: Lending and private credit
+  insurance: Insurance
+  supervision: Supervision
+  trading: Trading and exchanges
+  funds: Funds and ratings
+  research: Private equity and research
+  operations: Operations and resilience
+scenarios:
+- id: S01
+  sector: Payments
+  title: Mule networks
+  owner: Head of fraud
+  question: Which confirmed losses involved new accounts using infrastructure tied to earlier cases?
+  dataPath: Account → device → account → payee. Filter public devices, then rank two-hop links known before the transfer.
+  demo: Kafka feeds observations. Flink supplies velocity. Spring adds evidence to the existing alert queue in shadow mode.
+  compare: Current rules plus velocity vs same rules plus paths. Compare confirmed loss captured at equal alert volume and
+    p99 latency.
+  stack:
+  - T05
+  - T17
+  - T03
+  - T19
+  - T26
+  - T35
+  - T71
+  bundle: core
+  run: demo42
+  requiredAdapters: []
+  optionalAdapters:
+  - T05
+  - T17
+  - T03
+  - T19
+  - T26
+  - T35
+  - T71
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Scene A''s tiny data (demo42, read only): P7''s payer A1 reaches confirmed case K1 through device D9 and A2,
+    known before the transfer; the public terminal is excluded before expansion. Velocity (Flink), the shadow alert queue
+    and alert volume at scale are not in the tiny data; one alert per case on both sides.'
+- id: S02
+  sector: Banking
+  title: Beneficial ownership
+  owner: Head of financial crime
+  question: How many reviews stall while analysts reconstruct indirect control?
+  dataPath: Company → shareholder → entity → person. Expand dated ownership paths, identify cycles and retain source documents.
+  demo: Project registry and KYC snapshots. Show path-level stakes and disputed identities for analyst review. Apply jurisdiction
+    rules separately.
+  compare: Blind comparison with signed files. Track minutes per file and missed verified owners. Avoid double counting overlapping
+    stakes.
+  stack:
+  - T07
+  - T08
+  - T16
+  - T39
+  - T43
+  - T44
+  - T83
+  bundle: core
+  run: demo42
+  requiredAdapters: []
+  optionalAdapters:
+  - T07
+  - T08
+  - T16
+  - T39
+  - T43
+  - T44
+  - T83
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Scene B''s tiny data (demo42, read only): CO''s ultimate owner AT (48% through BR, verified control on both
+    hops, documents F1 and F2) is missed by a one-level register lookup. The tiny data has no cycles and no overlapping stakes;
+    minutes per file and the jurisdiction rules are not measured.'
+- id: S03
+  sector: Insurance
+  title: Organized claims fraud
+  owner: Special investigations director
+  question: Do apparently independent claims share providers, payout accounts and vehicles?
+  dataPath: Claim → participant → repairer → other claim. Rank repeated combinations relative to local provider volume.
+  demo: Ingest claims in daily batches. Join document search results and graph evidence in the adjuster portal.
+  compare: Compare confirmed rings per 100 referrals and legitimate claims delayed against existing claim scores.
+  stack:
+  - T08
+  - T22
+  - T35
+  - T40
+  - T71
+  bundle: insurance
+  run: s-insurance
+  requiredAdapters: []
+  optionalAdapters:
+  - T08
+  - T22
+  - T35
+  - T40
+  - T71
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Claims JSON. Two suspicious combinations: one repairer''s claims from unrelated claimants all paid to one third
+    party''s token, and one vehicle claimed under two policies. A high-volume legitimate repairer paid directly to its own
+    token is not flagged; the claim score delays one of its large, late claims and misses the ring. Daily batch ingestion,
+    document search and model scores (T35) are not used.'
+- id: S04
+  sector: Enterprise
+  title: Risk report lineage
+  owner: Chief data officer
+  question: If a field changes tonight, which submissions and signatories are affected?
+  dataPath: Column → transform → metric → report → owner. Traverse downstream across platforms and preserve code versions.
+  demo: Combine model mappings, workflow runs and repository changes. Generate an impact list before release.
+  compare: Replay known incidents against the catalog. Count missed reports and hours to signed impact assessment.
+  stack:
+  - T53
+  - T16
+  - T09
+  - T08
+  - T24
+  - T13
+  - T79
+  - T82
+  bundle: core
+  run: demo42
+  requiredAdapters: []
+  optionalAdapters:
+  - T53
+  - T16
+  - T09
+  - T08
+  - T24
+  - T13
+  - T79
+  - T82
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Scene F''s lineage (demo42, read only): a change to prices_eod reaches reports R1 and R2 through valuation_daily
+    and positions_valued; the catalog''s direct feeds list none. Code versions (Git, Jenkins), Airflow runs and hours to a
+    signed impact assessment are not in the tiny data.'
+- id: S05
+  sector: Asset management
+  title: Look-through concentration
+  owner: Portfolio risk head
+  question: Which funds appear diversified until you expand ETFs, SPVs and issuer parents?
+  dataPath: Portfolio → fund → security → issuer → parent. Return weighted paths with as-of dates and explicit unknown coverage.
+  demo: Pin holdings in Iceberg. Expand component links in Neo4j. Aggregate validated weights in Spark by ultimate issuer.
+  compare: Compare hidden limit breaches and exposure reconciliation against the holdings engine. Exclude duplicated direct
+    positions.
+  stack:
+  - T24
+  - T08
+  - T31
+  - T55
+  - T61
+  bundle: core
+  run: demo42
+  requiredAdapters: []
+  optionalAdapters:
+  - T24
+  - T08
+  - T31
+  - T55
+  - T61
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Scene C''s tiny data (demo42, read only): FUND1 looks within a 40% issuer limit for Atlas (20% direct) until
+    Coral Components (30%) is rolled up to Atlas through verified control: 50%. The tiny data has no ETFs or SPVs and no duplicated
+    direct positions; look-through stops at issuer parents.'
+- id: S06
+  sector: Private equity
+  title: Portfolio supplier overlap
+  owner: Operating partner
+  question: Could one supplier interruption affect several portfolio companies under different vendor names?
+  dataPath: Portfolio company → supplier → ultimate parent → site. Resolve aliases and identify shared sites without sharing
+    invoice details.
+  demo: Load approved procurement extracts into a restricted graph. Give deal teams masked overlap counts and owners for follow-up.
+  compare: Test on known outages. Measure spend newly attributed to common parents, validated precision and time to contact
+    owners.
+  stack:
+  - T25
+  - T06
+  - T44
+  - T39
+  - T45
+  bundle: research
+  run: s-research
+  requiredAdapters: []
+  optionalAdapters:
+  - T25
+  - T06
+  - T44
+  - T39
+  - T45
+  fieldOwner: null
+  status: fixture only
+  statusNote: CSV procurement extracts, vendor alias table, supplier sites and group links. The graph resolves three vendor
+    names to two Corvane companies at one site and returns only masked counts, owner teams and the ultimate parent; vendor-name
+    matching finds one company. A portfolio company under an information barrier is not counted. Validated precision on real
+    outages and contact time are not simulated.
+- id: S07
+  sector: Ratings
+  title: Guarantee and support chains
+  owner: Head of credit research
+  question: When a guarantor weakens, how quickly can you identify every potentially affected issue?
+  dataPath: Issue → guarantee → obligor → parent. Separate contractual support from inferred group relationships.
+  demo: Link instrument terms to cited filing passages. Route a dated review list to analysts upon a credit event.
+  compare: Replay downgrades against manual watchlists. Measure affected issue recall and irrelevant referrals. Keep rating
+    decisions with committees.
+  stack:
+  - T22
+  - T69
+  - T06
+  - T42
+  bundle: funds
+  run: s-funds
+  requiredAdapters: []
+  optionalAdapters:
+  - T22
+  - T69
+  - T06
+  - T42
+  fieldOwner: null
+  status: fixture only
+  statusNote: Parquet guarantees, issuer and group masters. The graph lists each issue once with contractual support (BondGuarantee)
+    kept apart from verified group links; an unverified, inferred minority link is not support. The manual watchlist misses
+    a third-party issue the guarantor guarantees and refers a name-alike. Filing-passage citations (T22, T69) are recorded
+    as terms references only.
+- id: S08
+  sector: Regulation
+  title: Cross-firm exposure
+  owner: Supervisory analytics director
+  question: How long does a team take to assemble a consistent picture of a stressed group across filings?
+  dataPath: Reporter → exposure → counterparty → legal group. Traverse common obligors and funding links by reporting vintage.
+  demo: Normalize identifiers and revisions, then export scoped networks for stress analysts. Suppress restricted counterparties.
+  compare: Compare group coverage, duplicate submissions and response hours with a known supervisory exercise. Simulations
+    need independent validation.
+  stack:
+  - T54
+  - T08
+  - T37
+  - T44
+  - T24
+  - T83
+  bundle: supervision
+  run: s-supervision
+  requiredAdapters: []
+  optionalAdapters:
+  - T54
+  - T08
+  - T37
+  - T44
+  - T24
+  - T83
+  fieldOwner: null
+  status: fixture only
+  statusNote: Versioned JSON filings (revision, predecessor), register identifiers and dated control evidence (core OwnershipAssertion).
+    The graph counts only the latest revision (history kept through SUPERSEDES), resolves a national register number to the
+    group member and dates membership; the flat exact-LEI export double-counts a corrected filing, misses the national-ID
+    line and uses today's members. Restricted counterparties are suppressed in both. Response hours and independent validation
+    of simulations are not measured.
+- id: S09
+  sector: Hedge funds
+  title: Event-driven research
+  owner: Head of research
+  question: Which holdings depend on a company in the news through customers or suppliers?
+  dataPath: Holding → issuer → supplier → facility. Filter to links published before the event and surface cited evidence.
+  demo: Link licensed documents to entities. Deliver impacted securities to a notebook or live table for analyst review.
+  compare: Blind-rank historical events against ticker search. Measure relevant names in top 20 and lead time. Exclude hindsight
+    data.
+  stack:
+  - T33
+  - T31
+  - T61
+  - T69
+  - T22
+  bundle: research
+  run: s-research
+  requiredAdapters: []
+  optionalAdapters:
+  - T33
+  - T31
+  - T61
+  - T69
+  - T22
+  fieldOwner: null
+  status: fixture only
+  statusNote: CSV holdings and supply links; text documents with a scope header stand in for licensed PDFs (no PDF is parsed).
+    Links published after the event, and a wall-crossed (mnpi) link, never count; each impacted holding cites its chunks.
+    Name search finds the operator's own bond and a name-alike. Lead time and notebook delivery (T33, T61) are not simulated.
+- id: S10
+  sector: Banking
+  title: AML investigation assembly
+  owner: AML operations lead
+  question: How often do investigators reopen the same network in separate alerts?
+  dataPath: Alert → account → transfer → account → case. Group temporally feasible paths and prior reviewed links.
+  demo: Summarize historical payments by window. Expand to individual transactions only inside an authorized case.
+  compare: Compare minutes per resolved case, duplicate cases and missed links against current tooling. Association alone
+    cannot establish wrongdoing.
+  stack:
+  - T23
+  - T18
+  - T05
+  - T39
+  - T44
+  - T71
+  bundle: payments
+  run: s-payments
+  requiredAdapters:
+  - T26
+  optionalAdapters:
+  - T23
+  - T18
+  - T05
+  - T39
+  - T44
+  - T71
+  fieldOwner: null
+  status: fixture only
+  statusNote: Transfers as Avro events through T26 plus alert and case extracts. The graph groups an alert with other alerts
+    and reviewed cases reachable through transfers in the 30 days before it, summarised per account; the current one-alert-one-case
+    tooling sees only the subject account. Investigator minutes per case and the authorised expansion to individual transactions
+    (README demo) are not measured.
+- id: S11
+  sector: Payments
+  title: Merchant collusion
+  owner: Acquiring risk director
+  question: Which terminated merchants reappear with new storefronts and shared settlement details?
+  dataPath: Merchant → settlement token → merchant → beneficial owner. Require corroboration beyond shared processors.
+  demo: Feed merchant changes to a graph projection and post high-confidence candidates to onboarding review.
+  compare: Compare confirmed repeat entities per review and onboarding delays with exact merchant-ID matching.
+  stack:
+  - T28
+  - T07
+  - T03
+  - T70
+  bundle: payments
+  run: s-payments
+  requiredAdapters:
+  - T28
+  optionalAdapters:
+  - T07
+  - T03
+  - T70
+  fieldOwner: null
+  status: fixture only
+  statusNote: Merchant master and owner CSV extracts plus merchant change events consumed through T28 (a redelivered event
+    commits once). The graph matches a new storefront to a merchant terminated by asOf through a non-pooled settlement token
+    corroborated by a shared beneficial owner; exact registration-number matching misses the new company and flags a store
+    moved before its predecessor's termination. Onboarding delay is not measured.
+- id: S12
+  sector: Banking
+  title: Scam proceeds tracing
+  owner: Payments recovery lead
+  question: Can investigators find onward transfers while recall is still possible?
+  dataPath: Transfer → receiving account → later transfer. Enforce ascending timestamps, currency controls and hop limits.
+  demo: Stream settled events and corrections, then send candidate paths and receiving institutions to the recovery desk.
+  compare: Replay historical scams. Track time to first actionable lead and actual incremental recovery. Pooled funds limit
+    attribution.
+  stack:
+  - T05
+  - T27
+  - T17
+  - T02
+  - T12
+  bundle: payments
+  run: s-payments
+  requiredAdapters:
+  - T26
+  optionalAdapters:
+  - T05
+  - T27
+  - T17
+  - T02
+  - T12
+  fieldOwner: null
+  status: fixture only
+  statusNote: Transfers and a reversal as Avro events through T26, scam reports as JSON. The graph follows onward transfers
+    up to three hops with ascending timestamps, the scam payment's currency and reversals ended; a one-hop statement review
+    finds the first hop only and names transfers recall cannot reach. Recovered amounts and pooled-fund attribution are not
+    modelled.
+- id: S13
+  sector: Banking
+  title: Commercial credit groups
+  owner: Chief credit officer
+  question: Where can borrowers accumulate separate limits despite common control or guarantees?
+  dataPath: Facility → borrower → controller or guarantor → borrower. Distinguish ownership, control and economic dependence.
+  demo: Link loan extracts to KYC entities and send proposed groups to credit officers for confirmation before aggregation.
+  compare: Compare verified exceptions found and analyst effort against the existing group hierarchy. Treat guarantees separately
+    from drawn amounts.
+  stack:
+  - T07
+  - T62
+  - T63
+  - T31
+  - T14
+  bundle: lending
+  run: s-lending
+  requiredAdapters:
+  - T62
+  optionalAdapters:
+  - T07
+  - T63
+  - T31
+  - T14
+  fieldOwner: null
+  status: fixture only
+  statusNote: Fineract loan extract read through T62 plus KYC links and the existing group hierarchy. The graph groups by
+    verified majority ownership, verified control and guarantees (not Fineract group membership, not unverified claims), lists
+    economic dependants separately and reports guaranteed limits apart from drawn amounts. The hierarchy misses a controlled
+    and a guaranteed borrower and includes an acquisition that completes after the as-of date. Credit-officer confirmation
+    before aggregation (README demo) is not simulated.
+- id: S14
+  sector: Banking
+  title: Mortgage misrepresentation
+  owner: Mortgage fraud head
+  question: Do appraisers, brokers and buyers recur in unusual combinations across lenders or branches?
+  dataPath: Application → appraiser → property → buyer. Compare repeated patterns within local markets.
+  demo: Combine application IDs, property records and approved document attributes. Feed ranked clusters to quality control.
+  compare: Compare confirmed defects per sample at fixed review budget against file-level checks. Test regional bias.
+  stack:
+  - T08
+  - T34
+  - T22
+  - T40
+  bundle: lending
+  run: s-lending
+  requiredAdapters: []
+  optionalAdapters:
+  - T08
+  - T34
+  - T22
+  - T40
+  fieldOwner: null
+  status: fixture only
+  statusNote: Mortgage application CSV. The graph refers an appraiser-broker pair that recurs across lenders and dominates
+    the appraiser's volume in its local market; a high-volume legitimate appraiser's repeated broker stays below the share
+    threshold. File-level checks refer only the over-valued file. Regional bias is addressed only by normalizing within one
+    market (a single-market fixture cannot test it); document attributes and OpenSearch are not used.
+- id: S15
+  sector: Wealth
+  title: Household service and referrals
+  owner: Advisor platform lead
+  question: Where do separate client records cause duplicated outreach or missed service obligations?
+  dataPath: Person → authorized relationship → trust → account → advisor. Preserve purpose and expiry of each permission.
+  demo: Serve permitted household paths through the advisor desktop. Suggest coordinated reviews only for eligible clients.
+  compare: Compare duplicate contacts, completed reviews and opt-outs with CRM grouping. Never infer consent from an address.
+  stack:
+  - T55
+  - T41
+  - T43
+  - T44
+  - T39
+  bundle: payments
+  run: s-payments
+  requiredAdapters: []
+  optionalAdapters:
+  - T55
+  - T41
+  - T43
+  - T44
+  - T39
+  fieldOwner: null
+  status: fixture only
+  statusNote: CRM, consent registry, trust register and advisor extracts (CSV/JSON). The graph serves a household only through
+    permissions in force for the purpose (expiry and purpose kept on each permission) and reaches trust accounts and their
+    advisors; CRM address grouping pulls in a lodger and misses relatives at other addresses. Completed reviews and opt-outs
+    are not simulated.
+- id: S16
+  sector: Capital markets
+  title: Settlement failures
+  owner: Head of securities operations
+  question: Which fails share a broken instruction, custodian or earlier allocation?
+  dataPath: Trade → allocation → instruction → custodian → fail. Group unresolved breaks by shared upstream dependency.
+  demo: Join order reports, post-trade messages and lifecycle changes. Route the common cause to one owner.
+  compare: Compare aged fails, resolution time and actual fees with ticket-by-ticket handling. Reconcile amended instructions.
+  stack:
+  - T54
+  - T57
+  - T27
+  - T28
+  - T60
+  bundle: trading
+  run: s-trading
+  requiredAdapters:
+  - T56
+  - T57
+  optionalAdapters:
+  - T54
+  - T27
+  - T28
+  - T60
+  fieldOwner: null
+  status: fixture only
+  statusNote: FIX drop copy through T56 (replays dropped) and T57 (scoped order keys) joins allocations to block orders; settlement
+    YAML holds allocations, instruction versions and fails. The graph groups open fails by instruction lineage (AMENDS), so
+    a fail on the amended instruction joins its group; exact-ID ticket handling splits it off. Resolution time and real fees
+    are not simulated; fees are fixture values.
+- id: S17
+  sector: Capital markets
+  title: Market abuse triage
+  owner: Surveillance director
+  question: Which synchronized orders involve connected accounts across brokers or venues?
+  dataPath: Account → order → fill ← order ← account. Add independently verified control links and narrow time windows.
+  demo: Process drop copies asynchronously. Use venue and strategy context to prioritize existing alerts.
+  compare: Replay adjudicated cases against pairwise rules. Compare precision and case recall. Distinguish market making from
+    collusion.
+  stack:
+  - T56
+  - T57
+  - T58
+  - T17
+  - T60
+  bundle: trading
+  run: s-trading
+  requiredAdapters:
+  - T56
+  - T57
+  optionalAdapters:
+  - T58
+  - T17
+  - T60
+  fieldOwner: null
+  status: fixture only
+  statusNote: Two broker drop copies through T56/T57; fills of opposite orders meet in one venue trade (tag 527). The graph
+    flags a counter-order only when both accounts' holders are under common verified control (OWNS verifiedControl, in force);
+    a designated market maker (tag 529=5) trading with an unconnected account and an unverified ownership claim are not flagged;
+    the pairwise rule flags them. Asynchronous processing and venue/strategy prioritization are not shown.
+- id: S18
+  sector: Exchanges
+  title: Market incident reconstruction
+  owner: Market operations head
+  question: How long does it take to reconstruct an order through retries, venue hops and cancels?
+  dataPath: Session → order → replacement → execution. Retain sequence numbers and parent-child links.
+  demo: Consume an independent replay stream, reconcile gaps and return an ordered timeline to operations.
+  compare: Compare time to complete reconstruction and missing fills against log search. Require no measurable effect on matching
+    latency.
+  stack:
+  - T58
+  - T56
+  - T22
+  - T02
+  bundle: trading
+  run: s-trading
+  requiredAdapters:
+  - T56
+  - T57
+  - T58
+  optionalAdapters:
+  - T22
+  - T02
+  fieldOwner: null
+  status: fixture only
+  statusNote: The router drop copy loses seq 8 (a fill) and resends seq 5 (PossDup); T56 drops the replay, the T58 Aeron replay
+    stream fills the gap, T57 resolves the replace/cancel chain and 526 parent links scoped by session and date. Log search
+    double-counts the replay, misses the lost fill and mixes in the next day's reused ClOrdIDs. Time-to-reconstruct and matching
+    latency are not measured on a fixture.
+- id: S19
+  sector: Capital markets
+  title: Targeted repricing
+  owner: Head of valuation technology
+  question: Which books must be rerun when a curve input is corrected?
+  dataPath: Quote → curve → model → trade → book. Follow dependency paths from changed quotes.
+  demo: Derive a candidate trade list, call the existing pricing library, then compare results with a full run.
+  compare: Track compute hours and missed changed valuations against full repricing. Fall back when dependency coverage is
+    incomplete.
+  stack:
+  - T51
+  - T59
+  - T16
+  - T32
+  - T09
+  - T79
+  bundle: trading
+  run: s-trading
+  requiredAdapters:
+  - T51
+  optionalAdapters:
+  - T59
+  - T16
+  - T32
+  - T09
+  - T79
+  fieldOwner: null
+  status: fixture only
+  statusNote: Valuation inputs in the T51 CSV build quote → curve → model → trade → book (spread curves BUILT_ON a base);
+    the graph's candidates are repriced with QuantLib (T51) and compared with a full run. A book with a trade lacking a model
+    is rerun in full (fallback), which catches the legacy 3Y bond. Compute is counted in trades repriced, not hours.
+- id: S20
+  sector: Capital markets
+  title: Counterparty wrong-way risk
+  owner: Counterparty risk director
+  question: Which collateral weakens alongside the counterparty it protects against?
+  dataPath: Trade → netting set → collateral → issuer → counterparty group. Flag common control and correlated sectors separately.
+  demo: Connect ORE results to issuer hierarchies and agreements. Send flagged scenarios back for exposure calculation.
+  compare: Measure verified concentrations, scenario turnaround and reconciliation to approved exposure totals. Never infer
+    legal netting.
+  stack:
+  - T52
+  - T54
+  - T38
+  - T31
+  bundle: trading
+  run: s-trading
+  requiredAdapters:
+  - T52
+  optionalAdapters:
+  - T54
+  - T38
+  - T31
+  fieldOwner: null
+  status: fixture only
+  statusNote: ORE portfolio, netting definitions and exposure runs through T52 (netting sets never merged, run IDs kept);
+    collateral inventory, issuers, verified ownership and sector correlations from reference data. Common control and correlated
+    sectors are separate flags. Sending flagged scenarios back to ORE for exposure calculation is not done.
+- id: S21
+  sector: Private equity
+  title: Deal conflict checks
+  owner: General counsel
+  question: Which co-investors, advisers or directors overlap with restricted mandates?
+  dataPath: Deal → director → company → mandate. Search verified identities across deal rooms under information barriers.
+  demo: Run a segregated conflicts service returning a review token to deal teams and evidence only to counsel.
+  compare: Compare missed known conflicts and clearance hours with list screening. Negative-test disclosure to unauthorized
+    teams.
+  stack:
+  - T07
+  - T43
+  - T44
+  - T12
+  bundle: research
+  run: s-research
+  requiredAdapters: []
+  optionalAdapters:
+  - T07
+  - T43
+  - T44
+  - T12
+  fieldOwner: null
+  status: fixture only
+  statusNote: CSV deals, participants, identity links, board seats and counsel-only mandates. Counsel sees conflicts through
+    verified identities and current board seats; the deal team gets a review token whose shape does not depend on the result,
+    and cannot read the evidence. List screening misses the indirect director conflict and shows its hit to the deal team.
+    Keycloak/OPA enforcement (T43, T44) is not run.
+- id: S22
+  sector: Private credit
+  title: Covenant and collateral overlap
+  owner: Portfolio monitoring lead
+  question: Are multiple borrowers pledging related assets or relying on the same sponsor support?
+  dataPath: Loan → pledge → asset ← pledge ← loan. Preserve lien priority, effective dates and documentation.
+  demo: Match asset identifiers across servicing extracts. Route uncertain matches and source clauses to counsel.
+  compare: Measure verified duplicate pledges, false matches and review time versus spreadsheet reconciliation. Confirm enforceability
+    independently.
+  stack:
+  - T45
+  - T22
+  - T06
+  - T69
+  bundle: lending
+  run: s-lending
+  requiredAdapters: []
+  optionalAdapters:
+  - T45
+  - T22
+  - T06
+  - T69
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Two servicers'' extracts (CSV). The graph matches pledges on verified registry titles and keeps lien ranks
+    and release dates: one shared asset (ranks 1 and 2) and one shared sponsor. The spreadsheet address match also pairs a
+    different unit in the same building and a pledge released before the new one began. Counsel review and enforceability
+    (README) are out of scope.'
+- id: S23
+  sector: Insurance
+  title: Catastrophe accumulation
+  owner: Chief underwriting officer
+  question: How many insured sites depend on a single port or infrastructure provider?
+  dataPath: Policy → site → utility or port → region. Include contingent interruption dependencies with evidence grades.
+  demo: Join geospatial hazard outputs to insured networks. Feed matched policies into the existing catastrophe model.
+  compare: Compare validated affected sites and rerun time with geographic aggregation. Do not sum overlapping policy limits.
+  stack:
+  - T08
+  - T25
+  - T37
+  - T31
+  bundle: insurance
+  run: s-insurance
+  requiredAdapters: []
+  optionalAdapters:
+  - T08
+  - T25
+  - T37
+  - T31
+  fieldOwner: null
+  status: fixture only
+  statusNote: Sites, policies and graded dependencies in the insurance JSON. The graph finds a contingent dependency through
+    an inland supplier and keeps an inferred (grade C) dependency apart; exposure takes the largest overlapping limit per
+    site, capped at insured value. Regional aggregation adds overlapping limits and counts region-mates. Hazard model outputs
+    (Parquet, R) are not used.
+- id: S24
+  sector: Reinsurance
+  title: Treaty overlap
+  owner: Head of ceded risk
+  question: Where do treaty chains return exposure to the same group or leave gaps?
+  dataPath: Policy → layer → treaty → reinsurer → parent. Preserve attachment points and expiry.
+  demo: Trace common reinsurers and hand layer paths to the treaty engine for scenario-specific calculations.
+  compare: Compare verified gaps and time to reconcile net exposure with treaty spreadsheets. Respect waterfall order.
+  stack:
+  - T07
+  - T38
+  - T37
+  - T16
+  bundle: insurance
+  run: s-insurance
+  requiredAdapters: []
+  optionalAdapters:
+  - T07
+  - T38
+  - T37
+  - T16
+  fieldOwner: null
+  status: fixture only
+  statusNote: 'Treaty layer CSV plus corporate parents. The graph orders layers by attachment, drops expired layers and follows
+    reinsurer parents: one reinsurer returns exposure to the cedent''s own group, and an expired layer leaves a gap. The spreadsheet
+    checks rows in sheet order, ignores expiry and matches on names. Policy-to-layer allocation and treaty-engine calculations
+    (README) are out of scope.'
+- id: S25
+  sector: Asset management
+  title: Distribution intelligence
+  owner: Head of intermediary sales
+  question: Which eligible advisers use related strategies elsewhere on an approved platform?
+  dataPath: Advisor → firm → platform → approved product. Traverse gaps only within mandate and distribution permissions.
+  demo: Join CRM activity to approved lists. Offer relationship managers an explanation for each proposed contact.
+  compare: Randomize eligible teams against CRM targeting. Track qualified meetings and incremental net flows after fees and
+    cannibalization.
+  stack:
+  - T07
+  - T31
+  - T41
+  - T44
+  bundle: funds
+  run: s-funds
+  requiredAdapters: []
+  optionalAdapters:
+  - T07
+  - T31
+  - T41
+  - T44
+  fieldOwner: null
+  status: fixture only
+  statusNote: Parquet platforms, permits, listings and CRM usage. Only advisers whose segment the product is approved for
+    on a platform their firm uses are proposed, each with an explanation path. Qualified meetings and net flows need a randomized
+    field trial and are not simulated.
+- id: S26
+  sector: Ratings
+  title: Structured finance surveillance
+  owner: Structured credit lead
+  question: Which securitizations share servicers or underlying collateral after a disruption?
+  dataPath: Tranche → pool → asset → servicer. Follow cross-deal asset IDs and reporting dates.
+  demo: Load trustee snapshots, resolve servicer aliases and send affected pools to existing cash-flow models.
+  compare: Compare missed deals and analyst time with deal-by-deal search. Evaluate vintage gaps separately.
+  stack:
+  - T24
+  - T25
+  - T08
+  - T33
+  bundle: funds
+  run: s-funds
+  requiredAdapters: []
+  optionalAdapters:
+  - T24
+  - T25
+  - T08
+  - T33
+  fieldOwner: null
+  status: fixture only
+  statusNote: Parquet trustee reports by reporting date, servicer alias table. The graph finds deals whose assets are sub-serviced
+    by the disrupted servicer under aliases and a CMBS loan shared across deals; deal-by-deal search on the named primary
+    servicer misses them. Cash-flow model hand-off is not simulated.
+- id: S27
+  sector: Regulation
+  title: Trade reporting quality
+  owner: Market oversight lead
+  question: Which unmatched trade reports are explained by novations or inconsistent identifiers?
+  dataPath: Submission → transaction → predecessor → party. Pair counterparties and flag impossible state transitions.
+  demo: Map lifecycle events into canonical records and queue unresolved chains with source evidence.
+  compare: Compare unexplained breaks per million reports and time to correction with exact transaction-ID pairing.
+  stack:
+  - T54
+  - T26
+  - T05
+  - T16
+  bundle: supervision
+  run: s-supervision
+  requiredAdapters:
+  - T54
+  optionalAdapters:
+  - T26
+  - T05
+  - T16
+  fieldOwner: null
+  status: fixture only
+  statusNote: Trade reports plus CDM lifecycle events read through the T54 parser. The graph pairs counterparties through
+    register identifiers (a BIC used for an LEI), explains a stale UTI by the CDM novation chain and flags a modification
+    of a novated (closed) trade as an impossible transition; exact UTI+ID pairing leaves all of them as unexplained breaks.
+    Breaks per million reports and time to correction need production volumes.
+- id: S28
+  sector: Enterprise
+  title: Operational resilience
+  owner: Head of technology risk
+  question: If a provider region fails, which critical services lose both primary and backup paths?
+  dataPath: Business service → application → host → zone → vendor. Compare primary and recovery dependencies.
+  demo: Combine declared architecture, trace aggregates, runtime inventory and cloud evidence. Test common dependencies in
+    an exercise.
+  compare: Compare missed impacted services and time to notify owners with the CMDB. Validate inferred links in a drill.
+  stack:
+  - T64
+  - T65
+  - T30
+  - T66
+  - T67
+  - T01
+  - T04
+  - T50
+  bundle: operations
+  run: s-operations
+  requiredAdapters:
+  - T30
+  optionalAdapters:
+  - T64
+  - T65
+  - T66
+  - T67
+  - T01
+  - T04
+  - T50
+  fieldOwner: null
+  status: fixture only
+  statusNote: Declared architecture YAML plus OTLP traces through T30. The graph finds the payments recovery path's hidden
+    dependency on auth-svc in the failed zone; the CMDB's zone-only view misses it. Drill validation of inferred links (README)
+    is not simulated.
+- id: S29
+  sector: Enterprise
+  title: Software supply chain
+  owner: Application security lead
+  question: Which vulnerable library versions actually reach critical deployed trading services?
+  dataPath: Library → build → image → workload → service. Trace deployed versions and assign remediation owners.
+  demo: Link build records and runtime digests. Open scoped work items with evidence for the responsible teams.
+  compare: Compare time to identify owners and verified affected deployments against repository search. Presence alone cannot
+    establish exploitability.
+  stack:
+  - T09
+  - T49
+  - T68
+  - T13
+  - T11
+  - T66
+  - T46
+  bundle: operations
+  run: s-operations
+  requiredAdapters:
+  - T49
+  optionalAdapters:
+  - T09
+  - T68
+  - T13
+  - T11
+  - T66
+  - T46
+  fieldOwner: null
+  status: fixture only
+  statusNote: SBOMs per build through T49, release digests, dated deployments, OSV advisories and CycloneDX VEX. The graph
+    finds the transitive copy deployed under trading-api and keeps trading-dr as unassessed rather than exploitable (presence
+    alone is not exploitability); repository search flags the wrong service and a look-alike artifact. No live scanner or
+    registry is involved.
+- id: S30
+  sector: Enterprise
+  title: Entitlement review
+  owner: Identity governance lead
+  question: Can a user reach a sensitive dataset through several nested groups or inherited roles?
+  dataPath: User → group → role → resource → dataset. Attach grant source and effective dates.
+  demo: Import grants into a separate analytical graph. Ask the policy engine to validate candidate access paths.
+  compare: Compare verified excess grants and review time with flat access exports. Include deny rules and temporary exceptions.
+  stack:
+  - T43
+  - T44
+  - T06
+  - T10
+  - T47
+  - T80
+  bundle: operations
+  run: s-operations
+  requiredAdapters:
+  - T43
+  - T44
+  optionalAdapters:
+  - T06
+  - T10
+  - T47
+  - T80
+  fieldOwner: null
+  status: fixture only
+  statusNote: Keycloak realm export through T43 (nested groups, composite roles), dated JML grants and OPA deny rules through
+    T44. The graph finds the nested-group composite path, applies the contractor deny rule and the expired exception; the
+    flat export gets three verdicts wrong. Not checked against a live IdP.
+- id: S31
+  sector: Enterprise
+  title: Legacy modernization
+  owner: Application portfolio head
+  question: What breaks when a team extracts a service from a shared application?
+  dataPath: Module → procedure → table ← other module. Identify cycles and consumers across release boundaries.
+  demo: Combine static dependencies with runtime traces. Create migration groups and regression scopes before cutover.
+  compare: Compare missed consumers and post-release defects with existing dependency maps. Exercise rare month-end flows.
+  stack:
+  - T09
+  - T14
+  - T30
+  - T49
+  - T13
+  - T02
+  bundle: operations
+  run: s-operations
+  requiredAdapters:
+  - T30
+  - T49
+  optionalAdapters:
+  - T09
+  - T14
+  - T13
+  - T02
+  fieldOwner: null
+  status: fixture only
+  statusNote: Module POMs through T49, the procedure catalog and runtime calls from OTLP spans through T30. The graph finds
+    the month-end runtime caller and the shared-table cycle with recon; the Maven reactor sees only the build dependency.
+    Static analysis of real code is not simulated.
+- id: S32
+  sector: Enterprise
+  title: Graph service reliability
+  owner: Platform engineering head
+  question: How will investigators know if the network view is healthy but yesterday’s data is showing?
+  dataPath: Source → batch → graph snapshot → API → queue. Track the last reconciled source watermark for each workflow.
+  demo: Publish lag beside query metrics. Test restore, stale-data banners and traffic failover with approved infrastructure
+    tools.
+  compare: Compare simulated incident detection and recovery with host-only monitoring. Count decisions made on stale data.
+  stack:
+  - T20
+  - T21
+  - T29
+  - T15
+  - T48
+  - T10
+  - T46
+  - T04
+  - T50
+  - T47
+  bundle: operations
+  run: s-operations
+  requiredAdapters:
+  - T20
+  - T21
+  optionalAdapters:
+  - T29
+  - T15
+  - T48
+  - T10
+  - T46
+  - T04
+  - T50
+  - T47
+  fieldOwner: null
+  status: fixture only
+  statusNote: Prometheus scrape through T20, the Grafana dashboard through T21 (SLO from the reconciled-data panel), a reconciliation
+    watermark log and the decisions taken. The graph separates healthy hosts from a stuck watermark and counts decisions taken
+    on stale data; the heartbeat panel stays green. Not run against a live Prometheus.
+- id: S33
+  sector: Payments
+  title: Synthetic identity detection
+  owner: Head of credit fraud
+  question: Which thin-file applicants reuse identity fragments associated with earlier bust-outs?
+  dataPath: Applicant → phone token → prior applicant → default event. Exclude known recycling windows and shared business
+    contacts.
+  demo: Compare simple graph counts, boosted trees and an external neural model on the same dated network extracts.
+  compare: Measure attributable fraud loss per booked cohort at equal approvals. Test for leakage and disparate errors before
+    any decision use.
+  stack:
+  - T36
+  - T35
+  - T07
+  - T71
+  bundle: payments
+  run: s-payments
+  requiredAdapters: []
+  optionalAdapters:
+  - T36
+  - T35
+  - T07
+  - T71
+  fieldOwner: null
+  status: fixture only
+  statusNote: Origination, phone token and collections extracts (JSON/CSV). The graph links a thin-file application to earlier
+    bust-outs through a shared phone token, excluding recycled numbers, shared business lines and defaults not yet recorded;
+    simple fragment counts flag all three. Loss per booked cohort, boosted trees and disparate-error tests (README) are not
+    run on this fixture.
+- id: S34
+  sector: Hedge funds
+  title: Prime broker concentration
+  owner: Fund treasurer
+  question: Do different financing arrangements depend on a single clearing group?
+  dataPath: Position → financing agreement → broker → clearing member → parent. Identify shared dependencies across funds.
+  demo: Join daily financing files and collateral obligations to the legal entity hierarchy and send scenarios to treasury.
+  compare: Compare time to estimate replacement funding and uncovered dependencies against broker totals. Validate segregation
+    terms.
+  stack:
+  - T45
+  - T31
+  - T38
+  - T33
+  bundle: funds
+  run: s-funds
+  requiredAdapters: []
+  optionalAdapters:
+  - T45
+  - T31
+  - T38
+  - T33
+  fieldOwner: null
+  status: fixture only
+  statusNote: Parquet holdings and the daily financing file. A position financed under two agreements that both reach the
+    clearing group is counted once (one economic position); a third-party broker that clears through the group is a dependency
+    broker totals miss. Segregation terms are not modelled.
+- id: S35
+  sector: Private equity
+  title: Deal sourcing
+  owner: Origination partner
+  question: Which target executives have a credible introduction through prior portfolio relationships?
+  dataPath: Partner → prior board → director → target. Restrict paths to verified overlaps in time and authorized contacts.
+  demo: Add consented relationship paths to CRM opportunities and ask the relationship owner to confirm introductions.
+  compare: Compare meetings per eligible target with cold outreach using matched cohorts. Track stale links and declines.
+  stack:
+  - T07
+  - T41
+  - T42
+  - T44
+  bundle: research
+  run: s-research
+  requiredAdapters: []
+  optionalAdapters:
+  - T07
+  - T41
+  - T42
+  - T44
+  fieldOwner: null
+  status: fixture only
+  statusNote: CSV board seats with tenures, executives and consent records. Only executives with consent and at least 90 days
+    of overlapping tenure with a firm-nominated partner are proposed; a confidential fund's seats stay hidden. A flat co-board
+    export proposes stale and withdrawn contacts. Meeting rates need a matched-cohort field test.
+- id: S36
+  sector: Insurance
+  title: Subrogation recovery
+  owner: Claims recovery lead
+  question: Which paid claims share a potentially liable contractor or defective part?
+  dataPath: Claim → incident → installed part → contractor. Identify repeated combinations supported by invoices.
+  demo: Extract proposed links from adjuster notes, verify them against documents and send grouped leads to recovery counsel.
+  compare: Compare net recoveries after legal expense and referral precision with manual sampling. Confirm liability independently.
+  stack:
+  - T22
+  - T69
+  - T40
+  - T06
+  bundle: insurance
+  run: s-insurance
+  requiredAdapters: []
+  optionalAdapters:
+  - T22
+  - T69
+  - T40
+  - T06
+  fieldOwner: null
+  status: fixture only
+  statusNote: Property claims in the insurance JSON. The graph links paid claims through an invoiced contractor or a shared
+    part batch, as of the payment date; note-only contractor mentions do not count. Reading adjuster notes pairs a similarly
+    named contractor and a claim paid later. Liability is not established and note extraction (T69) is not run.
+- id: S37
+  sector: Banking
+  title: Sanctions change impact
+  owner: Sanctions operations lead
+  question: After a list update, which customers need a fresh review because a controlling owner changed?
+  dataPath: Listed entity → intermediate owner → customer → pending case. Preserve match confidence and dated control evidence.
+  demo: Use a verified screening feed to seed bounded expansion, then send cases to the existing policy and review system.
+  compare: Replay list changes. Compare time to identify confirmed impacted parties and reviewer burden versus full rescreening.
+    Keep required checks active.
+  stack:
+  - T05
+  - T07
+  - T03
+  - T44
+  bundle: supervision
+  run: s-supervision
+  requiredAdapters: []
+  optionalAdapters:
+  - T05
+  - T07
+  - T03
+  - T44
+  fieldOwner: null
+  status: fixture only
+  statusNote: Sanctions list updates with the screening feed's matches (confidence kept), dated control evidence (versioned
+    core OwnershipAssertion) and customers with pending cases. The graph seeds only verified matches and expands through verified
+    control, returning chain, confidence, evidence and the pending case to attach to; name rescreening misses indirect control
+    and alerts on a namesake. Rescreening stays the required check; sending cases to the review system is not exercised.
+- id: S38
+  sector: Asset management
+  title: Mandate compliance
+  owner: Investment compliance officer
+  question: Which indirect holdings require a review when an exclusion list changes?
+  dataPath: Mandate → portfolio → pooled vehicle → issuer → restricted activity. Attach rule versions and exceptions.
+  demo: Send paths and weights to the existing mandate engine. Flag stale fund disclosures for follow-up.
+  compare: Compare confirmed exceptions and unexplained alerts with direct holdings screening. Validate thresholds by mandate.
+  stack:
+  - T24
+  - T31
+  - T55
+  - T16
+  bundle: funds
+  run: s-funds
+  requiredAdapters: []
+  optionalAdapters:
+  - T24
+  - T31
+  - T55
+  - T16
+  fieldOwner: null
+  status: fixture only
+  statusNote: Parquet mandates, rule versions, exceptions and look-through holdings. Each review carries the rule version
+    in force and any approved exception; a pooled vehicle's holdings are looked through and its stale disclosure flagged.
+    The mandate engine hand-off (T16) is not run; T55 FDC3 is a separate adapter contract, not used by this comparator.
+- id: S39
+  sector: Regulation
+  title: Complaint clusters
+  owner: Consumer protection director
+  question: Which complaints concern the same operator using different brands and intermediaries?
+  dataPath: Complaint → brand → broker → licensee. Resolve dated aliases and expose only redacted evidence.
+  demo: Combine licensed firm registers and complaint search with graph clusters for triage by supervisors.
+  compare: Compare validated recurring operators and time to escalation with keyword search. Normalize for firm size and reporting
+    bias.
+  stack:
+  - T22
+  - T71
+  - T44
+  - T06
+  bundle: supervision
+  run: s-supervision
+  requiredAdapters: []
+  optionalAdapters:
+  - T22
+  - T71
+  - T44
+  - T06
+  fieldOwner: null
+  status: fixture only
+  statusNote: Licensed-firm register (dated trading names, appointed representatives) and complaints redacted at load. The
+    graph clusters complaints by operator through brands and brokers valid at receipt; keyword search misses other brands
+    and intermediaries and follows a sold brand to its new owner. Firm-size and reporting-bias normalisation and time to escalation
+    are not measured; T22/T71 are not used.
+- id: S40
+  sector: Enterprise
+  title: Model risk governance
+  owner: Head of model validation
+  question: Which decisions need reassessment after a training dataset or feature is corrected?
+  dataPath: Field → feature → model version → endpoint → decision process. Track deployed versions and validation status.
+  demo: Join workflow metadata, registry exports and release records. Notify validators of affected production models.
+  compare: Replay corrected feeds and compare missed dependencies and inventory hours with model register lookups. Verify
+    manual overrides.
+  stack:
+  - T16
+  - T09
+  - T34
+  - T36
+  - T53
+  - T46
+  - T79
+  bundle: operations
+  run: s-operations
+  requiredAdapters: []
+  optionalAdapters:
+  - T16
+  - T09
+  - T34
+  - T36
+  - T53
+  - T46
+  - T79
+  fieldOwner: null
+  status: fixture only
+  statusNote: Model registry, OpenLineage column lineage (read by the loader itself, no adapter), dated serving releases and
+    decision processes. The graph finds the model reached only through feature lineage and the version actually served under
+    override; the register points at the latest version.

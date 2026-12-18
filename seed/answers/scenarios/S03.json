@@ -1,0 +1,135 @@
+{
+  "scenario": "S03",
+  "question": "Do apparently independent claims share providers, payout accounts and vehicles?",
+  "cases": {
+    "positive": {
+      "params": {
+        "claimId": "IN-CL-01",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "claimId": "IN-CL-01",
+        "repairer": "IN-P-R1",
+        "flagged": true,
+        "links": [
+          {
+            "via": "payoutToken",
+            "key": "IN-PT-9",
+            "claims": [
+              "IN-CL-02",
+              "IN-CL-03"
+            ],
+            "repairerShareBps": 10000
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "claimId": "IN-CL-01",
+        "repairer": "IN-P-R1",
+        "flagged": true,
+        "links": [
+          {
+            "via": "payoutToken",
+            "key": "IN-PT-9",
+            "claims": [
+              "IN-CL-02",
+              "IN-CL-03"
+            ],
+            "repairerShareBps": 10000
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "score": 0
+      },
+      "why": "Three claims from unrelated claimants, all repaired by Crestway Autobody, were paid to one token held by a fourth person (Lyle Garrow): every one of Crestway's visible claims in the region. Each claim is small and promptly reported, so the claim score is 0. A fourth ring claim is sealed by SIU and is not counted."
+    },
+    "near_miss": {
+      "params": {
+        "claimId": "IN-CL-10",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "claimId": "IN-CL-10",
+        "repairer": "IN-P-R3",
+        "flagged": false,
+        "links": []
+      },
+      "graph": {
+        "visible": true,
+        "claimId": "IN-CL-10",
+        "repairer": "IN-P-R3",
+        "flagged": false,
+        "links": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": true,
+        "score": 2
+      },
+      "why": "Metro Fleet Repairs handles twelve claims, all paid to its own business token: direct repair payment, not a shared payout account. This claim is large (18,500.00) and reported 45 days after the loss, so the claim score refers it: a legitimate claim delayed."
+    },
+    "out_of_time": {
+      "params": {
+        "claimId": "IN-CL-05",
+        "asOf": "2026-03-31T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "claimId": "IN-CL-05",
+        "repairer": "IN-P-R2",
+        "flagged": false,
+        "links": []
+      },
+      "graph": {
+        "visible": true,
+        "claimId": "IN-CL-05",
+        "repairer": "IN-P-R2",
+        "flagged": false,
+        "links": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "score": 1
+      },
+      "why": "Vehicle IN-VH-77 is claimed again under another policy on 2026-05-03. As of 2026-03-31 that claim did not exist, so this claim shares nothing yet. The score's young-policy point alone does not refer it."
+    },
+    "restricted": {
+      "params": {
+        "claimId": "IN-CL-04",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "IN-CL-04 is sealed (scope siu-sealed): not visible, and not counted in the positive case's ring."
+    }
+  },
+  "comparison": {
+    "metric": "ring claims referred and legitimate claims delayed, over the four cases",
+    "graph": {
+      "ringClaimsReferred": 1,
+      "legitimateDelayed": 0
+    },
+    "baseline": {
+      "ringClaimsReferred": 0,
+      "legitimateDelayed": 1
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T14 normalized related account: one customer → related account row the servlet returned",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["customerId", "accountId", "relation", "openCases"],
+  "properties": {
+    "customerId": {"type": "string", "minLength": 1},
+    "accountId": {"type": "string", "minLength": 1},
+    "relation": {"type": "string", "minLength": 1},
+    "openCases": {"type": "integer", "minimum": 0}
+  }
+}

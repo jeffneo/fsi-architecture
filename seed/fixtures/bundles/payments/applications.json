@@ -1,0 +1,11 @@
+{"extract": "credit origination", "applications": [
+  {"id": "PB-APP-01", "applicant": "PB-P-91", "appliedAt": "2025-11-01T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-1"]},
+  {"id": "PB-APP-02", "applicant": "PB-P-92", "appliedAt": "2025-10-01T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-2"]},
+  {"id": "PB-APP-03", "applicant": "PB-P-93", "appliedAt": "2025-09-01T00:00:00Z", "thinFile": false, "product": "loan", "phones": ["PB-PH-3"]},
+  {"id": "PB-APP-04", "applicant": "PB-P-94", "appliedAt": "2026-01-15T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-4"]},
+  {"id": "PB-APP-05", "applicant": "PB-P-95", "appliedAt": "2025-12-01T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-5"]},
+  {"id": "PB-APP-10", "applicant": "PB-P-110", "appliedAt": "2026-06-01T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-1"]},
+  {"id": "PB-APP-11", "applicant": "PB-P-111", "appliedAt": "2026-06-01T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-2", "PB-PH-3"]},
+  {"id": "PB-APP-12", "applicant": "PB-P-112", "appliedAt": "2026-06-01T00:00:00Z", "thinFile": true, "product": "loan", "phones": ["PB-PH-4"]},
+  {"id": "PB-APP-13", "applicant": "PB-P-113", "appliedAt": "2026-06-01T00:00:00Z", "thinFile": true, "product": "card", "phones": ["PB-PH-5"]}
+]}

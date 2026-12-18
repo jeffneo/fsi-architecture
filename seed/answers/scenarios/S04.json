@@ -1,0 +1,146 @@
+{
+  "scenario": "S04",
+  "question": "If a field changes tonight, which submissions and signatories are affected?",
+  "cases": {
+    "positive": {
+      "params": {
+        "persona": "data_platform",
+        "tenant": "N",
+        "datasetId": "prices_eod",
+        "asOf": "2026-06-02T12:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "reports": [
+          {
+            "reportId": "R1",
+            "ownerTeamId": "TM-FUNDOPS"
+          },
+          {
+            "reportId": "R2",
+            "ownerTeamId": "TM-CLIENT"
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "reports": [
+          {
+            "reportId": "R1",
+            "ownerTeamId": "TM-FUNDOPS"
+          },
+          {
+            "reportId": "R2",
+            "ownerTeamId": "TM-CLIENT"
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "reports": []
+      },
+      "why": "prices_eod feeds valuation_daily, which produces positions_valued, which feeds the NAV report R1 (Fund operations) and client statements R2 (Client reporting). The catalog lists no report fed directly by prices_eod."
+    },
+    "near_miss": {
+      "params": {
+        "persona": "data_platform",
+        "tenant": "N",
+        "datasetId": "positions_valued",
+        "asOf": "2026-06-02T12:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "reports": [
+          {
+            "reportId": "R1",
+            "ownerTeamId": "TM-FUNDOPS"
+          },
+          {
+            "reportId": "R2",
+            "ownerTeamId": "TM-CLIENT"
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "reports": [
+          {
+            "reportId": "R1",
+            "ownerTeamId": "TM-FUNDOPS"
+          },
+          {
+            "reportId": "R2",
+            "ownerTeamId": "TM-CLIENT"
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "reports": [
+          {
+            "reportId": "R1",
+            "ownerTeamId": "TM-FUNDOPS"
+          },
+          {
+            "reportId": "R2",
+            "ownerTeamId": "TM-CLIENT"
+          }
+        ]
+      },
+      "why": "positions_valued feeds both reports directly: one hop, so the catalog search finds them too."
+    },
+    "out_of_time": {
+      "params": {
+        "persona": "data_platform",
+        "tenant": "N",
+        "datasetId": "positions_valued",
+        "asOf": "2025-12-31T00:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "reports": []
+      },
+      "graph": {
+        "visible": true,
+        "reports": []
+      },
+      "baseline": {
+        "visible": true,
+        "reports": [
+          {
+            "reportId": "R1",
+            "ownerTeamId": "TM-FUNDOPS"
+          },
+          {
+            "reportId": "R2",
+            "ownerTeamId": "TM-CLIENT"
+          }
+        ]
+      },
+      "why": "The report feeds start on 2026-01-01: a change on December 31, 2025 reached no report. The catalog shows today's lineage and lists R1 and R2 anyway (wrong, though not a missed report)."
+    },
+    "restricted": {
+      "params": {
+        "persona": "data_platform",
+        "tenant": "X",
+        "datasetId": "prices_eod",
+        "asOf": "2026-06-02T12:00:00Z"
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "Tenant X's data platform user asks about prices_eod, a tenant N dataset: nothing about its lineage, reports or owners is returned."
+    }
+  },
+  "comparison": {
+    "metric": "affected reports missed",
+    "graph": 0,
+    "baseline": 2
+  }
+}

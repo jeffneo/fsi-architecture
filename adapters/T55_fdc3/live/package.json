@@ -1,0 +1,10 @@
+{
+  "name": "cf-t55-fdc3-live",
+  "private": true,
+  "version": "0.0.0",
+  "description": "T55 live check: the official FDC3 package validates and re-serializes the happy capture",
+  "type": "module",
+  "dependencies": {
+    "@finos/fdc3": "2.2.3"
+  }
+}

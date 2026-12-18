@@ -1,0 +1,94 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "address": "127.0.0.1:9001",
+      "backend": "graph_api",
+      "checkCode": 200,
+      "checkStatus": "L7OK",
+      "lagSeconds": 0,
+      "mode": "http",
+      "ready": true,
+      "replica": "api-1",
+      "server": "api-1",
+      "snapshot": "2026-12-15T09:00:00Z",
+      "status": "UP"
+    },
+    {
+      "address": "127.0.0.1:9002",
+      "backend": "graph_api",
+      "checkCode": 503,
+      "checkStatus": "L7STS",
+      "lagSeconds": null,
+      "mode": "http",
+      "ready": null,
+      "replica": null,
+      "server": "api-2",
+      "snapshot": null,
+      "status": "DOWN"
+    },
+    {
+      "address": "127.0.0.1:9003",
+      "backend": "graph_api",
+      "checkCode": 200,
+      "checkStatus": "L7OK",
+      "lagSeconds": 3600,
+      "mode": "http",
+      "ready": true,
+      "replica": "api-3",
+      "server": "api-3",
+      "snapshot": "2026-12-15T08:00:00Z",
+      "status": "UP"
+    },
+    {
+      "address": "127.0.0.1:9001",
+      "backend": "graph_api_write",
+      "checkCode": 200,
+      "checkStatus": "L7OK",
+      "lagSeconds": 0,
+      "mode": "http",
+      "ready": true,
+      "replica": "api-1",
+      "server": "api-1",
+      "snapshot": "2026-12-15T09:00:00Z",
+      "status": "UP"
+    },
+    {
+      "address": "10.0.5.11:7687",
+      "backend": "graph_bolt",
+      "checkCode": null,
+      "checkStatus": "L4OK",
+      "lagSeconds": null,
+      "mode": "tcp",
+      "ready": null,
+      "replica": null,
+      "server": "core-1",
+      "snapshot": null,
+      "status": "UP"
+    }
+  ],
+  "outcome": {
+    "collectedAt": "2026-12-15T09:05:00Z",
+    "databaseMembersBehindProxy": [
+      "graph_bolt/core-1"
+    ],
+    "down": 1,
+    "notReadyButUp": [],
+    "notReadyTakenOut": [],
+    "outdatedButUp": [
+      "graph_api/api-3"
+    ],
+    "readinessUnknown": [
+      "graph_api/api-2"
+    ],
+    "servers": 5,
+    "unsafeWriteRetries": [
+      {
+        "backend": "graph_api_write",
+        "redispatches": 1,
+        "retries": 3
+      }
+    ],
+    "up": 4
+  }
+}

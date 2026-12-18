@@ -1,0 +1,61 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "binary": "trd-pricer",
+      "input": "libc.so.6",
+      "inventory": "elf-dynamic",
+      "relation": "dynamic"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "libcrypto.so.3",
+      "inventory": "elf-dynamic",
+      "relation": "dynamic"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "libdl.so.2",
+      "inventory": "elf-dynamic",
+      "relation": "dynamic"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "libssl.so.3",
+      "inventory": "elf-dynamic",
+      "relation": "dynamic"
+    },
+    {
+      "binary": "trd-pricer",
+      "input": "libz.so.1",
+      "inventory": "elf-dynamic",
+      "relation": "dynamic"
+    }
+  ],
+  "outcome": {
+    "binaries": [
+      {
+        "binary": "trd-pricer",
+        "dynamic": [
+          "libc.so.6",
+          "libcrypto.so.3",
+          "libdl.so.2",
+          "libssl.so.3",
+          "libz.so.1"
+        ],
+        "objects": [],
+        "static": []
+      }
+    ],
+    "inventory": "elf-dynamic",
+    "notes": [
+      "statically linked libraries leave no trace in the ELF dynamic section: take them from the build inventory",
+      "the binary can load code at run time (dlopen): neither inventory lists those libraries; a runtime inventory of the running process is needed"
+    ],
+    "runpath": [
+      "$ORIGIN/../lib/plugins"
+    ],
+    "runtimeLoadingPossible": true,
+    "staticVisible": false
+  }
+}

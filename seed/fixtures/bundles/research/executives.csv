@@ -1,0 +1,6 @@
+personId,companyId,title,source,observedAt,effectiveFrom,effectiveTo
+RS-P-MHOLT,RS-P-QUILL,Chief Executive Officer,crm,2026-06-05T00:00:00Z,2025-09-01T00:00:00Z,
+RS-P-TWREN,RS-P-QUILL,Chief Financial Officer,crm,2026-06-05T00:00:00Z,2024-01-01T00:00:00Z,
+RS-P-ICALL,RS-P-QUILL,Chief Technology Officer,crm,2026-06-05T00:00:00Z,2023-06-01T00:00:00Z,
+RS-P-RDUTT,RS-P-KILN,Chief Operating Officer,crm,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-P-SVOSS,RS-P-VESP,Chief Executive Officer,crm,2026-06-05T00:00:00Z,2024-05-01T00:00:00Z,

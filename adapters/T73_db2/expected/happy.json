@@ -1,0 +1,208 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T73-H1",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "name": "Penrith Mills Ltd",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "partyType": "Company",
+          "run": "x-t73",
+          "source": "db2",
+          "sourceId": "T73-H1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T73-H2",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "name": "Ostrava Cables Co",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "partyType": "Company",
+          "run": "x-t73",
+          "source": "db2",
+          "sourceId": "T73-H2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T73-A1",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "run": "x-t73",
+          "source": "db2:T73.ACCOUNTS",
+          "sourceId": "E3F7F360C1F1404040404040",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T73-A2",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "run": "x-t73",
+          "source": "db2:T73.ACCOUNTS",
+          "sourceId": "E3F7F360C1F2404040404040",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T73-A3",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "run": "x-t73",
+          "source": "db2:T73.ACCOUNTS",
+          "sourceId": "E3F7F360C1F3404040404040",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T73-H1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "db2",
+          "sourceId": "T73-H1>T73-A1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "run": "x-t73"
+        },
+        "to": {
+          "key": {
+            "id": "T73-A1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T73-H1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "db2",
+          "sourceId": "T73-H1>T73-A2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "run": "x-t73"
+        },
+        "to": {
+          "key": {
+            "id": "T73-A2",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T73-H2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "db2",
+          "sourceId": "T73-H2>T73-A3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T05:00:00Z",
+          "observedAt": "2026-06-01T05:00:00Z",
+          "run": "x-t73"
+        },
+        "to": {
+          "key": {
+            "id": "T73-A3",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "accountId": "T73-A1",
+      "balanceMinor": 1500025,
+      "currency": "USD",
+      "holderId": "T73-H1",
+      "holderName": "Penrith Mills Ltd",
+      "originalKeyHex": "E3F7F360C1F1404040404040",
+      "table": "T73.ACCOUNTS"
+    },
+    {
+      "accountId": "T73-A2",
+      "balanceMinor": 23000,
+      "currency": "USD",
+      "holderId": "T73-H1",
+      "holderName": "Penrith Mills Ltd",
+      "originalKeyHex": "E3F7F360C1F2404040404040",
+      "table": "T73.ACCOUNTS"
+    },
+    {
+      "accountId": "T73-A3",
+      "balanceMinor": 987500000,
+      "currency": "USD",
+      "holderId": "T73-H2",
+      "holderName": "Ostrava Cables Co",
+      "originalKeyHex": "E3F7F360C1F3404040404040",
+      "table": "T73.ACCOUNTS"
+    }
+  ],
+  "outcome": {
+    "accounts": 3,
+    "collisions": [],
+    "merged": [],
+    "rejected": [],
+    "rowsRead": 3,
+    "totalMinor": 989023025
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T33 normalized notebook cell: one code cell with its pin, source hash and (unless cleared) output hash",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["notebook", "cell", "cutoff", "snapshotId", "sourceSha256", "outputSha256", "cleared", "clearedBecause"],
+  "properties": {
+    "notebook": {"type": "string", "pattern": "^T33-"},
+    "cell": {"type": "integer", "minimum": 0},
+    "cutoff": {"type": ["string", "null"], "format": "date-time"},
+    "snapshotId": {"type": ["string", "null"]},
+    "sourceSha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "outputSha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+    "cleared": {"type": "boolean"},
+    "clearedBecause": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T60 normalized fill record: scoped order key, fill, duplicate flag and parameter batch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["orderKey", "execId", "lastQty", "lastPx", "duplicate", "batch"],
+  "properties": {
+    "orderKey": {"type": "string", "pattern": "^[^|]+\\|\\d{4}-\\d{2}-\\d{2}\\|[^|]+$"},
+    "execId": {"type": "string", "minLength": 1},
+    "lastQty": {"type": "integer", "minimum": 1},
+    "lastPx": {"type": "integer", "minimum": 0},
+    "duplicate": {"type": "boolean"},
+    "batch": {"type": ["integer", "null"], "minimum": 1}
+  }
+}

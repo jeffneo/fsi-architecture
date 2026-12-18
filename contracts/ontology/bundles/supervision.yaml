@@ -1,0 +1,4817 @@
+# Bundle supervision (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: supervision
+name: 'Connected Finance bundle: supervision'
+description: 'Supervision bundle (README fixture bundle ''Supervision'': versioned JSON filings with reporter, counterparty,
+  predecessor, reportDate and revision; demonstration: a corrected filing supersedes the old record without losing history).
+  Bundle code SV. Reuses the core Party and the core OwnershipAssertion control model (scene B) by loading them from bundle
+  tables; never redefines them. Hosts the T53 (FINOS Legend lineage) and T54 (FINOS CDM lifecycle) adapter effects and the
+  S08, S27, S37 and S39 comparators.'
+nodes:
+  supervisory_filing:
+    labels:
+      identifier: SupervisoryFiling
+    description: 'One revision of a versioned supervisory filing (README bundle Supervision: reporter, reportDate, revision,
+      predecessor). A correction is a new revision that SUPERSEDES the previous one; the old revision stays in the graph (history
+      is never overwritten).'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SupervisoryFiling identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      filingId:
+        type: STRING
+        must_exist: true
+      reportDate:
+        type: DATE
+        must_exist: true
+      revision:
+        type: INTEGER
+        must_exist: true
+      submittedAt:
+        type: ZONED DATETIME
+        must_exist: true
+    constraints:
+      supervisory_filing_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: supervisory_filing_key
+    extensions:
+      indexes:
+        supervisory_filing_run:
+          type: RANGE
+          labels:
+          - SupervisoryFiling
+          properties:
+          - run
+          name: supervisory_filing_run
+  filed_exposure:
+    labels:
+      identifier: FiledExposure
+    description: One exposure line of a filing revision, with the counterparty identifier exactly as reported.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: FiledExposure identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      amountMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+      exposureType:
+        type: STRING
+        must_exist: true
+        one_of:
+        - lending
+        - funding
+      reportedScheme:
+        type: STRING
+        must_exist: true
+      reportedValue:
+        type: STRING
+        must_exist: true
+    constraints:
+      filed_exposure_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: filed_exposure_key
+    extensions:
+      indexes:
+        filed_exposure_run:
+          type: RANGE
+          labels:
+          - FiledExposure
+          properties:
+          - run
+          name: filed_exposure_run
+  reported_identifier:
+    labels:
+      identifier: ReportedIdentifier
+    description: An identifier a party is reported under (LEI, national register number, BIC, internal code), keyed scheme:value.
+      IDENTIFIES links it to the register party; dated aliases use effectiveFrom/effectiveTo. Shared by filings, trade reports
+      and CDM trades.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ReportedIdentifier identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      scheme:
+        type: STRING
+        must_exist: true
+      value:
+        type: STRING
+        must_exist: true
+    constraints:
+      reported_identifier_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: reported_identifier_key
+    extensions:
+      indexes:
+        reported_identifier_run:
+          type: RANGE
+          labels:
+          - ReportedIdentifier
+          properties:
+          - run
+          name: reported_identifier_run
+  cdm_lifecycle_event:
+    labels:
+      identifier: CdmLifecycleEvent
+    description: A FINOS CDM BusinessEvent, preserved as one node per original event (T54).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CdmLifecycleEvent identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      intent:
+        type: STRING
+      eventQualifier:
+        type: STRING
+      eventDate:
+        type: DATE
+        must_exist: true
+    constraints:
+      cdm_lifecycle_event_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: cdm_lifecycle_event_key
+    extensions:
+      indexes:
+        cdm_lifecycle_event_run:
+          type: RANGE
+          labels:
+          - CdmLifecycleEvent
+          properties:
+          - run
+          name: cdm_lifecycle_event_run
+  cdm_trade:
+    labels:
+      identifier: CdmTrade
+    description: A trade identified by its UTI in CDM lifecycle events (T54). Its states live on the CDM_AFTER relationships
+      of the events, so no state is overwritten.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CdmTrade identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      uti:
+        type: STRING
+        must_exist: true
+      tradeDate:
+        type: DATE
+      assetClass:
+        type: STRING
+    constraints:
+      cdm_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: cdm_trade_key
+    extensions:
+      indexes:
+        cdm_trade_run:
+          type: RANGE
+          labels:
+          - CdmTrade
+          properties:
+          - run
+          name: cdm_trade_run
+  trade_report_submission:
+    labels:
+      identifier: TradeReportSubmission
+    description: 'A regulatory trade report as one counterparty submitted it: UTI, action and the identifiers it used for
+      itself and the other counterparty.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: TradeReportSubmission identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      uti:
+        type: STRING
+        must_exist: true
+      action:
+        type: STRING
+        must_exist: true
+        one_of:
+        - NEWT
+        - MODI
+        - CORR
+        - TERM
+        - EROR
+        - VALU
+      reportDate:
+        type: DATE
+        must_exist: true
+      submittedAt:
+        type: ZONED DATETIME
+        must_exist: true
+    constraints:
+      trade_report_submission_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: trade_report_submission_key
+    extensions:
+      indexes:
+        trade_report_submission_run:
+          type: RANGE
+          labels:
+          - TradeReportSubmission
+          properties:
+          - run
+          name: trade_report_submission_run
+  sanctions_listing:
+    labels:
+      identifier: SanctionsListing
+    description: An entry added to a sanctions list in one list version (a verified screening feed).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SanctionsListing identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      listVersion:
+        type: STRING
+        must_exist: true
+      listedName:
+        type: STRING
+        must_exist: true
+      publishedAt:
+        type: ZONED DATETIME
+        must_exist: true
+    constraints:
+      sanctions_listing_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: sanctions_listing_key
+    extensions:
+      indexes:
+        sanctions_listing_run:
+          type: RANGE
+          labels:
+          - SanctionsListing
+          properties:
+          - run
+          name: sanctions_listing_run
+  bank_customer:
+    labels:
+      identifier: BankCustomer
+    description: A customer relationship of the firm, linked to the register party it is.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: BankCustomer identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      segment:
+        type: STRING
+        must_exist: true
+    constraints:
+      bank_customer_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: bank_customer_key
+    extensions:
+      indexes:
+        bank_customer_run:
+          type: RANGE
+          labels:
+          - BankCustomer
+          properties:
+          - run
+          name: bank_customer_run
+  sanctions_review_case:
+    labels:
+      identifier: SanctionsReviewCase
+    description: A sanctions review case in the existing review system.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SanctionsReviewCase identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      status:
+        type: STRING
+        must_exist: true
+        one_of:
+        - pending
+        - closed
+      openedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      reason:
+        type: STRING
+    constraints:
+      sanctions_review_case_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: sanctions_review_case_key
+    extensions:
+      indexes:
+        sanctions_review_case_run:
+          type: RANGE
+          labels:
+          - SanctionsReviewCase
+          properties:
+          - run
+          name: sanctions_review_case_run
+  consumer_complaint:
+    labels:
+      identifier: ConsumerComplaint
+    description: A consumer complaint. Only the redacted narrative is loaded; the raw text never leaves the loader.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ConsumerComplaint identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      receivedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      product:
+        type: STRING
+        must_exist: true
+      redactedText:
+        type: STRING
+        must_exist: true
+    constraints:
+      consumer_complaint_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: consumer_complaint_key
+    extensions:
+      indexes:
+        consumer_complaint_run:
+          type: RANGE
+          labels:
+          - ConsumerComplaint
+          properties:
+          - run
+          name: consumer_complaint_run
+  trading_brand:
+    labels:
+      identifier: TradingBrand
+    description: A trading name from the licensed-firm register. BRAND_OF links it to the licensee for a dated period (a dated
+      alias).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: TradingBrand identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      brandName:
+        type: STRING
+        must_exist: true
+      normalizedName:
+        type: STRING
+        must_exist: true
+    constraints:
+      trading_brand_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: trading_brand_key
+    extensions:
+      indexes:
+        trading_brand_run:
+          type: RANGE
+          labels:
+          - TradingBrand
+          properties:
+          - run
+          name: trading_brand_run
+  legend_class:
+    labels:
+      identifier: LegendClass
+    description: A class of a FINOS Legend model (T53), compared against the ontology's labels.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: LegendClass identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      path:
+        type: STRING
+        must_exist: true
+      name:
+        type: STRING
+        must_exist: true
+      package:
+        type: STRING
+        must_exist: true
+      ontologyLabel:
+        type: STRING
+    constraints:
+      legend_class_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: legend_class_key
+    extensions:
+      indexes:
+        legend_class_run:
+          type: RANGE
+          labels:
+          - LegendClass
+          properties:
+          - run
+          name: legend_class_run
+  legend_property:
+    labels:
+      identifier: LegendProperty
+    description: A property of a Legend class (T53).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: LegendProperty identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      legendType:
+        type: STRING
+        must_exist: true
+      multiplicity:
+        type: STRING
+        must_exist: true
+      ontologyType:
+        type: STRING
+    constraints:
+      legend_property_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: legend_property_key
+    extensions:
+      indexes:
+        legend_property_run:
+          type: RANGE
+          labels:
+          - LegendProperty
+          properties:
+          - run
+          name: legend_property_run
+  legend_source_column:
+    labels:
+      identifier: LegendSourceColumn
+    description: A relational source column a Legend mapping reads (T53).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: LegendSourceColumn identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      database:
+        type: STRING
+        must_exist: true
+      schemaName:
+        type: STRING
+        must_exist: true
+      tableName:
+        type: STRING
+        must_exist: true
+      columnName:
+        type: STRING
+        must_exist: true
+      columnType:
+        type: STRING
+    constraints:
+      legend_source_column_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: legend_source_column_key
+    extensions:
+      indexes:
+        legend_source_column_run:
+          type: RANGE
+          labels:
+          - LegendSourceColumn
+          properties:
+          - run
+          name: legend_source_column_run
+relationships:
+  filed_by_supervisory_filing_party:
+    type: FILED_BY
+    from:
+      node: supervisory_filing
+    to:
+      node: party
+    description: The reporting firm that submitted the filing revision.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      filed_by_supervisory_filing_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_filed_by_key
+  supersedes_supervisory_filing:
+    type: SUPERSEDES
+    from:
+      node: supervisory_filing
+    to:
+      node: supervisory_filing
+    description: A corrected revision supersedes its predecessor.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      supersedes_supervisory_filing_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_supersedes_key
+  contains_exposure_supervisory_filing_filed_exposure:
+    type: CONTAINS_EXPOSURE
+    from:
+      node: supervisory_filing
+    to:
+      node: filed_exposure
+    description: An exposure line of the revision.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      contains_exposure_supervisory_filing_filed_exposure_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_contains_exposure_key
+  reported_as_filed_exposure_reported_identifier:
+    type: REPORTED_AS
+    from:
+      node: filed_exposure
+    to:
+      node: reported_identifier
+    description: The counterparty identifier exactly as reported.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      reported_as_filed_exposure_reported_identifier_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_reported_as_key
+  identifies_reported_identifier_party:
+    type: IDENTIFIES
+    from:
+      node: reported_identifier
+    to:
+      node: party
+    description: The register resolves the identifier to a party (exact code match, never a name match).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      identifies_reported_identifier_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_identifies_key
+  cdm_before_cdm_lifecycle_event_cdm_trade:
+    type: CDM_BEFORE
+    from:
+      node: cdm_lifecycle_event
+    to:
+      node: cdm_trade
+    description: The event's prior trade state (CDM instruction.before).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      positionState:
+        type: STRING
+    constraints:
+      cdm_before_cdm_lifecycle_event_cdm_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_cdm_before_key
+  cdm_after_cdm_lifecycle_event_cdm_trade:
+    type: CDM_AFTER
+    from:
+      node: cdm_lifecycle_event
+    to:
+      node: cdm_trade
+    description: A trade state the event produced (CDM after).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      positionState:
+        type: STRING
+        must_exist: true
+        one_of:
+        - Executed
+        - Formed
+        - Settled
+        - Cancelled
+        - Closed
+      closedState:
+        type: STRING
+      notional:
+        type: FLOAT
+      currency:
+        type: STRING
+    constraints:
+      cdm_after_cdm_lifecycle_event_cdm_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_cdm_after_key
+  cdm_succeeds_cdm_trade_cdm_trade:
+    type: CDM_SUCCEEDS
+    from:
+      node: cdm_trade
+    to:
+      node: cdm_trade
+    description: 'The trade (new UTI) succeeds its predecessor through a lifecycle event: novation, allocation, clearing.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      eventId:
+        type: STRING
+        must_exist: true
+      eventQualifier:
+        type: STRING
+    constraints:
+      cdm_succeeds_cdm_trade_cdm_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_cdm_succeeds_key
+  cdm_counterparty_cdm_trade_reported_identifier:
+    type: CDM_COUNTERPARTY
+    from:
+      node: cdm_trade
+    to:
+      node: reported_identifier
+    description: A counterparty of the trade, by its CDM party id.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      role:
+        type: STRING
+        must_exist: true
+        one_of:
+        - Party1
+        - Party2
+    constraints:
+      cdm_counterparty_cdm_trade_reported_identifier_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_cdm_counterparty_key
+  report_submitted_by_trade_report_submission_reported_identifier:
+    type: REPORT_SUBMITTED_BY
+    from:
+      node: trade_report_submission
+    to:
+      node: reported_identifier
+    description: The identifier the reporter used for itself.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      report_submitted_by_trade_report_submission_reported_identifier_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_report_submitted_by_key
+  report_names_other_trade_report_submission_reported_identifier:
+    type: REPORT_NAMES_OTHER
+    from:
+      node: trade_report_submission
+    to:
+      node: reported_identifier
+    description: The identifier the reporter used for the other counterparty.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      report_names_other_trade_report_submission_reported_identifier_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_report_names_other_key
+  reports_trade_trade_report_submission_cdm_trade:
+    type: REPORTS_TRADE
+    from:
+      node: trade_report_submission
+    to:
+      node: cdm_trade
+    description: The report's UTI is a trade known to the CDM lifecycle (exact UTI).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      reports_trade_trade_report_submission_cdm_trade_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_reports_trade_key
+  screen_match_sanctions_listing_party:
+    type: SCREEN_MATCH
+    from:
+      node: sanctions_listing
+    to:
+      node: party
+    description: The screening feed's match of a listing to a register party, with its confidence.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      confidence:
+        type: FLOAT
+        must_exist: true
+      method:
+        type: STRING
+        must_exist: true
+    constraints:
+      screen_match_sanctions_listing_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_screen_match_key
+  customer_is_bank_customer_party:
+    type: CUSTOMER_IS
+    from:
+      node: bank_customer
+    to:
+      node: party
+    description: The register party the customer is.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      customer_is_bank_customer_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_customer_is_key
+  case_for_sanctions_review_case_bank_customer:
+    type: CASE_FOR
+    from:
+      node: sanctions_review_case
+    to:
+      node: bank_customer
+    description: The case reviews the customer.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      case_for_sanctions_review_case_bank_customer_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_case_for_key
+  brand_of_trading_brand_party:
+    type: BRAND_OF
+    from:
+      node: trading_brand
+    to:
+      node: party
+    description: The licensee trading under the brand, for a dated period.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      brand_of_trading_brand_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_brand_of_key
+  appointed_representative_of_party_party:
+    type: APPOINTED_REPRESENTATIVE_OF
+    from:
+      node: party
+    to:
+      node: party
+    description: A broker or intermediary acts as appointed representative of a licensee, for a dated period.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      appointed_representative_of_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_appointed_representative_of_key
+  about_brand_consumer_complaint_trading_brand:
+    type: ABOUT_BRAND
+    from:
+      node: consumer_complaint
+    to:
+      node: trading_brand
+    description: The brand the complaint names (exact register name).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      about_brand_consumer_complaint_trading_brand_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_about_brand_key
+  via_broker_consumer_complaint_party:
+    type: VIA_BROKER
+    from:
+      node: consumer_complaint
+    to:
+      node: party
+    description: The intermediary the complaint names (exact register name).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      via_broker_consumer_complaint_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_via_broker_key
+  legend_property_of_legend_property_legend_class:
+    type: LEGEND_PROPERTY_OF
+    from:
+      node: legend_property
+    to:
+      node: legend_class
+    description: The property belongs to the class.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      legend_property_of_legend_property_legend_class_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_legend_property_of_key
+  legend_derived_from_legend_property_legend_source_column:
+    type: LEGEND_DERIVED_FROM
+    from:
+      node: legend_property
+    to:
+      node: legend_source_column
+    description: 'Lineage: the property is derived from the column. transform says how: direct (a column), manual (an authored
+      expression or enumeration mapping) or inferred (no mapping; the adapter matched the column by name). Inferred links
+      are never approved mappings.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      transform:
+        type: STRING
+        must_exist: true
+        one_of:
+        - direct
+        - manual
+        - inferred
+      mapping:
+        type: STRING
+      expression:
+        type: STRING
+    constraints:
+      legend_derived_from_legend_property_legend_source_column_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_legend_derived_from_key
+extensions:
+  data_source_tables:
+    supervisory_filings:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: filingId
+        type: string
+        nullable: true
+      - name: reportDate
+        type: string
+        nullable: true
+      - name: revision
+        type: string
+        nullable: true
+      - name: submittedAt
+        type: string
+        nullable: true
+    filed_exposures:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: amountMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: exposureType
+        type: string
+        nullable: true
+      - name: reportedScheme
+        type: string
+        nullable: true
+      - name: reportedValue
+        type: string
+        nullable: true
+    reported_identifiers:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: scheme
+        type: string
+        nullable: true
+      - name: value
+        type: string
+        nullable: true
+    cdm_lifecycle_events:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: intent
+        type: string
+        nullable: true
+      - name: eventQualifier
+        type: string
+        nullable: true
+      - name: eventDate
+        type: string
+        nullable: true
+    cdm_trades:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: uti
+        type: string
+        nullable: true
+      - name: tradeDate
+        type: string
+        nullable: true
+      - name: assetClass
+        type: string
+        nullable: true
+    trade_report_submissions:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: uti
+        type: string
+        nullable: true
+      - name: action
+        type: string
+        nullable: true
+      - name: reportDate
+        type: string
+        nullable: true
+      - name: submittedAt
+        type: string
+        nullable: true
+    sanctions_listings:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: listVersion
+        type: string
+        nullable: true
+      - name: listedName
+        type: string
+        nullable: true
+      - name: publishedAt
+        type: string
+        nullable: true
+    bank_customers:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: segment
+        type: string
+        nullable: true
+    sanctions_review_cases:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: status
+        type: string
+        nullable: true
+      - name: openedAt
+        type: string
+        nullable: true
+      - name: reason
+        type: string
+        nullable: true
+    consumer_complaints:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: receivedAt
+        type: string
+        nullable: true
+      - name: product
+        type: string
+        nullable: true
+      - name: redactedText
+        type: string
+        nullable: true
+    trading_brands:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: brandName
+        type: string
+        nullable: true
+      - name: normalizedName
+        type: string
+        nullable: true
+    legend_classs:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: path
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: package
+        type: string
+        nullable: true
+      - name: ontologyLabel
+        type: string
+        nullable: true
+    legend_propertys:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: legendType
+        type: string
+        nullable: true
+      - name: multiplicity
+        type: string
+        nullable: true
+      - name: ontologyType
+        type: string
+        nullable: true
+    legend_source_columns:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: database
+        type: string
+        nullable: true
+      - name: schemaName
+        type: string
+        nullable: true
+      - name: tableName
+        type: string
+        nullable: true
+      - name: columnName
+        type: string
+        nullable: true
+      - name: columnType
+        type: string
+        nullable: true
+    rel_filed_by_supervisory_filing_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_supersedes_supervisory_filing:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_contains_exposure_supervisory_filing_filed_exposure:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_reported_as_filed_exposure_reported_identifier:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_identifies_reported_identifier_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_cdm_before_cdm_lifecycle_event_cdm_trade:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: positionState
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_cdm_after_cdm_lifecycle_event_cdm_trade:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: positionState
+        type: string
+        nullable: true
+      - name: closedState
+        type: string
+        nullable: true
+      - name: notional
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_cdm_succeeds_cdm_trade_cdm_trade:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: eventId
+        type: string
+        nullable: true
+      - name: eventQualifier
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_cdm_counterparty_cdm_trade_reported_identifier:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: role
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_report_submitted_by_trade_report_submission_reported_identifier:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_report_names_other_trade_report_submission_reported_identifier:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_reports_trade_trade_report_submission_cdm_trade:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_screen_match_sanctions_listing_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: confidence
+        type: string
+        nullable: true
+      - name: method
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_customer_is_bank_customer_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_case_for_sanctions_review_case_bank_customer:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_brand_of_trading_brand_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_appointed_representative_of_party_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_about_brand_consumer_complaint_trading_brand:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_via_broker_consumer_complaint_party:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_legend_property_of_legend_property_legend_class:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_legend_derived_from_legend_property_legend_source_column:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: transform
+        type: string
+        nullable: true
+      - name: mapping
+        type: string
+        nullable: true
+      - name: expression
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    sv_parties:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    sv_ownership:
+      source: seed/fixtures/bundles/supervision (prepared by jobs/scenarios/supervision.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: verifiedControl
+        type: string
+        nullable: true
+      - name: docId
+        type: string
+        nullable: true
+      - name: supersedesDocId
+        type: string
+        nullable: true
+      - name: ownerId
+        type: string
+        nullable: true
+      - name: ownedId
+        type: string
+        nullable: true
+      - name: prevVersion
+        type: string
+        nullable: true
+  tools:
+    sv_group_exposure:
+      name: sv_group_exposure
+      type: CANONICAL_READ_QUERY
+      description: 'S08: every exposure filed for one reporting vintage (reportDate) against any member of a legal group,
+        as of a time, within the persona''s scopes. Members: the head and every party it controls through current verified-control
+        ownership assertions (core OwnershipAssertion, at most 4 hops). Exposures are matched to members through the register''s
+        identifiers (any scheme, exact code); only the latest revision of each filing known by asOf counts, and supersedes
+        lists the revisions it replaced (kept, not deleted). Restricted exposures and identifiers are invisible, not counted.'
+      parameters:
+        tenant: &id001
+          type: STRING
+          description: Tenant.
+        groupHeadId:
+          type: STRING
+          description: Party at the head of the legal group.
+        reportDate:
+          type: STRING
+          description: Reporting vintage, ISO date.
+        asOf: &id002
+          type: STRING
+          description: 'ISO-8601 instant: what was known and in force then.'
+        scopes: &id003
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (head:Party {tenant: $tenant, id: $groupHeadId})\nWHERE head.effectiveFrom <= datetime($asOf) AND (head.effectiveTo\
+        \ IS NULL OR head.effectiveTo > datetime($asOf))\nMATCH (head) ((x:Party)<-[o1:OWNER]-(a:OwnershipAssertion)-[o2:OWNED]->(y:Party)\n\
+        \      WHERE a.tenant = $tenant AND a.verifiedControl AND a.observedAt <= datetime($asOf)\n        AND a.effectiveFrom\
+        \ <= datetime($asOf) AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf)) AND o1.effectiveFrom <= datetime($asOf)\
+        \ AND (o1.effectiveTo IS NULL OR o1.effectiveTo > datetime($asOf))\n        AND o2.effectiveFrom <= datetime($asOf)\
+        \ AND (o2.effectiveTo IS NULL OR o2.effectiveTo > datetime($asOf)) AND y.effectiveFrom <= datetime($asOf) AND (y.effectiveTo\
+        \ IS NULL OR y.effectiveTo > datetime($asOf))\n        AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a)\
+        \ WHERE n.observedAt <= datetime($asOf) }){0,4} (m:Party)\nWITH DISTINCT m\nMATCH (m)<-[ri:IDENTIFIES]-(i:ReportedIdentifier)<-[rr:REPORTED_AS]-(e:FiledExposure)<-[rc:CONTAINS_EXPOSURE]-(f:SupervisoryFiling)-[rf:FILED_BY]->(r:Party)\n\
+        WHERE f.reportDate = date($reportDate) AND f.observedAt <= datetime($asOf)\n  AND all(x IN [i, e, f, r, ri, rr, rc,\
+        \ rf] WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)))\n \
+        \ AND (i.scope IS NULL OR i.scope IN $scopes) AND (e.scope IS NULL OR e.scope IN $scopes) AND (f.scope IS NULL OR\
+        \ f.scope IN $scopes)\n  AND NOT EXISTS { (g:SupervisoryFiling)-[:SUPERSEDES]->(f) WHERE g.observedAt <= datetime($asOf)\
+        \ AND (g.scope IS NULL OR g.scope IN $scopes) }\nOPTIONAL MATCH (f)-[:SUPERSEDES]->(prev:SupervisoryFiling)\nWITH\
+        \ r, m, f, e, i, collect(prev.id) AS supersedes\nRETURN r.id AS reporterId, m.id AS counterpartyId, f.id AS filingRevisionId,\
+        \ f.revision AS revision, e.id AS exposureId, e.amountMinor AS amountMinor, e.currency AS currency, e.exposureType\
+        \ AS exposureType, i.scheme AS reportedScheme, supersedes\nORDER BY reporterId, counterpartyId, exposureId"
+    sv_trade_report_breaks:
+      name: sv_trade_report_breaks
+      type: CANONICAL_READ_QUERY
+      description: 'S27: every trade report submitted on reportDate, known by asOf and visible, with (a) the other reports
+        that pair with it, exactly (same UTI, mirrored identifiers as reported) or after resolving both identifiers to register
+        parties, and then on the same UTI or on a UTI linked through CDM lifecycle successions (novation, allocation; at most
+        3 hops, in force at asOf); (b) the CDM state of its own trade at submission time (latest CDM_AFTER of an event known
+        by asOf and effective before the submission).'
+      parameters:
+        tenant: *id001
+        reportDate:
+          type: STRING
+          description: Submission day, ISO date.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (s:TradeReportSubmission {tenant: $tenant})\nWHERE s.reportDate = date($reportDate) AND s.observedAt <=\
+        \ datetime($asOf) AND s.effectiveFrom <= datetime($asOf) AND (s.effectiveTo IS NULL OR s.effectiveTo > datetime($asOf))\
+        \ AND (s.scope IS NULL OR s.scope IN $scopes)\nMATCH (s)-[:REPORT_SUBMITTED_BY]->(ri:ReportedIdentifier), (s)-[:REPORT_NAMES_OTHER]->(oi:ReportedIdentifier)\n\
+        OPTIONAL MATCH (ri)-[x1:IDENTIFIES]->(rp:Party) WHERE x1.effectiveFrom <= datetime($asOf) AND (x1.effectiveTo IS NULL\
+        \ OR x1.effectiveTo > datetime($asOf))\nOPTIONAL MATCH (oi)-[x2:IDENTIFIES]->(op:Party) WHERE x2.effectiveFrom <=\
+        \ datetime($asOf) AND (x2.effectiveTo IS NULL OR x2.effectiveTo > datetime($asOf))\nCALL (s, ri, oi, rp, op) {\n \
+        \ MATCH (t:TradeReportSubmission {tenant: $tenant})\n  WHERE t <> s AND t.reportDate = s.reportDate AND t.observedAt\
+        \ <= datetime($asOf) AND t.effectiveFrom <= datetime($asOf) AND (t.effectiveTo IS NULL OR t.effectiveTo > datetime($asOf))\
+        \ AND (t.scope IS NULL OR t.scope IN $scopes)\n  MATCH (t)-[:REPORT_SUBMITTED_BY]->(tri:ReportedIdentifier), (t)-[:REPORT_NAMES_OTHER]->(toi:ReportedIdentifier)\n\
+        \  OPTIONAL MATCH (tri)-[x3:IDENTIFIES]->(trp:Party) WHERE x3.effectiveFrom <= datetime($asOf) AND (x3.effectiveTo\
+        \ IS NULL OR x3.effectiveTo > datetime($asOf))\n  OPTIONAL MATCH (toi)-[x4:IDENTIFIES]->(top:Party) WHERE x4.effectiveFrom\
+        \ <= datetime($asOf) AND (x4.effectiveTo IS NULL OR x4.effectiveTo > datetime($asOf))\n  WITH t, t.uti = s.uti AND\
+        \ tri = oi AND toi = ri AS exact,\n       rp IS NOT NULL AND op IS NOT NULL AND trp = op AND top = rp AS mirrored\n\
+        \  WHERE exact OR mirrored\n  OPTIONAL MATCH chain = (s)-[:REPORTS_TRADE]->(:CdmTrade)-[:CDM_SUCCEEDS*1..3]-(:CdmTrade)<-[:REPORTS_TRADE]-(t)\n\
+        \  WHERE all(z IN relationships(chain) WHERE z.effectiveFrom <= datetime($asOf) AND z.observedAt <= datetime($asOf)\
+        \ AND (z.effectiveTo IS NULL OR z.effectiveTo > datetime($asOf)))\n  WITH t, exact, mirrored, chain ORDER BY length(chain)\n\
+        \  WITH t, exact, mirrored, collect(chain)[0] AS chain\n  RETURN collect({submissionId: t.id, uti: t.uti, exact: exact,\
+        \ mirrored: mirrored,\n                  lifecycle: CASE WHEN chain IS NULL THEN null ELSE [n IN nodes(chain)[1..-1]\
+        \ | n.uti] END,\n                  qualifiers: CASE WHEN chain IS NULL THEN null ELSE [z IN relationships(chain)[1..-1]\
+        \ | z.eventQualifier] END}) AS counterparts\n}\nCALL (s) {\n  OPTIONAL MATCH (s)-[:REPORTS_TRADE]->(:CdmTrade)<-[aft:CDM_AFTER]-(ev:CdmLifecycleEvent)\n\
+        \  WHERE ev.observedAt <= datetime($asOf) AND ev.effectiveFrom <= s.submittedAt AND ev.effectiveFrom <= datetime($asOf)\
+        \ AND (ev.effectiveTo IS NULL OR ev.effectiveTo > datetime($asOf)) AND aft.effectiveFrom <= datetime($asOf) AND (aft.effectiveTo\
+        \ IS NULL OR aft.effectiveTo > datetime($asOf))\n  WITH aft, ev ORDER BY ev.eventDate DESC, ev.id DESC\n  RETURN collect(CASE\
+        \ WHEN ev IS NULL THEN null ELSE {positionState: aft.positionState, closedState: aft.closedState, eventId: ev.id,\
+        \ intent: ev.intent, eventQualifier: ev.eventQualifier, eventDate: toString(ev.eventDate)} END)[0] AS lastState\n\
+        }\nRETURN s.id AS submissionId, s.uti AS uti, s.action AS action, ri.id AS reporterIdentifier, oi.id AS otherIdentifier,\
+        \ rp.id AS reporterParty, op.id AS otherParty, counterparts, lastState\nORDER BY submissionId"
+    sv_sanctions_impact:
+      name: sv_sanctions_impact
+      type: CANONICAL_READ_QUERY
+      description: 'S37: the customers a sanctions list update reaches. Seeds: the version''s listings matched to a register
+        party with confidence >= minConfidence (the verified screening feed). Bounded expansion: the matched party and every
+        party it controls through current verified-control ownership assertions (core OwnershipAssertion, at most 4 hops),
+        then the customers those parties are. Each customer comes with the shortest control chain, the match confidence, the
+        dated control evidence (assertion, version, document, stake, effective and observed times) and its pending review
+        cases.'
+      parameters:
+        tenant: *id001
+        listVersion:
+          type: STRING
+          description: The list update.
+        minConfidence:
+          type: FLOAT
+          description: Lowest screening-match confidence that seeds the expansion.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (l:SanctionsListing {tenant: $tenant, listVersion: $listVersion})\nWHERE l.observedAt <= datetime($asOf)\
+        \ AND l.effectiveFrom <= datetime($asOf) AND (l.effectiveTo IS NULL OR l.effectiveTo > datetime($asOf)) AND (l.scope\
+        \ IS NULL OR l.scope IN $scopes)\nMATCH (l)-[sm:SCREEN_MATCH]->(listed:Party)\nWHERE sm.confidence >= $minConfidence\
+        \ AND sm.effectiveFrom <= datetime($asOf) AND (sm.effectiveTo IS NULL OR sm.effectiveTo > datetime($asOf))\nMATCH\
+        \ (listed) ((x:Party)<-[o1:OWNER]-(a:OwnershipAssertion)-[o2:OWNED]->(y:Party)\n      WHERE a.tenant = $tenant AND\
+        \ a.verifiedControl AND a.observedAt <= datetime($asOf)\n        AND a.effectiveFrom <= datetime($asOf) AND (a.effectiveTo\
+        \ IS NULL OR a.effectiveTo > datetime($asOf)) AND o1.effectiveFrom <= datetime($asOf) AND (o1.effectiveTo IS NULL\
+        \ OR o1.effectiveTo > datetime($asOf))\n        AND o2.effectiveFrom <= datetime($asOf) AND (o2.effectiveTo IS NULL\
+        \ OR o2.effectiveTo > datetime($asOf)) AND y.effectiveFrom <= datetime($asOf) AND (y.effectiveTo IS NULL OR y.effectiveTo\
+        \ > datetime($asOf))\n        AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf)\
+        \ }){0,4} (p:Party)\nMATCH (p)<-[ci:CUSTOMER_IS]-(c:BankCustomer)\nWHERE ci.effectiveFrom <= datetime($asOf) AND (ci.effectiveTo\
+        \ IS NULL OR ci.effectiveTo > datetime($asOf)) AND c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo IS NULL OR\
+        \ c.effectiveTo > datetime($asOf)) AND (c.scope IS NULL OR c.scope IN $scopes)\nWITH l, sm, c, [listed] + y AS chain,\
+        \ a AS hops ORDER BY size(chain)\nWITH l, sm, c, collect({chain: [n IN chain | n.id], evidence: [h IN hops | {assertionId:\
+        \ h.id, version: h.version, docId: h.docId, stakeBps: h.stakeBps, effectiveFrom: toString(h.effectiveFrom), observedAt:\
+        \ toString(h.observedAt)}]})[0] AS best\nCALL (c) {\n  OPTIONAL MATCH (c)<-[cf:CASE_FOR]-(rc:SanctionsReviewCase {status:\
+        \ 'pending'})\n  WHERE rc.observedAt <= datetime($asOf) AND rc.effectiveFrom <= datetime($asOf) AND (rc.effectiveTo\
+        \ IS NULL OR rc.effectiveTo > datetime($asOf)) AND cf.effectiveFrom <= datetime($asOf) AND (cf.effectiveTo IS NULL\
+        \ OR cf.effectiveTo > datetime($asOf))\n  RETURN collect(rc.id) AS pendingCases\n}\nRETURN c.id AS customerId, best.chain[-1]\
+        \ AS partyId, l.id AS listingId, sm.confidence AS confidence, sm.method AS matchMethod, best.chain AS chain, best.evidence\
+        \ AS evidence, pendingCases\nORDER BY customerId, listingId"
+    sv_complaint_cluster:
+      name: sv_complaint_cluster
+      type: CANONICAL_READ_QUERY
+      description: 'S39: the operator(s) behind one complaint and every complaint that reaches the same operator, through
+        a brand it traded under or an appointed representative that acted for it. Aliases are dated: a brand or appointment
+        counts for a complaint only if it was in force when the complaint was received (not at asOf: a brand sold later must
+        not move old complaints), and only if the register record was known by asOf. Complaints received after asOf, and restricted
+        ones, are invisible. Only redacted text is returned.'
+      parameters:
+        tenant: *id001
+        complaintId:
+          type: STRING
+          description: The seed complaint.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (seed:ConsumerComplaint {tenant: $tenant, id: $complaintId})\nWHERE seed.receivedAt <= datetime($asOf)\
+        \ AND seed.observedAt <= datetime($asOf) AND seed.effectiveFrom <= datetime($asOf) AND (seed.effectiveTo IS NULL OR\
+        \ seed.effectiveTo > datetime($asOf)) AND (seed.scope IS NULL OR seed.scope IN $scopes)\nMATCH (c:ConsumerComplaint\
+        \ {tenant: $tenant})\nWHERE c.receivedAt <= datetime($asOf) AND c.observedAt <= datetime($asOf) AND c.effectiveFrom\
+        \ <= datetime($asOf) AND (c.effectiveTo IS NULL OR c.effectiveTo > datetime($asOf)) AND (c.scope IS NULL OR c.scope\
+        \ IN $scopes)\nCALL (c) {\n  MATCH (c)-[:ABOUT_BRAND]->(b:TradingBrand)-[bo:BRAND_OF]->(op:Party)\n  WHERE bo.effectiveFrom\
+        \ <= c.receivedAt AND (bo.effectiveTo IS NULL OR bo.effectiveTo > c.receivedAt) AND bo.observedAt <= datetime($asOf)\
+        \ AND b.observedAt <= datetime($asOf)\n  RETURN op, 'brand' AS kind, b.brandName AS via\n  UNION\n  MATCH (c)-[:VIA_BROKER]->(br:Party)-[ap:APPOINTED_REPRESENTATIVE_OF]->(op:Party)\n\
+        \  WHERE ap.effectiveFrom <= c.receivedAt AND (ap.effectiveTo IS NULL OR ap.effectiveTo > c.receivedAt) AND ap.observedAt\
+        \ <= datetime($asOf)\n  RETURN op, 'broker' AS kind, br.name AS via\n}\nWITH seed, c, op, kind, via\nWITH seed, collect({c:\
+        \ c, op: op, kind: kind, via: via}) AS rows\nWITH [r IN rows WHERE r.c = seed | r.op.id] AS seedOps, rows\nUNWIND\
+        \ rows AS r\nWITH seedOps, r WHERE r.op.id IN seedOps\nRETURN r.op.id AS operatorId, r.op.name AS operatorName, r.c.id\
+        \ AS complaintId, toString(r.c.receivedAt) AS receivedAt, r.kind AS via, r.via AS viaName, r.c.redactedText AS redactedText\n\
+        ORDER BY operatorId, complaintId, via, viaName"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_sv_party
+      node: party
+      table: sv_parties
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_sv_ownership
+      node: ownership
+      table: sv_ownership
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        stakeBps:
+          column: stakeBps
+        verifiedControl:
+          column: verifiedControl
+        docId:
+          column: docId
+        supersedesDocId:
+          column: supersedesDocId
+    - type: NODE
+      id: map_supervisory_filing
+      node: supervisory_filing
+      table: supervisory_filings
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        filingId:
+          column: filingId
+        reportDate:
+          column: reportDate
+        revision:
+          column: revision
+        submittedAt:
+          column: submittedAt
+    - type: NODE
+      id: map_filed_exposure
+      node: filed_exposure
+      table: filed_exposures
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        amountMinor:
+          column: amountMinor
+        currency:
+          column: currency
+        exposureType:
+          column: exposureType
+        reportedScheme:
+          column: reportedScheme
+        reportedValue:
+          column: reportedValue
+    - type: NODE
+      id: map_reported_identifier
+      node: reported_identifier
+      table: reported_identifiers
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        scheme:
+          column: scheme
+        value:
+          column: value
+    - type: NODE
+      id: map_cdm_lifecycle_event
+      node: cdm_lifecycle_event
+      table: cdm_lifecycle_events
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        intent:
+          column: intent
+        eventQualifier:
+          column: eventQualifier
+        eventDate:
+          column: eventDate
+    - type: NODE
+      id: map_cdm_trade
+      node: cdm_trade
+      table: cdm_trades
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        uti:
+          column: uti
+        tradeDate:
+          column: tradeDate
+        assetClass:
+          column: assetClass
+    - type: NODE
+      id: map_trade_report_submission
+      node: trade_report_submission
+      table: trade_report_submissions
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        uti:
+          column: uti
+        action:
+          column: action
+        reportDate:
+          column: reportDate
+        submittedAt:
+          column: submittedAt
+    - type: NODE
+      id: map_sanctions_listing
+      node: sanctions_listing
+      table: sanctions_listings
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        listVersion:
+          column: listVersion
+        listedName:
+          column: listedName
+        publishedAt:
+          column: publishedAt
+    - type: NODE
+      id: map_bank_customer
+      node: bank_customer
+      table: bank_customers
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        segment:
+          column: segment
+    - type: NODE
+      id: map_sanctions_review_case
+      node: sanctions_review_case
+      table: sanctions_review_cases
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        status:
+          column: status
+        openedAt:
+          column: openedAt
+        reason:
+          column: reason
+    - type: NODE
+      id: map_consumer_complaint
+      node: consumer_complaint
+      table: consumer_complaints
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        receivedAt:
+          column: receivedAt
+        product:
+          column: product
+        redactedText:
+          column: redactedText
+    - type: NODE
+      id: map_trading_brand
+      node: trading_brand
+      table: trading_brands
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        brandName:
+          column: brandName
+        normalizedName:
+          column: normalizedName
+    - type: NODE
+      id: map_legend_class
+      node: legend_class
+      table: legend_classs
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        path:
+          column: path
+        name:
+          column: name
+        package:
+          column: package
+        ontologyLabel:
+          column: ontologyLabel
+    - type: NODE
+      id: map_legend_property
+      node: legend_property
+      table: legend_propertys
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        legendType:
+          column: legendType
+        multiplicity:
+          column: multiplicity
+        ontologyType:
+          column: ontologyType
+    - type: NODE
+      id: map_legend_source_column
+      node: legend_source_column
+      table: legend_source_columns
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        database:
+          column: database
+        schemaName:
+          column: schemaName
+        tableName:
+          column: tableName
+        columnName:
+          column: columnName
+        columnType:
+          column: columnType
+    - type: RELATIONSHIP
+      id: map_filed_by_supervisory_filing_party
+      relationship: filed_by_supervisory_filing_party
+      table: rel_filed_by_supervisory_filing_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_supersedes_supervisory_filing
+      relationship: supersedes_supervisory_filing
+      table: rel_supersedes_supervisory_filing
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_contains_exposure_supervisory_filing_filed_exposure
+      relationship: contains_exposure_supervisory_filing_filed_exposure
+      table: rel_contains_exposure_supervisory_filing_filed_exposure
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_reported_as_filed_exposure_reported_identifier
+      relationship: reported_as_filed_exposure_reported_identifier
+      table: rel_reported_as_filed_exposure_reported_identifier
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_identifies_reported_identifier_party
+      relationship: identifies_reported_identifier_party
+      table: rel_identifies_reported_identifier_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_cdm_before_cdm_lifecycle_event_cdm_trade
+      relationship: cdm_before_cdm_lifecycle_event_cdm_trade
+      table: rel_cdm_before_cdm_lifecycle_event_cdm_trade
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        positionState:
+          column: positionState
+    - type: RELATIONSHIP
+      id: map_cdm_after_cdm_lifecycle_event_cdm_trade
+      relationship: cdm_after_cdm_lifecycle_event_cdm_trade
+      table: rel_cdm_after_cdm_lifecycle_event_cdm_trade
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        positionState:
+          column: positionState
+        closedState:
+          column: closedState
+        notional:
+          column: notional
+        currency:
+          column: currency
+    - type: RELATIONSHIP
+      id: map_cdm_succeeds_cdm_trade_cdm_trade
+      relationship: cdm_succeeds_cdm_trade_cdm_trade
+      table: rel_cdm_succeeds_cdm_trade_cdm_trade
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        eventId:
+          column: eventId
+        eventQualifier:
+          column: eventQualifier
+    - type: RELATIONSHIP
+      id: map_cdm_counterparty_cdm_trade_reported_identifier
+      relationship: cdm_counterparty_cdm_trade_reported_identifier
+      table: rel_cdm_counterparty_cdm_trade_reported_identifier
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        role:
+          column: role
+    - type: RELATIONSHIP
+      id: map_report_submitted_by_trade_report_submission_reported_identifier
+      relationship: report_submitted_by_trade_report_submission_reported_identifier
+      table: rel_report_submitted_by_trade_report_submission_reported_identifier
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_report_names_other_trade_report_submission_reported_identifier
+      relationship: report_names_other_trade_report_submission_reported_identifier
+      table: rel_report_names_other_trade_report_submission_reported_identifier
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_reports_trade_trade_report_submission_cdm_trade
+      relationship: reports_trade_trade_report_submission_cdm_trade
+      table: rel_reports_trade_trade_report_submission_cdm_trade
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_screen_match_sanctions_listing_party
+      relationship: screen_match_sanctions_listing_party
+      table: rel_screen_match_sanctions_listing_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        confidence:
+          column: confidence
+        method:
+          column: method
+    - type: RELATIONSHIP
+      id: map_customer_is_bank_customer_party
+      relationship: customer_is_bank_customer_party
+      table: rel_customer_is_bank_customer_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_case_for_sanctions_review_case_bank_customer
+      relationship: case_for_sanctions_review_case_bank_customer
+      table: rel_case_for_sanctions_review_case_bank_customer
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_brand_of_trading_brand_party
+      relationship: brand_of_trading_brand_party
+      table: rel_brand_of_trading_brand_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_appointed_representative_of_party_party
+      relationship: appointed_representative_of_party_party
+      table: rel_appointed_representative_of_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_about_brand_consumer_complaint_trading_brand
+      relationship: about_brand_consumer_complaint_trading_brand
+      table: rel_about_brand_consumer_complaint_trading_brand
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_via_broker_consumer_complaint_party
+      relationship: via_broker_consumer_complaint_party
+      table: rel_via_broker_consumer_complaint_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_legend_property_of_legend_property_legend_class
+      relationship: legend_property_of_legend_property_legend_class
+      table: rel_legend_property_of_legend_property_legend_class
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_legend_derived_from_legend_property_legend_source_column
+      relationship: legend_derived_from_legend_property_legend_source_column
+      table: rel_legend_derived_from_legend_property_legend_source_column
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        transform:
+          column: transform
+        mapping:
+          column: mapping
+        expression:
+          column: expression
+    - type: RELATIONSHIP
+      id: map_sv_ownership_owner
+      relationship: ownership_owner
+      table: sv_ownership
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier: &id004
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: source
+        relationship_column: source
+      - node_property: sourceId
+        relationship_column: sourceId
+      - node_property: version
+        relationship_column: version
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: ownerId
+      properties:
+        tenant: &id005
+          column: tenant
+        source: &id006
+          column: source
+        sourceId: &id007
+          column: sourceId
+        version: &id008
+          column: version
+        observedAt: &id009
+          column: observedAt
+        effectiveFrom: &id010
+          column: effectiveFrom
+        effectiveTo: &id011
+          column: effectiveTo
+        run: &id012
+          column: run
+    - type: RELATIONSHIP
+      id: map_sv_ownership_owned
+      relationship: ownership_owned
+      table: sv_ownership
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier: *id004
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: ownedId
+      properties:
+        tenant: *id005
+        source: *id006
+        sourceId: *id007
+        version: *id008
+        observedAt: *id009
+        effectiveFrom: *id010
+        effectiveTo: *id011
+        run: *id012
+    - type: RELATIONSHIP
+      id: map_sv_ownership_supersedes
+      relationship: ownership_supersedes
+      table: sv_ownership
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier: *id004
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: source
+        relationship_column: source
+      - node_property: sourceId
+        relationship_column: sourceId
+      - node_property: version
+        relationship_column: prevVersion
+      properties:
+        tenant: *id005
+        source: *id006
+        sourceId: *id007
+        version: *id008
+        observedAt: *id009
+        effectiveFrom: *id010
+        effectiveTo: *id011
+        run: *id012

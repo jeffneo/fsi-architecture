@@ -1,0 +1,300 @@
+{
+  "scenario": "S20",
+  "question": "Which collateral weakens alongside the counterparty it protects against?",
+  "cases": {
+    "positive": {
+      "params": {
+        "counterpartyId": "TR-P-ORION",
+        "minRhoBp": 5000,
+        "asOf": "2026-06-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-ORION-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 23200010,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORIONFIN-27",
+                "issuer": "TR-P-ORIONFIN",
+                "commonControl": true,
+                "correlatedSector": false
+              },
+              {
+                "collateral": "TR-SEC-PORTCO-29",
+                "issuer": "TR-P-PORTCO",
+                "commonControl": false,
+                "correlatedSector": true
+              }
+            ]
+          },
+          {
+            "id": "TR-NS-ORION-2",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 12050050,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORION-26",
+                "issuer": "TR-P-ORION",
+                "commonControl": true,
+                "correlatedSector": true
+              }
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-ORION-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 23200010,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORIONFIN-27",
+                "issuer": "TR-P-ORIONFIN",
+                "commonControl": true,
+                "correlatedSector": false
+              },
+              {
+                "collateral": "TR-SEC-PORTCO-29",
+                "issuer": "TR-P-PORTCO",
+                "commonControl": false,
+                "correlatedSector": true
+              }
+            ]
+          },
+          {
+            "id": "TR-NS-ORION-2",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 12050050,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORION-26",
+                "issuer": "TR-P-ORION",
+                "commonControl": true,
+                "correlatedSector": true
+              }
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-ORION-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 23200010,
+            "flags": []
+          },
+          {
+            "id": "TR-NS-ORION-2",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 12050050,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORION-26",
+                "issuer": "TR-P-ORION",
+                "commonControl": true,
+                "correlatedSector": true
+              }
+            ]
+          }
+        ]
+      },
+      "why": "ORION-1 holds Orion Bulk Finance bonds (Orion verifiably owns it: common control, a different sector) and Meridian Port bonds (port operations, rho 0.70 with shipping: correlated sector). ORION-2 holds Orion's own bond (both flags). The spreadsheet sees only the exact issuer and sector code."
+    },
+    "near_miss": {
+      "params": {
+        "counterpartyId": "TR-P-LYRA",
+        "minRhoBp": 5000,
+        "asOf": "2026-06-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-LYRA-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 4500000,
+            "flags": []
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-LYRA-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 4500000,
+            "flags": []
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-LYRA-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 4500000,
+            "flags": []
+          }
+        ]
+      },
+      "why": "Lyra's partner is linked by an unverified 20% stake, and airlines-software rho is 0.10 < 0.50: no flags."
+    },
+    "out_of_time": {
+      "params": {
+        "counterpartyId": "TR-P-ORION",
+        "minRhoBp": 5000,
+        "asOf": "2026-06-01T20:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-ORION-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260601",
+            "epeMinor": 21050000,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORIONFIN-27",
+                "issuer": "TR-P-ORIONFIN",
+                "commonControl": true,
+                "correlatedSector": false
+              },
+              {
+                "collateral": "TR-SEC-PORTCO-29",
+                "issuer": "TR-P-PORTCO",
+                "commonControl": false,
+                "correlatedSector": true
+              }
+            ]
+          },
+          {
+            "id": "TR-NS-ORION-2",
+            "legallyReviewed": true,
+            "runId": null,
+            "epeMinor": null,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORION-26",
+                "issuer": "TR-P-ORION",
+                "commonControl": true,
+                "correlatedSector": true
+              }
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-ORION-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260601",
+            "epeMinor": 21050000,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORIONFIN-27",
+                "issuer": "TR-P-ORIONFIN",
+                "commonControl": true,
+                "correlatedSector": false
+              },
+              {
+                "collateral": "TR-SEC-PORTCO-29",
+                "issuer": "TR-P-PORTCO",
+                "commonControl": false,
+                "correlatedSector": true
+              }
+            ]
+          },
+          {
+            "id": "TR-NS-ORION-2",
+            "legallyReviewed": true,
+            "runId": null,
+            "epeMinor": null,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORION-26",
+                "issuer": "TR-P-ORION",
+                "commonControl": true,
+                "correlatedSector": true
+              }
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "nettingSets": [
+          {
+            "id": "TR-NS-ORION-1",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 23200010,
+            "flags": []
+          },
+          {
+            "id": "TR-NS-ORION-2",
+            "legallyReviewed": true,
+            "runId": "TR-ORE-20260602",
+            "epeMinor": 12050050,
+            "flags": [
+              {
+                "collateral": "TR-SEC-ORION-26",
+                "issuer": "TR-P-ORION",
+                "commonControl": true,
+                "correlatedSector": true
+              }
+            ]
+          }
+        ]
+      },
+      "why": "At 2026-06-01T20:00Z only run TR-ORE-20260601 exists (ORION-1 EPE 21050000; ORION-2 has no exposure yet). The spreadsheet reads the latest export, 20260602."
+    },
+    "restricted": {
+      "params": {
+        "counterpartyId": "TR-P-HYDRA",
+        "minRhoBp": 5000,
+        "asOf": "2026-06-15T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "TR-NS-HYDRA-1 is xva-restricted; the persona has no scopes."
+    }
+  },
+  "comparison": {
+    "metric": "cases answered exactly (netting sets, run and EPE, separate flags)",
+    "graph": 4,
+    "baseline": 2
+  }
+}

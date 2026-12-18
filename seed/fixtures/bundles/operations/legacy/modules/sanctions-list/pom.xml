@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Module sanctions-list of the shared core banking application (synthetic), at the release head. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.core</groupId>
+  <artifactId>sanctions-list</artifactId>
+  <version>4.2.0</version>
+  <organization><name>Core banking platform</name></organization>
+  <properties>
+    <cf.scope>fincrime</cf.scope>
+  </properties>
+  <dependencies>
+  </dependencies>
+</project>

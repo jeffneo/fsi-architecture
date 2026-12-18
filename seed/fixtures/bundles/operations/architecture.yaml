@@ -1,0 +1,43 @@
+# Declared architecture (the CMDB view, README fixture bundle "Operations and resilience": dependency YAML).
+# Synthetic. Tenant N. Every record observed 2026-06-01, in force from 2026-01-01 unless it says otherwise.
+# The trace aggregates in traces.otlp.json add what the CMDB does not declare: which application calls which.
+providers:
+  - {id: OP-AWS, name: Example Cloud, kind: cloud}
+  - {id: OP-EQX, name: Example Colocation, kind: colocation}
+zones:
+  - {id: OZ-EU1, name: eu-west-1, region: eu-west, provider: OP-AWS}
+  - {id: OZ-EU2, name: eu-central-1, region: eu-central, provider: OP-AWS}
+  - {id: OZ-LD4, name: LD4, region: uk, provider: OP-EQX}
+hosts:
+  - {id: OH-01, hostname: pay-api-01, os: linux, zone: OZ-EU1}
+  - {id: OH-02, hostname: pay-dr-01, os: linux, zone: OZ-EU2}
+  - {id: OH-03, hostname: auth-01, os: linux, zone: OZ-EU1}
+  - {id: OH-04, hostname: ledger-01, os: linux, zone: OZ-LD4}
+  - {id: OH-05, hostname: trd-api-01, os: linux, zone: OZ-EU1}
+  - {id: OH-06, hostname: trd-dr-01, os: linux, zone: OZ-EU2}
+  - {id: OH-07, hostname: auth-dr-01, os: linux, zone: OZ-EU2}
+  - {id: OH-08, hostname: rep-api-01, os: linux, zone: OZ-EU1}
+  - {id: OH-09, hostname: rep-dr-01, os: linux, zone: OZ-EU2}
+  - {id: OH-10, hostname: scr-01, os: linux, zone: OZ-EU1, scope: fincrime}
+  - {id: OH-11, hostname: scr-dr-01, os: linux, zone: OZ-EU1, scope: fincrime}
+applications:
+  - {id: payments-api, name: Payments API, tier: critical, host: OH-01}
+  - {id: payments-dr, name: Payments recovery, tier: critical, host: OH-02}
+  - {id: auth-svc, name: Authentication, tier: critical, host: OH-03}
+  - {id: auth-svc-dr, name: Authentication recovery, tier: critical, host: OH-07}
+  - {id: ledger-svc, name: Ledger, tier: critical, host: OH-04}
+  - {id: trading-api, name: Trading API, tier: critical, host: OH-05}
+  - {id: trading-dr, name: Trading recovery, tier: critical, host: OH-06}
+  - {id: reports-api, name: Client reporting, tier: important, host: OH-08}
+  - {id: reports-dr, name: Client reporting recovery, tier: important, host: OH-09}
+  - {id: screening-api, name: Sanctions screening, tier: critical, host: OH-10, scope: fincrime}
+  - {id: screening-dr, name: Sanctions screening recovery, tier: critical, host: OH-11, scope: fincrime}
+services:
+  - {id: OS-PAY, name: Payments, criticality: critical, owner: Head of payments operations,
+     primary: [payments-api], recovery: [payments-dr]}
+  - {id: OS-TRD, name: Trading, criticality: critical, owner: Head of trading technology,
+     primary: [trading-api], recovery: [trading-dr]}
+  - {id: OS-REP, name: Client reporting, criticality: important, owner: Head of client service,
+     primary: [reports-api], recovery: [reports-dr]}
+  - {id: OS-SCR, name: Sanctions screening, criticality: critical, owner: Head of financial crime technology,
+     scope: fincrime, primary: [screening-api], recovery: [screening-dr]}

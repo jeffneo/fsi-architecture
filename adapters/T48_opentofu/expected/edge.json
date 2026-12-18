@@ -1,0 +1,103 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "actions": [
+        "update"
+      ],
+      "address": "terraform_data.graph_auth",
+      "cidr": null,
+      "kind": "secret",
+      "role": "primary",
+      "routeTable": null,
+      "sensitivePaths": [
+        "input.value"
+      ],
+      "zone": "eu-west-1a"
+    },
+    {
+      "actions": [
+        "update"
+      ],
+      "address": "terraform_data.net_backup",
+      "cidr": "10.10.8.0/21",
+      "kind": "network",
+      "role": "backup",
+      "routeTable": "rt-graph-primary",
+      "sensitivePaths": [],
+      "zone": "eu-west-1a"
+    },
+    {
+      "actions": [
+        "no-op"
+      ],
+      "address": "terraform_data.net_primary",
+      "cidr": "10.10.0.0/20",
+      "kind": "network",
+      "role": "primary",
+      "routeTable": "rt-graph-primary",
+      "sensitivePaths": [],
+      "zone": "eu-west-1a"
+    },
+    {
+      "actions": [
+        "delete",
+        "create"
+      ],
+      "address": "terraform_data.vol_backup",
+      "cidr": null,
+      "kind": "volume",
+      "role": "backup",
+      "routeTable": null,
+      "sensitivePaths": [],
+      "zone": "eu-west-1c"
+    },
+    {
+      "actions": [
+        "no-op"
+      ],
+      "address": "terraform_data.vol_primary",
+      "cidr": null,
+      "kind": "volume",
+      "role": "primary",
+      "routeTable": null,
+      "sensitivePaths": [],
+      "zone": "eu-west-1a"
+    }
+  ],
+  "outcome": {
+    "changes": {
+      "no-op": 2,
+      "replace": 1,
+      "update": 2
+    },
+    "formatVersion": "1.2",
+    "networkIndependence": {
+      "backup": "terraform_data.net_backup",
+      "independent": false,
+      "primary": "terraform_data.net_primary",
+      "reasons": [
+        "same zone eu-west-1a",
+        "same route table rt-graph-primary",
+        "CIDR 10.10.8.0/21 overlaps 10.10.0.0/20"
+      ]
+    },
+    "persistentDeletes": [
+      {
+        "actions": [
+          "delete",
+          "create"
+        ],
+        "address": "terraform_data.vol_backup"
+      }
+    ],
+    "safeToApply": false,
+    "secretsInState": [
+      "terraform_data.graph_auth"
+    ],
+    "sensitiveVariablesInPlan": [
+      "neo4j_password"
+    ],
+    "tofuVersion": "1.10.7"
+  }
+}

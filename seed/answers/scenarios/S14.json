@@ -1,0 +1,161 @@
+{
+  "scenario": "S14",
+  "question": "Do appraisers, brokers and buyers recur in unusual combinations across lenders or branches?",
+  "cases": {
+    "positive": {
+      "params": {
+        "applicationId": "LN-MA-02",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "appraiser": "LN-P31",
+        "broker": "LN-P32",
+        "market": "NORTH",
+        "applications": [
+          "LN-MA-01",
+          "LN-MA-02",
+          "LN-MA-03",
+          "LN-MA-04"
+        ],
+        "lenders": 3,
+        "appraiserMarketVolume": 4,
+        "shareBps": 10000,
+        "flagged": true
+      },
+      "graph": {
+        "visible": true,
+        "appraiser": "LN-P31",
+        "broker": "LN-P32",
+        "market": "NORTH",
+        "applications": [
+          "LN-MA-01",
+          "LN-MA-02",
+          "LN-MA-03",
+          "LN-MA-04"
+        ],
+        "lenders": 3,
+        "appraiserMarketVolume": 4,
+        "shareBps": 10000,
+        "flagged": true
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "reason": null
+      },
+      "why": "Pell Valuations appraised every one of its four in-market applications for Quayside Mortgage Brokers, across lenders A, B and C (one buyer twice). Each appraisal is only about 5% over price, so no single file trips the 10% check. The August application and the staff-scope application do not count."
+    },
+    "near_miss": {
+      "params": {
+        "applicationId": "LN-MA-13",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "appraiser": "LN-P33",
+        "broker": "LN-P34",
+        "market": "NORTH",
+        "applications": [
+          "LN-MA-11",
+          "LN-MA-12",
+          "LN-MA-13"
+        ],
+        "lenders": 2,
+        "appraiserMarketVolume": 10,
+        "shareBps": 3000,
+        "flagged": false
+      },
+      "graph": {
+        "visible": true,
+        "appraiser": "LN-P33",
+        "broker": "LN-P34",
+        "market": "NORTH",
+        "applications": [
+          "LN-MA-11",
+          "LN-MA-12",
+          "LN-MA-13"
+        ],
+        "lenders": 2,
+        "appraiserMarketVolume": 10,
+        "shareBps": 3000,
+        "flagged": false
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": true,
+        "reason": "appraisal > 110% of price"
+      },
+      "why": "Northbridge Chartered Surveyors appraised three applications from Hearth Home Loans across two lenders, but that is 30% of its ten in-market appraisals: a high-volume surveyor, not a ring. This file's appraisal is 12% over price (a renovated property), so the file-level check refers it: a false referral."
+    },
+    "out_of_time": {
+      "params": {
+        "applicationId": "LN-MA-01",
+        "asOf": "2026-02-28T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "appraiser": "LN-P31",
+        "broker": "LN-P32",
+        "market": "NORTH",
+        "applications": [
+          "LN-MA-01"
+        ],
+        "lenders": 1,
+        "appraiserMarketVolume": 1,
+        "shareBps": 10000,
+        "flagged": false
+      },
+      "graph": {
+        "visible": true,
+        "appraiser": "LN-P31",
+        "broker": "LN-P32",
+        "market": "NORTH",
+        "applications": [
+          "LN-MA-01"
+        ],
+        "lenders": 1,
+        "appraiserMarketVolume": 1,
+        "shareBps": 10000,
+        "flagged": false
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "reason": null
+      },
+      "why": "On 2026-02-28 only the first Pell/Quayside application had been submitted; the later ones must not count, so the pattern is not yet there. Both methods agree."
+    },
+    "restricted": {
+      "params": {
+        "applicationId": "LN-MA-20",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "LN-MA-20 is a staff mortgage (scope staff). It is not visible and is not counted in the positive case's pair or volume."
+    }
+  },
+  "comparison": {
+    "metric": "referrals at one review per case: confirmed defects referred and false referrals",
+    "graph": {
+      "confirmedDefectsReferred": 1,
+      "falseReferrals": 0
+    },
+    "baseline": {
+      "confirmedDefectsReferred": 0,
+      "falseReferrals": 1
+    }
+  }
+}

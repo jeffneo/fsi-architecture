@@ -1,0 +1,82 @@
+# Trading bundle reference data (synthetic, fictional firms). Parties, accounts and their holders, verified and
+# unverified ownership, securities and issuers, sectors, collateral held under netting sets, scopes.
+# Dates are ISO-8601; "from" is effectiveFrom, "to" (optional) effectiveTo.
+inForce: "2026-01-01T00:00:00Z"
+observedAt: "2026-06-01T06:00:00Z"
+parties:
+  # surveillance (S17)
+  - {id: TR-P-ALPHA, name: Alpha Harbour Capital, type: Company}
+  - {id: TR-P-BETA, name: Beta Quay Partners, type: Company}
+  - {id: TR-P-MAKER, name: Steady Quotes Market Making, type: Company}
+  - {id: TR-P-GAMMA, name: Gamma Fen Investments, type: Company}
+  - {id: TR-P-DELTA, name: Delta Fen Trading, type: Company}
+  - {id: TR-P-EPS, name: Epsilon Ridge Holdings, type: Company}
+  - {id: TR-P-ZETA, name: Zeta Ridge Trading, type: Company}
+  - {id: TR-P-RHO, name: Rho Lantern Fund, type: Company}
+  - {id: TR-P-SIGMA, name: Sigma Lantern Trading, type: Company}
+  - {id: TR-P-SOR, name: Firm smart order router book, type: Company}
+  - {id: TR-P-BLOCK, name: Firm block trading desk, type: Company}
+  # custodians (S16)
+  - {id: TR-P-CUST1, name: Northgate Custody, type: Company}
+  - {id: TR-P-CUST2, name: Southwharf Custody, type: Company}
+  # counterparties and issuers (S20)
+  - {id: TR-P-ORION, name: Orion Bulk Shipping, type: Company, sector: TR-IND-SHIP}
+  - {id: TR-P-ORIONFIN, name: Orion Bulk Finance, type: Company, sector: TR-IND-FIN}
+  - {id: TR-P-PORTCO, name: Meridian Port Operators, type: Company, sector: TR-IND-PORT}
+  - {id: TR-P-GOVDE, name: Republic of Westmark Treasury, type: Company, sector: TR-IND-SOV}
+  - {id: TR-P-LYRA, name: Lyra Regional Airways, type: Company, sector: TR-IND-AIR}
+  - {id: TR-P-LYRAPART, name: Lyra Partners Software, type: Company, sector: TR-IND-SOFT}
+  - {id: TR-P-HYDRA, name: Hydra Specialty Chemicals, type: Company, sector: TR-IND-CHEM}
+accounts:
+  - {id: TR-ACC-A1, holder: TR-P-ALPHA}
+  - {id: TR-ACC-B1, holder: TR-P-BETA}
+  - {id: TR-ACC-MM, holder: TR-P-MAKER}
+  - {id: TR-ACC-C1, holder: TR-P-GAMMA}
+  - {id: TR-ACC-D1, holder: TR-P-DELTA}
+  - {id: TR-ACC-E1, holder: TR-P-EPS}
+  - {id: TR-ACC-F1, holder: TR-P-ZETA}
+  - {id: TR-ACC-R1, holder: TR-P-RHO, scope: surveillance-restricted}
+  - {id: TR-ACC-R2, holder: TR-P-SIGMA}
+  - {id: TR-ACC-S1, holder: TR-P-SOR}
+  - {id: TR-ACC-BLK, holder: TR-P-BLOCK}
+# OWNS: verifiedControl true only when an independent check confirmed control (README S17: "independently verified
+# control links"). Never inferred from names.
+ownership:
+  - {owner: TR-P-ALPHA, owned: TR-P-BETA, stakeBps: 6000, verified: true, doc: TR-DOC-REG-0042}
+  - {owner: TR-P-GAMMA, owned: TR-P-DELTA, stakeBps: 3000, verified: false}
+  - {owner: TR-P-EPS, owned: TR-P-ZETA, stakeBps: 7500, verified: true, doc: TR-DOC-REG-0077, from: "2026-06-10T00:00:00Z"}
+  - {owner: TR-P-RHO, owned: TR-P-SIGMA, stakeBps: 9000, verified: true, doc: TR-DOC-REG-0091}
+  - {owner: TR-P-ORION, owned: TR-P-ORIONFIN, stakeBps: 10000, verified: true, doc: TR-DOC-REG-0105}
+  - {owner: TR-P-LYRA, owned: TR-P-LYRAPART, stakeBps: 2000, verified: false}
+securities:
+  - {id: TR-SEC-ACME}
+  - {id: TR-SEC-BOLT}
+  - {id: TR-SEC-CORE}
+  - {id: TR-SEC-ORIONFIN-27, issuer: TR-P-ORIONFIN}
+  - {id: TR-SEC-PORTCO-29, issuer: TR-P-PORTCO}
+  - {id: TR-SEC-BUND-30, issuer: TR-P-GOVDE}
+  - {id: TR-SEC-ORION-26, issuer: TR-P-ORION}
+  - {id: TR-SEC-LYRAP-28, issuer: TR-P-LYRAPART}
+  - {id: TR-SEC-HYDRA-29, issuer: TR-P-HYDRA}
+sectors:
+  - {id: TR-IND-SHIP, name: Dry bulk shipping, code: "4831"}
+  - {id: TR-IND-PORT, name: Port operations, code: "4883"}
+  - {id: TR-IND-FIN, name: Captive finance, code: "6141"}
+  - {id: TR-IND-SOV, name: Sovereign, code: "9111"}
+  - {id: TR-IND-AIR, name: Regional airlines, code: "4512"}
+  - {id: TR-IND-SOFT, name: Software, code: "7372"}
+  - {id: TR-IND-CHEM, name: Specialty chemicals, code: "2869"}
+sectorCorrelations:
+  - {a: TR-IND-SHIP, b: TR-IND-PORT, rhoBp: 7000}
+  - {a: TR-IND-AIR, b: TR-IND-SOFT, rhoBp: 1000}
+# collateral held under each netting set's CSA (the collateral system's inventory; ORE's netting sets are in
+# ore-run.txt)
+collateral:
+  - {nettingSet: TR-NS-ORION-1, security: TR-SEC-ORIONFIN-27, quantity: 2000, valueMinor: 198000000, currency: EUR}
+  - {nettingSet: TR-NS-ORION-1, security: TR-SEC-PORTCO-29, quantity: 1500, valueMinor: 151500000, currency: EUR}
+  - {nettingSet: TR-NS-ORION-1, security: TR-SEC-BUND-30, quantity: 1000, valueMinor: 102000000, currency: EUR}
+  - {nettingSet: TR-NS-ORION-2, security: TR-SEC-ORION-26, quantity: 500, valueMinor: 49000000, currency: EUR}
+  - {nettingSet: TR-NS-LYRA-1, security: TR-SEC-LYRAP-28, quantity: 800, valueMinor: 76000000, currency: EUR}
+  - {nettingSet: TR-NS-HYDRA-1, security: TR-SEC-HYDRA-29, quantity: 600, valueMinor: 57000000, currency: EUR}
+nettingSetScopes:
+  TR-NS-HYDRA-1: xva-restricted

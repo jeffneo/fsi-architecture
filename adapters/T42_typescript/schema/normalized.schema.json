@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T42 normalized issuer response: one issuer answered by the GraphQL API, with integer and complexity checks",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["issuer", "name", "parents", "claims", "queryDepth", "queryFields", "accepted"],
+  "properties": {
+    "issuer": {"type": "string"},
+    "name": {"type": ["string", "null"]},
+    "parents": {"type": "array", "items": {"type": "string"}},
+    "claims": {"type": "array", "items": {"type": "object", "additionalProperties": false,
+                                          "required": ["id", "amount", "currency"],
+                                          "properties": {"id": {"type": "string"},
+                                                         "amount": {"type": ["string", "null"], "pattern": "^-?\\d+$"},
+                                                         "currency": {"type": ["string", "null"]}}}},
+    "queryDepth": {"type": "integer", "minimum": 0},
+    "queryFields": {"type": "integer", "minimum": 0},
+    "accepted": {"type": "boolean"}
+  }
+}

@@ -1,0 +1,60 @@
+# T46 edge: automated pruning with no confirmation gate, a values change that removes the data claim (the PVC now
+# requires pruning), and a manual rollback to an earlier revision. Synthetic repository, cluster and revisions.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: graph-prod
+  namespace: argocd
+spec:
+  project: graph-platform
+  source:
+    repoURL: https://git.nw.test/platform/graph-deploy.git
+    path: charts/neo4j
+    targetRevision: main
+    helm:
+      valueFiles: [values-prod.yaml]
+  destination:
+    name: prod-eu-west-1
+    namespace: graph
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+status:
+  sync:
+    status: OutOfSync
+    revision: 0c0ffee0d15ea5e0b16b00b5feedfacecafe1234
+    comparedTo:
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      destination: {name: prod-eu-west-1, namespace: graph}
+  health: {status: Degraded}
+  resources:
+    - {version: v1, kind: Service, namespace: graph, name: graph-prod, status: Synced, health: {status: Healthy}}
+    - {group: apps, version: v1, kind: StatefulSet, namespace: graph, name: graph-prod, status: OutOfSync, health: {status: Degraded}}
+    - {version: v1, kind: PersistentVolumeClaim, namespace: graph, name: data-graph-prod-0, status: OutOfSync, requiresPruning: true, health: {status: Healthy}}
+  history:
+    - id: 7
+      revision: 9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b
+      deployStartedAt: "2026-12-01T10:00:02Z"
+      deployedAt: "2026-12-01T10:03:41Z"
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      initiatedBy: {automated: true}
+    - id: 8
+      revision: 4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433
+      deployStartedAt: "2026-12-10T14:20:05Z"
+      deployedAt: "2026-12-10T14:24:12Z"
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      initiatedBy: {automated: true}
+    - id: 9
+      revision: 9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b
+      deployStartedAt: "2026-12-12T08:10:00Z"
+      deployedAt: "2026-12-12T08:12:30Z"
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      initiatedBy: {username: release-manager}
+  operationState:
+    phase: Succeeded
+    message: successfully synced (all tasks run)
+    startedAt: "2026-12-12T08:10:00Z"
+    finishedAt: "2026-12-12T08:12:30Z"
+    operation:
+      sync: {revision: 9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b}
+      initiatedBy: {username: release-manager}
+  reconciledAt: "2026-12-15T09:00:00Z"

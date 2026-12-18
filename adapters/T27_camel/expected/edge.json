@@ -1,0 +1,391 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T27-ACC-A",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T09:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t27",
+          "source": "iso20022",
+          "sourceId": "T27-ACC-A",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T27-ACC-B",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-01T09:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t27",
+          "source": "iso20022",
+          "sourceId": "T27-ACC-B",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T10",
+          "tenant": "N",
+          "version": 1
+        },
+        "label": "Payment",
+        "props": {
+          "amountMinor": 90000,
+          "currency": "USD",
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "eventId": "T27-M10",
+          "id": "T27-T10",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t27",
+          "type": "payment.posted"
+        }
+      },
+      {
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T10",
+          "tenant": "N",
+          "version": 2
+        },
+        "label": "Payment",
+        "props": {
+          "amountMinor": 90000,
+          "currency": "USD",
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "eventId": "T27-M14",
+          "id": "T27-T10",
+          "observedAt": "2026-06-02T10:00:00Z",
+          "run": "x-t27",
+          "type": "payment.reversed"
+        }
+      },
+      {
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T12",
+          "tenant": "N",
+          "version": 1
+        },
+        "label": "Payment",
+        "props": {
+          "amountMinor": 90000,
+          "currency": "USD",
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "eventId": "T27-M12",
+          "id": "T27-T12",
+          "observedAt": "2026-06-01T11:00:00Z",
+          "run": "x-t27",
+          "type": "payment.posted"
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T27-ACC-A",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T10:sent",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t27"
+        },
+        "to": {
+          "key": {
+            "source": "iso20022",
+            "sourceId": "T27-T10",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "type": "SENT"
+      },
+      {
+        "from": {
+          "key": {
+            "source": "iso20022",
+            "sourceId": "T27-T10",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T10:to",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t27"
+        },
+        "to": {
+          "key": {
+            "id": "T27-ACC-B",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "TO"
+      },
+      {
+        "from": {
+          "key": {
+            "source": "iso20022",
+            "sourceId": "T27-T10",
+            "tenant": "N",
+            "version": 2
+          },
+          "label": "Payment"
+        },
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T10:v2>v1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T10:00:00Z",
+          "run": "x-t27"
+        },
+        "to": {
+          "key": {
+            "source": "iso20022",
+            "sourceId": "T27-T10",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "type": "SUPERSEDES"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T27-ACC-A",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T12:sent",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T11:00:00Z",
+          "run": "x-t27"
+        },
+        "to": {
+          "key": {
+            "source": "iso20022",
+            "sourceId": "T27-T12",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "type": "SENT"
+      },
+      {
+        "from": {
+          "key": {
+            "source": "iso20022",
+            "sourceId": "T27-T12",
+            "tenant": "N",
+            "version": 1
+          },
+          "label": "Payment"
+        },
+        "key": {
+          "source": "iso20022",
+          "sourceId": "T27-T12:to",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "observedAt": "2026-06-01T11:00:00Z",
+          "run": "x-t27"
+        },
+        "to": {
+          "key": {
+            "id": "T27-ACC-B",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "TO"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "amountMinor": 90000,
+      "classification": "payment",
+      "createdAt": "2026-06-01T09:00:00Z",
+      "creditorAccount": "T27-ACC-B",
+      "currency": "USD",
+      "debtorAccount": "T27-ACC-A",
+      "endToEndId": "T27-E10",
+      "index": 0,
+      "messageType": "pacs.008",
+      "msgId": "T27-M10",
+      "originalMsgId": null,
+      "txId": "T27-T10"
+    },
+    {
+      "amountMinor": 90000,
+      "classification": "retry",
+      "createdAt": "2026-06-01T09:02:00Z",
+      "creditorAccount": "T27-ACC-B",
+      "currency": "USD",
+      "debtorAccount": "T27-ACC-A",
+      "endToEndId": "T27-E10",
+      "index": 1,
+      "messageType": "pacs.008",
+      "msgId": "T27-M11",
+      "originalMsgId": null,
+      "txId": "T27-T10"
+    },
+    {
+      "amountMinor": 90000,
+      "classification": "payment",
+      "createdAt": "2026-06-01T11:00:00Z",
+      "creditorAccount": "T27-ACC-B",
+      "currency": "USD",
+      "debtorAccount": "T27-ACC-A",
+      "endToEndId": "T27-E10",
+      "index": 2,
+      "messageType": "pacs.008",
+      "msgId": "T27-M12",
+      "originalMsgId": null,
+      "txId": "T27-T12"
+    },
+    {
+      "amountMinor": 95000,
+      "classification": "rejected",
+      "createdAt": "2026-06-01T11:30:00Z",
+      "creditorAccount": "T27-ACC-B",
+      "currency": "USD",
+      "debtorAccount": "T27-ACC-A",
+      "endToEndId": "T27-E10",
+      "index": 3,
+      "messageType": "pacs.008",
+      "msgId": "T27-M13",
+      "originalMsgId": null,
+      "txId": "T27-T10"
+    },
+    {
+      "amountMinor": 90000,
+      "classification": "reversal",
+      "createdAt": "2026-06-02T10:00:00Z",
+      "creditorAccount": null,
+      "currency": "USD",
+      "debtorAccount": null,
+      "endToEndId": "T27-E10",
+      "index": 4,
+      "messageType": "pacs.004",
+      "msgId": "T27-M14",
+      "originalMsgId": "T27-M10",
+      "txId": "T27-T10"
+    },
+    {
+      "amountMinor": 7500,
+      "classification": "held",
+      "createdAt": "2026-06-02T10:05:00Z",
+      "creditorAccount": null,
+      "currency": "USD",
+      "debtorAccount": null,
+      "endToEndId": "T27-E99",
+      "index": 5,
+      "messageType": "pacs.004",
+      "msgId": "T27-M15",
+      "originalMsgId": "T27-M90",
+      "txId": "T27-T99"
+    },
+    {
+      "amountMinor": 1000,
+      "classification": "rejected",
+      "createdAt": "2026-06-02T12:00:00Z",
+      "creditorAccount": "T27-ACC-C",
+      "currency": "USD",
+      "debtorAccount": "T27-ACC-A",
+      "endToEndId": null,
+      "index": 6,
+      "messageType": "pacs.008",
+      "msgId": "T27-M16",
+      "originalMsgId": null,
+      "txId": "T27-T16"
+    }
+  ],
+  "outcome": {
+    "held": [
+      {
+        "index": 5,
+        "msgId": "T27-M15",
+        "originalTxId": "T27-T99",
+        "reason": "return of an unknown original: kept for investigation"
+      }
+    ],
+    "messages": 7,
+    "payments": [
+      "T27-T10",
+      "T27-T12"
+    ],
+    "rejected": [
+      {
+        "index": 3,
+        "msgId": "T27-M13",
+        "reason": "TxId T27-T10 already posted with a different amount or accounts"
+      },
+      {
+        "index": 6,
+        "msgId": "T27-M16",
+        "reason": "fails validation: missing ['endToEndId']"
+      }
+    ],
+    "retries": [
+      {
+        "index": 1,
+        "msgId": "T27-M11",
+        "of": "T27-M10",
+        "reason": "new MsgId, same TxId and content: legacy resubmission"
+      }
+    ],
+    "reversals": [
+      {
+        "index": 4,
+        "msgId": "T27-M14",
+        "reason": "MD06",
+        "returnedMinor": 90000,
+        "txId": "T27-T10"
+      }
+    ]
+  }
+}

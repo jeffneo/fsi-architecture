@@ -1,0 +1,11 @@
+id: RS-DOC-1
+title: Norvale Semiconductor plc: annual report 2025 (extract)
+scope: research
+published: 2026-02-10
+format: text (stands in for a scoped PDF)
+---
+Norvale designs mixed-signal and power devices for industrial and automotive customers.
+
+Our wafer supply is concentrated: Helix Wafer Corp supplies the majority of our 300mm wafers from its Tainan fab 2 under a multi-year agreement.
+
+We continue to qualify a second source and expect it to contribute from 2027.

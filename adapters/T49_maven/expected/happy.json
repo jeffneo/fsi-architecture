@@ -1,0 +1,499 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-buffer@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-buffer",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-buffer@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-buffer@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-codec-base@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-codec-base",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-codec-base@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-codec-base@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-common@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-common",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-common@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-common@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-handler@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-handler",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-handler@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-handler@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-resolver@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-resolver",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-resolver@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-resolver@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-tcnative-classes",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "2.0.84.Final",
+          "purl": "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-transport-native-unix-common",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.netty/netty-transport@4.2.19.Final",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.netty:netty-transport",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "4.2.19.Final",
+          "purl": "pkg:maven/io.netty/netty-transport@4.2.19.Final",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.netty/netty-transport@4.2.19.Final",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/io.projectreactor/reactor-core@3.7.19",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "io.projectreactor:reactor-core",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "3.7.19",
+          "purl": "pkg:maven/io.projectreactor/reactor-core@3.7.19",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/io.projectreactor/reactor-core@3.7.19",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.neo4j.bolt:neo4j-bolt-connection-codec",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "12.3.0",
+          "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.neo4j.bolt:neo4j-bolt-connection-netty",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "12.3.0",
+          "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.neo4j.bolt:neo4j-bolt-connection-pooled",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "12.3.0",
+          "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.neo4j.bolt:neo4j-bolt-connection-routed",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "12.3.0",
+          "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.neo4j.bolt:neo4j-bolt-connection",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "12.3.0",
+          "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.neo4j.driver:neo4j-java-driver",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "6.5.0",
+          "purl": "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T49:pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+          "tenant": "N"
+        },
+        "label": "SoftwarePackage",
+        "props": {
+          "ecosystem": "maven",
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "name": "org.reactivestreams:reactive-streams",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "packageVersion": "1.0.4",
+          "purl": "pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+          "run": "x-t49",
+          "source": "cyclonedx-maven",
+          "sourceId": "pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+          "version": 1
+        }
+      }
+    ],
+    "rels": []
+  },
+  "normalized": [
+    {
+      "depth": 4,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-buffer",
+      "purl": "pkg:maven/io.netty/netty-buffer@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 4,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-codec-base",
+      "purl": "pkg:maven/io.netty/netty-codec-base@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 4,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-common",
+      "purl": "pkg:maven/io.netty/netty-common@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 3,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-handler",
+      "purl": "pkg:maven/io.netty/netty-handler@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 4,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-resolver",
+      "purl": "pkg:maven/io.netty/netty-resolver@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 3,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-tcnative-classes",
+      "purl": "pkg:maven/io.netty/netty-tcnative-classes@2.0.84.Final",
+      "scope": "required",
+      "version": "2.0.84.Final"
+    },
+    {
+      "depth": 4,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-transport-native-unix-common",
+      "purl": "pkg:maven/io.netty/netty-transport-native-unix-common@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 4,
+      "direct": false,
+      "group": "io.netty",
+      "linkage": "dynamic",
+      "name": "netty-transport",
+      "purl": "pkg:maven/io.netty/netty-transport@4.2.19.Final",
+      "scope": "required",
+      "version": "4.2.19.Final"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "io.projectreactor",
+      "linkage": "dynamic",
+      "name": "reactor-core",
+      "purl": "pkg:maven/io.projectreactor/reactor-core@3.7.19",
+      "scope": "required",
+      "version": "3.7.19"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.neo4j.bolt",
+      "linkage": "dynamic",
+      "name": "neo4j-bolt-connection-codec",
+      "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-codec@12.3.0",
+      "scope": "required",
+      "version": "12.3.0"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.neo4j.bolt",
+      "linkage": "dynamic",
+      "name": "neo4j-bolt-connection-netty",
+      "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-netty@12.3.0",
+      "scope": "required",
+      "version": "12.3.0"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.neo4j.bolt",
+      "linkage": "dynamic",
+      "name": "neo4j-bolt-connection-pooled",
+      "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-pooled@12.3.0",
+      "scope": "required",
+      "version": "12.3.0"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.neo4j.bolt",
+      "linkage": "dynamic",
+      "name": "neo4j-bolt-connection-routed",
+      "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection-routed@12.3.0",
+      "scope": "required",
+      "version": "12.3.0"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.neo4j.bolt",
+      "linkage": "dynamic",
+      "name": "neo4j-bolt-connection",
+      "purl": "pkg:maven/org.neo4j.bolt/neo4j-bolt-connection@12.3.0",
+      "scope": "required",
+      "version": "12.3.0"
+    },
+    {
+      "depth": 1,
+      "direct": true,
+      "group": "org.neo4j.driver",
+      "linkage": "dynamic",
+      "name": "neo4j-java-driver",
+      "purl": "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0",
+      "scope": "required",
+      "version": "6.5.0"
+    },
+    {
+      "depth": 2,
+      "direct": false,
+      "group": "org.reactivestreams",
+      "linkage": "dynamic",
+      "name": "reactive-streams",
+      "purl": "pkg:maven/org.reactivestreams/reactive-streams@1.0.4",
+      "scope": "required",
+      "version": "1.0.4"
+    }
+  ],
+  "outcome": {
+    "components": 16,
+    "dangling": [],
+    "direct": [
+      "pkg:maven/org.neo4j.driver/neo4j-java-driver@6.5.0"
+    ],
+    "driverConflict": false,
+    "drivers": [
+      {
+        "depth": 1,
+        "linkage": "dynamic",
+        "supported": true,
+        "version": "6.5.0"
+      }
+    ],
+    "excluded": [],
+    "root": {
+      "group": "com.example.trading",
+      "name": "trd-position-service",
+      "publisher": "Trading platform team",
+      "version": "1.4.0"
+    },
+    "transitive": 15,
+    "unreachable": [],
+    "unsupportedDrivers": []
+  }
+}

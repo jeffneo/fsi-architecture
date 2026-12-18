@@ -1,0 +1,166 @@
+{
+  "scenario": "S21",
+  "question": "Which co-investors, advisers or directors overlap with restricted mandates?",
+  "cases": {
+    "positive": {
+      "params": {
+        "dealId": "RS-DEAL-ORCA",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": [
+          "counsel",
+          "deal-orca"
+        ],
+        "persona": "counsel"
+      },
+      "truth": {
+        "conflicts": [
+          {
+            "participantId": "RS-P-FENW",
+            "mandateId": "RS-M-2",
+            "via": [
+              "RS-P-FENW"
+            ]
+          },
+          {
+            "participantId": "RS-P-KERR1",
+            "mandateId": "RS-M-1",
+            "via": [
+              "RS-P-KERR1",
+              "RS-P-KERR2",
+              "RS-SEAT-21",
+              "RS-P-TARR"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "conflicts": [
+          {
+            "participantId": "RS-P-FENW",
+            "mandateId": "RS-M-2",
+            "via": [
+              "RS-P-FENW"
+            ]
+          },
+          {
+            "participantId": "RS-P-KERR1",
+            "mandateId": "RS-M-1",
+            "via": [
+              "RS-P-KERR1",
+              "RS-P-KERR2",
+              "RS-SEAT-21",
+              "RS-P-TARR"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "conflicts": [
+          {
+            "participantId": "RS-P-FENW",
+            "mandateId": "RS-M-2",
+            "via": [
+              "RS-P-FENW"
+            ]
+          }
+        ]
+      },
+      "why": "Fenwick Capital, a co-investor, is under a litigation hold. The director nominee 'Dr Aine Kerr' is, by a verified registry match, 'Aine M. Kerr', a sitting director of Tarrant Holdings, for which the firm holds a sell-side mandate. Name screening catches Fenwick only."
+    },
+    "near_miss": {
+      "params": {
+        "dealId": "RS-DEAL-PIKE",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": [
+          "counsel",
+          "deal-pike"
+        ],
+        "persona": "counsel"
+      },
+      "truth": {
+        "conflicts": []
+      },
+      "graph": {
+        "conflicts": []
+      },
+      "baseline": {
+        "conflicts": []
+      },
+      "why": "'John Hale' resembles 'Jon Hale', a director of restricted Wren Logistics, but the identity link is name similarity only, unverified: no conflict. Both methods agree."
+    },
+    "out_of_time": {
+      "params": {
+        "dealId": "RS-DEAL-SKATE",
+        "asOf": "2026-03-01T00:00:00Z",
+        "scopes": [
+          "counsel",
+          "deal-skate"
+        ],
+        "persona": "counsel"
+      },
+      "truth": {
+        "conflicts": []
+      },
+      "graph": {
+        "conflicts": []
+      },
+      "baseline": {
+        "conflicts": [
+          {
+            "participantId": "RS-P-BRAN",
+            "mandateId": "RS-M-4",
+            "via": [
+              "RS-P-BRAN"
+            ]
+          }
+        ]
+      },
+      "why": "On 2026-03-01 the Brannock placement mandate (from 2026-04-15) did not exist and Ola Brandt had left Wren's board (2026-01-31): no conflict then. The undated list flags Brannock."
+    },
+    "restricted": {
+      "params": {
+        "dealId": "RS-DEAL-ORCA",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": [
+          "deal-orca"
+        ],
+        "persona": "deal-team"
+      },
+      "truth": {
+        "reviewToken": "rt-014be1aa8c40f59b",
+        "status": "submitted",
+        "evidenceVisibleToTeam": false
+      },
+      "graph": {
+        "reviewToken": "rt-014be1aa8c40f59b",
+        "status": "submitted",
+        "evidenceVisibleToTeam": false
+      },
+      "baseline": {
+        "conflicts": [
+          {
+            "participantId": "RS-P-FENW",
+            "mandateId": "RS-M-2",
+            "via": [
+              "RS-P-FENW"
+            ]
+          }
+        ]
+      },
+      "why": "The Orca deal team runs the check. The segregated service files the two conflicts for counsel and returns only a review token derived from the request (the same shape for a clean deal); the team's own scopes read no evidence. List screening shows the team its Fenwick hit: a disclosure."
+    }
+  },
+  "comparison": {
+    "metric": "missed and spurious conflicts (counsel), and participants or evidence disclosed to the deal team",
+    "graph": {
+      "missedConflicts": 0,
+      "spuriousConflicts": 0,
+      "disclosures": 0
+    },
+    "baseline": {
+      "missedConflicts": 1,
+      "spuriousConflicts": 1,
+      "disclosures": 1
+    }
+  }
+}

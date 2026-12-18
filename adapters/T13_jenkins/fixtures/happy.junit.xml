@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="graph-release">
+  <testsuite name="golden-paths" tests="3" failures="0" errors="0" skipped="0" time="0.611" timestamp="2026-12-15T09:10:00" hostname="t13-agent-1">
+    <properties>
+      <property name="build" value="graph-release#1"/>
+    </properties>
+    <testcase classname="golden-paths" name="ring_T13-R1_edges[budget=250ms]" time="0.183"/>
+    <testcase classname="golden-paths" name="mule_chain_T13-R2_edges[budget=250ms]" time="0.214"/>
+    <testcase classname="golden-paths" name="constraint_migration_v14[budget=500ms]" time="0.214"/>
+  </testsuite>
+  <testsuite name="historical-cases" tests="2" failures="0" errors="0" skipped="0" time="0.170" timestamp="2026-12-15T09:10:01" hostname="t13-agent-1">
+    <properties>
+      <property name="build" value="graph-release#1"/>
+    </properties>
+    <testcase classname="historical-cases" name="case_T13-C1_outcome[budget=200ms]" time="0.081"/>
+    <testcase classname="historical-cases" name="case_T13-C2_outcome[budget=200ms]" time="0.089"/>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controls.example.test/cf/segregation-of-callers.json",
+  "control-id": "cf-seg-001",
+  "name": "Segregation of callers",
+  "description": "Only the listed callers may connect to the protected node (synthetic control requirement).",
+  "type": "object",
+  "properties": {
+    "allowed-callers": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  },
+  "required": ["allowed-callers"]
+}

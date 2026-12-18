@@ -1,0 +1,38 @@
+# Common Cloud Controls catalog layout (FINOS CCC: metadata, control-families, controls, assessment-requirements).
+# Synthetic catalog for an object storage service: the control texts are written for this fixture, not copied.
+metadata:
+  id: CCC.ObjStor
+  title: Object Storage (synthetic subset)
+  version: 2025.10-fixture
+  description: Synthetic subset used by the Connected Finance demo.
+control-families:
+  - title: Data
+    description: Protection of stored objects.
+    controls:
+      - id: CCC.ObjStor.C01
+        title: Encrypt objects at rest with customer-managed keys
+        objective: Stored objects are unreadable without a key the firm controls.
+        assessment-requirements:
+          - id: CCC.ObjStor.C01.TR01
+            text: Every bucket enforces encryption with a customer-managed key.
+            applicability: [tlp-green, tlp-amber, tlp-red]
+          - id: CCC.ObjStor.C01.TR02
+            text: Key rotation is enabled and evidenced at least yearly.
+            applicability: [tlp-amber, tlp-red]
+      - id: CCC.ObjStor.C02
+        title: Retain object versions for recovery
+        objective: Deleted or overwritten objects can be recovered within the retention window.
+        assessment-requirements:
+          - id: CCC.ObjStor.C02.TR01
+            text: Versioning is enabled on every bucket holding records.
+            applicability: [tlp-amber, tlp-red]
+  - title: Identity and access
+    description: Who can reach the objects.
+    controls:
+      - id: CCC.ObjStor.C03
+        title: Deny public access
+        objective: No object is reachable without authentication.
+        assessment-requirements:
+          - id: CCC.ObjStor.C03.TR01
+            text: Account-level public access blocks are on and cannot be overridden per bucket.
+            applicability: [tlp-clear, tlp-green, tlp-amber, tlp-red]

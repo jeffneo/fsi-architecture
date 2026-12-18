@@ -1,0 +1,154 @@
+{
+  "scenario": "S05",
+  "question": "Which funds appear diversified until you expand ETFs, SPVs and issuer parents?",
+  "cases": {
+    "positive": {
+      "params": {
+        "persona": "portfolio_risk",
+        "tenant": "N",
+        "portfolioId": "FUND1",
+        "asOf": "2026-06-01T12:00:00Z",
+        "limitBps": 4000
+      },
+      "truth": {
+        "visible": true,
+        "snapshotId": "H1",
+        "breaches": [
+          {
+            "groupId": "AT",
+            "bps": 5000,
+            "positionIds": [
+              "H1:FUND1:S1",
+              "H1:FUND1:S2"
+            ]
+          },
+          {
+            "groupId": "ZZ",
+            "bps": 5000,
+            "positionIds": [
+              "H1:FUND1:S3"
+            ]
+          }
+        ],
+        "unknownBps": 0
+      },
+      "graph": {
+        "visible": true,
+        "snapshotId": "H1",
+        "breaches": [
+          {
+            "groupId": "AT",
+            "bps": 5000,
+            "positionIds": [
+              "H1:FUND1:S1",
+              "H1:FUND1:S2"
+            ]
+          },
+          {
+            "groupId": "ZZ",
+            "bps": 5000,
+            "positionIds": [
+              "H1:FUND1:S3"
+            ]
+          }
+        ],
+        "unknownBps": 0
+      },
+      "baseline": {
+        "visible": true,
+        "snapshotId": "H1",
+        "breaches": [
+          {
+            "groupId": "ZZ",
+            "bps": 5000,
+            "positionIds": [
+              "H1:FUND1:S3"
+            ]
+          }
+        ],
+        "unknownBps": 0
+      },
+      "why": "FUND1 (snapshot H1, 10,000,000 minor): Atlas 20% direct plus Coral Components 30%, which Atlas controls through Bridge (verified): 50% to the Atlas group, over the 40% limit. Zenith's 50% breaches on both views. The holdings engine sees Atlas at 20% and Coral at 30%: the Atlas breach is hidden."
+    },
+    "near_miss": {
+      "params": {
+        "persona": "portfolio_risk",
+        "tenant": "N",
+        "portfolioId": "FUND1",
+        "asOf": "2026-06-01T12:00:00Z",
+        "limitBps": 5000
+      },
+      "truth": {
+        "visible": true,
+        "snapshotId": "H1",
+        "breaches": [],
+        "unknownBps": 0
+      },
+      "graph": {
+        "visible": true,
+        "snapshotId": "H1",
+        "breaches": [],
+        "unknownBps": 0
+      },
+      "baseline": {
+        "visible": true,
+        "snapshotId": "H1",
+        "breaches": [],
+        "unknownBps": 0
+      },
+      "why": "At a 50% limit the Atlas group sits exactly on the limit and Zenith too: no breach (a breach exceeds the limit) on either view."
+    },
+    "out_of_time": {
+      "params": {
+        "persona": "portfolio_risk",
+        "tenant": "N",
+        "portfolioId": "FUND1",
+        "asOf": "2026-05-30T00:00:00Z",
+        "limitBps": 4000
+      },
+      "truth": {
+        "visible": true,
+        "snapshotId": null,
+        "breaches": [],
+        "unknownBps": 0
+      },
+      "graph": {
+        "visible": true,
+        "snapshotId": null,
+        "breaches": [],
+        "unknownBps": 0
+      },
+      "baseline": {
+        "visible": true,
+        "snapshotId": null,
+        "breaches": [],
+        "unknownBps": 0
+      },
+      "why": "Snapshot H1 is published on May 31: on May 30 no valued holdings snapshot exists, so there is nothing to aggregate and the later snapshot must not be used."
+    },
+    "restricted": {
+      "params": {
+        "persona": "data_platform",
+        "tenant": "N",
+        "portfolioId": "FUND1",
+        "asOf": "2026-06-01T12:00:00Z",
+        "limitBps": 4000
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "The data platform persona may read holdings but not parties or ownership: issuer groups and the look-through are refused, not partially given."
+    }
+  },
+  "comparison": {
+    "metric": "hidden limit breaches missed (by ultimate issuer group)",
+    "graph": 0,
+    "baseline": 1
+  }
+}

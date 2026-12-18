@@ -1,0 +1,121 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "month-end"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000c001",
+       "spanId": "000000000000c001",
+       "name": "CALL OSP-POST-ACCRUALS",
+       "kind": 3,
+       "startTimeUnixNano": "1780269000000000000",
+       "endTimeUnixNano": "1780269000840000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "OSP-POST-ACCRUALS"
+         }
+        },
+        {
+         "key": "db.statement",
+         "value": {
+          "stringValue": "CALL post_accruals(:period)"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "statements"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000c002",
+       "spanId": "000000000000c002",
+       "name": "CALL OSP-BUILD-STATEMENT",
+       "kind": 3,
+       "startTimeUnixNano": "1780383600000000000",
+       "endTimeUnixNano": "1780383600120000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "OSP-BUILD-STATEMENT"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "onboarding"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "cf.synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "0000000000000000000000000000c003",
+       "spanId": "000000000000c003",
+       "name": "CALL OSP-UPSERT-CUSTOMER",
+       "kind": 3,
+       "startTimeUnixNano": "1781083800000000000",
+       "endTimeUnixNano": "1781083800035000000",
+       "attributes": [
+        {
+         "key": "peer.service",
+         "value": {
+          "stringValue": "OSP-UPSERT-CUSTOMER"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

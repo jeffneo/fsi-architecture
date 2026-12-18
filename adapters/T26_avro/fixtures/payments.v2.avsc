@@ -1,0 +1,21 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "finance.connected.payments.v1",
+  "doc": "Synthetic v2 writer schema for topic payments.v1 (T26 edge case): adds an optional channel, makes payee a union so a pending beneficiary can be null, and adds the payment_returned event type. Readers on contracts/avro/payments.v1.avsc must not silently lose payment links.",
+  "fields": [
+    {"name": "tenant", "type": "string"},
+    {"name": "source", "type": "string"},
+    {"name": "sourceId", "type": "string"},
+    {"name": "eventId", "type": "string"},
+    {"name": "version", "type": "long"},
+    {"name": "type", "type": {"type": "enum", "name": "PaymentEventType", "symbols": ["payment_posted", "payment_reversed", "payment_returned"]}},
+    {"name": "payer", "type": "string"},
+    {"name": "payee", "type": ["null", "string"], "default": null},
+    {"name": "amountMinor", "type": "long"},
+    {"name": "currency", "type": "string"},
+    {"name": "effectiveFrom", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "observedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "channel", "type": ["null", "string"], "default": null}
+  ]
+}

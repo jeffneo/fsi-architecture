@@ -1,0 +1,397 @@
+{
+  "scenario": "S37",
+  "question": "After a list update, which customers need a fresh review because a controlling owner changed?",
+  "cases": {
+    "positive": {
+      "params": {
+        "listVersion": "LV-2026-06",
+        "minConfidence": 0.85,
+        "asOf": "2026-06-06T00:00:00Z",
+        "scopes": [
+          "sv-pb"
+        ]
+      },
+      "truth": {
+        "customers": [
+          "SV-C-001",
+          "SV-C-002",
+          "SV-C-006"
+        ],
+        "detail": {
+          "SV-C-001": {
+            "partyId": "SV-P-KESTREL",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN",
+              "SV-P-KESTREL"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              },
+              {
+                "assertionId": "SV-OA-11",
+                "version": 2,
+                "docId": "SV-DOC-11B",
+                "stakeBps": 7500,
+                "effectiveFrom": "2025-12-01T00:00:00Z",
+                "observedAt": "2025-12-02T00:00:00Z"
+              }
+            ],
+            "pendingCases": [
+              "SV-RC-11"
+            ]
+          },
+          "SV-C-002": {
+            "partyId": "SV-P-NORDHAVN",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              }
+            ],
+            "pendingCases": []
+          },
+          "SV-C-006": {
+            "partyId": "SV-P-LARKSPUR",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-LARKSPUR"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-12",
+                "version": 1,
+                "docId": "SV-DOC-12",
+                "stakeBps": 5100,
+                "effectiveFrom": "2026-01-15T00:00:00Z",
+                "observedAt": "2026-01-16T00:00:00Z"
+              }
+            ],
+            "pendingCases": []
+          }
+        }
+      },
+      "graph": {
+        "customers": [
+          "SV-C-001",
+          "SV-C-002",
+          "SV-C-006"
+        ],
+        "detail": {
+          "SV-C-001": {
+            "partyId": "SV-P-KESTREL",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN",
+              "SV-P-KESTREL"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              },
+              {
+                "assertionId": "SV-OA-11",
+                "version": 2,
+                "docId": "SV-DOC-11B",
+                "stakeBps": 7500,
+                "effectiveFrom": "2025-12-01T00:00:00Z",
+                "observedAt": "2025-12-02T00:00:00Z"
+              }
+            ],
+            "pendingCases": [
+              "SV-RC-11"
+            ]
+          },
+          "SV-C-002": {
+            "partyId": "SV-P-NORDHAVN",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              }
+            ],
+            "pendingCases": []
+          },
+          "SV-C-006": {
+            "partyId": "SV-P-LARKSPUR",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-LARKSPUR"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-12",
+                "version": 1,
+                "docId": "SV-DOC-12",
+                "stakeBps": 5100,
+                "effectiveFrom": "2026-01-15T00:00:00Z",
+                "observedAt": "2026-01-16T00:00:00Z"
+              }
+            ],
+            "pendingCases": []
+          }
+        }
+      },
+      "baseline": {
+        "customers": [
+          "SV-C-005"
+        ],
+        "detail": {
+          "SV-C-005": {
+            "partyId": "SV-P-VOLKBAKE",
+            "listingId": "SV-SL-101",
+            "matchedTokens": [
+              "volkov"
+            ]
+          }
+        }
+      },
+      "why": "Volkov Maritime Holdings is listed on 5 June (verified match, 0.97). It controls Nordhavn Shipping (60%, SV-DOC-10), which controls Kestrel Logistics since the December correction (v2: 75% with verified control supersedes v1: 40%, no control), and Larkspur (51%). Three customers need review; Kestrel's pending periodic review SV-RC-11 takes the new evidence. Name rescreening finds none of them and alerts on Volkov Bakery, a namesake."
+    },
+    "near_miss": {
+      "params": {
+        "listVersion": "LV-2026-07",
+        "minConfidence": 0.85,
+        "asOf": "2026-07-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "customers": [],
+        "detail": {}
+      },
+      "graph": {
+        "customers": [],
+        "detail": {}
+      },
+      "baseline": {
+        "customers": [],
+        "detail": {}
+      },
+      "why": "Orlan Trading is listed, but the screening feed matches it to the register party only by name (0.62, below 0.85), and Orlan's 30% in Pergola Foods carries no verified control. No customer needs review; name rescreening also finds none."
+    },
+    "out_of_time": {
+      "params": {
+        "listVersion": "LV-2026-08",
+        "minConfidence": 0.85,
+        "asOf": "2026-08-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "customers": [],
+        "detail": {}
+      },
+      "graph": {
+        "customers": [],
+        "detail": {}
+      },
+      "baseline": {
+        "customers": [],
+        "detail": {}
+      },
+      "why": "Sable Capital is listed on 1 August. Its control of Tideway Marine is recorded on 20 August, effective 1 September: as of 5 August it neither was known nor in force, so Tideway needs no review yet."
+    },
+    "restricted": {
+      "params": {
+        "listVersion": "LV-2026-06",
+        "minConfidence": 0.85,
+        "asOf": "2026-06-06T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "customers": [
+          "SV-C-001",
+          "SV-C-002"
+        ],
+        "detail": {
+          "SV-C-001": {
+            "partyId": "SV-P-KESTREL",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN",
+              "SV-P-KESTREL"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              },
+              {
+                "assertionId": "SV-OA-11",
+                "version": 2,
+                "docId": "SV-DOC-11B",
+                "stakeBps": 7500,
+                "effectiveFrom": "2025-12-01T00:00:00Z",
+                "observedAt": "2025-12-02T00:00:00Z"
+              }
+            ],
+            "pendingCases": [
+              "SV-RC-11"
+            ]
+          },
+          "SV-C-002": {
+            "partyId": "SV-P-NORDHAVN",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              }
+            ],
+            "pendingCases": []
+          }
+        }
+      },
+      "graph": {
+        "customers": [
+          "SV-C-001",
+          "SV-C-002"
+        ],
+        "detail": {
+          "SV-C-001": {
+            "partyId": "SV-P-KESTREL",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN",
+              "SV-P-KESTREL"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              },
+              {
+                "assertionId": "SV-OA-11",
+                "version": 2,
+                "docId": "SV-DOC-11B",
+                "stakeBps": 7500,
+                "effectiveFrom": "2025-12-01T00:00:00Z",
+                "observedAt": "2025-12-02T00:00:00Z"
+              }
+            ],
+            "pendingCases": [
+              "SV-RC-11"
+            ]
+          },
+          "SV-C-002": {
+            "partyId": "SV-P-NORDHAVN",
+            "listingId": "SV-SL-101",
+            "confidence": 0.97,
+            "matchMethod": "LEI and name, analyst verified",
+            "chain": [
+              "SV-P-VOLKOV",
+              "SV-P-NORDHAVN"
+            ],
+            "evidence": [
+              {
+                "assertionId": "SV-OA-10",
+                "version": 1,
+                "docId": "SV-DOC-10",
+                "stakeBps": 6000,
+                "effectiveFrom": "2025-11-01T00:00:00Z",
+                "observedAt": "2025-11-03T00:00:00Z"
+              }
+            ],
+            "pendingCases": []
+          }
+        }
+      },
+      "baseline": {
+        "customers": [
+          "SV-C-005"
+        ],
+        "detail": {
+          "SV-C-005": {
+            "partyId": "SV-P-VOLKBAKE",
+            "listingId": "SV-SL-101",
+            "matchedTokens": [
+              "volkov"
+            ]
+          }
+        }
+      },
+      "why": "Larkspur is a private-banking customer (sv-pb). A persona without that scope gets Kestrel and Nordhavn only, with no trace of Larkspur; rescreening still alerts on the namesake."
+    }
+  },
+  "comparison": {
+    "metric": "impacted customers found and missed, and reviews created (reviewer burden), over the four cases",
+    "graph": {
+      "found": 5,
+      "missed": 0,
+      "alerts": 5
+    },
+    "baseline": {
+      "found": 0,
+      "missed": 5,
+      "alerts": 2
+    }
+  }
+}

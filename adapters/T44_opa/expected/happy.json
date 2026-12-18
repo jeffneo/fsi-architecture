@@ -1,0 +1,87 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "allow": true,
+      "allowedIds": [
+        "T44-P1",
+        "T44-P2"
+      ],
+      "case": "T44-CASE-1",
+      "count": 2,
+      "groups": [
+        "investigators"
+      ],
+      "purpose": "investigation",
+      "reasons": [],
+      "scopes": [],
+      "subject": "T44-U-alice"
+    },
+    {
+      "allow": true,
+      "allowedIds": [
+        "T44-M1",
+        "T44-P1",
+        "T44-P2",
+        "T44-P3"
+      ],
+      "case": "T44-CASE-1",
+      "count": 4,
+      "groups": [
+        "investigators",
+        "mna-team"
+      ],
+      "purpose": "investigation",
+      "reasons": [],
+      "scopes": [
+        "mna"
+      ],
+      "subject": "T44-U-bob"
+    },
+    {
+      "allow": true,
+      "allowedIds": [
+        "T44-P1",
+        "T44-P2"
+      ],
+      "case": "T44-CASE-1",
+      "count": 2,
+      "groups": [
+        "contractors"
+      ],
+      "purpose": "kyc-review",
+      "reasons": [
+        "denied: contractors-no-mna"
+      ],
+      "scopes": [
+        "mna"
+      ],
+      "subject": "T44-U-carol"
+    },
+    {
+      "allow": false,
+      "allowedIds": [],
+      "case": "T44-CASE-1",
+      "count": 0,
+      "groups": [
+        "investigators"
+      ],
+      "purpose": null,
+      "reasons": [
+        "missing context: purpose"
+      ],
+      "scopes": [],
+      "subject": "T44-U-dave"
+    }
+  ],
+  "outcome": {
+    "allowed": 3,
+    "decisions": 4,
+    "denied": 1,
+    "deniedMissingContext": 1,
+    "denyRulesApplied": [
+      "denied: contractors-no-mna"
+    ],
+    "violations": []
+  }
+}

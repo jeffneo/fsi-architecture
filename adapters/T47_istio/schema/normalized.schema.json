@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T47 normalized grant: one source identity an ALLOW policy lets reach a destination workload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["namespace", "policy", "destination", "source", "ports", "methods", "paths"],
+  "properties": {
+    "namespace": {"type": "string"},
+    "policy": {"type": "string"},
+    "destination": {"type": "string"},
+    "source": {"type": "string", "description": "SPIFFE principal cluster.local/ns/<ns>/sa/<sa>, or * for any"},
+    "ports": {"type": "array", "items": {"type": "string"}},
+    "methods": {"type": "array", "items": {"type": "string"}},
+    "paths": {"type": "array", "items": {"type": "string"}}
+  }
+}

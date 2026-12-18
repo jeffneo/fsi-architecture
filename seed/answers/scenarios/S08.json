@@ -1,0 +1,335 @@
+{
+  "scenario": "S08",
+  "question": "How long does a team take to assemble a consistent picture of a stressed group across filings?",
+  "cases": {
+    "positive": {
+      "params": {
+        "groupHeadId": "SV-P-ATLAS",
+        "reportDate": "2026-03-31",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": [
+          "sv-resolution"
+        ]
+      },
+      "truth": {
+        "lines": [
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r2",
+            4500000000
+          ],
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLRV",
+            "SV-FIL-ALDER-Q1.r2",
+            2000000000
+          ],
+          [
+            "SV-P-BIRCH",
+            "SV-P-ATLSHIP",
+            "SV-FIL-BIRCH-Q1.r1",
+            3000000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-ATLAS",
+            "SV-FIL-CEDAR-Q1.r1",
+            1000000000
+          ]
+        ],
+        "totalMinor": 10500000000,
+        "history": {
+          "SV-FIL-ALDER-Q1.r2": [
+            "SV-FIL-ALDER-Q1.r1"
+          ]
+        }
+      },
+      "graph": {
+        "lines": [
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r2",
+            4500000000
+          ],
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLRV",
+            "SV-FIL-ALDER-Q1.r2",
+            2000000000
+          ],
+          [
+            "SV-P-BIRCH",
+            "SV-P-ATLSHIP",
+            "SV-FIL-BIRCH-Q1.r1",
+            3000000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-ATLAS",
+            "SV-FIL-CEDAR-Q1.r1",
+            1000000000
+          ]
+        ],
+        "totalMinor": 10500000000,
+        "history": {
+          "SV-FIL-ALDER-Q1.r2": [
+            "SV-FIL-ALDER-Q1.r1"
+          ]
+        }
+      },
+      "baseline": {
+        "lines": [
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r1",
+            5000000000
+          ],
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r2",
+            4500000000
+          ],
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLRV",
+            "SV-FIL-ALDER-Q1.r1",
+            2000000000
+          ],
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLRV",
+            "SV-FIL-ALDER-Q1.r2",
+            2000000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-ATLAS",
+            "SV-FIL-CEDAR-Q1.r1",
+            1000000000
+          ]
+        ],
+        "totalMinor": 14500000000,
+        "history": {}
+      },
+      "why": "Atlas Holdings controls Atlas Funding, which controls Atlas Shipping (verified, dated), and the resolution vehicle. Alder corrected its Q1 filing on 5 May (r2: Atlas Funding 50m -> 45m); only r2 counts and r1 stays as history. Birch reported Atlas Shipping under its Norwegian register number. Total 105m (minor units). The flat export counts r1 next to r2 (70m of duplicates) and misses the national-ID line (30m): 145m."
+    },
+    "near_miss": {
+      "params": {
+        "groupHeadId": "SV-P-CORVID",
+        "reportDate": "2026-03-31",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "lines": [
+          [
+            "SV-P-BIRCH",
+            "SV-P-CORVID",
+            "SV-FIL-BIRCH-Q1.r1",
+            700000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-CORVFIN",
+            "SV-FIL-CEDAR-Q1.r1",
+            300000000
+          ]
+        ],
+        "totalMinor": 1000000000,
+        "history": {}
+      },
+      "graph": {
+        "lines": [
+          [
+            "SV-P-BIRCH",
+            "SV-P-CORVID",
+            "SV-FIL-BIRCH-Q1.r1",
+            700000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-CORVFIN",
+            "SV-FIL-CEDAR-Q1.r1",
+            300000000
+          ]
+        ],
+        "totalMinor": 1000000000,
+        "history": {}
+      },
+      "baseline": {
+        "lines": [
+          [
+            "SV-P-BIRCH",
+            "SV-P-CORVID",
+            "SV-FIL-BIRCH-Q1.r1",
+            700000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-CORVFIN",
+            "SV-FIL-CEDAR-Q1.r1",
+            300000000
+          ]
+        ],
+        "totalMinor": 1000000000,
+        "history": {}
+      },
+      "why": "Corvid Group controls Corvid Finance Ltd; Birch also lends 4m to Corvid Finance Partners LLP, a lookalike with its own LEI and no ownership link. Both methods leave it out: 10m. Single revisions only, so the export is right here."
+    },
+    "out_of_time": {
+      "params": {
+        "groupHeadId": "SV-P-BOREAL",
+        "reportDate": "2026-03-31",
+        "asOf": "2026-05-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "lines": [
+          [
+            "SV-P-CEDAR",
+            "SV-P-BOREAL",
+            "SV-FIL-CEDAR-Q1.r1",
+            500000000
+          ]
+        ],
+        "totalMinor": 500000000,
+        "history": {}
+      },
+      "graph": {
+        "lines": [
+          [
+            "SV-P-CEDAR",
+            "SV-P-BOREAL",
+            "SV-FIL-CEDAR-Q1.r1",
+            500000000
+          ]
+        ],
+        "totalMinor": 500000000,
+        "history": {}
+      },
+      "baseline": {
+        "lines": [
+          [
+            "SV-P-BIRCH",
+            "SV-P-BORFIN",
+            "SV-FIL-BIRCH-Q1.r1",
+            800000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-BOREAL",
+            "SV-FIL-CEDAR-Q1.r1",
+            500000000
+          ]
+        ],
+        "totalMinor": 1300000000,
+        "history": {}
+      },
+      "why": "Boreal acquired Boreal Finance with effect from 15 May (recorded 16 May). As of 1 May it is not a member, so Birch's 8m funding line must not count: 5m. Today's member list includes it: 13m."
+    },
+    "restricted": {
+      "params": {
+        "groupHeadId": "SV-P-ATLAS",
+        "reportDate": "2026-03-31",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "lines": [
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r2",
+            4500000000
+          ],
+          [
+            "SV-P-BIRCH",
+            "SV-P-ATLSHIP",
+            "SV-FIL-BIRCH-Q1.r1",
+            3000000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-ATLAS",
+            "SV-FIL-CEDAR-Q1.r1",
+            1000000000
+          ]
+        ],
+        "totalMinor": 8500000000,
+        "history": {
+          "SV-FIL-ALDER-Q1.r2": [
+            "SV-FIL-ALDER-Q1.r1"
+          ]
+        }
+      },
+      "graph": {
+        "lines": [
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r2",
+            4500000000
+          ],
+          [
+            "SV-P-BIRCH",
+            "SV-P-ATLSHIP",
+            "SV-FIL-BIRCH-Q1.r1",
+            3000000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-ATLAS",
+            "SV-FIL-CEDAR-Q1.r1",
+            1000000000
+          ]
+        ],
+        "totalMinor": 8500000000,
+        "history": {
+          "SV-FIL-ALDER-Q1.r2": [
+            "SV-FIL-ALDER-Q1.r1"
+          ]
+        }
+      },
+      "baseline": {
+        "lines": [
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r1",
+            5000000000
+          ],
+          [
+            "SV-P-ALDER",
+            "SV-P-ATLFUND",
+            "SV-FIL-ALDER-Q1.r2",
+            4500000000
+          ],
+          [
+            "SV-P-CEDAR",
+            "SV-P-ATLAS",
+            "SV-FIL-CEDAR-Q1.r1",
+            1000000000
+          ]
+        ],
+        "totalMinor": 10500000000,
+        "history": {}
+      },
+      "why": "The Atlas Resolution Vehicle is restricted to the resolution team (sv-resolution). Without that scope its 20m line is suppressed in both methods, not even counted; the graph still gives 85m, the export 105m (r1 duplicate, national-ID line missed)."
+    }
+  },
+  "comparison": {
+    "metric": "exposure lines missed (coverage) and wrongly counted (superseded duplicates, non-members), over the four cases",
+    "graph": {
+      "missed": 0,
+      "extra": 0
+    },
+    "baseline": {
+      "missed": 2,
+      "extra": 4
+    }
+  }
+}

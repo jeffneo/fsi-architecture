@@ -1,0 +1,128 @@
+{
+ "exportedAt": "2026-03-05T07:00:00Z",
+ "tenantIdentifier": "default",
+ "clients": [
+  {
+   "client": {
+    "id": 11,
+    "accountNo": "000000011",
+    "externalId": "T63-C1",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     8
+    ],
+    "firstname": "Ama",
+    "lastname": "Boateng",
+    "displayName": "Ama Boateng",
+    "mobileNo": "+00 555 0101",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": [
+    {
+     "id": 1,
+     "client_id": 11,
+     "household_ref": "T63-HH1",
+     "verified": true,
+     "verified_by": "officer.k.mensah",
+     "verified_on": [
+      2026,
+      2,
+      3
+     ],
+     "consent_given": true,
+     "consent_ref": "T63-CONSENT-11",
+     "corrected_on": null
+    }
+   ]
+  },
+  {
+   "client": {
+    "id": 12,
+    "accountNo": "000000012",
+    "externalId": "T63-C2",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     8
+    ],
+    "firstname": "Kofi",
+    "lastname": "Boateng",
+    "displayName": "Kofi Boateng",
+    "mobileNo": "+00 555 0102",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": [
+    {
+     "id": 2,
+     "client_id": 12,
+     "household_ref": "T63-HH1",
+     "verified": true,
+     "verified_by": "officer.k.mensah",
+     "verified_on": [
+      2026,
+      2,
+      3
+     ],
+     "consent_given": true,
+     "consent_ref": "T63-CONSENT-12",
+     "corrected_on": null
+    }
+   ]
+  },
+  {
+   "client": {
+    "id": 13,
+    "accountNo": "000000013",
+    "externalId": "T63-C3",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     20
+    ],
+    "firstname": "Lena",
+    "lastname": "Ortiz",
+    "displayName": "Lena Ortiz",
+    "mobileNo": "+00 555 0177",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": []
+  }
+ ]
+}

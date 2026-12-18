@@ -1,0 +1,6 @@
+# Control evidence register (synthetic). as-of: 2026-06-05
+controlId,requirementId,service,evidenceId,owner,evidenceKind,assessor,signedOffAt,expiresAt
+CCC.ObjStor.C01,CCC.ObjStor.C01.TR01,OS-OBJSTORE-EU,EV-T65-001,Head of cloud platform,config-scan,A. Assessor,2026-05-02,2026-11-02
+CCC.ObjStor.C01,CCC.ObjStor.C01.TR02,OS-OBJSTORE-EU,EV-T65-002,Head of cloud platform,document,,,
+CCC.ObjStor.C02,CCC.ObjStor.C02.TR01,OS-OBJSTORE-EU,EV-T65-003,Head of records management,config-scan,B. Assessor,2025-05-20,2026-05-20
+CCC.ObjStor.C03,CCC.ObjStor.C03.TR01,OS-OBJSTORE-EU,EV-T65-004,Head of cloud platform,document,C. Assessor,2026-04-10,2026-10-10

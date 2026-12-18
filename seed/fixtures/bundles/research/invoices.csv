@@ -1,0 +1,9 @@
+invoiceId,companyId,vendorName,amountMinor,currency,invoiceDate,scope,source,observedAt,effectiveFrom,effectiveTo
+RS-INV-101,RS-P-PC1,CORVANE PLASTICS GMBH,12500000,EUR,2025-03-10,,procurement-extract,2026-06-05T00:00:00Z,2025-03-10T00:00:00Z,
+RS-INV-102,RS-P-PC1,CORVANE PLASTICS GMBH,9800000,EUR,2025-09-12,,procurement-extract,2026-06-05T00:00:00Z,2025-09-12T00:00:00Z,
+RS-INV-201,RS-P-PC2,Corvane Plastics,4400000,EUR,2025-04-02,,procurement-extract,2026-06-05T00:00:00Z,2025-04-02T00:00:00Z,
+RS-INV-301,RS-P-PC3,Polymerwerk Saale,7150000,EUR,2025-06-01,,procurement-extract,2026-06-05T00:00:00Z,2025-06-01T00:00:00Z,
+RS-INV-401,RS-P-PC4,Corvane Logistics GmbH,2300000,EUR,2025-05-20,,procurement-extract,2026-06-05T00:00:00Z,2025-05-20T00:00:00Z,
+RS-INV-501,RS-P-PC5,Corvane Plastics GmbH,6600000,EUR,2025-07-07,deal-eskdale,procurement-extract,2026-06-05T00:00:00Z,2025-07-07T00:00:00Z,
+RS-INV-502,RS-P-PC5,Lyonnaise Moulage,3100000,EUR,2025-08-19,deal-eskdale,procurement-extract,2026-06-05T00:00:00Z,2025-08-19T00:00:00Z,
+RS-INV-601,RS-P-PC6,Corvan Plastik A.S.,1900000,EUR,2025-02-14,,procurement-extract,2026-06-05T00:00:00Z,2025-02-14T00:00:00Z,

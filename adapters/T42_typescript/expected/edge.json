@@ -1,0 +1,72 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "accepted": false,
+      "claims": [
+        {
+          "amount": "125000",
+          "currency": null,
+          "id": "T42-C1"
+        }
+      ],
+      "issuer": "T42-I1",
+      "name": null,
+      "parents": [
+        "T42-I0"
+      ],
+      "queryDepth": 6,
+      "queryFields": 16
+    },
+    {
+      "accepted": false,
+      "claims": [
+        {
+          "amount": "4294967301",
+          "currency": "GBP",
+          "id": "T42-C3"
+        },
+        {
+          "amount": "9007199254740993",
+          "currency": "GBP",
+          "id": "T42-C4"
+        },
+        {
+          "amount": "700",
+          "currency": "GBP",
+          "id": "T42-C5"
+        }
+      ],
+      "issuer": "T42-I2",
+      "name": "Example Leasing Ltd",
+      "parents": [
+        "T42-I1"
+      ],
+      "queryDepth": 2,
+      "queryFields": 10
+    }
+  ],
+  "outcome": {
+    "accepted": 0,
+    "limits": {
+      "depth": 3,
+      "fields": 30
+    },
+    "rejected": [
+      {
+        "issuer": "T42-I1",
+        "problems": [
+          "query complexity 6 levels / 16 fields exceeds 3 / 30"
+        ]
+      },
+      {
+        "issuer": "T42-I2",
+        "problems": [
+          "T42-C3: raw driver Integer {low, high}",
+          "T42-C4: number beyond 2^53-1 (rounded by JavaScript)"
+        ]
+      }
+    ],
+    "responses": 2
+  }
+}

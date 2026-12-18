@@ -1,0 +1,12 @@
+id,holderId,companyId,role,startDate,endDate,nominatedByFirm,scope,source,observedAt,effectiveFrom,effectiveTo
+RS-SEAT-1,RS-P-GBARR,RS-P-ORRIN,non-executive director,2020-01-15,2023-01-31,true,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-2,RS-P-MHOLT,RS-P-ORRIN,independent director,2019-03-01,2022-06-30,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-3,RS-P-TWREN,RS-P-LARK,independent director,2015-01-05,2016-01-29,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-4,RS-P-PCHO,RS-P-LARK,non-executive director,2016-06-01,2019-05-31,true,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-5,RS-P-ICALL,RS-P-ORRIN,independent director,2021-01-04,,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-6,RS-P-RDUTT,RS-P-SABLE,independent director,2018-02-01,2024-02-29,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-7,RS-P-PCHO,RS-P-SABLE,non-executive director,2019-01-01,2023-12-31,true,fund-iv-confidential,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-8,RS-P-SVOSS,RS-P-ORRIN,independent director,2022-12-01,2023-03-31,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-21,RS-P-KERR2,RS-P-TARR,non-executive director,2024-03-01,,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-22,RS-P-HALE2,RS-P-WREN,non-executive director,2023-01-01,,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-SEAT-23,RS-P-BRDT,RS-P-WREN,non-executive director,2022-05-01,2026-01-31,false,,board-registry,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,

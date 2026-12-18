@@ -1,0 +1,20 @@
+# T61 live check: Deephaven server 43.3 in application mode (./app), replaying the happy fixture into a keyed
+# input table and recording its own listener's updates in /tmp/t61 inside the container.
+# Run by `make verify-live IDS=T61` as compose project cf-live-t61; removed with its volumes afterwards.
+services:
+  deephaven:
+    image: ghcr.io/deephaven/server:43.3
+    environment:
+      START_OPTS: "-Xmx1g -Ddeephaven.application.dir=/apps -DAuthHandlers=io.deephaven.auth.AnonymousAuthenticationHandler"
+    volumes:
+      - ./app:/apps:ro
+      - ../fixtures/happy.jsonl:/data/happy.jsonl:ro
+    ports:
+      - "127.0.0.1::10000"
+    healthcheck:
+      test: ["CMD", "sh", "-c", "test -f /tmp/t61/done"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 20s
+    mem_limit: 1536m

@@ -1,0 +1,13 @@
+{
+  "nodes": [
+    {"id": "T41-P1", "label": "Party", "scope": null},
+    {"id": "T41-A1", "label": "Account", "scope": null},
+    {"id": "T41-A2", "label": "Account", "scope": null},
+    {"id": "T41-D1", "label": "Device", "scope": null},
+    {"id": "T41-A3", "label": "Account", "scope": "fincrime"},
+    {"id": "T41-P2", "label": "Party", "scope": null},
+    {"id": "T41-A4", "label": "Account", "scope": null}
+  ],
+  "edges": [["T41-P1", "T41-A1"], ["T41-P1", "T41-A2"], ["T41-A1", "T41-D1"], ["T41-D1", "T41-A3"],
+            ["T41-A2", "T41-P2"], ["T41-P2", "T41-A4"], ["T41-A3", "T41-A4"]]
+}

@@ -1,0 +1,362 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T66-t66-node-a",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "hostname": "t66-node-a",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66",
+          "source": "cri",
+          "sourceId": "t66-node-a",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T66-5b0da975d434fb44",
+          "tenant": "N"
+        },
+        "label": "Image",
+        "props": {
+          "digest": "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "name": "docker.io/library/busybox",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66",
+          "source": "cri",
+          "sourceId": "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+          "tag": "1.37",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T66-payments-ledger",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "name": "ledger",
+          "namespace": "payments",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "replicas": 2,
+          "run": "x-t66",
+          "source": "cri",
+          "sourceId": "T66-payments-ledger",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T66-payments-migrate",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "name": "migrate",
+          "namespace": "payments",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "replicas": 0,
+          "run": "x-t66",
+          "source": "cri",
+          "sourceId": "T66-payments-migrate",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T66-payments-reports",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "name": "reports",
+          "namespace": "payments",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "replicas": 1,
+          "run": "x-t66",
+          "source": "cri",
+          "sourceId": "T66-payments-reports",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T66-payments-ledger",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "cri",
+          "sourceId": "T66-payments-ledger->T66-5b0da975d434fb44",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66"
+        },
+        "to": {
+          "key": {
+            "id": "T66-5b0da975d434fb44",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T66-payments-migrate",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "cri",
+          "sourceId": "T66-payments-migrate->T66-5b0da975d434fb44",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66"
+        },
+        "to": {
+          "key": {
+            "id": "T66-5b0da975d434fb44",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T66-payments-reports",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "cri",
+          "sourceId": "T66-payments-reports->T66-5b0da975d434fb44",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66"
+        },
+        "to": {
+          "key": {
+            "id": "T66-5b0da975d434fb44",
+            "tenant": "N"
+          },
+          "label": "Image"
+        },
+        "type": "RUNS_IMAGE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T66-payments-ledger",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "cri",
+          "sourceId": "T66-payments-ledger@t66-node-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66"
+        },
+        "to": {
+          "key": {
+            "id": "T66-t66-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "SCHEDULED_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T66-payments-migrate",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "cri",
+          "sourceId": "T66-payments-migrate@t66-node-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66"
+        },
+        "to": {
+          "key": {
+            "id": "T66-t66-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "SCHEDULED_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T66-payments-reports",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "cri",
+          "sourceId": "T66-payments-reports@t66-node-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-18T13:08:00Z",
+          "observedAt": "2026-12-18T13:08:00Z",
+          "run": "x-t66"
+        },
+        "to": {
+          "key": {
+            "id": "T66-t66-node-a",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "SCHEDULED_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "container": "main",
+      "createdAt": "2026-12-18T13:07:22Z",
+      "digest": "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+      "namespace": "payments",
+      "node": "t66-node-a",
+      "pod": "ledger-0",
+      "requested": "docker.io/library/busybox:1.37.0",
+      "state": "running",
+      "tags": [
+        "docker.io/library/busybox:1.37",
+        "docker.io/library/busybox:1.37.0"
+      ],
+      "workload": "ledger"
+    },
+    {
+      "container": "main",
+      "createdAt": "2026-12-18T13:07:21Z",
+      "digest": "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+      "namespace": "payments",
+      "node": "t66-node-a",
+      "pod": "ledger-1",
+      "requested": "docker.io/library/busybox:1.37.0",
+      "state": "running",
+      "tags": [
+        "docker.io/library/busybox:1.37",
+        "docker.io/library/busybox:1.37.0"
+      ],
+      "workload": "ledger"
+    },
+    {
+      "container": "main",
+      "createdAt": "2026-12-18T13:07:21Z",
+      "digest": "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+      "namespace": "payments",
+      "node": "t66-node-a",
+      "pod": "migrate-0",
+      "requested": "docker.io/library/busybox:1.37.0",
+      "state": "exited",
+      "tags": [
+        "docker.io/library/busybox:1.37",
+        "docker.io/library/busybox:1.37.0"
+      ],
+      "workload": "migrate"
+    },
+    {
+      "container": "main",
+      "createdAt": "2026-12-18T13:07:19Z",
+      "digest": "docker.io/library/busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+      "namespace": "payments",
+      "node": "t66-node-a",
+      "pod": "reports-0",
+      "requested": "docker.io/library/busybox:1.37",
+      "state": "running",
+      "tags": [
+        "docker.io/library/busybox:1.37",
+        "docker.io/library/busybox:1.37.0"
+      ],
+      "workload": "reports"
+    }
+  ],
+  "outcome": {
+    "aliases": [
+      "busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
+    ],
+    "containers": 4,
+    "declaredNotRunning": [
+      "payments/settlement"
+    ],
+    "driftFromManifests": [
+      {
+        "declared": "busybox:1.36.1",
+        "running": [
+          "busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
+        ],
+        "runningTags": [
+          "busybox:1.37",
+          "busybox:1.37.0"
+        ],
+        "workload": "payments/ledger"
+      }
+    ],
+    "exited": [
+      "payments/migrate-0"
+    ],
+    "images": [
+      {
+        "digest": "busybox@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+        "tags": [
+          "busybox:1.37",
+          "busybox:1.37.0"
+        ]
+      }
+    ],
+    "node": "t66-node-a",
+    "running": 3
+  }
+}

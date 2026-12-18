@@ -1,0 +1,84 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "borrower": "T38-B1",
+      "capMinor": 900000,
+      "capacityMinor": 400000,
+      "exposureMinor": 500000,
+      "guarantor": "T38-G1"
+    },
+    {
+      "borrower": "T38-B2",
+      "capMinor": 300000,
+      "capacityMinor": 400000,
+      "exposureMinor": 300000,
+      "guarantor": "T38-G1"
+    }
+  ],
+  "outcome": {
+    "accepted": 2,
+    "baseline": {
+      "coveredMinor": 400000,
+      "uncoveredMinor": 400000
+    },
+    "capsAboveExposure": [
+      {
+        "borrower": "T38-B1",
+        "capMinor": 900000,
+        "exposureMinor": 500000,
+        "guarantor": "T38-G1"
+      }
+    ],
+    "checks": [
+      {
+        "agree": true,
+        "lpMinor": 400000,
+        "maxFlowMinor": 400000,
+        "scenario": "none"
+      },
+      {
+        "agree": true,
+        "lpMinor": 0,
+        "maxFlowMinor": 0,
+        "scenario": "T38-G1"
+      },
+      {
+        "agree": true,
+        "lpMinor": 400000,
+        "maxFlowMinor": 400000,
+        "scenario": "T38-G2"
+      }
+    ],
+    "distress": [
+      {
+        "coveredMinor": 0,
+        "distressed": "T38-G1",
+        "lossIncreaseMinor": 400000,
+        "uncoveredMinor": 800000
+      },
+      {
+        "coveredMinor": 400000,
+        "distressed": "T38-G2",
+        "lossIncreaseMinor": 0,
+        "uncoveredMinor": 400000
+      }
+    ],
+    "exposureMinor": 800000,
+    "rejected": [
+      {
+        "borrower": "T38-B1",
+        "capMinor": -50000,
+        "guarantor": "T38-G2",
+        "reason": "negative cap"
+      },
+      {
+        "borrower": "T38-B2",
+        "capMinor": 300000,
+        "guarantor": "T38-G1",
+        "reason": "duplicate guarantee entry: CSR conversion would add the caps"
+      }
+    ],
+    "validated": true
+  }
+}

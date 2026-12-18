@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T37 normalized row: one accepted insured-site exposure from the Parquet extract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policyId", "siteId", "exposureMinor", "group", "region"],
+  "properties": {
+    "policyId": {"type": "string", "minLength": 1},
+    "siteId": {"type": "string", "minLength": 1},
+    "exposureMinor": {"type": "integer"},
+    "group": {"type": ["string", "null"]},
+    "region": {"type": ["string", "null"]}
+  }
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- T59 live check: OpenGamma Strata prices the happy trades on a zero curve and prints PV and node sensitivities.
+     Run by adapters/T59_strata/contract.py (mvn compile exec:exec -Din=...); build output goes to -Dcf.build.dir. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cf.live</groupId>
+  <artifactId>t59-strata</artifactId>
+  <version>0.1.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <cf.build.dir>${project.basedir}/target</cf.build.dir>
+    <strata.version>2.12.78</strata.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.opengamma.strata</groupId>
+      <artifactId>strata-pricer</artifactId>
+      <version>${strata.version}</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <directory>${cf.build.dir}</directory>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.1</version>
+        <configuration>
+          <!-- exec:exec, a separate JVM -->
+          <executable>java</executable>
+          <arguments>
+            <argument>-Xmx256m</argument>
+            <argument>-classpath</argument>
+            <classpath/>
+            <argument>cf.live.Main</argument>
+            <argument>${in}</argument>
+          </arguments>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>
+

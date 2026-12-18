@@ -1,0 +1,1195 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T54-EV-101",
+          "tenant": "N"
+        },
+        "label": "CdmLifecycleEvent",
+        "props": {
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "eventDate": "2026-04-01",
+          "eventQualifier": "ContractFormation",
+          "intent": "ContractFormation",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-EV-101",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-EV-102",
+          "tenant": "N"
+        },
+        "label": "CdmLifecycleEvent",
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "eventDate": "2026-04-02",
+          "eventQualifier": "Allocation",
+          "intent": "Allocation",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-EV-102",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-EV-103",
+          "tenant": "N"
+        },
+        "label": "CdmLifecycleEvent",
+        "props": {
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "eventDate": "2026-04-15",
+          "eventQualifier": "Novation",
+          "intent": "Novation",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-EV-103",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-EV-104",
+          "tenant": "N"
+        },
+        "label": "CdmLifecycleEvent",
+        "props": {
+          "effectiveFrom": "2026-04-20T00:00:00Z",
+          "eventDate": "2026-04-20",
+          "eventQualifier": "Cancellation",
+          "intent": null,
+          "observedAt": "2026-04-20T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-EV-104",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-EV-105",
+          "tenant": "N"
+        },
+        "label": "CdmLifecycleEvent",
+        "props": {
+          "effectiveFrom": "2026-04-25T00:00:00Z",
+          "eventDate": "2026-04-25",
+          "eventQualifier": "Renegotiation",
+          "intent": "ContractTermsAmendment",
+          "observedAt": "2026-04-25T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-EV-105",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-UTI-101",
+          "tenant": "N"
+        },
+        "label": "CdmTrade",
+        "props": {
+          "assetClass": "InterestRate",
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-UTI-101",
+          "tradeDate": "2026-04-01",
+          "uti": "T54-UTI-101",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-UTI-102",
+          "tenant": "N"
+        },
+        "label": "CdmTrade",
+        "props": {
+          "assetClass": "InterestRate",
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-UTI-102",
+          "tradeDate": "2026-04-01",
+          "uti": "T54-UTI-102",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-UTI-103",
+          "tenant": "N"
+        },
+        "label": "CdmTrade",
+        "props": {
+          "assetClass": "InterestRate",
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-UTI-103",
+          "tradeDate": "2026-04-01",
+          "uti": "T54-UTI-103",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T54-UTI-104",
+          "tenant": "N"
+        },
+        "label": "CdmTrade",
+        "props": {
+          "assetClass": "InterestRate",
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "run": "x-t54",
+          "source": "cdm",
+          "sourceId": "T54-UTI-104",
+          "tradeDate": "2026-04-01",
+          "uti": "T54-UTI-104",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "LEI:T54ALDERBANK00000001",
+          "tenant": "N"
+        },
+        "label": "ReportedIdentifier",
+        "props": {
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "run": "x-t54",
+          "scheme": "LEI",
+          "source": "cdm",
+          "sourceId": "LEI:T54ALDERBANK00000001",
+          "value": "T54ALDERBANK00000001",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "LEI:T54BIRCHBANK00000002",
+          "tenant": "N"
+        },
+        "label": "ReportedIdentifier",
+        "props": {
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "run": "x-t54",
+          "scheme": "LEI",
+          "source": "cdm",
+          "sourceId": "LEI:T54BIRCHBANK00000002",
+          "value": "T54BIRCHBANK00000002",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "LEI:T54DUNFUNDONE0000005",
+          "tenant": "N"
+        },
+        "label": "ReportedIdentifier",
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54",
+          "scheme": "LEI",
+          "source": "cdm",
+          "sourceId": "LEI:T54DUNFUNDONE0000005",
+          "value": "T54DUNFUNDONE0000005",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "LEI:T54DUNFUNDTWO0000006",
+          "tenant": "N"
+        },
+        "label": "ReportedIdentifier",
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54",
+          "scheme": "LEI",
+          "source": "cdm",
+          "sourceId": "LEI:T54DUNFUNDTWO0000006",
+          "value": "T54DUNFUNDTWO0000006",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "LEI:T54DUNMOREAM00000004",
+          "tenant": "N"
+        },
+        "label": "ReportedIdentifier",
+        "props": {
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "run": "x-t54",
+          "scheme": "LEI",
+          "source": "cdm",
+          "sourceId": "LEI:T54DUNMOREAM00000004",
+          "value": "T54DUNMOREAM00000004",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-101",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-101>after>T54-UTI-101",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": null,
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "notional": 30000000.0,
+          "observedAt": "2026-04-01T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-102",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-102>after>T54-UTI-101",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": "Allocated",
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "notional": 0.0,
+          "observedAt": "2026-04-02T00:00:00Z",
+          "positionState": "Closed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-102",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-102>after>T54-UTI-102",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": null,
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "notional": 20000000.0,
+          "observedAt": "2026-04-02T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-102",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-102>after>T54-UTI-103",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": null,
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "notional": 10000000.0,
+          "observedAt": "2026-04-02T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-103",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-103",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-103>after>T54-UTI-102",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": "Novated",
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "notional": 0.0,
+          "observedAt": "2026-04-15T00:00:00Z",
+          "positionState": "Closed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-103",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-103>after>T54-UTI-104",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": null,
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "notional": 20000000.0,
+          "observedAt": "2026-04-15T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-104",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-104",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-104>after>T54-UTI-103",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "closedState": "Cancelled",
+          "currency": "EUR",
+          "effectiveFrom": "2026-04-20T00:00:00Z",
+          "notional": 0.0,
+          "observedAt": "2026-04-20T00:00:00Z",
+          "positionState": "Cancelled",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-103",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_AFTER"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-101",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-101>before>T54-UTI-101",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "positionState": "Executed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_BEFORE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-102",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-102>before>T54-UTI-101",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_BEFORE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-103",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-103>before>T54-UTI-102",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_BEFORE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-EV-104",
+            "tenant": "N"
+          },
+          "label": "CdmLifecycleEvent"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-104>before>T54-UTI-103",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-20T00:00:00Z",
+          "observedAt": "2026-04-20T00:00:00Z",
+          "positionState": "Formed",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-103",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_BEFORE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-101>Party1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "role": "Party1",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54DUNMOREAM00000004",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-101>Party2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-01T00:00:00Z",
+          "observedAt": "2026-04-01T00:00:00Z",
+          "role": "Party2",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54ALDERBANK00000001",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-102>Party1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "role": "Party1",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54DUNFUNDONE0000005",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-102>Party2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "role": "Party2",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54ALDERBANK00000001",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-103",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-103>Party1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "role": "Party1",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54DUNFUNDTWO0000006",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-103",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-103>Party2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "role": "Party2",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54ALDERBANK00000001",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-104",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-104>Party1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "role": "Party1",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54DUNFUNDONE0000005",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-104",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-UTI-104>Party2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "role": "Party2",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "LEI:T54BIRCHBANK00000002",
+            "tenant": "N"
+          },
+          "label": "ReportedIdentifier"
+        },
+        "type": "CDM_COUNTERPARTY"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-102:T54-UTI-101>T54-UTI-102",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "eventId": "T54-EV-102",
+          "eventQualifier": "Allocation",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_SUCCEEDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-103",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-102:T54-UTI-101>T54-UTI-103",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-02T00:00:00Z",
+          "eventId": "T54-EV-102",
+          "eventQualifier": "Allocation",
+          "observedAt": "2026-04-02T00:00:00Z",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-101",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_SUCCEEDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T54-UTI-104",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "key": {
+          "source": "cdm",
+          "sourceId": "T54-EV-103:T54-UTI-102>T54-UTI-104",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-04-15T00:00:00Z",
+          "eventId": "T54-EV-103",
+          "eventQualifier": "Novation",
+          "observedAt": "2026-04-15T00:00:00Z",
+          "run": "x-t54"
+        },
+        "to": {
+          "key": {
+            "id": "T54-UTI-102",
+            "tenant": "N"
+          },
+          "label": "CdmTrade"
+        },
+        "type": "CDM_SUCCEEDS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "after": [
+        {
+          "closedState": null,
+          "currency": "EUR",
+          "notional": 30000000.0,
+          "parties": [
+            {
+              "lei": "T54DUNMOREAM00000004",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Formed",
+          "predecessor": null,
+          "uti": "T54-UTI-101"
+        }
+      ],
+      "before": [
+        {
+          "positionState": "Executed",
+          "uti": "T54-UTI-101"
+        }
+      ],
+      "eventDate": "2026-04-01",
+      "eventId": "T54-EV-101",
+      "eventQualifier": "ContractFormation",
+      "intent": "ContractFormation"
+    },
+    {
+      "after": [
+        {
+          "closedState": "Allocated",
+          "currency": "EUR",
+          "notional": 0.0,
+          "parties": [
+            {
+              "lei": "T54DUNMOREAM00000004",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Closed",
+          "predecessor": null,
+          "uti": "T54-UTI-101"
+        },
+        {
+          "closedState": null,
+          "currency": "EUR",
+          "notional": 20000000.0,
+          "parties": [
+            {
+              "lei": "T54DUNFUNDONE0000005",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Formed",
+          "predecessor": "T54-UTI-101",
+          "uti": "T54-UTI-102"
+        },
+        {
+          "closedState": null,
+          "currency": "EUR",
+          "notional": 10000000.0,
+          "parties": [
+            {
+              "lei": "T54DUNFUNDTWO0000006",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Formed",
+          "predecessor": "T54-UTI-101",
+          "uti": "T54-UTI-103"
+        }
+      ],
+      "before": [
+        {
+          "positionState": "Formed",
+          "uti": "T54-UTI-101"
+        }
+      ],
+      "eventDate": "2026-04-02",
+      "eventId": "T54-EV-102",
+      "eventQualifier": "Allocation",
+      "intent": "Allocation"
+    },
+    {
+      "after": [
+        {
+          "closedState": "Novated",
+          "currency": "EUR",
+          "notional": 0.0,
+          "parties": [
+            {
+              "lei": "T54DUNFUNDONE0000005",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Closed",
+          "predecessor": null,
+          "uti": "T54-UTI-102"
+        },
+        {
+          "closedState": null,
+          "currency": "EUR",
+          "notional": 20000000.0,
+          "parties": [
+            {
+              "lei": "T54DUNFUNDONE0000005",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54BIRCHBANK00000002",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Formed",
+          "predecessor": "T54-UTI-102",
+          "uti": "T54-UTI-104"
+        }
+      ],
+      "before": [
+        {
+          "positionState": "Formed",
+          "uti": "T54-UTI-102"
+        }
+      ],
+      "eventDate": "2026-04-15",
+      "eventId": "T54-EV-103",
+      "eventQualifier": "Novation",
+      "intent": "Novation"
+    },
+    {
+      "after": [
+        {
+          "closedState": "Cancelled",
+          "currency": "EUR",
+          "notional": 0.0,
+          "parties": [
+            {
+              "lei": "T54DUNFUNDTWO0000006",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Cancelled",
+          "predecessor": null,
+          "uti": "T54-UTI-103"
+        }
+      ],
+      "before": [
+        {
+          "positionState": "Formed",
+          "uti": "T54-UTI-103"
+        }
+      ],
+      "eventDate": "2026-04-20",
+      "eventId": "T54-EV-104",
+      "eventQualifier": "Cancellation",
+      "intent": null
+    },
+    {
+      "after": [
+        {
+          "closedState": null,
+          "currency": "EUR",
+          "notional": 25000000.0,
+          "parties": [
+            {
+              "lei": "T54DUNMOREAM00000004",
+              "role": "Party1"
+            },
+            {
+              "lei": "T54ALDERBANK00000001",
+              "role": "Party2"
+            }
+          ],
+          "positionState": "Formed",
+          "predecessor": null,
+          "uti": "T54-UTI-101"
+        }
+      ],
+      "before": [
+        {
+          "positionState": "Formed",
+          "uti": "T54-UTI-101"
+        }
+      ],
+      "eventDate": "2026-04-25",
+      "eventId": "T54-EV-105",
+      "eventQualifier": "Renegotiation",
+      "intent": "ContractTermsAmendment"
+    }
+  ],
+  "outcome": {
+    "byQualifier": {
+      "Allocation": 1,
+      "Cancellation": 1,
+      "ContractFormation": 1,
+      "Novation": 1,
+      "Renegotiation": 1
+    },
+    "conflicts": [],
+    "duplicates": [
+      "T54-EV-102"
+    ],
+    "events": 5,
+    "lines": 6,
+    "notionalChecks": [
+      {
+        "after": 30000000.0,
+        "before": 30000000.0,
+        "conserved": true,
+        "eventId": "T54-EV-102",
+        "eventQualifier": "Allocation"
+      },
+      {
+        "after": 20000000.0,
+        "before": 20000000.0,
+        "conserved": true,
+        "eventId": "T54-EV-103",
+        "eventQualifier": "Novation"
+      }
+    ],
+    "quarantined": [
+      {
+        "eventId": "T54-EV-105",
+        "from": "Closed",
+        "to": "Formed",
+        "uti": "T54-UTI-101"
+      }
+    ],
+    "successions": [
+      [
+        "T54-UTI-101",
+        "T54-UTI-102",
+        "Allocation"
+      ],
+      [
+        "T54-UTI-101",
+        "T54-UTI-103",
+        "Allocation"
+      ],
+      [
+        "T54-UTI-102",
+        "T54-UTI-104",
+        "Novation"
+      ]
+    ],
+    "terminal": {
+      "T54-UTI-101": "Allocated",
+      "T54-UTI-102": "Novated",
+      "T54-UTI-103": "Cancelled"
+    },
+    "trades": 4
+  }
+}

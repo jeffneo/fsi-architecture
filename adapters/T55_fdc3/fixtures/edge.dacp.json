@@ -1,0 +1,253 @@
+{
+  "capture": "fdc3-dacp",
+  "fdc3Version": "2.2",
+  "desktopAgent": "synthetic-desktop-agent",
+  "sessions": [
+    {
+      "sessionId": "T55-SES-E1",
+      "user": "T55-U-TRADER1",
+      "authenticatedAt": "2026-06-03T08:00:00Z",
+      "messages": [
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewHoldings",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55HALV264"
+              },
+              "name": "Halvard Holdings 4.25% 2031"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000001",
+            "timestamp": "2026-06-03T09:00:00.000Z",
+            "source": {
+              "appId": "t55-blotter",
+              "instanceId": "t55-blotter-1"
+            }
+          }
+        },
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewHoldings",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55HALV264"
+              },
+              "name": "Halvard Holdings 4.25% 2031"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000002",
+            "timestamp": "2026-06-03T09:10:00.000Z",
+            "source": {
+              "appId": "t55-blotter",
+              "instanceId": "t55-blotter-1"
+            }
+          }
+        },
+        {
+          "type": "broadcastRequest",
+          "payload": {
+            "channelId": "fdc3.channel.1",
+            "context": {
+              "type": "fdc3.portfolio",
+              "id": {
+                "portfolioId": "T55-PF-EQUITY"
+              },
+              "positions": [
+                {
+                  "type": "fdc3.position",
+                  "instrument": {
+                    "type": "fdc3.instrument",
+                    "id": {
+                      "ISIN": "ZZT55LUMN301"
+                    },
+                    "name": "Lumen Solar 2030"
+                  },
+                  "holding": 1000
+                }
+              ]
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000003",
+            "timestamp": "2026-06-03T09:12:00.000Z",
+            "source": {
+              "appId": "t55-pm-tool",
+              "instanceId": "t55-pm-tool-1"
+            }
+          }
+        },
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewHoldings",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55LUMN301"
+              },
+              "name": "Lumen Solar 2030",
+              "x-entitlements": [
+                "T55-PF-EQUITY"
+              ]
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000004",
+            "timestamp": "2026-06-03T09:13:00.000Z",
+            "source": {
+              "appId": "t55-pm-tool",
+              "instanceId": "t55-pm-tool-1"
+            }
+          }
+        },
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewAnalysis",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55NORD284"
+              },
+              "name": "Nordlys Energi 2028"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000005",
+            "timestamp": "2026-06-03T09:20:00.000Z",
+            "source": {
+              "appId": "t55-blotter",
+              "instanceId": "t55-blotter-1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sessionId": "T55-SES-E2",
+      "user": null,
+      "authenticatedAt": null,
+      "messages": [
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewHoldings",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55HALV264"
+              },
+              "name": "Halvard Holdings 4.25% 2031"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000006",
+            "timestamp": "2026-06-03T09:21:00.000Z",
+            "source": {
+              "appId": "t55-blotter",
+              "instanceId": "t55-blotter-1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sessionId": "T55-SES-E3",
+      "user": "T55-U-ANALYST2",
+      "authenticatedAt": "2026-06-03T08:30:00Z",
+      "messages": [
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewHoldings",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ticker": "HALV"
+              },
+              "name": "Halvard"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000007",
+            "timestamp": "2026-06-03T09:22:00.000Z",
+            "source": {
+              "appId": "t55-research",
+              "instanceId": "t55-research-1"
+            }
+          }
+        },
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewAnalysis",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55NORD284"
+              },
+              "name": "Nordlys Energi 2028"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000008",
+            "timestamp": "2026-06-03T09:23:00.000Z",
+            "source": {
+              "appId": "t55-research",
+              "instanceId": "t55-research-1"
+            }
+          }
+        },
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "StartChat",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55NORD284"
+              },
+              "name": "Nordlys Energi 2028"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000009",
+            "timestamp": "2026-06-03T09:24:00.000Z",
+            "source": {
+              "appId": "t55-research",
+              "instanceId": "t55-research-1"
+            }
+          }
+        },
+        {
+          "type": "raiseIntentRequest",
+          "payload": {
+            "intent": "ViewHoldings",
+            "context": {
+              "type": "fdc3.instrument",
+              "id": {
+                "ISIN": "ZZT55UNKN996"
+              },
+              "name": "Unknown 2099"
+            }
+          },
+          "meta": {
+            "requestUuid": "5d1f0c2a-5503-4000-8000-000000000010",
+            "timestamp": "2026-06-03T09:25:00.000Z",
+            "source": {
+              "appId": "t55-research",
+              "instanceId": "t55-research-1"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:3f1c0a52-0002-4b6e-9a10-000000000001",
+ "version": 1,
+ "metadata": {
+  "timestamp": "2026-06-02T12:00:00Z"
+ },
+ "vulnerabilities": [
+  {
+   "id": "OV-2026-0001",
+   "analysis": {
+    "state": "exploitable",
+    "detail": "trading-api parses inbound FIX XML attachments with entity expansion on."
+   },
+   "affects": [
+    {
+     "ref": "urn:cf:app:trading-api"
+    }
+   ]
+  },
+  {
+   "id": "OV-2026-0001",
+   "analysis": {
+    "state": "not_affected",
+    "justification": "code_not_reachable",
+    "detail": "payments-api only parses its own config."
+   },
+   "affects": [
+    {
+     "ref": "urn:cf:app:payments-api"
+    }
+   ]
+  },
+  {
+   "id": "OV-2026-0003",
+   "analysis": {
+    "state": "exploitable"
+   },
+   "affects": [
+    {
+     "ref": "urn:cf:app:payments-dr"
+    }
+   ]
+  },
+  {
+   "id": "OV-2026-0004",
+   "analysis": {
+    "state": "exploitable"
+   },
+   "affects": [
+    {
+     "ref": "urn:cf:app:screening-api"
+    }
+   ]
+  }
+ ]
+}

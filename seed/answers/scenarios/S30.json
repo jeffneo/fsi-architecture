@@ -1,0 +1,144 @@
+{
+  "scenario": "S30",
+  "question": "Can a user reach a sensitive dataset through several nested groups or inherited roles?",
+  "cases": {
+    "positive": {
+      "params": {
+        "userId": "OU-ALICE",
+        "datasetId": "OS-DS-CUST",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "reachable": true,
+        "paths": [
+          [
+            "OU-ALICE",
+            "OG/risk-readers/ops-analysts",
+            "OG/risk-readers",
+            "ORL-risk-reader",
+            "ORL-pii-reader",
+            "OR-CUSTDB",
+            "OS-DS-CUST"
+          ]
+        ],
+        "deniedBy": []
+      },
+      "graph": {
+        "reachable": true,
+        "paths": [
+          [
+            "OU-ALICE",
+            "OG/risk-readers/ops-analysts",
+            "OG/risk-readers",
+            "ORL-risk-reader",
+            "ORL-pii-reader",
+            "OR-CUSTDB",
+            "OS-DS-CUST"
+          ]
+        ],
+        "deniedBy": []
+      },
+      "baseline": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": []
+      },
+      "why": "Alice is in /risk-readers/ops-analysts (since 2026-01-15), a subgroup of /risk-readers, whose role risk-reader is a composite including pii-reader, which reads the customer database exposing OS-DS-CUST. Her own group has no roles, so the flat export, which follows neither nesting nor composites, finds nothing."
+    },
+    "near_miss": {
+      "params": {
+        "userId": "OU-BOB",
+        "datasetId": "OS-DS-CUST",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": [
+          "contractors-no-pii"
+        ]
+      },
+      "graph": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": [
+          "contractors-no-pii"
+        ]
+      },
+      "baseline": {
+        "reachable": true,
+        "paths": [
+          [
+            "OU-BOB",
+            "ORL-pii-reader",
+            "OR-CUSTDB",
+            "OS-DS-CUST"
+          ]
+        ],
+        "deniedBy": []
+      },
+      "why": "Bob holds pii-reader directly (ticket IAM-2207), which would reach the dataset, but he is in /contractors and the OPA rule contractors-no-pii denies that group the customer database. The export ignores deny rules."
+    },
+    "out_of_time": {
+      "params": {
+        "userId": "OU-CAROL",
+        "datasetId": "OS-DS-CUST",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": []
+      },
+      "graph": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": []
+      },
+      "baseline": {
+        "reachable": true,
+        "paths": [
+          [
+            "OU-CAROL",
+            "OR-CUSTDB",
+            "OS-DS-CUST"
+          ]
+        ],
+        "deniedBy": []
+      },
+      "why": "Carol's exception on the customer database ran 2026-05-01 to 2026-05-31T23:59:59Z. On 2026-06-05 it has expired; the export lists exceptions without dates."
+    },
+    "restricted": {
+      "params": {
+        "userId": "OU-DAN",
+        "datasetId": "OS-DS-SAR",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": []
+      },
+      "graph": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": []
+      },
+      "baseline": {
+        "reachable": false,
+        "paths": [],
+        "deniedBy": []
+      },
+      "why": "Dan reaches the SAR store through /fincrime-analysts and sar-reader, but the resource is in scope fincrime; a reviewer without it sees no path. Both apply the scope."
+    }
+  },
+  "comparison": {
+    "metric": "wrong effective-access verdicts",
+    "graph": 0,
+    "baseline": 3
+  }
+}

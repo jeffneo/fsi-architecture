@@ -1,0 +1,152 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T63-C1",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-08T00:00:00Z",
+          "name": "Ama Boateng",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "partyType": "Person",
+          "run": "x-t63",
+          "source": "mifos",
+          "sourceId": "client:T63-C1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T63-C2",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-01-08T00:00:00Z",
+          "name": "Kofi Boateng",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "partyType": "Person",
+          "run": "x-t63",
+          "source": "mifos",
+          "sourceId": "client:T63-C2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T63-HH1",
+          "tenant": "N"
+        },
+        "label": "BorrowerHousehold",
+        "props": {
+          "effectiveFrom": "2026-02-03T00:00:00Z",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "run": "x-t63",
+          "source": "mifos",
+          "sourceId": "household:T63-HH1",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T63-C1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "mifos",
+          "sourceId": "cf_household:11:1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "consentRef": "T63-CONSENT-11",
+          "effectiveFrom": "2026-02-03T00:00:00Z",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "run": "x-t63",
+          "verifiedBy": "officer.k.mensah"
+        },
+        "to": {
+          "key": {
+            "id": "T63-HH1",
+            "tenant": "N"
+          },
+          "label": "BorrowerHousehold"
+        },
+        "type": "MEMBER_OF_HOUSEHOLD"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T63-C2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "mifos",
+          "sourceId": "cf_household:12:2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "consentRef": "T63-CONSENT-12",
+          "effectiveFrom": "2026-02-03T00:00:00Z",
+          "observedAt": "2026-03-05T07:00:00Z",
+          "run": "x-t63",
+          "verifiedBy": "officer.k.mensah"
+        },
+        "to": {
+          "key": {
+            "id": "T63-HH1",
+            "tenant": "N"
+          },
+          "label": "BorrowerHousehold"
+        },
+        "type": "MEMBER_OF_HOUSEHOLD"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "clientId": "T63-C1",
+      "consent": true,
+      "sharedPhoneWith": [],
+      "status": "linked",
+      "tenant": "N",
+      "verifiedHousehold": "T63-HH1"
+    },
+    {
+      "clientId": "T63-C2",
+      "consent": true,
+      "sharedPhoneWith": [],
+      "status": "linked",
+      "tenant": "N",
+      "verifiedHousehold": "T63-HH1"
+    },
+    {
+      "clientId": "T63-C3",
+      "consent": false,
+      "sharedPhoneWith": [],
+      "status": "none",
+      "tenant": "N",
+      "verifiedHousehold": null
+    }
+  ],
+  "outcome": {
+    "clients": 3,
+    "corrected": 0,
+    "linked": 2,
+    "mergedOnPhone": 0,
+    "sharedPhones": [],
+    "unverified": 0,
+    "withheldNoConsent": 0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "app": "/ops",
+  "responses": [
+    {
+      "customerId": "T14-CU1",
+      "status": 200,
+      "body": {
+        "customerId": "T14-CU1",
+        "asOf": "2026-12-15T10:00:00Z",
+        "relatedAccounts": [
+          {
+            "accountId": "T14-AC1",
+            "relation": "joint-holder",
+            "openCases": 1
+          },
+          {
+            "accountId": "T14-AC1",
+            "relation": "joint-holder",
+            "openCases": 1
+          },
+          {
+            "accountId": "T14-AC2",
+            "relation": "guarantor",
+            "openCases": 0
+          }
+        ],
+        "driverSessions": {
+          "opened": 2,
+          "closed": 1
+        }
+      }
+    },
+    {
+      "customerId": "T14-CU4",
+      "status": 404,
+      "body": {
+        "customerId": "T14-CU4",
+        "error": "not-found"
+      }
+    },
+    {
+      "customerId": "T14-CU2",
+      "status": 200,
+      "body": {
+        "customerId": "T14-CU2",
+        "asOf": "2026-12-15T10:00:00Z",
+        "relatedAccounts": [
+          {
+            "accountId": "T14-AC3",
+            "relation": "authorised-signatory",
+            "openCases": 2
+          }
+        ],
+        "driverSessions": {
+          "opened": 1,
+          "closed": 1
+        }
+      }
+    }
+  ],
+  "catalinaLog": "15-Dec-2026 10:14:58.402 INFO [Catalina-utility-2] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/ops] has started\n15-Dec-2026 10:14:58.913 WARNING [Catalina-utility-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [ops] appears to have started a thread named [neo4j-driver-io-1-1] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:\n java.base/sun.nio.ch.EPoll.wait(Native Method)\n15-Dec-2026 10:14:58.914 WARNING [Catalina-utility-2] org.apache.catalina.loader.WebappClassLoaderBase.clearReferencesThreads The web application [ops] appears to have started a thread named [neo4j-driver-io-1-2] but has failed to stop it. This is very likely to create a memory leak. Stack trace of thread:\n java.base/sun.nio.ch.EPoll.wait(Native Method)\n15-Dec-2026 10:14:59.377 INFO [Catalina-utility-2] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/ops] is completed\n"
+}

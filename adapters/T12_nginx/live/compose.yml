@@ -1,0 +1,14 @@
+# T12 live check: NGINX 1.30.9 with the portal configuration (live/nginx.conf). The check replays the happy fixture's
+# requests and reads the JSON access log back. Compose project cf-live-t12; removed afterwards.
+services:
+  nginx:
+    image: nginx:1.30.9-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "127.0.0.1::8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 2s
+      retries: 15
+    mem_limit: 64m

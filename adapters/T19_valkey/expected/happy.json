@@ -1,0 +1,52 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "asOf": "2026-06-02T09:00:00Z",
+      "entity": "T19-E1",
+      "fanOut": 2,
+      "score": 0.82,
+      "ttl": 300,
+      "version": "m3"
+    },
+    {
+      "asOf": "2026-06-02T09:01:00Z",
+      "entity": "T19-E2",
+      "fanOut": 1,
+      "score": 0.15,
+      "ttl": 300,
+      "version": "m3"
+    },
+    {
+      "asOf": "2026-06-02T09:02:00Z",
+      "entity": "T19-E3",
+      "fanOut": 1,
+      "score": 0.4,
+      "ttl": 300,
+      "version": "m3"
+    }
+  ],
+  "outcome": {
+    "bypass": [],
+    "entries": 3,
+    "evaluatedAt": "2026-06-02T09:02:00Z",
+    "invalidated": [
+      "cf:feat:N:T19-E1:m3",
+      "cf:feat:N:T19-E2:m3"
+    ],
+    "invalidationFanOut": {
+      "T19-A1": [
+        "T19-E1",
+        "T19-E2"
+      ]
+    },
+    "maxFanOut": 2,
+    "served": [
+      {
+        "ageSeconds": 0,
+        "key": "cf:feat:N:T19-E3:m3"
+      }
+    ],
+    "stale": []
+  }
+}

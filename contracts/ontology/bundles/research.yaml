@@ -1,0 +1,3543 @@
+# Bundle research (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: research
+name: 'Connected Finance bundle: research'
+description: 'Private equity and research bundle (README fixture bundle ''Private equity and research'': CSV deal, director,
+  mandate, invoice, vendor, facility plus scoped documents; demonstration: a shared supplier under different names with a
+  restricted counsel-only path). Scenarios S06, S09, S21, S35. Companies, people and suppliers are core Parties, funds core
+  Portfolios, research documents core Document and Chunk; ids carry the RS- prefix.'
+nodes:
+  vendor_record:
+    labels:
+      identifier: VendorRecord
+    description: A vendor as one portfolio company's procurement extract names it (the alias), before resolution to a legal
+      entity.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: VendorRecord identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      vendorName:
+        type: STRING
+        must_exist: true
+    constraints:
+      vendor_record_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: vendor_record_key
+    extensions:
+      indexes:
+        vendor_record_run:
+          type: RANGE
+          labels:
+          - VendorRecord
+          properties:
+          - run
+          name: vendor_record_run
+  supplier_site:
+    labels:
+      identifier: SupplierSite
+    description: A supplier's production site or facility.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SupplierSite identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      country:
+        type: STRING
+        must_exist: true
+    constraints:
+      supplier_site_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: supplier_site_key
+    extensions:
+      indexes:
+        supplier_site_run:
+          type: RANGE
+          labels:
+          - SupplierSite
+          properties:
+          - run
+          name: supplier_site_run
+  supply_relation:
+    labels:
+      identifier: SupplyRelation
+    description: A published customer-supplier link between two companies, with its publication date and cited evidence.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SupplyRelation identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      published:
+        type: DATE
+        must_exist: true
+      product:
+        type: STRING
+    constraints:
+      supply_relation_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: supply_relation_key
+    extensions:
+      indexes:
+        supply_relation_run:
+          type: RANGE
+          labels:
+          - SupplyRelation
+          properties:
+          - run
+          name: supply_relation_run
+  private_deal:
+    labels:
+      identifier: PrivateDeal
+    description: A private equity deal in its own deal room (scope).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PrivateDeal identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      private_deal_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: private_deal_key
+    extensions:
+      indexes:
+        private_deal_run:
+          type: RANGE
+          labels:
+          - PrivateDeal
+          properties:
+          - run
+          name: private_deal_run
+  restricted_mandate:
+    labels:
+      identifier: RestrictedMandate
+    description: A mandate that restricts dealings with covered parties; visible to counsel only.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: RestrictedMandate identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      restrictionType:
+        type: STRING
+        must_exist: true
+      memoRef:
+        type: STRING
+    constraints:
+      restricted_mandate_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: restricted_mandate_key
+    extensions:
+      indexes:
+        restricted_mandate_run:
+          type: RANGE
+          labels:
+          - RestrictedMandate
+          properties:
+          - run
+          name: restricted_mandate_run
+  board_seat:
+    labels:
+      identifier: BoardSeat
+    description: 'A board seat: the holder, the company, the tenure. The record''s effectiveFrom is when the firm learned
+      of it; tenure is startDate/endDate.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: BoardSeat identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      role:
+        type: STRING
+        must_exist: true
+      startDate:
+        type: DATE
+        must_exist: true
+      endDate:
+        type: DATE
+      nominatedByFirm:
+        type: BOOLEAN
+        must_exist: true
+    constraints:
+      board_seat_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: board_seat_key
+    extensions:
+      indexes:
+        board_seat_run:
+          type: RANGE
+          labels:
+          - BoardSeat
+          properties:
+          - run
+          name: board_seat_run
+  contact_consent:
+    labels:
+      identifier: ContactConsent
+    description: A person's consent to relationship mapping and introductions.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ContactConsent identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      status:
+        type: STRING
+        must_exist: true
+        one_of:
+        - granted
+        - withdrawn
+    constraints:
+      contact_consent_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: contact_consent_key
+    extensions:
+      indexes:
+        contact_consent_run:
+          type: RANGE
+          labels:
+          - ContactConsent
+          properties:
+          - run
+          name: contact_consent_run
+relationships:
+  portfolio_company_portfolio_party:
+    type: PORTFOLIO_COMPANY
+    from:
+      node: portfolio
+    to:
+      node: party
+    description: The fund owns the portfolio company; ownerTeam follows up.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      ownerTeam:
+        type: STRING
+        must_exist: true
+    constraints:
+      portfolio_company_portfolio_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_portfolio_company_key
+  buys_from_vendor_party_vendor_record:
+    type: BUYS_FROM_VENDOR
+    from:
+      node: party
+    to:
+      node: vendor_record
+    description: Aggregated procurement spend of the company with the vendor.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      spendMinor:
+        type: INTEGER
+        must_exist: true
+      currency:
+        type: STRING
+        must_exist: true
+    constraints:
+      buys_from_vendor_party_vendor_record_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_buys_from_vendor_key
+  vendor_resolves_to_vendor_record_party:
+    type: VENDOR_RESOLVES_TO
+    from:
+      node: vendor_record
+    to:
+      node: party
+    description: Alias resolution to the supplier's legal entity.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      method:
+        type: STRING
+        must_exist: true
+        one_of:
+        - exact
+        - alias-table
+        - registry
+    constraints:
+      vendor_resolves_to_vendor_record_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_vendor_resolves_to_key
+  rs_corporate_parent:
+    type: CORPORATE_PARENT
+    from:
+      node: party
+    to:
+      node: party
+    description: 'Group link: the subsidiary''s parent (same type and properties as in the funds bundle).'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      stakeBps:
+        type: INTEGER
+        must_exist: true
+      controlVerified:
+        type: BOOLEAN
+        must_exist: true
+      basis:
+        type: STRING
+        must_exist: true
+        one_of:
+        - registry
+        - filing
+        - inferred
+    constraints:
+      rs_corporate_parent_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_corporate_parent_key
+  operates_supplier_site_party_supplier_site:
+    type: OPERATES_SUPPLIER_SITE
+    from:
+      node: party
+    to:
+      node: supplier_site
+    description: The company operates the site.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      operates_supplier_site_party_supplier_site_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_operates_supplier_site_key
+  supply_buyer_supply_relation_party:
+    type: SUPPLY_BUYER
+    from:
+      node: supply_relation
+    to:
+      node: party
+    description: The customer in the supply link.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      supply_buyer_supply_relation_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_supply_buyer_key
+  supply_seller_supply_relation_party:
+    type: SUPPLY_SELLER
+    from:
+      node: supply_relation
+    to:
+      node: party
+    description: The supplier in the supply link.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      supply_seller_supply_relation_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_supply_seller_key
+  supply_evidence_supply_relation_chunk:
+    type: SUPPLY_EVIDENCE
+    from:
+      node: supply_relation
+    to:
+      node: chunk
+    description: The passage that states the link.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      supply_evidence_supply_relation_chunk_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_supply_evidence_key
+  deal_participant_private_deal_party:
+    type: DEAL_PARTICIPANT
+    from:
+      node: private_deal
+    to:
+      node: party
+    description: A co-investor, adviser or director nominee on the deal.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      role:
+        type: STRING
+        must_exist: true
+        one_of:
+        - co-investor
+        - adviser
+        - director
+    constraints:
+      deal_participant_private_deal_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_deal_participant_key
+  same_identity_party_party:
+    type: SAME_IDENTITY
+    from:
+      node: party
+    to:
+      node: party
+    description: Identity resolution between two person records; only verified links count.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      verified:
+        type: BOOLEAN
+        must_exist: true
+      method:
+        type: STRING
+        must_exist: true
+    constraints:
+      same_identity_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_same_identity_key
+  holds_seat_party_board_seat:
+    type: HOLDS_SEAT
+    from:
+      node: party
+    to:
+      node: board_seat
+    description: The person holds the seat.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      holds_seat_party_board_seat_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_holds_seat_key
+  seat_at_board_seat_party:
+    type: SEAT_AT
+    from:
+      node: board_seat
+    to:
+      node: party
+    description: The seat is on the company's board.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      seat_at_board_seat_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_seat_at_key
+  mandate_restricts_restricted_mandate_party:
+    type: MANDATE_RESTRICTS
+    from:
+      node: restricted_mandate
+    to:
+      node: party
+    description: The mandate covers the party.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mandate_restricts_restricted_mandate_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mandate_restricts_key
+  executive_of_party_party:
+    type: EXECUTIVE_OF
+    from:
+      node: party
+    to:
+      node: party
+    description: The person is an executive of the company.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      title:
+        type: STRING
+        must_exist: true
+    constraints:
+      executive_of_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_executive_of_key
+  gave_contact_consent_party_contact_consent:
+    type: GAVE_CONTACT_CONSENT
+    from:
+      node: party
+    to:
+      node: contact_consent
+    description: The person's consent record.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      gave_contact_consent_party_contact_consent_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_gave_contact_consent_key
+extensions:
+  data_source_tables:
+    vendor_records:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: vendorName
+        type: string
+        nullable: true
+    supplier_sites:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: country
+        type: string
+        nullable: true
+    supply_relations:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: published
+        type: string
+        nullable: true
+      - name: product
+        type: string
+        nullable: true
+    private_deals:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    restricted_mandates:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: restrictionType
+        type: string
+        nullable: true
+      - name: memoRef
+        type: string
+        nullable: true
+    board_seats:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: role
+        type: string
+        nullable: true
+      - name: startDate
+        type: string
+        nullable: true
+      - name: endDate
+        type: string
+        nullable: true
+      - name: nominatedByFirm
+        type: string
+        nullable: true
+    contact_consents:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: status
+        type: string
+        nullable: true
+    rel_portfolio_company_portfolio_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: ownerTeam
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_buys_from_vendor_party_vendor_record:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: spendMinor
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_vendor_resolves_to_vendor_record_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: method
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_rs_corporate_parent:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: controlVerified
+        type: string
+        nullable: true
+      - name: basis
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_operates_supplier_site_party_supplier_site:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_supply_buyer_supply_relation_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_supply_seller_supply_relation_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_supply_evidence_supply_relation_chunk:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_deal_participant_private_deal_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: role
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_same_identity_party_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: verified
+        type: string
+        nullable: true
+      - name: method
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_holds_seat_party_board_seat:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_seat_at_board_seat_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mandate_restricts_restricted_mandate_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_executive_of_party_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: title
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_gave_contact_consent_party_contact_consent:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rs_core_party:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    rs_core_security:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    rs_core_portfolio:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    rs_core_position:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: marketValueMinor
+        type: string
+        nullable: true
+      - name: units
+        type: string
+        nullable: true
+      - name: sourceCatalog
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    rs_core_document:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: published
+        type: string
+        nullable: true
+    rs_core_chunk:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: page
+        type: string
+        nullable: true
+      - name: text
+        type: string
+        nullable: true
+      - name: paragraph
+        type: string
+        nullable: true
+      - name: published
+        type: string
+        nullable: true
+      - name: embeddingModel
+        type: string
+        nullable: true
+      - name: offsetStart
+        type: string
+        nullable: true
+      - name: offsetEnd
+        type: string
+        nullable: true
+      - name: contentHash
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+    rs_core_rel_security_issued_by:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rs_core_rel_portfolio_has:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rs_core_rel_position_in:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rs_core_rel_chunk_part_of:
+      source: seed/fixtures/bundles/research (prepared by jobs/scenarios/research.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+  tools:
+    rs_site_supplier_overlap:
+      name: rs_site_supplier_overlap
+      type: CANONICAL_READ_QUERY
+      description: 'S06: masked overlap for a supplier site interruption: how many visible portfolio companies buy (under
+        any vendor name, resolved to a legal entity) from a company operating the site, their owner teams and the suppliers''
+        ultimate parents. No company names, vendor names or invoice details are returned.'
+      parameters:
+        tenant: &id001
+          type: STRING
+          description: Tenant.
+        siteId:
+          type: STRING
+          description: The interrupted supplier site.
+        asOf: &id002
+          type: STRING
+          description: 'ISO-8601 instant: every node and relationship on a path must be in force.'
+        scopes: &id003
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (site:SupplierSite {tenant: $tenant, id: $siteId})<-[os:OPERATES_SUPPLIER_SITE]-(sup:Party)\nWHERE site.effectiveFrom\
+        \ <= datetime($asOf) AND (site.effectiveTo IS NULL OR site.effectiveTo > datetime($asOf)) AND (site.scope IS NULL\
+        \ OR site.scope IN $scopes) AND os.effectiveFrom <= datetime($asOf) AND (os.effectiveTo IS NULL OR os.effectiveTo\
+        \ > datetime($asOf)) AND sup.effectiveFrom <= datetime($asOf) AND (sup.effectiveTo IS NULL OR sup.effectiveTo > datetime($asOf))\
+        \ AND (sup.scope IS NULL OR sup.scope IN $scopes)\nMATCH (pf:Portfolio)-[pc:PORTFOLIO_COMPANY]->(co:Party)-[bf:BUYS_FROM_VENDOR]->(vr:VendorRecord)\n\
+        \      -[vt:VENDOR_RESOLVES_TO]->(sup)\nWHERE pf.effectiveFrom <= datetime($asOf) AND (pf.effectiveTo IS NULL OR pf.effectiveTo\
+        \ > datetime($asOf)) AND (pf.scope IS NULL OR pf.scope IN $scopes) AND pc.effectiveFrom <= datetime($asOf) AND (pc.effectiveTo\
+        \ IS NULL OR pc.effectiveTo > datetime($asOf)) AND co.effectiveFrom <= datetime($asOf) AND (co.effectiveTo IS NULL\
+        \ OR co.effectiveTo > datetime($asOf)) AND (co.scope IS NULL OR co.scope IN $scopes) AND bf.effectiveFrom <= datetime($asOf)\
+        \ AND (bf.effectiveTo IS NULL OR bf.effectiveTo > datetime($asOf)) AND vr.effectiveFrom <= datetime($asOf) AND (vr.effectiveTo\
+        \ IS NULL OR vr.effectiveTo > datetime($asOf)) AND (vr.scope IS NULL OR vr.scope IN $scopes) AND vt.effectiveFrom\
+        \ <= datetime($asOf) AND (vt.effectiveTo IS NULL OR vt.effectiveTo > datetime($asOf))\nOPTIONAL MATCH up = (sup)-[:CORPORATE_PARENT*0..3]->(top:Party)\n\
+        WHERE all(x IN nodes(up) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf))\
+        \ AND (x.scope IS NULL OR x.scope IN $scopes))\n  AND all(r IN relationships(up) WHERE r.effectiveFrom <= datetime($asOf)\
+        \ AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)) AND r.controlVerified)\nWITH co, pc, sup, top, up\
+        \ ORDER BY length(up) DESC\nWITH co, pc, sup, collect(top.id)[0] AS ultimateParent\nWITH count(DISTINCT co) AS affectedCompanies,\
+        \ collect(DISTINCT pc.ownerTeam) AS owners,\n     collect(DISTINCT ultimateParent) AS parents, count(DISTINCT sup)\
+        \ AS suppliers\nRETURN affectedCompanies, owners, parents, suppliers"
+    rs_event_exposure:
+      name: rs_event_exposure
+      type: CANONICAL_READ_QUERY
+      description: 'S09: a portfolio''s holdings whose issuer is the operator of a site in the news, or buys from it through
+        up to two published supply links. Only links (and evidence) published before the event (asOf) count; the shortest
+        chain per holding, with the cited chunks per link.'
+      parameters:
+        tenant: *id001
+        portfolioId:
+          type: STRING
+          description: The portfolio (fund).
+        siteId:
+          type: STRING
+          description: The facility in the news.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (site:SupplierSite {tenant: $tenant, id: $siteId})<-[os:OPERATES_SUPPLIER_SITE]-(op:Party)\nWHERE site.effectiveFrom\
+        \ <= datetime($asOf) AND (site.effectiveTo IS NULL OR site.effectiveTo > datetime($asOf)) AND (site.scope IS NULL\
+        \ OR site.scope IN $scopes) AND os.effectiveFrom <= datetime($asOf) AND (os.effectiveTo IS NULL OR os.effectiveTo\
+        \ > datetime($asOf)) AND op.effectiveFrom <= datetime($asOf) AND (op.effectiveTo IS NULL OR op.effectiveTo > datetime($asOf))\
+        \ AND (op.scope IS NULL OR op.scope IN $scopes)\nMATCH (pf:Portfolio {tenant: $tenant, id: $portfolioId})-[h:HAS]->(pos:Position)-[pi:IN]->(sec:Security)\n\
+        \      -[ib:ISSUED_BY]->(iss:Party)\nWHERE pf.effectiveFrom <= datetime($asOf) AND (pf.effectiveTo IS NULL OR pf.effectiveTo\
+        \ > datetime($asOf)) AND (pf.scope IS NULL OR pf.scope IN $scopes) AND h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo\
+        \ IS NULL OR h.effectiveTo > datetime($asOf)) AND pos.effectiveFrom <= datetime($asOf) AND (pos.effectiveTo IS NULL\
+        \ OR pos.effectiveTo > datetime($asOf)) AND (pos.scope IS NULL OR pos.scope IN $scopes) AND pi.effectiveFrom <= datetime($asOf)\
+        \ AND (pi.effectiveTo IS NULL OR pi.effectiveTo > datetime($asOf)) AND sec.effectiveFrom <= datetime($asOf) AND (sec.effectiveTo\
+        \ IS NULL OR sec.effectiveTo > datetime($asOf)) AND (sec.scope IS NULL OR sec.scope IN $scopes) AND ib.effectiveFrom\
+        \ <= datetime($asOf) AND (ib.effectiveTo IS NULL OR ib.effectiveTo > datetime($asOf)) AND iss.effectiveFrom <= datetime($asOf)\
+        \ AND (iss.effectiveTo IS NULL OR iss.effectiveTo > datetime($asOf)) AND (iss.scope IS NULL OR iss.scope IN $scopes)\n\
+        MATCH p = (iss) ((b:Party)<-[:SUPPLY_BUYER]-(sr:SupplyRelation)-[:SUPPLY_SELLER]->(s:Party)){0,2} (op)\nWHERE all(x\
+        \ IN nodes(p) WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf))\
+        \ AND (x.scope IS NULL OR x.scope IN $scopes)) AND all(r IN relationships(p) WHERE r.effectiveFrom <= datetime($asOf)\
+        \ AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)))\n  AND all(x IN sr WHERE x.published < date(datetime($asOf)))\n\
+        WITH sec, iss, op, p, sr ORDER BY size(sr), [x IN nodes(p) | x.id]\nWITH sec, iss, op, collect({chain: [x IN nodes(p)\
+        \ WHERE x:Party | x.id], links: [x IN sr | x.id],\n     evidence: [x IN sr | [(x)-[e:SUPPLY_EVIDENCE]->(c:Chunk)-[po:PART_OF]->(d:Document)\n\
+        \                WHERE e.effectiveFrom <= datetime($asOf) AND (e.effectiveTo IS NULL OR e.effectiveTo > datetime($asOf))\
+        \ AND c.effectiveFrom <= datetime($asOf) AND (c.effectiveTo IS NULL OR c.effectiveTo > datetime($asOf)) AND (c.scope\
+        \ IS NULL OR c.scope IN $scopes) AND po.effectiveFrom <= datetime($asOf) AND (po.effectiveTo IS NULL OR po.effectiveTo\
+        \ > datetime($asOf)) AND d.effectiveFrom <= datetime($asOf) AND (d.effectiveTo IS NULL OR d.effectiveTo > datetime($asOf))\
+        \ AND (d.scope IS NULL OR d.scope IN $scopes) AND d.published < date(datetime($asOf))\n                | c.id]]})[0]\
+        \ AS best\nRETURN sec.id AS securityId, iss.id AS issuerId, size(best.links) AS hops, best.chain AS chain, best.links\
+        \ AS links,\n       best.evidence AS evidence\nORDER BY securityId"
+    rs_conflict_evidence:
+      name: rs_conflict_evidence
+      type: CANONICAL_READ_QUERY
+      description: 'S21: counsel''s evidence for a deal: participants covered by a restricted mandate directly, through a
+        current board seat, or through a verified identity link and a current board seat. Restricted mandates carry the counsel
+        scope: without it this returns nothing.'
+      parameters:
+        tenant: *id001
+        dealId:
+          type: STRING
+          description: The private deal.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (d:PrivateDeal {tenant: $tenant, id: $dealId})-[dp:DEAL_PARTICIPANT]->(pt:Party)\nWHERE d.effectiveFrom\
+        \ <= datetime($asOf) AND (d.effectiveTo IS NULL OR d.effectiveTo > datetime($asOf)) AND (d.scope IS NULL OR d.scope\
+        \ IN $scopes) AND dp.effectiveFrom <= datetime($asOf) AND (dp.effectiveTo IS NULL OR dp.effectiveTo > datetime($asOf))\
+        \ AND pt.effectiveFrom <= datetime($asOf) AND (pt.effectiveTo IS NULL OR pt.effectiveTo > datetime($asOf)) AND (pt.scope\
+        \ IS NULL OR pt.scope IN $scopes)\nCALL (pt) {\n  MATCH (m:RestrictedMandate)-[mr:MANDATE_RESTRICTS]->(pt)\n  WHERE\
+        \ m.effectiveFrom <= datetime($asOf) AND (m.effectiveTo IS NULL OR m.effectiveTo > datetime($asOf)) AND (m.scope IS\
+        \ NULL OR m.scope IN $scopes) AND mr.effectiveFrom <= datetime($asOf) AND (mr.effectiveTo IS NULL OR mr.effectiveTo\
+        \ > datetime($asOf))\n  RETURN m, [pt.id] AS via\n  UNION\n  MATCH (pt)-[hs:HOLDS_SEAT]->(seat:BoardSeat)-[sa:SEAT_AT]->(co:Party)<-[mr:MANDATE_RESTRICTS]-(m:RestrictedMandate)\n\
+        \  WHERE hs.effectiveFrom <= datetime($asOf) AND (hs.effectiveTo IS NULL OR hs.effectiveTo > datetime($asOf)) AND\
+        \ seat.effectiveFrom <= datetime($asOf) AND (seat.effectiveTo IS NULL OR seat.effectiveTo > datetime($asOf)) AND (seat.scope\
+        \ IS NULL OR seat.scope IN $scopes) AND sa.effectiveFrom <= datetime($asOf) AND (sa.effectiveTo IS NULL OR sa.effectiveTo\
+        \ > datetime($asOf)) AND co.effectiveFrom <= datetime($asOf) AND (co.effectiveTo IS NULL OR co.effectiveTo > datetime($asOf))\
+        \ AND (co.scope IS NULL OR co.scope IN $scopes) AND m.effectiveFrom <= datetime($asOf) AND (m.effectiveTo IS NULL\
+        \ OR m.effectiveTo > datetime($asOf)) AND (m.scope IS NULL OR m.scope IN $scopes) AND mr.effectiveFrom <= datetime($asOf)\
+        \ AND (mr.effectiveTo IS NULL OR mr.effectiveTo > datetime($asOf))\n    AND seat.startDate <= date(datetime($asOf))\
+        \ AND (seat.endDate IS NULL OR seat.endDate > date(datetime($asOf)))\n  RETURN m, [pt.id, seat.id, co.id] AS via\n\
+        \  UNION\n  MATCH (pt)-[si:SAME_IDENTITY]->(alias:Party)-[hs:HOLDS_SEAT]->(seat:BoardSeat)-[sa:SEAT_AT]->(co:Party)\n\
+        \        <-[mr:MANDATE_RESTRICTS]-(m:RestrictedMandate)\n  WHERE si.effectiveFrom <= datetime($asOf) AND (si.effectiveTo\
+        \ IS NULL OR si.effectiveTo > datetime($asOf)) AND si.verified AND alias.effectiveFrom <= datetime($asOf) AND (alias.effectiveTo\
+        \ IS NULL OR alias.effectiveTo > datetime($asOf)) AND (alias.scope IS NULL OR alias.scope IN $scopes) AND hs.effectiveFrom\
+        \ <= datetime($asOf) AND (hs.effectiveTo IS NULL OR hs.effectiveTo > datetime($asOf)) AND seat.effectiveFrom <= datetime($asOf)\
+        \ AND (seat.effectiveTo IS NULL OR seat.effectiveTo > datetime($asOf)) AND (seat.scope IS NULL OR seat.scope IN $scopes)\
+        \ AND sa.effectiveFrom <= datetime($asOf) AND (sa.effectiveTo IS NULL OR sa.effectiveTo > datetime($asOf)) AND co.effectiveFrom\
+        \ <= datetime($asOf) AND (co.effectiveTo IS NULL OR co.effectiveTo > datetime($asOf)) AND (co.scope IS NULL OR co.scope\
+        \ IN $scopes)\n    AND m.effectiveFrom <= datetime($asOf) AND (m.effectiveTo IS NULL OR m.effectiveTo > datetime($asOf))\
+        \ AND (m.scope IS NULL OR m.scope IN $scopes) AND mr.effectiveFrom <= datetime($asOf) AND (mr.effectiveTo IS NULL\
+        \ OR mr.effectiveTo > datetime($asOf))\n    AND seat.startDate <= date(datetime($asOf)) AND (seat.endDate IS NULL\
+        \ OR seat.endDate > date(datetime($asOf)))\n  RETURN m, [pt.id, alias.id, seat.id, co.id] AS via\n}\nRETURN pt.id\
+        \ AS participantId, dp.role AS role, m.id AS mandateId, m.restrictionType AS restrictionType, via\nORDER BY participantId,\
+        \ mandateId, size(via)"
+    rs_introduction_paths:
+      name: rs_introduction_paths
+      type: CANONICAL_READ_QUERY
+      description: 'S35: target executives who consented to introductions and sat on a board with a firm-nominated partner,
+        with the overlap of their tenures in days (at least 90 to be credible). Seats count only as recorded by asOf.'
+      parameters:
+        tenant: *id001
+        targetId:
+          type: STRING
+          description: The target company.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (t:Party {tenant: $tenant, id: $targetId})<-[eo:EXECUTIVE_OF]-(e:Party)\nWHERE t.effectiveFrom <= datetime($asOf)\
+        \ AND (t.effectiveTo IS NULL OR t.effectiveTo > datetime($asOf)) AND (t.scope IS NULL OR t.scope IN $scopes) AND eo.effectiveFrom\
+        \ <= datetime($asOf) AND (eo.effectiveTo IS NULL OR eo.effectiveTo > datetime($asOf)) AND e.effectiveFrom <= datetime($asOf)\
+        \ AND (e.effectiveTo IS NULL OR e.effectiveTo > datetime($asOf)) AND (e.scope IS NULL OR e.scope IN $scopes)\nMATCH\
+        \ (e)-[gc:GAVE_CONTACT_CONSENT]->(cc:ContactConsent)\nWHERE gc.effectiveFrom <= datetime($asOf) AND (gc.effectiveTo\
+        \ IS NULL OR gc.effectiveTo > datetime($asOf)) AND cc.effectiveFrom <= datetime($asOf) AND (cc.effectiveTo IS NULL\
+        \ OR cc.effectiveTo > datetime($asOf)) AND (cc.scope IS NULL OR cc.scope IN $scopes) AND cc.status = 'granted'\nMATCH\
+        \ (e)-[h1:HOLDS_SEAT]->(s1:BoardSeat)-[a1:SEAT_AT]->(co:Party)<-[a2:SEAT_AT]-(s2:BoardSeat)<-[h2:HOLDS_SEAT]-(pt:Party)\n\
+        WHERE pt <> e AND s2.nominatedByFirm AND h1.effectiveFrom <= datetime($asOf) AND (h1.effectiveTo IS NULL OR h1.effectiveTo\
+        \ > datetime($asOf)) AND s1.effectiveFrom <= datetime($asOf) AND (s1.effectiveTo IS NULL OR s1.effectiveTo > datetime($asOf))\
+        \ AND (s1.scope IS NULL OR s1.scope IN $scopes) AND a1.effectiveFrom <= datetime($asOf) AND (a1.effectiveTo IS NULL\
+        \ OR a1.effectiveTo > datetime($asOf)) AND co.effectiveFrom <= datetime($asOf) AND (co.effectiveTo IS NULL OR co.effectiveTo\
+        \ > datetime($asOf)) AND (co.scope IS NULL OR co.scope IN $scopes) AND a2.effectiveFrom <= datetime($asOf) AND (a2.effectiveTo\
+        \ IS NULL OR a2.effectiveTo > datetime($asOf))\n  AND s2.effectiveFrom <= datetime($asOf) AND (s2.effectiveTo IS NULL\
+        \ OR s2.effectiveTo > datetime($asOf)) AND (s2.scope IS NULL OR s2.scope IN $scopes) AND h2.effectiveFrom <= datetime($asOf)\
+        \ AND (h2.effectiveTo IS NULL OR h2.effectiveTo > datetime($asOf)) AND pt.effectiveFrom <= datetime($asOf) AND (pt.effectiveTo\
+        \ IS NULL OR pt.effectiveTo > datetime($asOf)) AND (pt.scope IS NULL OR pt.scope IN $scopes)\nWITH e, eo, pt, co,\n\
+        \     CASE WHEN s1.startDate > s2.startDate THEN s1.startDate ELSE s2.startDate END AS overlapStart,\n     CASE WHEN\
+        \ coalesce(s1.endDate, date(datetime($asOf))) < coalesce(s2.endDate, date(datetime($asOf)))\n          THEN coalesce(s1.endDate,\
+        \ date(datetime($asOf))) ELSE coalesce(s2.endDate, date(datetime($asOf))) END\n       AS overlapEnd\nWITH e, eo, pt,\
+        \ co, overlapStart, overlapEnd, duration.inDays(overlapStart, overlapEnd).days AS overlapDays\nWHERE overlapDays >=\
+        \ 90\nRETURN e.id AS executiveId, eo.title AS title, pt.id AS partnerId, co.id AS viaCompanyId,\n       toString(overlapStart)\
+        \ AS overlapStart, toString(overlapEnd) AS overlapEnd, overlapDays\nORDER BY executiveId, partnerId, viaCompanyId"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_rs_core_party
+      node: party
+      table: rs_core_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_rs_core_security
+      node: security
+      table: rs_core_security
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_rs_core_portfolio
+      node: portfolio
+      table: rs_core_portfolio
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_rs_core_position
+      node: position
+      table: rs_core_position
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        marketValueMinor:
+          column: marketValueMinor
+        units:
+          column: units
+        sourceCatalog:
+          column: sourceCatalog
+        currency:
+          column: currency
+    - type: NODE
+      id: map_rs_core_document
+      node: document
+      table: rs_core_document
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        published:
+          column: published
+    - type: NODE
+      id: map_rs_core_chunk
+      node: chunk
+      table: rs_core_chunk
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        page:
+          column: page
+        text:
+          column: text
+        paragraph:
+          column: paragraph
+        published:
+          column: published
+        embeddingModel:
+          column: embeddingModel
+        offsetStart:
+          column: offsetStart
+        offsetEnd:
+          column: offsetEnd
+        contentHash:
+          column: contentHash
+        scope:
+          column: scope
+    - type: NODE
+      id: map_vendor_record
+      node: vendor_record
+      table: vendor_records
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        vendorName:
+          column: vendorName
+    - type: NODE
+      id: map_supplier_site
+      node: supplier_site
+      table: supplier_sites
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        country:
+          column: country
+    - type: NODE
+      id: map_supply_relation
+      node: supply_relation
+      table: supply_relations
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        published:
+          column: published
+        product:
+          column: product
+    - type: NODE
+      id: map_private_deal
+      node: private_deal
+      table: private_deals
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_restricted_mandate
+      node: restricted_mandate
+      table: restricted_mandates
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        restrictionType:
+          column: restrictionType
+        memoRef:
+          column: memoRef
+    - type: NODE
+      id: map_board_seat
+      node: board_seat
+      table: board_seats
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        role:
+          column: role
+        startDate:
+          column: startDate
+        endDate:
+          column: endDate
+        nominatedByFirm:
+          column: nominatedByFirm
+    - type: NODE
+      id: map_contact_consent
+      node: contact_consent
+      table: contact_consents
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        status:
+          column: status
+    - type: RELATIONSHIP
+      id: map_rs_core_rel_security_issued_by
+      relationship: security_issued_by
+      table: rs_core_rel_security_issued_by
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_rs_core_rel_portfolio_has
+      relationship: portfolio_has
+      table: rs_core_rel_portfolio_has
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_rs_core_rel_position_in
+      relationship: position_in
+      table: rs_core_rel_position_in
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_rs_core_rel_chunk_part_of
+      relationship: chunk_part_of
+      table: rs_core_rel_chunk_part_of
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_portfolio_company_portfolio_party
+      relationship: portfolio_company_portfolio_party
+      table: rel_portfolio_company_portfolio_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        ownerTeam:
+          column: ownerTeam
+    - type: RELATIONSHIP
+      id: map_buys_from_vendor_party_vendor_record
+      relationship: buys_from_vendor_party_vendor_record
+      table: rel_buys_from_vendor_party_vendor_record
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        spendMinor:
+          column: spendMinor
+        currency:
+          column: currency
+    - type: RELATIONSHIP
+      id: map_vendor_resolves_to_vendor_record_party
+      relationship: vendor_resolves_to_vendor_record_party
+      table: rel_vendor_resolves_to_vendor_record_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        method:
+          column: method
+    - type: RELATIONSHIP
+      id: map_rs_corporate_parent
+      relationship: rs_corporate_parent
+      table: rel_rs_corporate_parent
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        stakeBps:
+          column: stakeBps
+        controlVerified:
+          column: controlVerified
+        basis:
+          column: basis
+    - type: RELATIONSHIP
+      id: map_operates_supplier_site_party_supplier_site
+      relationship: operates_supplier_site_party_supplier_site
+      table: rel_operates_supplier_site_party_supplier_site
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_supply_buyer_supply_relation_party
+      relationship: supply_buyer_supply_relation_party
+      table: rel_supply_buyer_supply_relation_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_supply_seller_supply_relation_party
+      relationship: supply_seller_supply_relation_party
+      table: rel_supply_seller_supply_relation_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_supply_evidence_supply_relation_chunk
+      relationship: supply_evidence_supply_relation_chunk
+      table: rel_supply_evidence_supply_relation_chunk
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_deal_participant_private_deal_party
+      relationship: deal_participant_private_deal_party
+      table: rel_deal_participant_private_deal_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        role:
+          column: role
+    - type: RELATIONSHIP
+      id: map_same_identity_party_party
+      relationship: same_identity_party_party
+      table: rel_same_identity_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        verified:
+          column: verified
+        method:
+          column: method
+    - type: RELATIONSHIP
+      id: map_holds_seat_party_board_seat
+      relationship: holds_seat_party_board_seat
+      table: rel_holds_seat_party_board_seat
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_seat_at_board_seat_party
+      relationship: seat_at_board_seat_party
+      table: rel_seat_at_board_seat_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mandate_restricts_restricted_mandate_party
+      relationship: mandate_restricts_restricted_mandate_party
+      table: rel_mandate_restricts_restricted_mandate_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_executive_of_party_party
+      relationship: executive_of_party_party
+      table: rel_executive_of_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        title:
+          column: title
+    - type: RELATIONSHIP
+      id: map_gave_contact_consent_party_contact_consent
+      relationship: gave_contact_consent_party_contact_consent
+      table: rel_gave_contact_consent_party_contact_consent
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run

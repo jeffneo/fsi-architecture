@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T01 normalized host: placement labels, OS, kernel and the database data path's storage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["hostname", "zone", "region", "db", "member", "os", "kernel", "virtualization", "dataPath", "dataDevice",
+               "dataFs", "dataSizeBytes", "dataUsedPct", "persistent", "rotational"],
+  "properties": {
+    "hostname": {"type": "string", "minLength": 1},
+    "zone": {"type": ["string", "null"]},
+    "region": {"type": ["string", "null"]},
+    "db": {"type": "string"},
+    "member": {"type": "string"},
+    "os": {"type": ["string", "null"]},
+    "kernel": {"type": "string"},
+    "virtualization": {"type": ["string", "null"], "enum": ["bare-metal", "kvm", "vmware", "cloud", null]},
+    "dataPath": {"type": "string"},
+    "dataDevice": {"type": "string"},
+    "dataFs": {"type": "string"},
+    "dataSizeBytes": {"type": "integer", "minimum": 0},
+    "dataUsedPct": {"type": "number", "minimum": 0, "maximum": 100},
+    "persistent": {"type": "boolean"},
+    "rotational": {"type": "boolean"}
+  }
+}

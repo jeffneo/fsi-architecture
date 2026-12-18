@@ -1,0 +1,4 @@
+id,name,scope,source,observedAt,effectiveFrom,effectiveTo
+RS-DEAL-ORCA,Project Orca (Morrow Analytics),deal-orca,deal-room,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-DEAL-PIKE,Project Pike,deal-pike,deal-room,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-DEAL-SKATE,Project Skate,deal-skate,deal-room,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,

@@ -1,0 +1,367 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T72-B1",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "name": "Larkspur Freight Ltd",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "partyType": "Company",
+          "run": "x-t72",
+          "source": "oracle",
+          "sourceId": "T72-B1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-B2",
+          "tenant": "N"
+        },
+        "label": "Party",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "name": "Moorgate Bakery Co",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "partyType": "Company",
+          "run": "x-t72",
+          "source": "oracle",
+          "sourceId": "T72-B2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F1",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F2",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F3",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-F3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T72-F7",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72",
+          "source": "oracle:T72_FACILITY_DIVB",
+          "sourceId": "T72-F7",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T72-B1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B1>T72-F1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T72-B1",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B1>T72-F2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F2",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T72-B2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY",
+          "sourceId": "T72-B2>T72-F3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F3",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T72-B2",
+            "tenant": "N"
+          },
+          "label": "Party"
+        },
+        "key": {
+          "source": "oracle:T72_FACILITY_DIVB",
+          "sourceId": "T72-B2>T72-F7",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T00:00:00Z",
+          "observedAt": "2026-06-02T00:00:00Z",
+          "run": "x-t72"
+        },
+        "to": {
+          "key": {
+            "id": "T72-F7",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "HOLDS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "amountMinor": 125000000,
+      "asOfDate": "2026-06-01",
+      "book": "COMMERCIAL",
+      "borrowerId": "T72-B1",
+      "borrowerName": "Larkspur Freight Ltd",
+      "currency": "USD",
+      "facilityId": "T72-F1",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 125000000,
+      "asOfDate": "2026-06-02",
+      "book": "COMMERCIAL",
+      "borrowerId": "T72-B1",
+      "borrowerName": "Larkspur Freight Ltd",
+      "currency": "USD",
+      "facilityId": "T72-F1",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 8500050,
+      "asOfDate": "2026-06-01",
+      "book": "RETAIL",
+      "borrowerId": "T72-B1",
+      "borrowerName": "Larkspur Freight Ltd",
+      "currency": "USD",
+      "facilityId": "T72-F2",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 8500050,
+      "asOfDate": "2026-06-02",
+      "book": "RETAIL",
+      "borrowerId": "T72-B1",
+      "borrowerName": "Larkspur Freight Ltd",
+      "currency": "USD",
+      "facilityId": "T72-F2",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 42000000,
+      "asOfDate": "2026-06-01",
+      "book": "RETAIL",
+      "borrowerId": "T72-B2",
+      "borrowerName": "Moorgate Bakery Co",
+      "currency": "USD",
+      "facilityId": "T72-F3",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 42000000,
+      "asOfDate": "2026-06-02",
+      "book": "COMMERCIAL",
+      "borrowerId": "T72-B2",
+      "borrowerName": "Moorgate Bakery Co",
+      "currency": "USD",
+      "facilityId": "T72-F3",
+      "table": "T72_FACILITY"
+    },
+    {
+      "amountMinor": 150050,
+      "asOfDate": "2026-06-02",
+      "book": "DIVB",
+      "borrowerId": "T72-B2",
+      "borrowerName": "Moorgate Bakery Co",
+      "currency": "USD",
+      "facilityId": "T72-F7",
+      "table": "T72_FACILITY_DIVB"
+    }
+  ],
+  "outcome": {
+    "borrowers": {
+      "T72-B1": {
+        "books": [
+          "COMMERCIAL",
+          "RETAIL"
+        ],
+        "totalMinor": 133500050
+      },
+      "T72-B2": {
+        "books": [
+          "COMMERCIAL",
+          "DIVB"
+        ],
+        "totalMinor": 42150050
+      }
+    },
+    "borrowersSpanningBooks": [
+      "T72-B1",
+      "T72-B2"
+    ],
+    "equivalence": [
+      {
+        "bookMoves": [
+          {
+            "facilityId": "T72-F3",
+            "from": "RETAIL",
+            "to": "COMMERCIAL"
+          }
+        ],
+        "differences": [],
+        "equivalent": true,
+        "scns": [
+          5120400,
+          5120988
+        ],
+        "table": "T72_FACILITY",
+        "totalMinor": [
+          175500050,
+          175500050
+        ]
+      }
+    ],
+    "rejected": [
+      {
+        "reason": "AMOUNT 99.999 in an unconstrained NUMBER has more decimals than USD's 2; not rounded",
+        "row": "T72-F8",
+        "snapshot": 2,
+        "table": "T72_FACILITY_DIVB"
+      },
+      {
+        "reason": "not read-consistent: no SCN (query without AS OF SCN)",
+        "row": null,
+        "snapshot": 3,
+        "table": "T72_FACILITY_DIVB"
+      }
+    ],
+    "snapshots": [
+      {
+        "rows": 3,
+        "scn": 5120400,
+        "snapshot": 0,
+        "table": "T72_FACILITY",
+        "totalMinor": 175500050
+      },
+      {
+        "rows": 3,
+        "scn": 5120988,
+        "snapshot": 1,
+        "table": "T72_FACILITY",
+        "totalMinor": 175500050
+      },
+      {
+        "rows": 1,
+        "scn": 5120988,
+        "snapshot": 2,
+        "table": "T72_FACILITY_DIVB",
+        "totalMinor": 150050
+      }
+    ]
+  }
+}

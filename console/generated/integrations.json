@@ -6,9 +6,9 @@
       "name": "Linux",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "13.8",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T01/"
     },
     {
@@ -36,9 +36,9 @@
       "name": "Kubernetes",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "v1.35.12+k3s1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T04/"
     },
     {
@@ -86,9 +86,9 @@
       "name": "Git",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "2.50.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T09/"
     },
     {
@@ -96,9 +96,9 @@
       "name": "OpenSSL",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.6.4",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T10/"
     },
     {
@@ -106,9 +106,9 @@
       "name": "Docker Engine / Moby",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "28.3.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T11/"
     },
     {
@@ -116,9 +116,9 @@
       "name": "NGINX",
       "connectionType": "Bridge",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.30.9",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T12/"
     },
     {
@@ -126,9 +126,9 @@
       "name": "Jenkins",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "2.580.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T13/"
     },
     {
@@ -136,9 +136,9 @@
       "name": "Apache Tomcat",
       "connectionType": "Bridge",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "11.0.30",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T14/"
     },
     {
@@ -146,9 +146,9 @@
       "name": "Ansible",
       "connectionType": "Ops",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "2.22.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T15/"
     },
     {
@@ -156,9 +156,9 @@
       "name": "Apache Airflow",
       "connectionType": "Ecosystem",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.4.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T16/"
     },
     {
@@ -166,9 +166,9 @@
       "name": "Apache Flink",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.20.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T17/"
     },
     {
@@ -176,9 +176,9 @@
       "name": "Apache Cassandra",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "5.0.5",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T18/"
     },
     {
@@ -186,9 +186,9 @@
       "name": "Redis / Valkey",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "8.1.4",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T19/"
     },
     {
@@ -196,9 +196,9 @@
       "name": "Prometheus",
       "connectionType": "Ops",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.17.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T20/"
     },
     {
@@ -206,9 +206,9 @@
       "name": "Grafana",
       "connectionType": "Ops",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "13.4.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T21/"
     },
     {
@@ -216,9 +216,9 @@
       "name": "OpenSearch",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.10.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T22/"
     },
     {
@@ -226,9 +226,9 @@
       "name": "Apache Hadoop",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.4.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T23/"
     },
     {
@@ -256,9 +256,9 @@
       "name": "Apache Avro",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.14.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T26/"
     },
     {
@@ -266,9 +266,9 @@
       "name": "Apache Camel",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "4.24.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T27/"
     },
     {
@@ -276,9 +276,9 @@
       "name": "RabbitMQ",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "4.1.4",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T28/"
     },
     {
@@ -286,9 +286,9 @@
       "name": "HAProxy",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.2.29",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T29/"
     },
     {
@@ -296,9 +296,9 @@
       "name": "OpenTelemetry",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "0.167.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T30/"
     },
     {
@@ -326,9 +326,9 @@
       "name": "Jupyter",
       "connectionType": "Bridge",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "0.11.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T33/"
     },
     {
@@ -336,9 +336,9 @@
       "name": "scikit-learn",
       "connectionType": "Bridge",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.10.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T34/"
     },
     {
@@ -366,9 +366,9 @@
       "name": "R",
       "connectionType": "Bridge",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "4.6.2",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T37/"
     },
     {
@@ -376,9 +376,9 @@
       "name": "SciPy",
       "connectionType": "Bridge",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.18.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T38/"
     },
     {
@@ -396,8 +396,8 @@
       "name": "Angular",
       "connectionType": "Bridge",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "Angular 21 component input/output conventions; Neo4j Visualization Library (NVL) node/relationship shape",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T40/"
     },
@@ -406,9 +406,9 @@
       "name": "Node.js",
       "connectionType": "Direct",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "25.6.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T41/"
     },
     {
@@ -416,9 +416,9 @@
       "name": "TypeScript",
       "connectionType": "Direct",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "7.1.2",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T42/"
     },
     {
@@ -426,9 +426,9 @@
       "name": "Keycloak",
       "connectionType": "Protocol",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "26.8.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T43/"
     },
     {
@@ -436,9 +436,9 @@
       "name": "Open Policy Agent",
       "connectionType": "Bridge",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.23.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T44/"
     },
     {
@@ -446,9 +446,9 @@
       "name": "OpenSSH",
       "connectionType": "Ops",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "10.5p1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T45/"
     },
     {
@@ -456,8 +456,8 @@
       "name": "Argo CD",
       "connectionType": "Ops",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "Argo CD 3.x Application CRD (argoproj.io/v1alpha1)",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T46/"
     },
@@ -466,9 +466,9 @@
       "name": "Istio",
       "connectionType": "Ops",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.32.2",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T47/"
     },
     {
@@ -476,9 +476,9 @@
       "name": "OpenTofu",
       "connectionType": "Ops",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.10.7",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T48/"
     },
     {
@@ -486,9 +486,9 @@
       "name": "Apache Maven",
       "connectionType": "Ops",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.8.4",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T49/"
     },
     {
@@ -496,8 +496,8 @@
       "name": "OKD / OpenShift",
       "connectionType": "Ops",
       "group": "Identity, release engineering and hosting",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "OKD 4.20 (4.20.0-okd-scos.11); Neo4j Helm chart values (neo4j/neo4j)",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T50/"
     },
@@ -506,9 +506,9 @@
       "name": "QuantLib",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.44.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T51/"
     },
     {
@@ -516,9 +516,9 @@
       "name": "Open Source Risk Engine / ORE",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.8.18.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T52/"
     },
     {
@@ -526,9 +526,9 @@
       "name": "FINOS Legend",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "5.6.2",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T53/"
     },
     {
@@ -536,9 +536,9 @@
       "name": "FINOS Common Domain Model / CDM",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "7.13.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T54/"
     },
     {
@@ -546,9 +546,9 @@
       "name": "FINOS FDC3",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "2.2.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T55/"
     },
     {
@@ -556,9 +556,9 @@
       "name": "QuickFIX",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.15.1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T56/"
     },
     {
@@ -566,9 +566,9 @@
       "name": "QuickFIX/J",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "3.0.2",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T57/"
     },
     {
@@ -576,9 +576,9 @@
       "name": "Aeron",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.54.4",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T58/"
     },
     {
@@ -586,9 +586,9 @@
       "name": "OpenGamma Strata",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "2.12.78",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T59/"
     },
     {
@@ -596,9 +596,9 @@
       "name": "Eclipse Collections",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "13.0.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T60/"
     },
     {
@@ -606,9 +606,9 @@
       "name": "Deephaven Core",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "43.3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T61/"
     },
     {
@@ -616,9 +616,9 @@
       "name": "Apache Fineract",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.15.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T62/"
     },
     {
@@ -626,8 +626,8 @@
       "name": "Mifos",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "Mifos X web-app over Apache Fineract 1.15.0 REST API v1 (clients, datatables)",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T63/"
     },
@@ -636,9 +636,9 @@
       "name": "FINOS CALM",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "1.76.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T64/"
     },
     {
@@ -646,8 +646,8 @@
       "name": "FINOS Cloud Service Certification",
       "connectionType": "Bridge",
       "group": "Financial platforms and standards",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "FINOS Common Cloud Controls catalog layout (2025 releases)",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T65/"
     },
@@ -656,9 +656,9 @@
       "name": "containerd",
       "connectionType": "Ops",
       "group": "Runtime and graph capabilities",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "v2.2.10-k3s1",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T66/"
     },
     {
@@ -666,8 +666,8 @@
       "name": "KVM",
       "connectionType": "Ops",
       "group": "Runtime and graph capabilities",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "libvirt 11.9 domain XML; KVM/QEMU 9.2",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T67/"
     },
@@ -676,9 +676,9 @@
       "name": "GCC / LLVM",
       "connectionType": "Bridge",
       "group": "Runtime and graph capabilities",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "21.0.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T68/"
     },
     {
@@ -696,9 +696,9 @@
       "name": "Neo4j CDC",
       "connectionType": "Direct",
       "group": "Runtime and graph capabilities",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "2026.11.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T70/"
     },
     {
@@ -716,9 +716,9 @@
       "name": "Oracle Database",
       "connectionType": "Bridge",
       "group": "Enterprise data systems",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "23.26.4.0.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T72/"
     },
     {
@@ -726,8 +726,8 @@
       "name": "IBM Db2",
       "connectionType": "Bridge",
       "group": "Enterprise data systems",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "Db2 12.1 (LUW) JDBC metadata conventions; EBCDIC CCSID 37/500",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T73/"
     },
@@ -746,8 +746,8 @@
       "name": "Snowflake",
       "connectionType": "Bridge",
       "group": "Enterprise data systems",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "Snowflake unload to internal stage, Parquet (as documented in 2026); no product version was available to check",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T75/"
     },
@@ -756,9 +756,9 @@
       "name": "Elasticsearch",
       "connectionType": "Bridge",
       "group": "Enterprise data systems",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "9.6.0",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T76/"
     },
     {
@@ -826,9 +826,9 @@
       "name": "FIBO",
       "connectionType": "Bridge",
       "group": "Ontology and semantic interchange",
-      "status": "unbuilt",
-      "upstreamVersion": null,
-      "lastVerifiedCommit": null,
+      "status": "live verified",
+      "upstreamVersion": "master_2026Q3",
+      "lastVerifiedCommit": "9e579f5777b5",
       "evidenceArtifact": "evidence/adapters/T83/"
     }
   ]

@@ -1,0 +1,4941 @@
+# Bundle funds (graph/bundles.py; docs/adr/006): the facts the core contract lacks for this bundle's
+# scenarios, composed with contracts/ontology/connected-finance.yaml. Validate: python -m graph.bundles
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.1.0
+id: funds
+name: 'Connected Finance bundle: funds'
+description: 'Funds and ratings bundle (README fixture bundle ''Funds and ratings'': Parquet fund, underlying, weight, guarantee,
+  tranche, pool, servicer; demonstration: two paths reach one instrument, preserve one economic position). Scenarios S07,
+  S25, S26, S34, S38. Funds are core Portfolios, instruments core Securities, every issuer, guarantor, servicer, broker, clearing
+  member, adviser and firm a core Party; ids carry the FD- prefix.'
+nodes:
+  bond_guarantee:
+    labels:
+      identifier: BondGuarantee
+    description: 'A contractual guarantee (or keepwell) supporting a bond issue: the support is a contract, not a group inference.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: BondGuarantee identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      guaranteeType:
+        type: STRING
+        must_exist: true
+        one_of:
+        - full
+        - partial
+        - keepwell
+      coverageBps:
+        type: INTEGER
+        must_exist: true
+      termsRef:
+        type: STRING
+    constraints:
+      bond_guarantee_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: bond_guarantee_key
+    extensions:
+      indexes:
+        bond_guarantee_run:
+          type: RANGE
+          labels:
+          - BondGuarantee
+          properties:
+          - run
+          name: bond_guarantee_run
+  distribution_platform:
+    labels:
+      identifier: DistributionPlatform
+    description: An intermediary distribution platform (fund supermarket, wrap, model portfolio service).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: DistributionPlatform identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      distribution_platform_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: distribution_platform_key
+    extensions:
+      indexes:
+        distribution_platform_run:
+          type: RANGE
+          labels:
+          - DistributionPlatform
+          properties:
+          - run
+          name: distribution_platform_run
+  investment_strategy:
+    labels:
+      identifier: InvestmentStrategy
+    description: An investment strategy products follow (related strategies share one).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InvestmentStrategy identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      investment_strategy_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: investment_strategy_key
+    extensions:
+      indexes:
+        investment_strategy_run:
+          type: RANGE
+          labels:
+          - InvestmentStrategy
+          properties:
+          - run
+          name: investment_strategy_run
+  securitization_deal:
+    labels:
+      identifier: SecuritizationDeal
+    description: 'A securitization: its tranches are core Securities.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: SecuritizationDeal identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+      primaryServicerName:
+        type: STRING
+    constraints:
+      securitization_deal_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: securitization_deal_key
+    extensions:
+      indexes:
+        securitization_deal_run:
+          type: RANGE
+          labels:
+          - SecuritizationDeal
+          properties:
+          - run
+          name: securitization_deal_run
+  collateral_pool:
+    labels:
+      identifier: CollateralPool
+    description: A deal's collateral pool, as the trustee reports it.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: CollateralPool identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      collateral_pool_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: collateral_pool_key
+    extensions:
+      indexes:
+        collateral_pool_run:
+          type: RANGE
+          labels:
+          - CollateralPool
+          properties:
+          - run
+          name: collateral_pool_run
+  pooled_asset:
+    labels:
+      identifier: PooledAsset
+    description: An underlying asset (loan, lease, receivable) identified across deals by its asset ID.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: PooledAsset identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      assetType:
+        type: STRING
+        must_exist: true
+    constraints:
+      pooled_asset_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: pooled_asset_key
+    extensions:
+      indexes:
+        pooled_asset_run:
+          type: RANGE
+          labels:
+          - PooledAsset
+          properties:
+          - run
+          name: pooled_asset_run
+  financing_agreement:
+    labels:
+      identifier: FinancingAgreement
+    description: A financing arrangement of a fund (prime brokerage, repo, securities lending).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: FinancingAgreement identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      agreementType:
+        type: STRING
+        must_exist: true
+        one_of:
+        - prime-brokerage
+        - repo
+        - securities-lending
+    constraints:
+      financing_agreement_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: financing_agreement_key
+    extensions:
+      indexes:
+        financing_agreement_run:
+          type: RANGE
+          labels:
+          - FinancingAgreement
+          properties:
+          - run
+          name: financing_agreement_run
+  investment_mandate:
+    labels:
+      identifier: InvestmentMandate
+    description: An investment mandate whose rules govern one or more portfolios.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: InvestmentMandate identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      investment_mandate_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: investment_mandate_key
+    extensions:
+      indexes:
+        investment_mandate_run:
+          type: RANGE
+          labels:
+          - InvestmentMandate
+          properties:
+          - run
+          name: investment_mandate_run
+  exclusion_rule:
+    labels:
+      identifier: ExclusionRule
+    description: 'One version of an exclusion rule: an activity and a revenue threshold. A list change is a new version with
+      its own effective dates.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: ExclusionRule identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      ruleId:
+        type: STRING
+        must_exist: true
+      ruleVersion:
+        type: INTEGER
+        must_exist: true
+      thresholdBps:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      exclusion_rule_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: exclusion_rule_key
+    extensions:
+      indexes:
+        exclusion_rule_run:
+          type: RANGE
+          labels:
+          - ExclusionRule
+          properties:
+          - run
+          name: exclusion_rule_run
+  restricted_activity:
+    labels:
+      identifier: RestrictedActivity
+    description: An activity an exclusion rule restricts (thermal coal, controversial weapons, ...).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: RestrictedActivity identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      name:
+        type: STRING
+        must_exist: true
+    constraints:
+      restricted_activity_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: restricted_activity_key
+    extensions:
+      indexes:
+        restricted_activity_run:
+          type: RANGE
+          labels:
+          - RestrictedActivity
+          properties:
+          - run
+          name: restricted_activity_run
+  mandate_exception:
+    labels:
+      identifier: MandateException
+    description: An approved exception to a rule for one issuer under one mandate.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      id:
+        type: STRING
+        description: MandateException identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Restricted scope (a persona must hold it to see the node); null means every persona of the bundle may
+          see it.
+      reason:
+        type: STRING
+        must_exist: true
+      approvedBy:
+        type: STRING
+        must_exist: true
+    constraints:
+      mandate_exception_key:
+        type: KEY
+        properties:
+        - tenant
+        - id
+        name: mandate_exception_key
+    extensions:
+      indexes:
+        mandate_exception_run:
+          type: RANGE
+          labels:
+          - MandateException
+          properties:
+          - run
+          name: mandate_exception_run
+relationships:
+  backed_by_guarantee_security_bond_guarantee:
+    type: BACKED_BY_GUARANTEE
+    from:
+      node: security
+    to:
+      node: bond_guarantee
+    description: The issue is supported by the guarantee (contractual).
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      backed_by_guarantee_security_bond_guarantee_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_backed_by_guarantee_key
+  guarantee_provider_bond_guarantee_party:
+    type: GUARANTEE_PROVIDER
+    from:
+      node: bond_guarantee
+    to:
+      node: party
+    description: The guarantor (obligor) of the guarantee.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      guarantee_provider_bond_guarantee_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_guarantee_provider_key
+  fd_corporate_parent:
+    type: CORPORATE_PARENT
+    from:
+      node: party
+    to:
+      node: party
+    description: 'Group link: the subsidiary''s parent. basis ''inferred'' marks a group relationship inferred rather than
+      filed.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      stakeBps:
+        type: INTEGER
+        must_exist: true
+      controlVerified:
+        type: BOOLEAN
+        must_exist: true
+      basis:
+        type: STRING
+        must_exist: true
+        one_of:
+        - registry
+        - filing
+        - inferred
+    constraints:
+      fd_corporate_parent_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_corporate_parent_key
+  advises_at_party_party:
+    type: ADVISES_AT
+    from:
+      node: party
+    to:
+      node: party
+    description: An adviser (Person) is registered at a firm for a client segment.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      segment:
+        type: STRING
+        must_exist: true
+        one_of:
+        - retail
+        - professional
+    constraints:
+      advises_at_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_advises_at_key
+  accesses_platform_party_distribution_platform:
+    type: ACCESSES_PLATFORM
+    from:
+      node: party
+    to:
+      node: distribution_platform
+    description: The advisory firm places business through the platform.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      accesses_platform_party_distribution_platform_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_accesses_platform_key
+  distribution_permit_security_distribution_platform:
+    type: DISTRIBUTION_PERMIT
+    from:
+      node: security
+    to:
+      node: distribution_platform
+    description: The product is approved for distribution on the platform to one client segment.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      segment:
+        type: STRING
+        must_exist: true
+        one_of:
+        - retail
+        - professional
+    constraints:
+      distribution_permit_security_distribution_platform_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_distribution_permit_key
+  listed_on_platform_security_distribution_platform:
+    type: LISTED_ON_PLATFORM
+    from:
+      node: security
+    to:
+      node: distribution_platform
+    description: The product is available on the platform.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      listed_on_platform_security_distribution_platform_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_listed_on_platform_key
+  follows_strategy_security_investment_strategy:
+    type: FOLLOWS_STRATEGY
+    from:
+      node: security
+    to:
+      node: investment_strategy
+    description: The product follows the strategy.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      follows_strategy_security_investment_strategy_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_follows_strategy_key
+  adviser_uses_product_party_security:
+    type: ADVISER_USES_PRODUCT
+    from:
+      node: party
+    to:
+      node: security
+    description: 'CRM or platform data: the adviser places client money in the product.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      adviser_uses_product_party_security_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_adviser_uses_product_key
+  tranche_of_security_securitization_deal:
+    type: TRANCHE_OF
+    from:
+      node: security
+    to:
+      node: securitization_deal
+    description: The tranche belongs to the deal.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      tranche_of_security_securitization_deal_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_tranche_of_key
+  backed_by_pool_securitization_deal_collateral_pool:
+    type: BACKED_BY_POOL
+    from:
+      node: securitization_deal
+    to:
+      node: collateral_pool
+    description: The deal is backed by the pool.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      backed_by_pool_securitization_deal_collateral_pool_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_backed_by_pool_key
+  pool_contains_collateral_pool_pooled_asset:
+    type: POOL_CONTAINS
+    from:
+      node: collateral_pool
+    to:
+      node: pooled_asset
+    description: 'One trustee report: the pool holds the asset from reportDate until the pool''s next report.'
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      balanceMinor:
+        type: INTEGER
+        must_exist: true
+      reportDate:
+        type: DATE
+        must_exist: true
+    constraints:
+      pool_contains_collateral_pool_pooled_asset_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_pool_contains_key
+  asset_serviced_by_pooled_asset_party:
+    type: ASSET_SERVICED_BY
+    from:
+      node: pooled_asset
+    to:
+      node: party
+    description: The asset's servicer, resolved from the name the trustee reported.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      reportedName:
+        type: STRING
+        must_exist: true
+    constraints:
+      asset_serviced_by_pooled_asset_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_asset_serviced_by_key
+  financed_under_position_financing_agreement:
+    type: FINANCED_UNDER
+    from:
+      node: position
+    to:
+      node: financing_agreement
+    description: The position is financed (or pledged) under the agreement.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      financed_under_position_financing_agreement_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_financed_under_key
+  financing_counterparty_financing_agreement_party:
+    type: FINANCING_COUNTERPARTY
+    from:
+      node: financing_agreement
+    to:
+      node: party
+    description: The broker or dealer that is party to the agreement.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      financing_counterparty_financing_agreement_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_financing_counterparty_key
+  clears_through_party_party:
+    type: CLEARS_THROUGH
+    from:
+      node: party
+    to:
+      node: party
+    description: The broker clears through the clearing member.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      clears_through_party_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_clears_through_key
+  mandate_governs_investment_mandate_portfolio:
+    type: MANDATE_GOVERNS
+    from:
+      node: investment_mandate
+    to:
+      node: portfolio
+    description: The mandate governs the portfolio.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mandate_governs_investment_mandate_portfolio_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mandate_governs_key
+  mandate_applies_investment_mandate_exclusion_rule:
+    type: MANDATE_APPLIES
+    from:
+      node: investment_mandate
+    to:
+      node: exclusion_rule
+    description: The mandate applies the exclusion rule.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mandate_applies_investment_mandate_exclusion_rule_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mandate_applies_key
+  rule_excludes_exclusion_rule_restricted_activity:
+    type: RULE_EXCLUDES
+    from:
+      node: exclusion_rule
+    to:
+      node: restricted_activity
+    description: The rule restricts the activity.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      rule_excludes_exclusion_rule_restricted_activity_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_rule_excludes_key
+  activity_exposure_party_restricted_activity:
+    type: ACTIVITY_EXPOSURE
+    from:
+      node: party
+    to:
+      node: restricted_activity
+    description: The issuer earns revenue from the activity.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+      revenueBps:
+        type: INTEGER
+        must_exist: true
+    constraints:
+      activity_exposure_party_restricted_activity_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_activity_exposure_key
+  vehicle_for_security_portfolio:
+    type: VEHICLE_FOR
+    from:
+      node: security
+    to:
+      node: portfolio
+    description: The security is a share of the pooled vehicle whose holdings are the portfolio.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      vehicle_for_security_portfolio_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_vehicle_for_key
+  mandate_grants_exception_investment_mandate_mandate_exception:
+    type: MANDATE_GRANTS_EXCEPTION
+    from:
+      node: investment_mandate
+    to:
+      node: mandate_exception
+    description: The mandate's approved exception.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      mandate_grants_exception_investment_mandate_mandate_exception_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_mandate_grants_exception_key
+  exception_under_mandate_exception_exclusion_rule:
+    type: EXCEPTION_UNDER
+    from:
+      node: mandate_exception
+    to:
+      node: exclusion_rule
+    description: The rule version the exception was granted under.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      exception_under_mandate_exception_exclusion_rule_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_exception_under_key
+  exception_for_mandate_exception_party:
+    type: EXCEPTION_FOR
+    from:
+      node: mandate_exception
+    to:
+      node: party
+    description: The issuer the exception covers.
+    properties:
+      tenant:
+        type: STRING
+        must_exist: true
+      source:
+        type: STRING
+        must_exist: true
+      sourceId:
+        type: STRING
+        must_exist: true
+      version:
+        type: INTEGER
+        must_exist: true
+      observedAt:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveFrom:
+        type: ZONED DATETIME
+        must_exist: true
+      effectiveTo:
+        type: ZONED DATETIME
+      run:
+        type: STRING
+        must_exist: true
+    constraints:
+      exception_for_mandate_exception_party_key:
+        type: KEY
+        properties:
+        - tenant
+        - source
+        - sourceId
+        - version
+        name: rel_exception_for_key
+extensions:
+  data_source_tables:
+    bond_guarantees:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: guaranteeType
+        type: string
+        nullable: true
+      - name: coverageBps
+        type: string
+        nullable: true
+      - name: termsRef
+        type: string
+        nullable: true
+    distribution_platforms:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    investment_strategys:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    securitization_deals:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: primaryServicerName
+        type: string
+        nullable: true
+    collateral_pools:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    pooled_assets:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: assetType
+        type: string
+        nullable: true
+    financing_agreements:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: agreementType
+        type: string
+        nullable: true
+    investment_mandates:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    exclusion_rules:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: ruleId
+        type: string
+        nullable: true
+      - name: ruleVersion
+        type: string
+        nullable: true
+      - name: thresholdBps
+        type: string
+        nullable: true
+    restricted_activitys:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+    mandate_exceptions:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: scope
+        type: string
+        nullable: true
+      - name: reason
+        type: string
+        nullable: true
+      - name: approvedBy
+        type: string
+        nullable: true
+    rel_backed_by_guarantee_security_bond_guarantee:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_guarantee_provider_bond_guarantee_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_fd_corporate_parent:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: stakeBps
+        type: string
+        nullable: true
+      - name: controlVerified
+        type: string
+        nullable: true
+      - name: basis
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_advises_at_party_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: segment
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_accesses_platform_party_distribution_platform:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_distribution_permit_security_distribution_platform:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: segment
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_listed_on_platform_security_distribution_platform:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_follows_strategy_security_investment_strategy:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_adviser_uses_product_party_security:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_tranche_of_security_securitization_deal:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_backed_by_pool_securitization_deal_collateral_pool:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_pool_contains_collateral_pool_pooled_asset:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: balanceMinor
+        type: string
+        nullable: true
+      - name: reportDate
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_asset_serviced_by_pooled_asset_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: reportedName
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_financed_under_position_financing_agreement:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_financing_counterparty_financing_agreement_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_clears_through_party_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mandate_governs_investment_mandate_portfolio:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mandate_applies_investment_mandate_exclusion_rule:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_rule_excludes_exclusion_rule_restricted_activity:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_activity_exposure_party_restricted_activity:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: revenueBps
+        type: string
+        nullable: true
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_vehicle_for_security_portfolio:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_mandate_grants_exception_investment_mandate_mandate_exception:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_exception_under_mandate_exception_exclusion_rule:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    rel_exception_for_mandate_exception_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    fd_core_party:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: name
+        type: string
+        nullable: true
+      - name: partyType
+        type: string
+        nullable: true
+    fd_core_security:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    fd_core_portfolio:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+    fd_core_snapshot:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: publishedAt
+        type: string
+        nullable: true
+      - name: tableName
+        type: string
+        nullable: true
+      - name: tableSnapshotId
+        type: string
+        nullable: true
+    fd_core_position:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: id
+        type: string
+        nullable: true
+      - name: marketValueMinor
+        type: string
+        nullable: true
+      - name: units
+        type: string
+        nullable: true
+      - name: sourceCatalog
+        type: string
+        nullable: true
+      - name: currency
+        type: string
+        nullable: true
+    fd_core_rel_security_issued_by:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    fd_core_rel_portfolio_has:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    fd_core_rel_position_in:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+    fd_core_rel_position_in_snapshot:
+      source: seed/fixtures/bundles/funds (prepared by jobs/scenarios/funds.py)
+      columns:
+      - name: tenant
+        type: string
+        nullable: false
+      - name: source
+        type: string
+        nullable: true
+      - name: sourceId
+        type: string
+        nullable: true
+      - name: version
+        type: string
+        nullable: true
+      - name: observedAt
+        type: string
+        nullable: true
+      - name: effectiveFrom
+        type: string
+        nullable: true
+      - name: effectiveTo
+        type: string
+        nullable: true
+      - name: run
+        type: string
+        nullable: false
+      - name: fromId
+        type: string
+        nullable: true
+      - name: toId
+        type: string
+        nullable: true
+  tools:
+    fd_guarantor_affected_issues:
+      name: fd_guarantor_affected_issues
+      type: CANONICAL_READ_QUERY
+      description: 'S07: issues potentially affected when a guarantor weakens, as of a time, within the persona''s scopes.
+        Contractual support (Security -> BondGuarantee -> guarantor) is returned separately from group relationships (issuer
+        -> verified-control CORPORATE_PARENT chain up to 3 hops -> guarantor). One row per issue, however many paths reach
+        it.'
+      parameters:
+        tenant: &id001
+          type: STRING
+          description: Tenant.
+        guarantorId:
+          type: STRING
+          description: The guarantor (Party) that weakened.
+        asOf: &id002
+          type: STRING
+          description: 'ISO-8601 instant: every node and relationship on a path must be in force.'
+        scopes: &id003
+          type: LIST<STRING>
+          description: Restricted scopes the persona holds.
+      query: "MATCH (g:Party {tenant: $tenant, id: $guarantorId})\nWHERE g.effectiveFrom <= datetime($asOf) AND (g.effectiveTo\
+        \ IS NULL OR g.effectiveTo > datetime($asOf)) AND (g.scope IS NULL OR g.scope IN $scopes)\nCALL (g) {\n  MATCH (s:Security)-[b:BACKED_BY_GUARANTEE]->(bg:BondGuarantee)-[gp:GUARANTEE_PROVIDER]->(g)\n\
+        \  WHERE s.effectiveFrom <= datetime($asOf) AND (s.effectiveTo IS NULL OR s.effectiveTo > datetime($asOf)) AND (s.scope\
+        \ IS NULL OR s.scope IN $scopes) AND b.effectiveFrom <= datetime($asOf) AND (b.effectiveTo IS NULL OR b.effectiveTo\
+        \ > datetime($asOf)) AND bg.effectiveFrom <= datetime($asOf) AND (bg.effectiveTo IS NULL OR bg.effectiveTo > datetime($asOf))\
+        \ AND (bg.scope IS NULL OR bg.scope IN $scopes) AND gp.effectiveFrom <= datetime($asOf) AND (gp.effectiveTo IS NULL\
+        \ OR gp.effectiveTo > datetime($asOf))\n  RETURN s, 'contractual' AS support, [s.id, bg.id, g.id] AS chain\n  UNION\n\
+        \  MATCH p = (s:Security)-[:ISSUED_BY]->(:Party)-[:CORPORATE_PARENT*0..3]->(g)\n  WHERE all(x IN nodes(p) WHERE x.effectiveFrom\
+        \ <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)) AND (x.scope IS NULL OR x.scope\
+        \ IN $scopes))\n    AND all(r IN relationships(p) WHERE r.effectiveFrom <= datetime($asOf) AND (r.effectiveTo IS NULL\
+        \ OR r.effectiveTo > datetime($asOf)) AND (type(r) <> 'CORPORATE_PARENT' OR r.controlVerified))\n  RETURN s, CASE\
+        \ WHEN length(p) = 1 THEN 'issuer' ELSE 'group' END AS support, [x IN nodes(p) | x.id] AS chain\n}\nWITH s, support,\
+        \ chain ORDER BY size(chain), chain\nWITH s, support, collect(chain)[0] AS chain\nWITH s, support, chain ORDER BY\
+        \ support\nRETURN s.id AS issueId, collect({support: support, chain: chain}) AS paths\nORDER BY issueId"
+    fd_adviser_opportunities:
+      name: fd_adviser_opportunities
+      type: CANONICAL_READ_QUERY
+      description: 'S25: advisers who use a related strategy on a platform where the product is approved for their segment.
+        Traverses only distribution permits in force and visible platforms; one row per adviser and platform with the explanation
+        path.'
+      parameters:
+        tenant: *id001
+        productId:
+          type: STRING
+          description: The product (Security) to distribute.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (prod:Security {tenant: $tenant, id: $productId})-[pm:DISTRIBUTION_PERMIT]->(pl:DistributionPlatform)\n\
+        WHERE prod.effectiveFrom <= datetime($asOf) AND (prod.effectiveTo IS NULL OR prod.effectiveTo > datetime($asOf)) AND\
+        \ (prod.scope IS NULL OR prod.scope IN $scopes) AND pm.effectiveFrom <= datetime($asOf) AND (pm.effectiveTo IS NULL\
+        \ OR pm.effectiveTo > datetime($asOf)) AND pl.effectiveFrom <= datetime($asOf) AND (pl.effectiveTo IS NULL OR pl.effectiveTo\
+        \ > datetime($asOf)) AND (pl.scope IS NULL OR pl.scope IN $scopes)\nMATCH (prod)-[fs:FOLLOWS_STRATEGY]->(st:InvestmentStrategy)\n\
+        WHERE fs.effectiveFrom <= datetime($asOf) AND (fs.effectiveTo IS NULL OR fs.effectiveTo > datetime($asOf)) AND st.effectiveFrom\
+        \ <= datetime($asOf) AND (st.effectiveTo IS NULL OR st.effectiveTo > datetime($asOf)) AND (st.scope IS NULL OR st.scope\
+        \ IN $scopes)\nMATCH (adv:Party)-[aa:ADVISES_AT]->(firm:Party)-[ap:ACCESSES_PLATFORM]->(pl)\nWHERE adv.effectiveFrom\
+        \ <= datetime($asOf) AND (adv.effectiveTo IS NULL OR adv.effectiveTo > datetime($asOf)) AND (adv.scope IS NULL OR\
+        \ adv.scope IN $scopes) AND aa.effectiveFrom <= datetime($asOf) AND (aa.effectiveTo IS NULL OR aa.effectiveTo > datetime($asOf))\
+        \ AND firm.effectiveFrom <= datetime($asOf) AND (firm.effectiveTo IS NULL OR firm.effectiveTo > datetime($asOf)) AND\
+        \ (firm.scope IS NULL OR firm.scope IN $scopes) AND ap.effectiveFrom <= datetime($asOf) AND (ap.effectiveTo IS NULL\
+        \ OR ap.effectiveTo > datetime($asOf)) AND aa.segment = pm.segment\nMATCH (adv)-[u:ADVISER_USES_PRODUCT]->(other:Security)-[fs2:FOLLOWS_STRATEGY]->(st)\n\
+        WHERE other <> prod AND other.effectiveFrom <= datetime($asOf) AND (other.effectiveTo IS NULL OR other.effectiveTo\
+        \ > datetime($asOf)) AND (other.scope IS NULL OR other.scope IN $scopes) AND u.effectiveFrom <= datetime($asOf) AND\
+        \ (u.effectiveTo IS NULL OR u.effectiveTo > datetime($asOf)) AND fs2.effectiveFrom <= datetime($asOf) AND (fs2.effectiveTo\
+        \ IS NULL OR fs2.effectiveTo > datetime($asOf))\nMATCH (other)-[lo:LISTED_ON_PLATFORM]->(pl)\nWHERE lo.effectiveFrom\
+        \ <= datetime($asOf) AND (lo.effectiveTo IS NULL OR lo.effectiveTo > datetime($asOf))\nWITH adv, firm, pl, pm, st,\
+        \ other ORDER BY other.id\nRETURN adv.id AS adviserId, firm.id AS firmId, pl.id AS platformId, pm.segment AS segment,\
+        \ st.id AS strategyId,\n       collect(DISTINCT other.id) AS relatedProducts\nORDER BY adviserId, platformId"
+    fd_servicer_exposure:
+      name: fd_servicer_exposure
+      type: CANONICAL_READ_QUERY
+      description: 'S26: assets serviced by a disrupted servicer in each deal''s pool as of a time (latest trustee report
+        in force), with the other visible deals that hold the same asset ID.'
+      parameters:
+        tenant: *id001
+        servicerId:
+          type: STRING
+          description: The disrupted servicer (Party), aliases resolved at load.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (sv:Party {tenant: $tenant, id: $servicerId})\nWHERE sv.effectiveFrom <= datetime($asOf) AND (sv.effectiveTo\
+        \ IS NULL OR sv.effectiveTo > datetime($asOf)) AND (sv.scope IS NULL OR sv.scope IN $scopes)\nMATCH (d:SecuritizationDeal)-[bp:BACKED_BY_POOL]->(pool:CollateralPool)-[pc:POOL_CONTAINS]->(a:PooledAsset)\n\
+        \      -[sb:ASSET_SERVICED_BY]->(sv)\nWHERE d.effectiveFrom <= datetime($asOf) AND (d.effectiveTo IS NULL OR d.effectiveTo\
+        \ > datetime($asOf)) AND (d.scope IS NULL OR d.scope IN $scopes) AND bp.effectiveFrom <= datetime($asOf) AND (bp.effectiveTo\
+        \ IS NULL OR bp.effectiveTo > datetime($asOf)) AND pool.effectiveFrom <= datetime($asOf) AND (pool.effectiveTo IS\
+        \ NULL OR pool.effectiveTo > datetime($asOf)) AND (pool.scope IS NULL OR pool.scope IN $scopes) AND pc.effectiveFrom\
+        \ <= datetime($asOf) AND (pc.effectiveTo IS NULL OR pc.effectiveTo > datetime($asOf)) AND a.effectiveFrom <= datetime($asOf)\
+        \ AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf)) AND (a.scope IS NULL OR a.scope IN $scopes) AND sb.effectiveFrom\
+        \ <= datetime($asOf) AND (sb.effectiveTo IS NULL OR sb.effectiveTo > datetime($asOf))\nOPTIONAL MATCH (a)<-[pc2:POOL_CONTAINS]-(pool2:CollateralPool)<-[bp2:BACKED_BY_POOL]-(d2:SecuritizationDeal)\n\
+        WHERE d2 <> d AND pc2.effectiveFrom <= datetime($asOf) AND (pc2.effectiveTo IS NULL OR pc2.effectiveTo > datetime($asOf))\
+        \ AND pool2.effectiveFrom <= datetime($asOf) AND (pool2.effectiveTo IS NULL OR pool2.effectiveTo > datetime($asOf))\
+        \ AND (pool2.scope IS NULL OR pool2.scope IN $scopes) AND bp2.effectiveFrom <= datetime($asOf) AND (bp2.effectiveTo\
+        \ IS NULL OR bp2.effectiveTo > datetime($asOf)) AND d2.effectiveFrom <= datetime($asOf) AND (d2.effectiveTo IS NULL\
+        \ OR d2.effectiveTo > datetime($asOf)) AND (d2.scope IS NULL OR d2.scope IN $scopes)\nWITH d, pool, a, pc, sb, collect(DISTINCT\
+        \ d2.id) AS alsoIn\nRETURN d.id AS dealId, pool.id AS poolId, a.id AS assetId, pc.balanceMinor AS balanceMinor,\n\
+        \       toString(pc.reportDate) AS reportDate, sb.reportedName AS reportedName, alsoIn\nORDER BY dealId, assetId"
+    fd_clearing_group_dependencies:
+      name: fd_clearing_group_dependencies
+      type: CANONICAL_READ_QUERY
+      description: 'S34: fund positions whose financing agreements depend on a clearing group: agreement -> broker -> (clearing
+        member) -> verified-control parents up to 3 hops. One row per position and agreement with the shortest chain; a position
+        reached through two agreements appears twice so callers can count it once.'
+      parameters:
+        tenant: *id001
+        groupId:
+          type: STRING
+          description: The clearing group's parent (Party).
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (grp:Party {tenant: $tenant, id: $groupId})\nWHERE grp.effectiveFrom <= datetime($asOf) AND (grp.effectiveTo\
+        \ IS NULL OR grp.effectiveTo > datetime($asOf)) AND (grp.scope IS NULL OR grp.scope IN $scopes)\nMATCH (pf:Portfolio)-[h:HAS]->(pos:Position)-[fu:FINANCED_UNDER]->(ag:FinancingAgreement)\n\
+        \      -[fc:FINANCING_COUNTERPARTY]->(br:Party)\nWHERE pf.effectiveFrom <= datetime($asOf) AND (pf.effectiveTo IS\
+        \ NULL OR pf.effectiveTo > datetime($asOf)) AND (pf.scope IS NULL OR pf.scope IN $scopes) AND h.effectiveFrom <= datetime($asOf)\
+        \ AND (h.effectiveTo IS NULL OR h.effectiveTo > datetime($asOf)) AND pos.effectiveFrom <= datetime($asOf) AND (pos.effectiveTo\
+        \ IS NULL OR pos.effectiveTo > datetime($asOf)) AND (pos.scope IS NULL OR pos.scope IN $scopes) AND fu.effectiveFrom\
+        \ <= datetime($asOf) AND (fu.effectiveTo IS NULL OR fu.effectiveTo > datetime($asOf)) AND ag.effectiveFrom <= datetime($asOf)\
+        \ AND (ag.effectiveTo IS NULL OR ag.effectiveTo > datetime($asOf)) AND (ag.scope IS NULL OR ag.scope IN $scopes) AND\
+        \ fc.effectiveFrom <= datetime($asOf) AND (fc.effectiveTo IS NULL OR fc.effectiveTo > datetime($asOf)) AND br.effectiveFrom\
+        \ <= datetime($asOf) AND (br.effectiveTo IS NULL OR br.effectiveTo > datetime($asOf)) AND (br.scope IS NULL OR br.scope\
+        \ IN $scopes)\nMATCH p = (br)-[:CLEARS_THROUGH*0..1]->(:Party)-[:CORPORATE_PARENT*0..3]->(grp)\nWHERE all(x IN nodes(p)\
+        \ WHERE x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf)) AND (x.scope\
+        \ IS NULL OR x.scope IN $scopes))\n  AND all(r IN relationships(p) WHERE r.effectiveFrom <= datetime($asOf) AND (r.effectiveTo\
+        \ IS NULL OR r.effectiveTo > datetime($asOf)) AND (type(r) <> 'CORPORATE_PARENT' OR r.controlVerified))\nWITH pf,\
+        \ pos, ag, br, p ORDER BY length(p), [x IN nodes(p) | x.id]\nWITH pf, pos, ag, br, collect([x IN nodes(p) | x.id])[0]\
+        \ AS chain\nRETURN pf.id AS portfolioId, pos.id AS positionId, pos.marketValueMinor AS marketValueMinor, pos.currency\
+        \ AS currency,\n       ag.id AS agreementId, ag.agreementType AS agreementType, br.id AS brokerId, chain\nORDER BY\
+        \ portfolioId, positionId, agreementId"
+    fd_mandate_exclusion_review:
+      name: fd_mandate_exclusion_review
+      type: CANONICAL_READ_QUERY
+      description: 'S38: holdings of a mandate''s portfolios, direct or through pooled vehicles, whose issuer breaches an
+        exclusion rule version in force, with look-through exposure and any approved exception; plus each held vehicle''s
+        last holdings disclosure. No row: the mandate is not visible or not in force.'
+      parameters:
+        tenant: *id001
+        mandateId:
+          type: STRING
+          description: The investment mandate.
+        asOf: *id002
+        scopes: *id003
+      query: "MATCH (m:InvestmentMandate {tenant: $tenant, id: $mandateId})\nWHERE m.effectiveFrom <= datetime($asOf) AND\
+        \ (m.effectiveTo IS NULL OR m.effectiveTo > datetime($asOf)) AND (m.scope IS NULL OR m.scope IN $scopes)\nOPTIONAL\
+        \ CALL (m) {\n  MATCH (m)-[ma:MANDATE_APPLIES]->(rule:ExclusionRule)-[re:RULE_EXCLUDES]->(act:RestrictedActivity)\n\
+        \  WHERE ma.effectiveFrom <= datetime($asOf) AND (ma.effectiveTo IS NULL OR ma.effectiveTo > datetime($asOf)) AND\
+        \ rule.effectiveFrom <= datetime($asOf) AND (rule.effectiveTo IS NULL OR rule.effectiveTo > datetime($asOf)) AND (rule.scope\
+        \ IS NULL OR rule.scope IN $scopes) AND re.effectiveFrom <= datetime($asOf) AND (re.effectiveTo IS NULL OR re.effectiveTo\
+        \ > datetime($asOf)) AND act.effectiveFrom <= datetime($asOf) AND (act.effectiveTo IS NULL OR act.effectiveTo > datetime($asOf))\
+        \ AND (act.scope IS NULL OR act.scope IN $scopes)\n  MATCH (m)-[mg:MANDATE_GOVERNS]->(pf:Portfolio)-[h:HAS]->(pos:Position)-[pi:IN]->(sec:Security)\n\
+        \  WHERE mg.effectiveFrom <= datetime($asOf) AND (mg.effectiveTo IS NULL OR mg.effectiveTo > datetime($asOf)) AND\
+        \ pf.effectiveFrom <= datetime($asOf) AND (pf.effectiveTo IS NULL OR pf.effectiveTo > datetime($asOf)) AND (pf.scope\
+        \ IS NULL OR pf.scope IN $scopes) AND h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo IS NULL OR h.effectiveTo\
+        \ > datetime($asOf)) AND pos.effectiveFrom <= datetime($asOf) AND (pos.effectiveTo IS NULL OR pos.effectiveTo > datetime($asOf))\
+        \ AND (pos.scope IS NULL OR pos.scope IN $scopes) AND pi.effectiveFrom <= datetime($asOf) AND (pi.effectiveTo IS NULL\
+        \ OR pi.effectiveTo > datetime($asOf)) AND sec.effectiveFrom <= datetime($asOf) AND (sec.effectiveTo IS NULL OR sec.effectiveTo\
+        \ > datetime($asOf)) AND (sec.scope IS NULL OR sec.scope IN $scopes)\n  CALL (sec, pos) {\n    MATCH (sec)-[ib:ISSUED_BY]->(iss:Party)\n\
+        \    WHERE ib.effectiveFrom <= datetime($asOf) AND (ib.effectiveTo IS NULL OR ib.effectiveTo > datetime($asOf)) AND\
+        \ iss.effectiveFrom <= datetime($asOf) AND (iss.effectiveTo IS NULL OR iss.effectiveTo > datetime($asOf)) AND (iss.scope\
+        \ IS NULL OR iss.scope IN $scopes)\n    RETURN iss, null AS vehicleId, pos.marketValueMinor AS exposureMinor\n   \
+        \ UNION\n    MATCH (sec)-[vf:VEHICLE_FOR]->(vp:Portfolio)-[h2:HAS]->(up:Position)-[ui:IN]->(us:Security)-[ib2:ISSUED_BY]->(iss:Party)\n\
+        \    WHERE vf.effectiveFrom <= datetime($asOf) AND (vf.effectiveTo IS NULL OR vf.effectiveTo > datetime($asOf)) AND\
+        \ vp.effectiveFrom <= datetime($asOf) AND (vp.effectiveTo IS NULL OR vp.effectiveTo > datetime($asOf)) AND (vp.scope\
+        \ IS NULL OR vp.scope IN $scopes) AND h2.effectiveFrom <= datetime($asOf) AND (h2.effectiveTo IS NULL OR h2.effectiveTo\
+        \ > datetime($asOf)) AND up.effectiveFrom <= datetime($asOf) AND (up.effectiveTo IS NULL OR up.effectiveTo > datetime($asOf))\
+        \ AND (up.scope IS NULL OR up.scope IN $scopes) AND ui.effectiveFrom <= datetime($asOf) AND (ui.effectiveTo IS NULL\
+        \ OR ui.effectiveTo > datetime($asOf)) AND us.effectiveFrom <= datetime($asOf) AND (us.effectiveTo IS NULL OR us.effectiveTo\
+        \ > datetime($asOf)) AND (us.scope IS NULL OR us.scope IN $scopes) AND ib2.effectiveFrom <= datetime($asOf) AND (ib2.effectiveTo\
+        \ IS NULL OR ib2.effectiveTo > datetime($asOf))\n      AND iss.effectiveFrom <= datetime($asOf) AND (iss.effectiveTo\
+        \ IS NULL OR iss.effectiveTo > datetime($asOf)) AND (iss.scope IS NULL OR iss.scope IN $scopes)\n    CALL (vp) {\n\
+        \      MATCH (vp)-[h3:HAS]->(allp:Position)\n      WHERE h3.effectiveFrom <= datetime($asOf) AND (h3.effectiveTo IS\
+        \ NULL OR h3.effectiveTo > datetime($asOf)) AND allp.effectiveFrom <= datetime($asOf) AND (allp.effectiveTo IS NULL\
+        \ OR allp.effectiveTo > datetime($asOf)) AND (allp.scope IS NULL OR allp.scope IN $scopes)\n      RETURN sum(allp.marketValueMinor)\
+        \ AS total\n    }\n    RETURN iss, sec.id AS vehicleId, pos.marketValueMinor * up.marketValueMinor / total AS exposureMinor\n\
+        \  }\n  MATCH (iss)-[ax:ACTIVITY_EXPOSURE]->(act)\n  WHERE ax.effectiveFrom <= datetime($asOf) AND (ax.effectiveTo\
+        \ IS NULL OR ax.effectiveTo > datetime($asOf)) AND ax.revenueBps >= rule.thresholdBps\n  OPTIONAL MATCH (m)-[mx:MANDATE_GRANTS_EXCEPTION]->(ex:MandateException)-[xf:EXCEPTION_FOR]->(iss),\n\
+        \                 (ex)-[xu:EXCEPTION_UNDER]->(rule)\n  WHERE mx.effectiveFrom <= datetime($asOf) AND (mx.effectiveTo\
+        \ IS NULL OR mx.effectiveTo > datetime($asOf)) AND ex.effectiveFrom <= datetime($asOf) AND (ex.effectiveTo IS NULL\
+        \ OR ex.effectiveTo > datetime($asOf)) AND (ex.scope IS NULL OR ex.scope IN $scopes) AND xf.effectiveFrom <= datetime($asOf)\
+        \ AND (xf.effectiveTo IS NULL OR xf.effectiveTo > datetime($asOf)) AND xu.effectiveFrom <= datetime($asOf) AND (xu.effectiveTo\
+        \ IS NULL OR xu.effectiveTo > datetime($asOf))\n  RETURN {issuerId: iss.id, vehicleId: vehicleId, exposureMinor: exposureMinor,\
+        \ ruleId: rule.ruleId,\n          ruleVersion: rule.ruleVersion, activityId: act.id, revenueBps: ax.revenueBps,\n\
+        \          thresholdBps: rule.thresholdBps, exceptionId: ex.id} AS review\n}\nOPTIONAL CALL (m) {\n  MATCH (m)-[mg:MANDATE_GOVERNS]->(pf:Portfolio)-[h:HAS]->(pos:Position)-[pi:IN]->(sec:Security)\n\
+        \        -[vf:VEHICLE_FOR]->(vp:Portfolio)-[h2:HAS]->(up:Position)-[:IN_SNAPSHOT]->(snap:Snapshot)\n  WHERE mg.effectiveFrom\
+        \ <= datetime($asOf) AND (mg.effectiveTo IS NULL OR mg.effectiveTo > datetime($asOf)) AND pf.effectiveFrom <= datetime($asOf)\
+        \ AND (pf.effectiveTo IS NULL OR pf.effectiveTo > datetime($asOf)) AND (pf.scope IS NULL OR pf.scope IN $scopes) AND\
+        \ h.effectiveFrom <= datetime($asOf) AND (h.effectiveTo IS NULL OR h.effectiveTo > datetime($asOf)) AND pos.effectiveFrom\
+        \ <= datetime($asOf) AND (pos.effectiveTo IS NULL OR pos.effectiveTo > datetime($asOf)) AND (pos.scope IS NULL OR\
+        \ pos.scope IN $scopes) AND pi.effectiveFrom <= datetime($asOf) AND (pi.effectiveTo IS NULL OR pi.effectiveTo > datetime($asOf))\
+        \ AND sec.effectiveFrom <= datetime($asOf) AND (sec.effectiveTo IS NULL OR sec.effectiveTo > datetime($asOf)) AND\
+        \ (sec.scope IS NULL OR sec.scope IN $scopes) AND vf.effectiveFrom <= datetime($asOf) AND (vf.effectiveTo IS NULL\
+        \ OR vf.effectiveTo > datetime($asOf))\n    AND vp.effectiveFrom <= datetime($asOf) AND (vp.effectiveTo IS NULL OR\
+        \ vp.effectiveTo > datetime($asOf)) AND (vp.scope IS NULL OR vp.scope IN $scopes) AND h2.effectiveFrom <= datetime($asOf)\
+        \ AND (h2.effectiveTo IS NULL OR h2.effectiveTo > datetime($asOf)) AND up.effectiveFrom <= datetime($asOf) AND (up.effectiveTo\
+        \ IS NULL OR up.effectiveTo > datetime($asOf)) AND (up.scope IS NULL OR up.scope IN $scopes)\n  WITH sec, max(snap.publishedAt)\
+        \ AS last\n  RETURN {vehicleId: sec.id, lastDisclosure: toString(last)} AS vehicle\n}\nWITH m, collect(DISTINCT review)\
+        \ AS reviews, collect(DISTINCT vehicle) AS vehicles\nRETURN m.id AS mandateId, reviews, vehicles"
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_fd_core_party
+      node: party
+      table: fd_core_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        name:
+          column: name
+        partyType:
+          column: partyType
+    - type: NODE
+      id: map_fd_core_security
+      node: security
+      table: fd_core_security
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_fd_core_portfolio
+      node: portfolio
+      table: fd_core_portfolio
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+    - type: NODE
+      id: map_fd_core_snapshot
+      node: snapshot
+      table: fd_core_snapshot
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        publishedAt:
+          column: publishedAt
+        tableName:
+          column: tableName
+        tableSnapshotId:
+          column: tableSnapshotId
+    - type: NODE
+      id: map_fd_core_position
+      node: position
+      table: fd_core_position
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        marketValueMinor:
+          column: marketValueMinor
+        units:
+          column: units
+        sourceCatalog:
+          column: sourceCatalog
+        currency:
+          column: currency
+    - type: NODE
+      id: map_bond_guarantee
+      node: bond_guarantee
+      table: bond_guarantees
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        guaranteeType:
+          column: guaranteeType
+        coverageBps:
+          column: coverageBps
+        termsRef:
+          column: termsRef
+    - type: NODE
+      id: map_distribution_platform
+      node: distribution_platform
+      table: distribution_platforms
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_investment_strategy
+      node: investment_strategy
+      table: investment_strategys
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_securitization_deal
+      node: securitization_deal
+      table: securitization_deals
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+        primaryServicerName:
+          column: primaryServicerName
+    - type: NODE
+      id: map_collateral_pool
+      node: collateral_pool
+      table: collateral_pools
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_pooled_asset
+      node: pooled_asset
+      table: pooled_assets
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        assetType:
+          column: assetType
+    - type: NODE
+      id: map_financing_agreement
+      node: financing_agreement
+      table: financing_agreements
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        agreementType:
+          column: agreementType
+    - type: NODE
+      id: map_investment_mandate
+      node: investment_mandate
+      table: investment_mandates
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_exclusion_rule
+      node: exclusion_rule
+      table: exclusion_rules
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        ruleId:
+          column: ruleId
+        ruleVersion:
+          column: ruleVersion
+        thresholdBps:
+          column: thresholdBps
+    - type: NODE
+      id: map_restricted_activity
+      node: restricted_activity
+      table: restricted_activitys
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        name:
+          column: name
+    - type: NODE
+      id: map_mandate_exception
+      node: mandate_exception
+      table: mandate_exceptions
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - id
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        id:
+          column: id
+        scope:
+          column: scope
+        reason:
+          column: reason
+        approvedBy:
+          column: approvedBy
+    - type: RELATIONSHIP
+      id: map_fd_core_rel_security_issued_by
+      relationship: security_issued_by
+      table: fd_core_rel_security_issued_by
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_fd_core_rel_portfolio_has
+      relationship: portfolio_has
+      table: fd_core_rel_portfolio_has
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_fd_core_rel_position_in
+      relationship: position_in
+      table: fd_core_rel_position_in
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_fd_core_rel_position_in_snapshot
+      relationship: position_in_snapshot
+      table: fd_core_rel_position_in_snapshot
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_backed_by_guarantee_security_bond_guarantee
+      relationship: backed_by_guarantee_security_bond_guarantee
+      table: rel_backed_by_guarantee_security_bond_guarantee
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_guarantee_provider_bond_guarantee_party
+      relationship: guarantee_provider_bond_guarantee_party
+      table: rel_guarantee_provider_bond_guarantee_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_fd_corporate_parent
+      relationship: fd_corporate_parent
+      table: rel_fd_corporate_parent
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        stakeBps:
+          column: stakeBps
+        controlVerified:
+          column: controlVerified
+        basis:
+          column: basis
+    - type: RELATIONSHIP
+      id: map_advises_at_party_party
+      relationship: advises_at_party_party
+      table: rel_advises_at_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        segment:
+          column: segment
+    - type: RELATIONSHIP
+      id: map_accesses_platform_party_distribution_platform
+      relationship: accesses_platform_party_distribution_platform
+      table: rel_accesses_platform_party_distribution_platform
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_distribution_permit_security_distribution_platform
+      relationship: distribution_permit_security_distribution_platform
+      table: rel_distribution_permit_security_distribution_platform
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        segment:
+          column: segment
+    - type: RELATIONSHIP
+      id: map_listed_on_platform_security_distribution_platform
+      relationship: listed_on_platform_security_distribution_platform
+      table: rel_listed_on_platform_security_distribution_platform
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_follows_strategy_security_investment_strategy
+      relationship: follows_strategy_security_investment_strategy
+      table: rel_follows_strategy_security_investment_strategy
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_adviser_uses_product_party_security
+      relationship: adviser_uses_product_party_security
+      table: rel_adviser_uses_product_party_security
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_tranche_of_security_securitization_deal
+      relationship: tranche_of_security_securitization_deal
+      table: rel_tranche_of_security_securitization_deal
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_backed_by_pool_securitization_deal_collateral_pool
+      relationship: backed_by_pool_securitization_deal_collateral_pool
+      table: rel_backed_by_pool_securitization_deal_collateral_pool
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_pool_contains_collateral_pool_pooled_asset
+      relationship: pool_contains_collateral_pool_pooled_asset
+      table: rel_pool_contains_collateral_pool_pooled_asset
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        balanceMinor:
+          column: balanceMinor
+        reportDate:
+          column: reportDate
+    - type: RELATIONSHIP
+      id: map_asset_serviced_by_pooled_asset_party
+      relationship: asset_serviced_by_pooled_asset_party
+      table: rel_asset_serviced_by_pooled_asset_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        reportedName:
+          column: reportedName
+    - type: RELATIONSHIP
+      id: map_financed_under_position_financing_agreement
+      relationship: financed_under_position_financing_agreement
+      table: rel_financed_under_position_financing_agreement
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_financing_counterparty_financing_agreement_party
+      relationship: financing_counterparty_financing_agreement_party
+      table: rel_financing_counterparty_financing_agreement_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_clears_through_party_party
+      relationship: clears_through_party_party
+      table: rel_clears_through_party_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mandate_governs_investment_mandate_portfolio
+      relationship: mandate_governs_investment_mandate_portfolio
+      table: rel_mandate_governs_investment_mandate_portfolio
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mandate_applies_investment_mandate_exclusion_rule
+      relationship: mandate_applies_investment_mandate_exclusion_rule
+      table: rel_mandate_applies_investment_mandate_exclusion_rule
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_rule_excludes_exclusion_rule_restricted_activity
+      relationship: rule_excludes_exclusion_rule_restricted_activity
+      table: rel_rule_excludes_exclusion_rule_restricted_activity
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_activity_exposure_party_restricted_activity
+      relationship: activity_exposure_party_restricted_activity
+      table: rel_activity_exposure_party_restricted_activity
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+        revenueBps:
+          column: revenueBps
+    - type: RELATIONSHIP
+      id: map_vehicle_for_security_portfolio
+      relationship: vehicle_for_security_portfolio
+      table: rel_vehicle_for_security_portfolio
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_mandate_grants_exception_investment_mandate_mandate_exception
+      relationship: mandate_grants_exception_investment_mandate_mandate_exception
+      table: rel_mandate_grants_exception_investment_mandate_mandate_exception
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_exception_under_mandate_exception_exclusion_rule
+      relationship: exception_under_mandate_exception_exclusion_rule
+      table: rel_exception_under_mandate_exception_exclusion_rule
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run
+    - type: RELATIONSHIP
+      id: map_exception_for_mandate_exception_party
+      relationship: exception_for_mandate_exception_party
+      table: rel_exception_for_mandate_exception_party
+      mode: MERGE
+      identifying_properties:
+      - tenant
+      - source
+      - sourceId
+      - version
+      from_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: fromId
+      to_node_identifier:
+      - node_property: tenant
+        relationship_column: tenant
+      - node_property: id
+        relationship_column: toId
+      properties:
+        tenant:
+          column: tenant
+        source:
+          column: source
+        sourceId:
+          column: sourceId
+        version:
+          column: version
+        observedAt:
+          column: observedAt
+        effectiveFrom:
+          column: effectiveFrom
+        effectiveTo:
+          column: effectiveTo
+        run:
+          column: run

@@ -1,0 +1,43 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "claimId": "T40-CL1",
+      "hops": 2,
+      "nodeIds": [
+        "T40-CL1",
+        "T40-PO1",
+        "T40-PA1"
+      ],
+      "pathIndex": 0,
+      "relTypes": [
+        "UNDER_POLICY",
+        "HELD_BY"
+      ]
+    },
+    {
+      "claimId": "T40-CL1",
+      "hops": 2,
+      "nodeIds": [
+        "T40-CL1",
+        "T40-PA2",
+        "T40-DV1"
+      ],
+      "pathIndex": 1,
+      "relTypes": [
+        "CLAIMANT",
+        "USED_DEVICE"
+      ]
+    }
+  ],
+  "outcome": {
+    "claimId": "T40-CL1",
+    "outputs": {
+      "expand": null,
+      "selected": "T40-PA1"
+    },
+    "paths": 2,
+    "rejected": [],
+    "renderable": 2
+  }
+}

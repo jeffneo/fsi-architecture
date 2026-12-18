@@ -1,0 +1,302 @@
+{
+  "scenario": "S39",
+  "question": "Which complaints concern the same operator using different brands and intermediaries?",
+  "cases": {
+    "positive": {
+      "params": {
+        "complaintId": "SV-CP-001",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "operators": [
+          "SV-P-HARBOR"
+        ],
+        "complaints": [
+          "SV-CP-001",
+          "SV-CP-002",
+          "SV-CP-003",
+          "SV-CP-004"
+        ],
+        "evidence": {
+          "SV-CP-001": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Direct"
+              ]
+            ],
+            "redactedText": "My name is [NAME], account [NUMBER], email [EMAIL]. QuickCash Direct charged the arrangement fee twice and will not refund it."
+          },
+          "SV-CP-002": {
+            "via": [
+              [
+                "brand",
+                "Lendwise"
+              ]
+            ],
+            "redactedText": "Lendwise kept calling [NUMBER] about collections after I agreed a payment plan."
+          },
+          "SV-CP-003": {
+            "via": [
+              [
+                "broker",
+                "Swift Loan Brokers Ltd"
+              ]
+            ],
+            "redactedText": "My name is [NAME]. The broker Swift Loan Brokers arranged a loan I could not afford and took a fee from account [NUMBER]."
+          },
+          "SV-CP-004": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Direct"
+              ]
+            ],
+            "redactedText": "QuickCash Direct rolled my loan over without asking. Contact me at [EMAIL]."
+          }
+        }
+      },
+      "graph": {
+        "visible": true,
+        "operators": [
+          "SV-P-HARBOR"
+        ],
+        "complaints": [
+          "SV-CP-001",
+          "SV-CP-002",
+          "SV-CP-003",
+          "SV-CP-004"
+        ],
+        "evidence": {
+          "SV-CP-001": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Direct"
+              ]
+            ],
+            "redactedText": "My name is [NAME], account [NUMBER], email [EMAIL]. QuickCash Direct charged the arrangement fee twice and will not refund it."
+          },
+          "SV-CP-002": {
+            "via": [
+              [
+                "brand",
+                "Lendwise"
+              ]
+            ],
+            "redactedText": "Lendwise kept calling [NUMBER] about collections after I agreed a payment plan."
+          },
+          "SV-CP-003": {
+            "via": [
+              [
+                "broker",
+                "Swift Loan Brokers Ltd"
+              ]
+            ],
+            "redactedText": "My name is [NAME]. The broker Swift Loan Brokers arranged a loan I could not afford and took a fee from account [NUMBER]."
+          },
+          "SV-CP-004": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Direct"
+              ]
+            ],
+            "redactedText": "QuickCash Direct rolled my loan over without asking. Contact me at [EMAIL]."
+          }
+        }
+      },
+      "baseline": {
+        "visible": true,
+        "keyword": "QuickCash Direct",
+        "complaints": [
+          "SV-CP-001",
+          "SV-CP-004"
+        ]
+      },
+      "why": "Harbor Consumer Finance trades as QuickCash Direct and (until 1 April) Lendwise, and appoints Swift Loan Brokers. Four complaints received by 30 June reach it: two via QuickCash Direct, the February Lendwise one, and the broker one. The July complaint is after asOf and the enforcement one is restricted. Keyword search finds only the two QuickCash Direct complaints. Evidence is the redacted text only."
+    },
+    "near_miss": {
+      "params": {
+        "complaintId": "SV-CP-005",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "operators": [
+          "SV-P-EXPRESS"
+        ],
+        "complaints": [
+          "SV-CP-005",
+          "SV-CP-006"
+        ],
+        "evidence": {
+          "SV-CP-005": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Express"
+              ]
+            ],
+            "redactedText": "QuickCash Express took a payment on the wrong date."
+          },
+          "SV-CP-006": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Express"
+              ]
+            ],
+            "redactedText": "QuickCash Express did not send my statement. Reference [NUMBER]."
+          }
+        }
+      },
+      "graph": {
+        "visible": true,
+        "operators": [
+          "SV-P-EXPRESS"
+        ],
+        "complaints": [
+          "SV-CP-005",
+          "SV-CP-006"
+        ],
+        "evidence": {
+          "SV-CP-005": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Express"
+              ]
+            ],
+            "redactedText": "QuickCash Express took a payment on the wrong date."
+          },
+          "SV-CP-006": {
+            "via": [
+              [
+                "brand",
+                "QuickCash Express"
+              ]
+            ],
+            "redactedText": "QuickCash Express did not send my statement. Reference [NUMBER]."
+          }
+        }
+      },
+      "baseline": {
+        "visible": true,
+        "keyword": "QuickCash Express",
+        "complaints": [
+          "SV-CP-005",
+          "SV-CP-006"
+        ]
+      },
+      "why": "QuickCash Express is a different licensee with a lookalike name. Its two complaints form their own cluster; neither method mixes in QuickCash Direct."
+    },
+    "out_of_time": {
+      "params": {
+        "complaintId": "SV-CP-007",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "operators": [
+          "SV-P-MERIDIAN"
+        ],
+        "complaints": [
+          "SV-CP-007",
+          "SV-CP-008"
+        ],
+        "evidence": {
+          "SV-CP-007": {
+            "via": [
+              [
+                "brand",
+                "Lendwise"
+              ]
+            ],
+            "redactedText": "Lendwise changed my interest rate without notice."
+          },
+          "SV-CP-008": {
+            "via": [
+              [
+                "brand",
+                "Meridian Credit"
+              ]
+            ],
+            "redactedText": "Meridian Credit lost my income evidence twice."
+          }
+        }
+      },
+      "graph": {
+        "visible": true,
+        "operators": [
+          "SV-P-MERIDIAN"
+        ],
+        "complaints": [
+          "SV-CP-007",
+          "SV-CP-008"
+        ],
+        "evidence": {
+          "SV-CP-007": {
+            "via": [
+              [
+                "brand",
+                "Lendwise"
+              ]
+            ],
+            "redactedText": "Lendwise changed my interest rate without notice."
+          },
+          "SV-CP-008": {
+            "via": [
+              [
+                "brand",
+                "Meridian Credit"
+              ]
+            ],
+            "redactedText": "Meridian Credit lost my income evidence twice."
+          }
+        }
+      },
+      "baseline": {
+        "visible": true,
+        "keyword": "Lendwise",
+        "complaints": [
+          "SV-CP-002",
+          "SV-CP-007"
+        ]
+      },
+      "why": "Lendwise moved from Harbor to Meridian Credit on 1 April. The May Lendwise complaint belongs to Meridian (with the Meridian Credit complaint); Harbor's alias ended before it. Keyword search joins the February Lendwise complaint, which was Harbor's, and misses Meridian's own brand."
+    },
+    "restricted": {
+      "params": {
+        "complaintId": "SV-CP-010",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "A whistleblower complaint about QuickCash Direct is in the enforcement scope. Without it the complaint, its cluster and its text are invisible to both methods."
+    }
+  },
+  "comparison": {
+    "metric": "complaints of the seed's operator missed, and complaints wrongly attached, over the four cases",
+    "graph": {
+      "missed": 0,
+      "extra": 0
+    },
+    "baseline": {
+      "missed": 3,
+      "extra": 1
+    }
+  }
+}

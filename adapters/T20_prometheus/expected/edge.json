@@ -1,0 +1,82 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "labels": {
+        "db": "neo4j",
+        "feed": "payments"
+      },
+      "metric": "cf_feed_lag_seconds",
+      "timestamp": 1780653600000,
+      "value": 21600.0
+    },
+    {
+      "labels": {
+        "db": "neo4j",
+        "feed": "positions"
+      },
+      "metric": "cf_feed_lag_seconds",
+      "timestamp": 1780653600000,
+      "value": 38.0
+    },
+    {
+      "labels": {
+        "api": "investigation",
+        "db": "neo4j"
+      },
+      "metric": "cf_query_latency_p99_seconds",
+      "timestamp": null,
+      "value": 0.079
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_database_neo4j_transaction_active_read",
+      "timestamp": null,
+      "value": 2.0
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_database_neo4j_transaction_committed_total",
+      "timestamp": null,
+      "value": 190211.0
+    },
+    {
+      "labels": {},
+      "metric": "neo4j_dbms_bolt_connections_running",
+      "timestamp": null,
+      "value": 5.0
+    }
+  ],
+  "outcome": {
+    "databaseHealthy": true,
+    "editionCheck": "incomplete: required metric names missing (edition or prefix)",
+    "hiddenStall": true,
+    "missingRequired": [
+      "neo4j_dbms_page_cache_hit_ratio"
+    ],
+    "rejected": [
+      {
+        "labels": [
+          "account_id",
+          "customer"
+        ],
+        "metric": "cf_case_lookup_seconds",
+        "reason": "customer identifier in labels"
+      },
+      {
+        "labels": [
+          "party"
+        ],
+        "metric": "cf_case_lookup_seconds",
+        "reason": "customer identifier in labels"
+      }
+    ],
+    "series": 6,
+    "staleFeeds": [
+      {
+        "feed": "payments",
+        "lagSeconds": 21600.0
+      }
+    ]
+  }
+}

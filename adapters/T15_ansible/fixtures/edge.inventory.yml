@@ -1,0 +1,28 @@
+# T15 edge inventory: secrets inlined in inventory (a plaintext password and a private key), one member without a
+# certificate reference, two members restarted at once and no readiness gate. The vault-encrypted token is acceptable.
+# All values are synthetic placeholders; the vault payload below is not a real ciphertext.
+all:
+  children:
+    neo4j_cluster:
+      vars:
+        neo4j_cluster: graph-prod
+        neo4j_truststore_ref: vault:kv/pki/graph-prod/truststore
+        rolling_serial: 2
+        neo4j_password: t15-dummy-plaintext
+        neo4j_admin_token: !vault |
+          $ANSIBLE_VAULT;1.1;AES256
+          3132333435363738393031323334353637383930313233343536373839303132
+      children:
+        neo4j_primaries:
+          vars:
+            neo4j_role: primary
+          hosts:
+            t15-core-1.nw.test:
+              zone: eu-west-1a
+              cert_ref: vault:kv/pki/graph-prod/t15-core-1
+            t15-core-2.nw.test:
+              zone: eu-west-1b
+              ssl_private_key: "-----BEGIN PRIVATE KEY-----SYNTHETIC-PLACEHOLDER-----END PRIVATE KEY-----"
+            t15-core-3.nw.test:
+              zone: eu-west-1c
+              cert_ref: vault:kv/pki/graph-prod/t15-core-3

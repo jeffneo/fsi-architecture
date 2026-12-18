@@ -1,0 +1,16 @@
+# T15 live check: ansible-core 2.22.1 (pip, pinned) in a Python 3.13.18 container resolves the happy inventory with
+# `ansible-inventory --list`. Compose project cf-live-t15; removed afterwards.
+services:
+  ansible:
+    image: python:3.13.18-alpine
+    command: ["sh", "-c", "pip install --no-cache-dir --disable-pip-version-check -q ansible-core==2.22.1 && exec sleep infinity"]
+    environment:
+      ANSIBLE_LOCALHOST_WARNING: "false"
+      ANSIBLE_INVENTORY_UNPARSED_WARNING: "false"
+    volumes:
+      - ../fixtures:/inv:ro
+    healthcheck:
+      test: ["CMD", "ansible", "--version"]
+      interval: 3s
+      retries: 60
+    mem_limit: 512m

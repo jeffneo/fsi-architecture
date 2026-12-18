@@ -1,0 +1,93 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-F1",
+      "lastPx": 251100,
+      "lastQty": 10,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-F2",
+      "lastPx": 251200,
+      "lastQty": 20,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-F3",
+      "lastPx": 251300,
+      "lastQty": 30,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": null,
+      "duplicate": true,
+      "execId": "T60-F3",
+      "lastPx": 251300,
+      "lastQty": 30,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-F4",
+      "lastPx": 251400,
+      "lastQty": 40,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 2,
+      "duplicate": false,
+      "execId": "T60-F5",
+      "lastPx": 251500,
+      "lastQty": 50,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 2,
+      "duplicate": false,
+      "execId": "T60-F6",
+      "lastPx": 251600,
+      "lastQty": 60,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 2,
+      "duplicate": false,
+      "execId": "T60-F7",
+      "lastPx": 251000,
+      "lastQty": 500,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O2"
+    },
+    {
+      "batch": 2,
+      "duplicate": false,
+      "execId": "T60-F1",
+      "lastPx": 251100,
+      "lastQty": 10,
+      "orderKey": "T60BRK->T60FIRM|2026-06-03|T60-O1"
+    }
+  ],
+  "outcome": {
+    "batchLimit": 4,
+    "batches": 2,
+    "duplicates": 1,
+    "filledQtyByOrder": {
+      "T60BRK->T60FIRM|2026-06-02|T60-O1": 210,
+      "T60BRK->T60FIRM|2026-06-02|T60-O2": 500,
+      "T60BRK->T60FIRM|2026-06-03|T60-O1": 10
+    },
+    "fills": 8,
+    "maxBatchSize": 4,
+    "maxFillsPerOrder": 6,
+    "orders": 3,
+    "records": 9,
+    "singleValueMapWouldKeep": 3
+  }
+}

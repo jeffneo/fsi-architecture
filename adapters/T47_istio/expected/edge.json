@@ -1,0 +1,91 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "destination": "graph-api",
+      "methods": [],
+      "namespace": "graph",
+      "paths": [
+        "/api/*",
+        "/healthz"
+      ],
+      "policy": "graph-api-allow",
+      "ports": [],
+      "source": "*"
+    },
+    {
+      "destination": "graph-api",
+      "methods": [],
+      "namespace": "graph",
+      "paths": [],
+      "policy": "graph-api-allow",
+      "ports": [],
+      "source": "cluster.local/ns/cases/sa/case-api"
+    },
+    {
+      "destination": "neo4j",
+      "methods": [],
+      "namespace": "graph",
+      "paths": [],
+      "policy": "neo4j-bolt-allow",
+      "ports": [
+        "7687"
+      ],
+      "source": "cluster.local/ns/graph/sa/graph-api"
+    },
+    {
+      "destination": "neo4j",
+      "methods": [],
+      "namespace": "graph",
+      "paths": [],
+      "policy": "neo4j-bolt-allow",
+      "ports": [
+        "7687"
+      ],
+      "source": "cluster.local/ns/reports/sa/reports-batch"
+    }
+  ],
+  "outcome": {
+    "bypassCaseApi": [
+      "cluster.local/ns/reports/sa/reports-batch",
+      "any workload without a mesh identity (mTLS PERMISSIVE in graph)"
+    ],
+    "databaseTls": [
+      {
+        "host": "neo4j.graph.svc.cluster.local",
+        "meshTls": "DISABLE",
+        "verdict": "plaintext to the database"
+      }
+    ],
+    "grants": 4,
+    "mtls": {
+      "cases": "STRICT",
+      "graph": "PERMISSIVE"
+    },
+    "openAllowRules": [
+      "graph/graph-api-allow -> graph-api"
+    ],
+    "routes": [
+      {
+        "retryAttempts": 2,
+        "route": "reads",
+        "timeout": "5s",
+        "unsafeRetry": false,
+        "virtualService": "graph/graph-api"
+      },
+      {
+        "retryAttempts": 3,
+        "route": "writes",
+        "timeout": null,
+        "unsafeRetry": true,
+        "virtualService": "graph/graph-api"
+      }
+    ],
+    "routesWithoutTimeout": [
+      "graph/graph-api#writes"
+    ],
+    "unsafeRetries": [
+      "graph/graph-api#writes"
+    ]
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T64:auth-svc",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Authentication",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64",
+          "source": "calm",
+          "sourceId": "auth-svc",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T64:auth-svc-dr",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Authentication recovery",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64",
+          "source": "calm",
+          "sourceId": "auth-svc-dr",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T64:ledger-svc",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Ledger",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64",
+          "source": "calm",
+          "sourceId": "ledger-svc",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T64:payments-api",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Payments API",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64",
+          "source": "calm",
+          "sourceId": "payments-api",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T64:payments-dr",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "name": "Payments recovery",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64",
+          "source": "calm",
+          "sourceId": "payments-dr",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T64:payments-api",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "calm",
+          "sourceId": "cf-payments-architecture:payments-api->auth-svc",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "evidence": "declared",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64"
+        },
+        "to": {
+          "key": {
+            "id": "T64:auth-svc",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T64:payments-api",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "calm",
+          "sourceId": "cf-payments-architecture:payments-api->ledger-svc",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "evidence": "declared",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64"
+        },
+        "to": {
+          "key": {
+            "id": "T64:ledger-svc",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T64:payments-dr",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "calm",
+          "sourceId": "cf-payments-architecture:payments-dr->auth-svc-dr",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "evidence": "declared",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64"
+        },
+        "to": {
+          "key": {
+            "id": "T64:auth-svc-dr",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T64:payments-dr",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "calm",
+          "sourceId": "cf-payments-architecture:payments-dr->ledger-svc",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T00:00:00Z",
+          "evidence": "declared",
+          "observedAt": "2026-06-01T00:00:00Z",
+          "run": "x-t64"
+        },
+        "to": {
+          "key": {
+            "id": "T64:ledger-svc",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "type": "CALLS"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "declaredDestination": "auth-svc",
+      "declaredSource": "payments-api",
+      "destination": "auth-svc",
+      "protocol": "HTTPS",
+      "relationship": "payments-api-to-auth",
+      "source": "payments-api"
+    },
+    {
+      "declaredDestination": "ledger-svc",
+      "declaredSource": "payments-api",
+      "destination": "ledger-svc",
+      "protocol": "HTTPS",
+      "relationship": "payments-api-to-ledger",
+      "source": "payments-api"
+    },
+    {
+      "declaredDestination": "auth-svc-dr",
+      "declaredSource": "payments-dr",
+      "destination": "auth-svc-dr",
+      "protocol": "HTTPS",
+      "relationship": "payments-dr-to-auth-dr",
+      "source": "payments-dr"
+    },
+    {
+      "declaredDestination": "ledger-svc",
+      "declaredSource": "payments-dr",
+      "destination": "ledger-svc",
+      "protocol": "HTTPS",
+      "relationship": "payments-dr-to-ledger",
+      "source": "payments-dr"
+    }
+  ],
+  "outcome": {
+    "aliasGroups": {},
+    "architecture": "cf-payments-architecture",
+    "declaredEdges": [
+      "payments-api->auth-svc",
+      "payments-api->ledger-svc",
+      "payments-dr->auth-svc-dr",
+      "payments-dr->ledger-svc"
+    ],
+    "observed": {
+      "declared": [],
+      "undocumented": [],
+      "violations": []
+    },
+    "services": 5
+  }
+}

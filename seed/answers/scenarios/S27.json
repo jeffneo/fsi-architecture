@@ -1,0 +1,222 @@
+{
+  "scenario": "S27",
+  "question": "Which unmatched trade reports are explained by novations or inconsistent identifiers?",
+  "cases": {
+    "positive": {
+      "params": {
+        "reportDate": "2026-06-02",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "matched": [
+          [
+            "SV-TR-06",
+            "SV-TR-07"
+          ]
+        ],
+        "explained": {
+          "SV-TR-01": {
+            "reason": "novation",
+            "counterpart": "SV-TR-02",
+            "chain": [
+              "SV-UTI-002",
+              "SV-UTI-001"
+            ]
+          },
+          "SV-TR-02": {
+            "reason": "novation",
+            "counterpart": "SV-TR-01",
+            "chain": [
+              "SV-UTI-001",
+              "SV-UTI-002"
+            ]
+          },
+          "SV-TR-04": {
+            "reason": "identifier",
+            "counterpart": "SV-TR-05",
+            "chain": null
+          },
+          "SV-TR-05": {
+            "reason": "identifier",
+            "counterpart": "SV-TR-04",
+            "chain": null
+          }
+        },
+        "impossible": {
+          "SV-TR-03": {
+            "action": "MODI",
+            "state": "Closed",
+            "closedState": "Novated",
+            "eventId": "SV-EV-02"
+          }
+        },
+        "unexplained": []
+      },
+      "graph": {
+        "matched": [
+          [
+            "SV-TR-06",
+            "SV-TR-07"
+          ]
+        ],
+        "explained": {
+          "SV-TR-01": {
+            "reason": "novation",
+            "counterpart": "SV-TR-02",
+            "chain": [
+              "SV-UTI-002",
+              "SV-UTI-001"
+            ]
+          },
+          "SV-TR-02": {
+            "reason": "novation",
+            "counterpart": "SV-TR-01",
+            "chain": [
+              "SV-UTI-001",
+              "SV-UTI-002"
+            ]
+          },
+          "SV-TR-04": {
+            "reason": "identifier",
+            "counterpart": "SV-TR-05",
+            "chain": null
+          },
+          "SV-TR-05": {
+            "reason": "identifier",
+            "counterpart": "SV-TR-04",
+            "chain": null
+          }
+        },
+        "impossible": {
+          "SV-TR-03": {
+            "action": "MODI",
+            "state": "Closed",
+            "closedState": "Novated",
+            "eventId": "SV-EV-02"
+          }
+        },
+        "unexplained": []
+      },
+      "baseline": {
+        "matched": [
+          [
+            "SV-TR-06",
+            "SV-TR-07"
+          ]
+        ],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-01",
+          "SV-TR-02",
+          "SV-TR-03",
+          "SV-TR-04",
+          "SV-TR-05"
+        ]
+      },
+      "why": "On 1 June SV-UTI-001 (Alder/Birch) was novated to Cedar as SV-UTI-002 (CDM event SV-EV-02). Alder reports the new UTI, Cedar the old one: the CDM chain explains both. Birch, which stepped out, still modifies SV-UTI-001: a modification of a closed (novated) trade is an impossible transition. Birch names Cedar by its BIC on SV-UTI-020; the register resolves it, so the pair is an identifier break. SV-UTI-030 pairs exactly. Exact pairing leaves five breaks unexplained."
+    },
+    "near_miss": {
+      "params": {
+        "reportDate": "2026-06-03",
+        "asOf": "2026-06-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-08",
+          "SV-TR-09"
+        ]
+      },
+      "graph": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-08",
+          "SV-TR-09"
+        ]
+      },
+      "baseline": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-08",
+          "SV-TR-09"
+        ]
+      },
+      "why": "Cedar names Dunmore Partners LLP (a different LEI, similar name) as the other side of SV-UTI-040, which Dunmore Asset Management reports. The resolved parties do not mirror: a real break, unexplained by both methods."
+    },
+    "out_of_time": {
+      "params": {
+        "reportDate": "2026-06-04",
+        "asOf": "2026-06-04T18:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-10",
+          "SV-TR-11"
+        ]
+      },
+      "graph": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-10",
+          "SV-TR-11"
+        ]
+      },
+      "baseline": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": [
+          "SV-TR-10",
+          "SV-TR-11"
+        ]
+      },
+      "why": "Birch reports SV-UTI-051 and Dunmore SV-UTI-050 on 4 June; the novation linking them is dated 8 June (SV-EV-06). As of 4 June it must not explain the pair: both unexplained."
+    },
+    "restricted": {
+      "params": {
+        "reportDate": "2026-06-05",
+        "asOf": "2026-06-06T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": []
+      },
+      "graph": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": []
+      },
+      "baseline": {
+        "matched": [],
+        "explained": {},
+        "impossible": {},
+        "unexplained": []
+      },
+      "why": "Both reports of SV-UTI-060 are under a market-abuse inquiry (sv-mar). A persona without the scope sees no reports for the day, not even a count of breaks."
+    }
+  },
+  "comparison": {
+    "metric": "unmatched reports left unexplained (no exact pair, no identifier or lifecycle explanation, no impossible-transition flag), over the four cases; the truth is 4",
+    "graph": 4,
+    "baseline": 9
+  }
+}

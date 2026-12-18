@@ -1,0 +1,15 @@
+servicer,lineId,lineType,facility,borrower,guarantor,pledgedAsset,assetRegistryId,assetAddress,assetVerified,lienRank,amountMinor,drawnMinor,currency,effectiveFrom,effectiveTo,documentId,scope
+Alder Loan Services,A-001,facility,LN-PC-1,LN-P11,,,,,,,600000000,450000000,USD,2025-03-01,,LN-DOC-A001,
+Alder Loan Services,A-002,pledge,LN-PC-1,,,A-077,LN-TITLE-4471,"12 Harbour Road, Unit 4, Portside",true,1,600000000,,USD,2025-03-01,,LN-DOC-A002,
+Alder Loan Services,A-003,guarantee,LN-PC-1,,LN-P20,,,,,,150000000,,USD,2025-03-01,,LN-DOC-A003,
+Alder Loan Services,A-010,facility,LN-PC-4,LN-P14,,,,,,,400000000,0,USD,2024-05-01,,LN-DOC-A010,
+Alder Loan Services,A-011,pledge,LN-PC-4,,,A-080,LN-TITLE-5102,"Unit 2, Cobb Industrial Estate, Wexmoor",true,1,400000000,,USD,2024-05-01,2026-02-28,LN-DOC-A011,
+Alder Loan Services,A-020,facility,LN-PC-6,LN-P16,,,,,,,500000000,500000000,USD,2025-11-01,,LN-DOC-A020,workout
+Alder Loan Services,A-021,pledge,LN-PC-6,,,A-091,LN-TITLE-4471,"12 Harbour Road, Unit 4, Portside",true,3,100000000,,USD,2025-11-01,,LN-DOC-A021,workout
+Birchgate Servicing,B-0190,facility,LN-PC-2,LN-P12,,,,,,,250000000,250000000,USD,2025-09-15,,LN-DOC-B0190,
+Birchgate Servicing,B-0193,pledge,LN-PC-2,,,B-0193,LN-TITLE-4471,12 HARBOUR RD UNIT 4 PORTSIDE,true,2,250000000,,USD,2025-09-15,,LN-DOC-B0193,
+Birchgate Servicing,B-0194,guarantee,LN-PC-2,,LN-P20,,,,,,100000000,,USD,2025-09-15,,LN-DOC-B0194,
+Birchgate Servicing,B-0205,facility,LN-PC-3,LN-P13,,,,,,,300000000,120000000,USD,2025-06-01,,LN-DOC-B0205,
+Birchgate Servicing,B-0207,pledge,LN-PC-3,,,B-0207,LN-TITLE-4480,"12 Harbour Rd, Unit 9, Portside",true,1,300000000,,USD,2025-06-01,,LN-DOC-B0207,
+Birchgate Servicing,B-0310,facility,LN-PC-5,LN-P15,,,,,,,350000000,300000000,USD,2026-04-01,,LN-DOC-B0310,
+Birchgate Servicing,B-0311,pledge,LN-PC-5,,,B-0311,LN-TITLE-5102,Unit 2 Cobb Industrial Est. Wexmoor,true,1,350000000,,USD,2026-04-01,,LN-DOC-B0311,

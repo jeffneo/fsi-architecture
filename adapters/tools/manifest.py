@@ -3,6 +3,8 @@
   python -m adapters.tools.manifest init       create adapters/manifest.yaml from the README (refuses to overwrite)
   python -m adapters.tools.manifest check      README and manifest agree on IDs, names, types; manifest is schema-valid
   python -m adapters.tools.manifest inventory  write console/generated/integrations.json for the UI
+  python -m adapters.tools.manifest contracts  set status, versions, licence and live info of every adapter with a
+                                               contract (adapters/Txx_*/contract.py) from its evidence (docs/adr/006)
 
 The README owns id, name, connection type, group and the descriptive fields. Everything else (owner,
 versions, status, evidence) is maintained in the manifest and survives README edits.
@@ -104,6 +106,58 @@ def write(man: dict) -> None:
     MANIFEST.write_text(header + yaml.safe_dump(man, sort_keys=False, width=120, allow_unicode=True))
 
 
+def from_contracts() -> dict[str, str]:
+    """Status rules (README M8, docs/adr/006): contract evidence passing -> fixture only; live evidence passing for the
+    version the contract pins -> live verified; a failing contract -> failed. No evidence leaves the record alone."""
+    from adapters.contract import harness
+
+    man = load_manifest()
+    recs = {r["id"]: r for r in man["adapters"]}
+    changed: dict[str, str] = {}
+    for tid in harness.all_contract_ids():
+        c, d = harness.load_contract(tid)
+        ev = ROOT / "evidence/adapters" / tid
+        con = json.loads((ev / "contract.json").read_text()) if (ev / "contract.json").is_file() else None
+        lv = json.loads((ev / "live.json").read_text()) if (ev / "live.json").is_file() else None
+        if con is None:
+            continue
+        r = recs[tid]
+        rel = d.relative_to(ROOT)
+        live_ok = bool(lv and lv.get("ok") and c.live and lv.get("version") == c.live.version)
+        live = {"kind": c.live.kind if c.live else None,
+                "check": (f"{rel}/{c.live.compose}" if c.live and c.live.compose else
+                          f"{rel}/contract.py ({c.live.kind})" if c.live else None),
+                "version": c.live.version if c.live else None,
+                "verifiedAt": lv["at"] if live_ok else None,
+                "commit": lv["build"]["commit"] if live_ok else None,
+                "dirtyTree": bool(live_ok and lv["build"]["dirty"]),
+                "blocker": c.live_blocker,
+                "lastFailure": (None if live_ok or not lv or lv.get("unavailable") and c.live is None
+                                else "; ".join(lv.get("failures", []))[:400] or None)}
+        if not con["ok"]:
+            status = "failed"
+            note = "Contract check failed: " + "; ".join(con["failures"])[:400]
+        else:
+            status = "live verified" if live_ok else "fixture only"
+            cases = ", ".join(k["case"] for k in con["cases"])
+            note = (f"Contract {rel}: {c.source_format}; cases {cases}"
+                    + (f"; effects in ontology {c.ontology!r}" if c.ontology else "; operational outcome only")
+                    + (f". Live: {c.live.kind} check against {c.live.version}" if live_ok else
+                       f". Not live verified: {c.live_blocker}" if c.live_blocker else
+                       ". Live check not passing yet" if c.live else "") + ".")
+        new = {"status": status, "statusNote": note, "license": c.license or r.get("license"),
+               "upstreamVersion": (c.live.version if live_ok else c.upstream or r.get("upstreamVersion")),
+               "outputSchema": f"{rel}/{c.output_schema}", "inputSchema": f"{rel}/fixtures/",
+               "testCommand": f"make verify-adapter ID={tid}", "evidenceArtifact": f"evidence/adapters/{tid}/",
+               "lastVerifiedCommit": lv["build"]["commit"] if live_ok else r.get("lastVerifiedCommit"),
+               "live": live}
+        if any(r.get(k) != v for k, v in new.items()):
+            r.update(new)
+            changed[tid] = status
+    write(man)
+    return changed
+
+
 def inventory() -> int:
     man = load_manifest()
     rows = [{k: r[k] for k in ("id", "name", "connectionType", "group", "status", "upstreamVersion",
@@ -124,6 +178,10 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd == "sync":
         print(f"manifest: synced {sync()} records")
+        return 0
+    if cmd == "contracts":
+        changed = from_contracts()
+        print(f"manifest: {len(changed)} records updated from contract evidence {changed}")
         return 0
     if cmd == "inventory":
         print(f"inventory: wrote {inventory()} integrations to {INVENTORY.relative_to(ROOT)}")

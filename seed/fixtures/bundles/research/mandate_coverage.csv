@@ -1,0 +1,5 @@
+mandateId,partyId,source,observedAt,effectiveFrom,effectiveTo
+RS-M-1,RS-P-TARR,conflicts-register,2026-06-05T00:00:00Z,2025-11-01T00:00:00Z,
+RS-M-2,RS-P-FENW,conflicts-register,2026-06-05T00:00:00Z,2025-06-01T00:00:00Z,
+RS-M-3,RS-P-WREN,conflicts-register,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-M-4,RS-P-BRAN,conflicts-register,2026-06-05T00:00:00Z,2026-04-15T00:00:00Z,

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T63 normalized client household record (no phone number is kept)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant", "clientId", "verifiedHousehold", "consent", "status", "sharedPhoneWith"],
+  "properties": {
+    "tenant": {"type": "string", "minLength": 1},
+    "clientId": {"type": "string", "minLength": 1},
+    "verifiedHousehold": {"type": ["string", "null"]},
+    "consent": {"type": "boolean"},
+    "status": {"enum": ["linked", "corrected", "withheld-no-consent", "unverified", "none"]},
+    "sharedPhoneWith": {"type": "array", "items": {"type": "string"}}
+  }
+}

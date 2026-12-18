@@ -1,0 +1,27 @@
+# T27 live check: Apache Camel (JBang 4.24.0) routes the ISO 20022 capture: split by XPath into one message per
+# Document, extract the references with XPath, write each message and its JSON header record to /data/out.
+- route:
+    id: ready
+    from:
+      uri: timer:ready
+      parameters: {repeatCount: 1}
+      steps:
+        - setBody: {constant: ready}
+        - to: file:/tmp?fileName=camel-ready
+- route:
+    id: iso20022-split
+    from:
+      uri: file:/data/in
+      parameters: {noop: true, include: '.*\.xml', idempotent: false}
+      steps:
+        - split:
+            xpath: "/*/*[local-name()='Document']"
+            steps:
+              - setHeader: {name: msgId, xpath: {expression: "string(/*/*/*[local-name()='GrpHdr']/*[local-name()='MsgId'])", resultType: java.lang.String}}
+              - setHeader: {name: msgType, xpath: {expression: "substring-before(substring-after(namespace-uri(/*), 'xsd:'), '.001')", resultType: java.lang.String}}
+              - setHeader: {name: endToEndId, xpath: {expression: "string(//*[local-name()='EndToEndId' or local-name()='OrgnlEndToEndId'][1])", resultType: java.lang.String}}
+              - setHeader: {name: idx, simple: "${header.CamelSplitIndex}"}
+              - to: "file:/data/out?fileName=${header.idx}.xml"
+              - setBody:
+                  simple: '{"index": ${header.idx}, "messageType": "${header.msgType}", "msgId": "${header.msgId}", "endToEndId": "${header.endToEndId}", "camelVersion": "${camelContext.version}"}'
+              - to: "file:/data/out?fileName=${header.idx}.json"

@@ -1,0 +1,15 @@
+# T30 live check: a real OpenTelemetry Collector (contrib 0.167.0). OTLP/HTTP in, file exporter out to ./out.
+# Run by `make verify-live ID=T30` as compose project cf-live-t30; removed with its volumes afterwards.
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    user: "0:0"  # the file exporter writes into the bind-mounted ./out
+    volumes:
+      - ./collector.yaml:/etc/otelcol/config.yaml:ro
+      - ./out:/out
+    ports:
+      - "127.0.0.1::4318"   # OTLP/HTTP
+      - "127.0.0.1::13133"  # health_check
+      - "127.0.0.1::8888"   # own metrics (service_version label)
+    mem_limit: 256m

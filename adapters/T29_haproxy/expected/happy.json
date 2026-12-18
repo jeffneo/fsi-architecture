@@ -1,0 +1,73 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "address": "127.0.0.1:9001",
+      "backend": "graph_api",
+      "checkCode": 200,
+      "checkStatus": "L7OK",
+      "lagSeconds": 0,
+      "mode": "http",
+      "ready": true,
+      "replica": "api-1",
+      "server": "api-1",
+      "snapshot": "2026-12-15T09:00:00Z",
+      "status": "UP"
+    },
+    {
+      "address": "127.0.0.1:9002",
+      "backend": "graph_api",
+      "checkCode": 503,
+      "checkStatus": "L7STS",
+      "lagSeconds": 30,
+      "mode": "http",
+      "ready": false,
+      "replica": "api-2",
+      "server": "api-2",
+      "snapshot": "2026-12-15T08:59:30Z",
+      "status": "DOWN"
+    },
+    {
+      "address": "127.0.0.1:9003",
+      "backend": "graph_api",
+      "checkCode": 200,
+      "checkStatus": "L7OK",
+      "lagSeconds": 3600,
+      "mode": "http",
+      "ready": true,
+      "replica": "api-3",
+      "server": "api-3",
+      "snapshot": "2026-12-15T08:00:00Z",
+      "status": "UP"
+    },
+    {
+      "address": "127.0.0.1:9001",
+      "backend": "graph_api_write",
+      "checkCode": 200,
+      "checkStatus": "L7OK",
+      "lagSeconds": 0,
+      "mode": "http",
+      "ready": true,
+      "replica": "api-1",
+      "server": "api-1",
+      "snapshot": "2026-12-15T09:00:00Z",
+      "status": "UP"
+    }
+  ],
+  "outcome": {
+    "collectedAt": "2026-12-15T09:00:30Z",
+    "databaseMembersBehindProxy": [],
+    "down": 1,
+    "notReadyButUp": [],
+    "notReadyTakenOut": [
+      "graph_api/api-2"
+    ],
+    "outdatedButUp": [
+      "graph_api/api-3"
+    ],
+    "readinessUnknown": [],
+    "servers": 4,
+    "unsafeWriteRetries": [],
+    "up": 3
+  }
+}

@@ -1,0 +1,7 @@
+fromParty,toParty,basis,stakeBps,verified,effectiveFrom,effectiveTo,documentId
+LN-P01,LN-P02,ownership,8000,true,2025-01-01,,LN-DOC-K01 share register
+LN-P01,LN-P03,control,3000,true,2025-06-01,,LN-DOC-K02 management agreement
+LN-P01,LN-P06,ownership,2000,true,2025-01-01,,LN-DOC-K03 share register
+LN-P01,LN-P07,ownership,6000,true,2026-09-01,,LN-DOC-K04 completion notice
+LN-P05,LN-P02,economic_dependence,7000,true,2025-01-01,,LN-DOC-K05 audited accounts customer note
+LN-P01,LN-P05,control,,false,2025-10-01,,LN-DOC-K06 press report (unverified)

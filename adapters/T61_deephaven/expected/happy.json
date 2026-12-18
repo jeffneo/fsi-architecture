@@ -1,0 +1,106 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "change": "added",
+      "delayed": false,
+      "flagged": true,
+      "issuer": "T61-ISS-ORION",
+      "prevIssuer": null,
+      "priceMinor": 251000,
+      "step": 1,
+      "symbol": "T61-AAA",
+      "time": "2026-06-02T09:30:00.000Z"
+    },
+    {
+      "change": "added",
+      "delayed": false,
+      "flagged": false,
+      "issuer": "T61-ISS-LYRA",
+      "prevIssuer": null,
+      "priceMinor": 120000,
+      "step": 1,
+      "symbol": "T61-BBB",
+      "time": "2026-06-02T09:30:00.000Z"
+    },
+    {
+      "change": "added",
+      "delayed": false,
+      "flagged": true,
+      "issuer": "T61-ISS-ORION",
+      "prevIssuer": null,
+      "priceMinor": 98000,
+      "step": 1,
+      "symbol": "T61-CCC",
+      "time": "2026-06-02T09:30:00.000Z"
+    },
+    {
+      "change": "modified",
+      "delayed": false,
+      "flagged": true,
+      "issuer": "T61-ISS-ORION",
+      "prevIssuer": "T61-ISS-ORION",
+      "priceMinor": 252000,
+      "step": 2,
+      "symbol": "T61-AAA",
+      "time": "2026-06-02T09:30:05.000Z"
+    },
+    {
+      "change": "added",
+      "delayed": false,
+      "flagged": false,
+      "issuer": "T61-ISS-VEGA",
+      "prevIssuer": null,
+      "priceMinor": 45000,
+      "step": 3,
+      "symbol": "T61-DDD",
+      "time": "2026-06-02T09:30:07.000Z"
+    },
+    {
+      "change": "modified",
+      "delayed": false,
+      "flagged": false,
+      "issuer": "T61-ISS-LYRA",
+      "prevIssuer": "T61-ISS-LYRA",
+      "priceMinor": 121000,
+      "step": 3,
+      "symbol": "T61-BBB",
+      "time": "2026-06-02T09:30:07.000Z"
+    }
+  ],
+  "outcome": {
+    "cycles": 3,
+    "delayed": [],
+    "rowChanges": 6,
+    "snapshots": [
+      {
+        "flagged": [
+          "T61-AAA",
+          "T61-CCC"
+        ],
+        "rows": 3,
+        "step": 1
+      },
+      {
+        "flagged": [
+          "T61-AAA",
+          "T61-CCC"
+        ],
+        "rows": 3,
+        "step": 2
+      },
+      {
+        "flagged": [
+          "T61-AAA",
+          "T61-CCC"
+        ],
+        "rows": 4,
+        "step": 3
+      }
+    ],
+    "unflagged": [],
+    "watchList": [
+      "T61-ISS-ORION"
+    ]
+  }
+}

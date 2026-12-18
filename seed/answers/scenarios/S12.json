@@ -1,0 +1,185 @@
+{
+  "scenario": "S12",
+  "question": "Can investigators find onward transfers while recall is still possible?",
+  "cases": {
+    "positive": {
+      "params": {
+        "reportId": "PB-SR-1",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "leads": [
+          {
+            "account": "PB-A-M2",
+            "institution": "PB-BK-C",
+            "hops": 1,
+            "path": [
+              "PB-PAY-101"
+            ]
+          },
+          {
+            "account": "PB-A-M4",
+            "institution": "PB-BK-D",
+            "hops": 2,
+            "path": [
+              "PB-PAY-101",
+              "PB-PAY-102"
+            ]
+          },
+          {
+            "account": "PB-A-M7",
+            "institution": "PB-BK-E",
+            "hops": 3,
+            "path": [
+              "PB-PAY-101",
+              "PB-PAY-102",
+              "PB-PAY-105"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "leads": [
+          {
+            "account": "PB-A-M2",
+            "institution": "PB-BK-C",
+            "hops": 1,
+            "path": [
+              "PB-PAY-101"
+            ]
+          },
+          {
+            "account": "PB-A-M4",
+            "institution": "PB-BK-D",
+            "hops": 2,
+            "path": [
+              "PB-PAY-101",
+              "PB-PAY-102"
+            ]
+          },
+          {
+            "account": "PB-A-M7",
+            "institution": "PB-BK-E",
+            "hops": 3,
+            "path": [
+              "PB-PAY-101",
+              "PB-PAY-102",
+              "PB-PAY-105"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "leads": [
+          {
+            "account": "PB-A-M2",
+            "institution": "PB-BK-C",
+            "hops": 1,
+            "path": [
+              "PB-PAY-101"
+            ]
+          }
+        ]
+      },
+      "why": "EUR 5,000.00 left the victim at 09:00 for PB-A-M1, then moved M1 \u2192 M2 (11:00) \u2192 M4 (15:00) \u2192 M7 (18:00), each later than the last, all in EUR: three recall leads at Cobalt, Meridian and Larchmont. Excluded: M7 \u2192 M8 (fourth hop), M2 \u2192 M6 (USD), M2 \u2192 M9 at 10:00 (before the funds reached M2), M1 \u2192 M5 on 1 June (before the scam) and M1 \u2192 M13 (reversed at 13:00). The statement review finds only the first hop."
+    },
+    "near_miss": {
+      "params": {
+        "reportId": "PB-SR-2",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "leads": []
+      },
+      "graph": {
+        "visible": true,
+        "leads": []
+      },
+      "baseline": {
+        "visible": true,
+        "leads": [
+          {
+            "account": "PB-A-M14",
+            "institution": "PB-BK-C",
+            "hops": 1,
+            "path": [
+              "PB-PAY-201"
+            ]
+          },
+          {
+            "account": "PB-A-M15",
+            "institution": "PB-BK-D",
+            "hops": 1,
+            "path": [
+              "PB-PAY-202"
+            ]
+          }
+        ]
+      },
+      "why": "The GBP scam payment reached PB-A-M10 at 10:00. Its same-day transfers look onward but are not: PB-PAY-201 is in EUR (a conversion, outside the GBP recall), PB-PAY-202 left at 08:00, before the funds arrived."
+    },
+    "out_of_time": {
+      "params": {
+        "reportId": "PB-SR-3",
+        "asOf": "2026-06-04T12:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "leads": []
+      },
+      "graph": {
+        "visible": true,
+        "leads": []
+      },
+      "baseline": {
+        "visible": true,
+        "leads": [
+          {
+            "account": "PB-A-M12",
+            "institution": "PB-BK-C",
+            "hops": 1,
+            "path": [
+              "PB-PAY-301"
+            ]
+          }
+        ]
+      },
+      "why": "At noon on 4 June the funds still sit in PB-A-M11: the onward transfer to PB-A-M12 happens on 5 June. Replaying today's statement shows it as if it were known."
+    },
+    "restricted": {
+      "params": {
+        "reportId": "PB-SR-4",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "Report PB-SR-4 is in the staff-fraud scope; a recovery analyst without it sees no report and no paths."
+    }
+  },
+  "comparison": {
+    "metric": "onward recipients handed to the recovery desk: found / false",
+    "graph": {
+      "found": 3,
+      "false": 0
+    },
+    "baseline": {
+      "found": 1,
+      "false": 3
+    }
+  }
+}

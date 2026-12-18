@@ -1,0 +1,240 @@
+{
+  "scenario": "S23",
+  "question": "How many insured sites depend on a single port or infrastructure provider?",
+  "cases": {
+    "positive": {
+      "params": {
+        "infraId": "IN-IF-PORT1",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-01",
+            "grade": "A",
+            "via": [
+              "IN-ST-01",
+              "IN-IF-PORT1"
+            ]
+          },
+          {
+            "site": "IN-ST-02",
+            "grade": "B",
+            "via": [
+              "IN-ST-02",
+              "IN-IF-SUP1",
+              "IN-IF-PORT1"
+            ]
+          }
+        ],
+        "unvalidated": [
+          "IN-ST-04"
+        ],
+        "siteCount": 2,
+        "exposureMinor": 900000000
+      },
+      "graph": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-01",
+            "grade": "A",
+            "via": [
+              "IN-ST-01",
+              "IN-IF-PORT1"
+            ]
+          },
+          {
+            "site": "IN-ST-02",
+            "grade": "B",
+            "via": [
+              "IN-ST-02",
+              "IN-IF-SUP1",
+              "IN-IF-PORT1"
+            ]
+          }
+        ],
+        "unvalidated": [
+          "IN-ST-04"
+        ],
+        "siteCount": 2,
+        "exposureMinor": 900000000
+      },
+      "baseline": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-01",
+            "grade": null,
+            "via": [
+              "IN-ST-01",
+              "IN-RG-COAST"
+            ]
+          },
+          {
+            "site": "IN-ST-03",
+            "grade": null,
+            "via": [
+              "IN-ST-03",
+              "IN-RG-COAST"
+            ]
+          },
+          {
+            "site": "IN-ST-04",
+            "grade": null,
+            "via": [
+              "IN-ST-04",
+              "IN-RG-COAST"
+            ]
+          }
+        ],
+        "unvalidated": [],
+        "siteCount": 3,
+        "exposureMinor": 1100000000
+      },
+      "why": "The Saltmere warehouse uses the port directly (grade A); the inland Corvane plant depends on a sole resin supplier that ships everything through the port (B, then A): a contingent dependency outside the port's region. The cold store's dependency is only inferred (C) and is listed as unvalidated. Exposure: warehouse min(6.0m value, larger of the 5.0m and 3.0m overlapping limits) = 5.0m, plant min(7.0m, 4.0m) = 4.0m: 9.0m, not the 12.0m that adding limits gives. Regional aggregation counts the coastal hardware store, misses the plant and adds the overlapping limits (11.0m)."
+    },
+    "near_miss": {
+      "params": {
+        "infraId": "IN-IF-GRID2",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-03",
+            "grade": "A",
+            "via": [
+              "IN-ST-03",
+              "IN-IF-GRID2"
+            ]
+          }
+        ],
+        "unvalidated": [],
+        "siteCount": 1,
+        "exposureMinor": 100000000
+      },
+      "graph": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-03",
+            "grade": "A",
+            "via": [
+              "IN-ST-03",
+              "IN-IF-GRID2"
+            ]
+          }
+        ],
+        "unvalidated": [],
+        "siteCount": 1,
+        "exposureMinor": 100000000
+      },
+      "baseline": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-01",
+            "grade": null,
+            "via": [
+              "IN-ST-01",
+              "IN-RG-COAST"
+            ]
+          },
+          {
+            "site": "IN-ST-03",
+            "grade": null,
+            "via": [
+              "IN-ST-03",
+              "IN-RG-COAST"
+            ]
+          },
+          {
+            "site": "IN-ST-04",
+            "grade": null,
+            "via": [
+              "IN-ST-04",
+              "IN-RG-COAST"
+            ]
+          }
+        ],
+        "unvalidated": [],
+        "siteCount": 3,
+        "exposureMinor": 1100000000
+      },
+      "why": "The Saltmere Bay substation feeds only the hardware store: one site, min(1.2m, 1.0m) = 1.0m. Its region is the port's, so geographic aggregation reports the same three coastal sites."
+    },
+    "out_of_time": {
+      "params": {
+        "infraId": "IN-IF-PORT2",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "sites": [],
+        "unvalidated": [],
+        "siteCount": 0,
+        "exposureMinor": 0
+      },
+      "graph": {
+        "visible": true,
+        "sites": [],
+        "unvalidated": [],
+        "siteCount": 0,
+        "exposureMinor": 0
+      },
+      "baseline": {
+        "visible": true,
+        "sites": [
+          {
+            "site": "IN-ST-05",
+            "grade": null,
+            "via": [
+              "IN-ST-05",
+              "IN-RG-EAST"
+            ]
+          }
+        ],
+        "unvalidated": [],
+        "siteCount": 1,
+        "exposureMinor": 250000000
+      },
+      "why": "The Eastholm depot's terminal contract with the Port of Eastholm starts on 2026-09-01. As of 2026-06-30 no site depends on the port; the region view counts the depot anyway."
+    },
+    "restricted": {
+      "params": {
+        "infraId": "IN-IF-GRID9",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "The Eastholm grid control centre is critical-infrastructure confidential (scope ci-confidential); without the scope it is not visible, nor are the sites that depend on it."
+    }
+  },
+  "comparison": {
+    "metric": "validated affected sites over the four cases: found, missed and falsely reported",
+    "graph": {
+      "found": 3,
+      "missed": 0,
+      "falseSites": 0
+    },
+    "baseline": {
+      "found": 2,
+      "missed": 1,
+      "falseSites": 5
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "scenario": "S11",
+  "question": "Which terminated merchants reappear with new storefronts and shared settlement details?",
+  "cases": {
+    "positive": {
+      "params": {
+        "merchantId": "PB-M-201",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "matches": [
+          "PB-M-101"
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "matches": [
+          "PB-M-101"
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "matches": []
+      },
+      "why": "Sunrise Gadgets (new registration REG-77701) is paid out to PB-TK-1, the non-pooled bank token of Dawn Electronics, terminated on 1 March, and Victor Hale owns both: a repeat entity. Exact registration matching sees a new company. The redelivered change event PB-EV-3 commits once."
+    },
+    "near_miss": {
+      "params": {
+        "merchantId": "PB-M-202",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "matches": []
+      },
+      "graph": {
+        "visible": true,
+        "matches": []
+      },
+      "baseline": {
+        "visible": true,
+        "matches": []
+      },
+      "why": "Harbour Craft Supplies shares only PB-TK-9, a processor's pooled settlement account, with terminated Harbor Crafts, and has a different owner: a shared processor is not corroboration."
+    },
+    "out_of_time": {
+      "params": {
+        "merchantId": "PB-M-203",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "matches": []
+      },
+      "graph": {
+        "visible": true,
+        "matches": []
+      },
+      "baseline": {
+        "visible": true,
+        "matches": [
+          "PB-M-103"
+        ]
+      },
+      "why": "Fern & Co Events moved the florist's business (same registration, token and owner), but Fern & Co Florists was terminated on 10 June, after asOf. On 5 June it was an active merchant, not a terminated one reappearing; today's terminated list says otherwise."
+    },
+    "restricted": {
+      "params": {
+        "merchantId": "PB-M-204",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "matches": []
+      },
+      "graph": {
+        "visible": true,
+        "matches": []
+      },
+      "baseline": {
+        "visible": true,
+        "matches": []
+      },
+      "why": "Quartz Travel, which Quartz Holidays matches by token, owner and registration, is under a law-enforcement hold (scope le-hold); the reviewer without it sees no candidate."
+    }
+  },
+  "comparison": {
+    "metric": "repeat entities posted to onboarding review: found / false",
+    "graph": {
+      "found": 1,
+      "false": 0
+    },
+    "baseline": {
+      "found": 0,
+      "false": 1
+    }
+  }
+}

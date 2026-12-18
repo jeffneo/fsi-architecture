@@ -1,0 +1,48 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "claimId": "T40-CL1",
+      "hops": 2,
+      "nodeIds": [
+        "T40-CL1",
+        "T40-PA2",
+        "T40-DV1"
+      ],
+      "pathIndex": 0,
+      "relTypes": [
+        "CLAIMANT",
+        "USED_DEVICE"
+      ]
+    }
+  ],
+  "outcome": {
+    "claimId": "T40-CL1",
+    "outputs": {
+      "expand": "T40-PA2",
+      "selected": null
+    },
+    "paths": 4,
+    "rejected": [
+      {
+        "pathIndex": 1,
+        "problems": [
+          "out-of-scope nodes ['T40-SIU1']: the expansion was not scoped server-side"
+        ]
+      },
+      {
+        "pathIndex": 2,
+        "problems": [
+          "relationships ['T40-R6'] join nodes outside the path"
+        ]
+      },
+      {
+        "pathIndex": 3,
+        "problems": [
+          "4 hops exceed the bound 3"
+        ]
+      }
+    ],
+    "renderable": 1
+  }
+}

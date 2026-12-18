@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Repository head of screening-api (synthetic). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>com.example.screening</groupId>
+  <artifactId>screening-api</artifactId>
+  <version>1.2.0-SNAPSHOT</version>
+  <organization><name>Financial crime engineering</name></organization>
+  <properties>
+    <cf.scope>fincrime</cf.scope>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>com.example.fincrime</groupId>
+      <artifactId>namematch</artifactId>
+      <version>0.8.0</version>
+    </dependency>
+  </dependencies>
+</project>

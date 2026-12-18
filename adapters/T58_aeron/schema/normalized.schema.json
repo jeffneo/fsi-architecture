@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T58 normalized replay frame: stream position and the order it carries",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["streamId", "position", "frameLength", "fixSession", "seq", "clOrdId", "execId", "execType"],
+  "properties": {
+    "streamId": {"type": "integer"},
+    "position": {"type": "integer", "minimum": 0, "multipleOf": 32},
+    "frameLength": {"type": "integer", "minimum": 32},
+    "fixSession": {"type": "string", "pattern": "^[^>]+->[^>]+$"},
+    "seq": {"type": "integer", "minimum": 1},
+    "clOrdId": {"type": "string", "minLength": 1},
+    "execId": {"type": "string", "minLength": 1},
+    "execType": {"type": "string", "enum": ["new", "trade", "replaced", "canceled", "rejected", "status"]}
+  }
+}

@@ -1,0 +1,13 @@
+%%MatrixMarket matrix coordinate integer general
+% T38 edge: a cap above the borrower's exposure, a duplicated guarantee and a negative cap.
+% Independent hand example: one guarantor with capacity 400000 supports two borrowers (500000 + 300000 drawn),
+% so at most 400000 can be covered and 400000 stays uncovered.
+% rows: T38-B1 T38-B2
+% cols: T38-G1 T38-G2
+% exposureMinor: 500000 300000
+% capacityMinor: 400000 100000
+2 2 4
+1 1 900000
+2 1 300000
+2 1 300000
+1 2 -50000

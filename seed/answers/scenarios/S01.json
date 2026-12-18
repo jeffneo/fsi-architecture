@@ -1,0 +1,133 @@
+{
+  "scenario": "S01",
+  "question": "Which confirmed losses involved new accounts using infrastructure tied to earlier cases?",
+  "cases": {
+    "positive": {
+      "params": {
+        "persona": "fraud_analyst",
+        "tenant": "N",
+        "accountId": "A1",
+        "asOf": "2026-06-01T12:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "flagged": true,
+        "directCases": [],
+        "devicePaths": [
+          [
+            "A1",
+            "D9",
+            "A2",
+            "K1"
+          ]
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "flagged": true,
+        "directCases": [],
+        "devicePaths": [
+          [
+            "A1",
+            "D9",
+            "A2",
+            "K1"
+          ]
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "why": "P7's payer A1 used device D9 at 11:55, which A2 used on May 29; A2's case K1 was confirmed May 30, before the transfer. A1's own case K2 (June 10) is later, so the payer's own record is clean at decision time: current rules pass P7, the two-hop path holds it. K2 later confirms the loss."
+    },
+    "near_miss": {
+      "params": {
+        "persona": "fraud_analyst",
+        "tenant": "N",
+        "accountId": "A3",
+        "asOf": "2026-06-01T12:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "graph": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "why": "A3 shares a device with case account A2, but it is the PUBLIC terminal: a shared hub, excluded before expansion. No alert on either side."
+    },
+    "out_of_time": {
+      "params": {
+        "persona": "fraud_analyst",
+        "tenant": "N",
+        "accountId": "A1",
+        "asOf": "2026-06-01T11:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "graph": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "why": "At 11:00 A1 had not yet used D9 (11:55) and its own case K2 is confirmed only on June 10: neither the later device use nor the later case may count."
+    },
+    "restricted": {
+      "params": {
+        "persona": "fraud_analyst",
+        "tenant": "X",
+        "accountId": "XA1",
+        "asOf": "2026-06-01T12:00:00Z"
+      },
+      "truth": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "graph": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "baseline": {
+        "visible": true,
+        "flagged": false,
+        "directCases": [],
+        "devicePaths": []
+      },
+      "why": "Tenant X's analyst asks about XA1, which used tenant X's device D9. Tenant N's D9 links to A2 and case K1; the same device ID must not carry tenant N's case into tenant X's answer."
+    }
+  },
+  "comparison": {
+    "metric": "confirmed losses captured (truth flags the account; one alert per case on both sides)",
+    "graph": 1,
+    "baseline": 0
+  }
+}

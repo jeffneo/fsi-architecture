@@ -1,0 +1,74 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "certRef": "vault:kv/pki/graph-prod/t15-core-1",
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_primaries"
+      ],
+      "member": "t15-core-1.nw.test",
+      "role": "primary",
+      "zone": "eu-west-1a"
+    },
+    {
+      "certRef": "vault:kv/pki/graph-prod/t15-core-2",
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_primaries"
+      ],
+      "member": "t15-core-2.nw.test",
+      "role": "primary",
+      "zone": "eu-west-1b"
+    },
+    {
+      "certRef": "vault:kv/pki/graph-prod/t15-core-3",
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_primaries"
+      ],
+      "member": "t15-core-3.nw.test",
+      "role": "primary",
+      "zone": "eu-west-1c"
+    },
+    {
+      "certRef": "vault:kv/pki/graph-prod/t15-read-1",
+      "cluster": "graph-prod",
+      "groups": [
+        "neo4j_cluster",
+        "neo4j_secondaries"
+      ],
+      "member": "t15-read-1.nw.test",
+      "role": "secondary",
+      "zone": "eu-west-1a"
+    }
+  ],
+  "outcome": {
+    "members": 4,
+    "membersWithoutCertRef": [],
+    "problems": [],
+    "rollingPlan": {
+      "batches": [
+        [
+          "t15-read-1.nw.test"
+        ],
+        [
+          "t15-core-1.nw.test"
+        ],
+        [
+          "t15-core-2.nw.test"
+        ],
+        [
+          "t15-core-3.nw.test"
+        ]
+      ],
+      "readinessGate": true,
+      "serial": 1
+    },
+    "secretsInInventory": [],
+    "vaultEncryptedVars": []
+  }
+}

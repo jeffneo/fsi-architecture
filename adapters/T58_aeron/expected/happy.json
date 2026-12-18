@@ -1,0 +1,865 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T58-ACC1",
+          "tenant": "N"
+        },
+        "label": "Account",
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "run": "x-t58",
+          "source": "aeron-replay",
+          "sourceId": "T58-ACC1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-E1",
+          "tenant": "N"
+        },
+        "label": "ExecutionEvent",
+        "props": {
+          "cumQty": 0,
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "execId": "T58-E1",
+          "execType": "new",
+          "leavesQty": 1000,
+          "observedAt": "2026-06-02T13:00:00.000Z",
+          "run": "x-t58",
+          "seq": 1,
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E1",
+          "transactTime": "2026-06-02T13:00:00.000Z",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-E2",
+          "tenant": "N"
+        },
+        "label": "ExecutionEvent",
+        "props": {
+          "cumQty": 0,
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "execId": "T58-E2",
+          "execType": "new",
+          "leavesQty": 600,
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "run": "x-t58",
+          "seq": 2,
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E2",
+          "transactTime": "2026-06-02T13:00:00.050Z",
+          "venue": "TVNA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-E3",
+          "tenant": "N"
+        },
+        "label": "ExecutionEvent",
+        "props": {
+          "cumQty": 200,
+          "effectiveFrom": "2026-06-02T13:00:00.200Z",
+          "execId": "T58-E3",
+          "execType": "trade",
+          "lastPx": 252000,
+          "lastQty": 200,
+          "leavesQty": 400,
+          "observedAt": "2026-06-02T13:00:00.200Z",
+          "run": "x-t58",
+          "seq": 3,
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E3",
+          "transactTime": "2026-06-02T13:00:00.200Z",
+          "venue": "TVNA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-E4",
+          "tenant": "N"
+        },
+        "label": "ExecutionEvent",
+        "props": {
+          "cumQty": 200,
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "execId": "T58-E4",
+          "execType": "replaced",
+          "leavesQty": 300,
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58",
+          "seq": 4,
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E4",
+          "transactTime": "2026-06-02T13:00:01.000Z",
+          "venue": "TVNA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-E5",
+          "tenant": "N"
+        },
+        "label": "ExecutionEvent",
+        "props": {
+          "cumQty": 300,
+          "effectiveFrom": "2026-06-02T13:00:01.500Z",
+          "execId": "T58-E5",
+          "execType": "trade",
+          "lastPx": 252100,
+          "lastQty": 100,
+          "leavesQty": 200,
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "run": "x-t58",
+          "seq": 5,
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E5",
+          "transactTime": "2026-06-02T13:00:01.500Z",
+          "venue": "TVNA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM",
+          "tenant": "N"
+        },
+        "label": "FixSession",
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "role": "router-drop-copy",
+          "run": "x-t58",
+          "senderCompId": "T58SOR",
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM",
+          "targetCompId": "T58FIRM",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58-ACME",
+          "tenant": "N"
+        },
+        "label": "Security",
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "run": "x-t58",
+          "source": "aeron-replay",
+          "sourceId": "T58-ACME",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+          "tenant": "N"
+        },
+        "label": "TradingOrder",
+        "props": {
+          "clOrdId": "T58-C1",
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "firstSeq": 2,
+          "marketMaker": false,
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "orderQty": 600,
+          "run": "x-t58",
+          "side": "buy",
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+          "symbol": "T58-ACME",
+          "tradeDate": "2026-06-02",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+          "tenant": "N"
+        },
+        "label": "TradingOrder",
+        "props": {
+          "clOrdId": "T58-C2",
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "firstSeq": 4,
+          "marketMaker": false,
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "orderQty": 500,
+          "run": "x-t58",
+          "side": "buy",
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+          "symbol": "T58-ACME",
+          "tradeDate": "2026-06-02",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+          "tenant": "N"
+        },
+        "label": "TradingOrder",
+        "props": {
+          "clOrdId": "T58-P1",
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "firstSeq": 1,
+          "marketMaker": false,
+          "observedAt": "2026-06-02T13:00:00.000Z",
+          "orderQty": 1000,
+          "run": "x-t58",
+          "side": "buy",
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+          "symbol": "T58-ACME",
+          "tradeDate": "2026-06-02",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58-M1|TVNA|2026-06-02",
+          "tenant": "N"
+        },
+        "label": "VenueTrade",
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.200Z",
+          "matchId": "T58-M1",
+          "observedAt": "2026-06-02T13:00:00.200Z",
+          "run": "x-t58",
+          "source": "aeron-replay",
+          "sourceId": "T58-M1|TVNA|2026-06-02",
+          "tradeDate": "2026-06-02",
+          "venue": "TVNA",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T58-M2|TVNA|2026-06-02",
+          "tenant": "N"
+        },
+        "label": "VenueTrade",
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.500Z",
+          "matchId": "T58-M2",
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "run": "x-t58",
+          "source": "aeron-replay",
+          "sourceId": "T58-M2|TVNA|2026-06-02",
+          "tradeDate": "2026-06-02",
+          "venue": "TVNA",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C1^T58SOR->T58FIRM|2026-06-02|T58-P1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "CHILD_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C2^T58SOR->T58FIRM|2026-06-02|T58-P1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "CHILD_OF"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C1>T58-ACC1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-ACC1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "FOR_ACCOUNT"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C2>T58-ACC1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-ACC1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "FOR_ACCOUNT"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-P1>T58-ACC1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:00.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-ACC1",
+            "tenant": "N"
+          },
+          "label": "Account"
+        },
+        "type": "FOR_ACCOUNT"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM",
+            "tenant": "N"
+          },
+          "label": "FixSession"
+        },
+        "type": "ON_SESSION"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM",
+            "tenant": "N"
+          },
+          "label": "FixSession"
+        },
+        "type": "ON_SESSION"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:00.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM",
+            "tenant": "N"
+          },
+          "label": "FixSession"
+        },
+        "type": "ON_SESSION"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E3",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E3>T58-M1|TVNA|2026-06-02",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.200Z",
+          "observedAt": "2026-06-02T13:00:00.200Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-M1|TVNA|2026-06-02",
+            "tenant": "N"
+          },
+          "label": "VenueTrade"
+        },
+        "type": "PRINTED_AS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E5",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E5>T58-M2|TVNA|2026-06-02",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.500Z",
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-M2|TVNA|2026-06-02",
+            "tenant": "N"
+          },
+          "label": "VenueTrade"
+        },
+        "type": "PRINTED_AS"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C2>T58SOR->T58FIRM|2026-06-02|T58-C1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "REPLACES"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E1",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:00.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "REPORTS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E2",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "REPORTS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E3",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.200Z",
+          "observedAt": "2026-06-02T13:00:00.200Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "REPORTS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E4",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E4",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "REPORTS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-E5",
+            "tenant": "N"
+          },
+          "label": "ExecutionEvent"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-E5",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.500Z",
+          "observedAt": "2026-06-02T13:00:01.500Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "type": "REPORTS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C1>T58-ACME",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.050Z",
+          "observedAt": "2026-06-02T13:00:00.050Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-ACME",
+            "tenant": "N"
+          },
+          "label": "Security"
+        },
+        "type": "TRADES"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-C2",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-C2>T58-ACME",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:01.000Z",
+          "observedAt": "2026-06-02T13:00:01.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-ACME",
+            "tenant": "N"
+          },
+          "label": "Security"
+        },
+        "type": "TRADES"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T58SOR->T58FIRM|2026-06-02|T58-P1",
+            "tenant": "N"
+          },
+          "label": "TradingOrder"
+        },
+        "key": {
+          "source": "aeron-replay",
+          "sourceId": "T58SOR->T58FIRM|2026-06-02|T58-P1>T58-ACME",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T13:00:00.000Z",
+          "observedAt": "2026-06-02T13:00:00.000Z",
+          "run": "x-t58"
+        },
+        "to": {
+          "key": {
+            "id": "T58-ACME",
+            "tenant": "N"
+          },
+          "label": "Security"
+        },
+        "type": "TRADES"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "clOrdId": "T58-P1",
+      "execId": "T58-E1",
+      "execType": "new",
+      "fixSession": "T58SOR->T58FIRM",
+      "frameLength": 243,
+      "position": 0,
+      "seq": 1,
+      "streamId": 1001
+    },
+    {
+      "clOrdId": "T58-C1",
+      "execId": "T58-E2",
+      "execType": "new",
+      "fixSession": "T58SOR->T58FIRM",
+      "frameLength": 260,
+      "position": 256,
+      "seq": 2,
+      "streamId": 1001
+    },
+    {
+      "clOrdId": "T58-C1",
+      "execId": "T58-E3",
+      "execType": "trade",
+      "fixSession": "T58SOR->T58FIRM",
+      "frameLength": 293,
+      "position": 544,
+      "seq": 3,
+      "streamId": 1001
+    },
+    {
+      "clOrdId": "T58-C2",
+      "execId": "T58-E4",
+      "execType": "replaced",
+      "fixSession": "T58SOR->T58FIRM",
+      "frameLength": 276,
+      "position": 864,
+      "seq": 4,
+      "streamId": 1001
+    },
+    {
+      "clOrdId": "T58-C2",
+      "execId": "T58-E5",
+      "execType": "trade",
+      "fixSession": "T58SOR->T58FIRM",
+      "frameLength": 295,
+      "position": 1152,
+      "seq": 5,
+      "streamId": 1001
+    }
+  ],
+  "outcome": {
+    "endPosition": 1472,
+    "frames": 5,
+    "ordersWithoutOrigin": [],
+    "positionGaps": [],
+    "rejected": [],
+    "replaysDropped": 0,
+    "sequenceGaps": [],
+    "unresolvedLinks": []
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "directory": "/build/trd-pricer",
+    "arguments": ["clang", "-xc", "-Iinclude", "-O2", "-c", "lib/fixparse.c", "-o", "fixparse.o"],
+    "file": "lib/fixparse.c",
+    "output": "fixparse.o"
+  },
+  {
+    "directory": "/build/trd-pricer",
+    "arguments": ["clang", "-xc", "-Iinclude", "-O2", "-c", "src/quote.c", "-o", "quote.o"],
+    "file": "src/quote.c",
+    "output": "quote.o"
+  },
+  {
+    "directory": "/build/trd-pricer",
+    "arguments": ["clang", "-xc", "-Iinclude", "-O2", "-c", "src/pricer.c", "-o", "pricer.o"],
+    "file": "src/pricer.c",
+    "output": "pricer.o"
+  },
+  {
+    "directory": "/build/trd-pricer",
+    "arguments": ["clang", "pricer.o", "quote.o", "libfixparse.a", "-lz", "-o", "trd-pricer"],
+    "file": "pricer.o",
+    "output": "trd-pricer"
+  }
+]

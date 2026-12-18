@@ -1,0 +1,71 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "allow": false,
+      "allowedIds": [],
+      "case": "T44-CASE-1",
+      "count": 0,
+      "groups": [
+        "investigators"
+      ],
+      "purpose": "investigation",
+      "reasons": [
+        "missing context: subject"
+      ],
+      "scopes": [],
+      "subject": null
+    },
+    {
+      "allow": true,
+      "allowedIds": [
+        "T44-P1",
+        "T44-P2"
+      ],
+      "case": "T44-CASE-1",
+      "count": 2,
+      "groups": [
+        "investigators"
+      ],
+      "purpose": null,
+      "reasons": [],
+      "scopes": [],
+      "subject": "T44-U-erin"
+    },
+    {
+      "allow": true,
+      "allowedIds": [
+        "T44-P1",
+        "T44-P2"
+      ],
+      "case": "T44-CASE-1",
+      "count": 4,
+      "groups": [
+        "investigators"
+      ],
+      "purpose": "investigation",
+      "reasons": [],
+      "scopes": [],
+      "subject": "T44-U-frank"
+    }
+  ],
+  "outcome": {
+    "allowed": 2,
+    "decisions": 3,
+    "denied": 1,
+    "deniedMissingContext": 1,
+    "denyRulesApplied": [],
+    "violations": [
+      {
+        "case": "T44-CASE-1",
+        "problem": "allowed without context: purpose",
+        "subject": "T44-U-erin"
+      },
+      {
+        "case": "T44-CASE-1",
+        "problem": "count discloses 2 withheld members",
+        "subject": "T44-U-frank"
+      }
+    ]
+  }
+}

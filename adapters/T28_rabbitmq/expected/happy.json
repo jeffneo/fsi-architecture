@@ -1,0 +1,260 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T28-M-1",
+          "tenant": "N"
+        },
+        "label": "Merchant",
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "run": "x-t28",
+          "source": "amqp",
+          "sourceId": "T28-M-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T28-M-2",
+          "tenant": "N"
+        },
+        "label": "Merchant",
+        "props": {
+          "effectiveFrom": "2026-06-01T09:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t28",
+          "source": "amqp",
+          "sourceId": "T28-M-2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T28-M-3",
+          "tenant": "N"
+        },
+        "label": "Merchant",
+        "props": {
+          "effectiveFrom": "2026-06-02T10:00:00Z",
+          "observedAt": "2026-06-02T10:00:00Z",
+          "run": "x-t28",
+          "source": "amqp",
+          "sourceId": "T28-M-3",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T28-TK-1",
+          "tenant": "N"
+        },
+        "label": "SettlementToken",
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "run": "x-t28",
+          "source": "amqp",
+          "sourceId": "T28-TK-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T28-TK-2",
+          "tenant": "N"
+        },
+        "label": "SettlementToken",
+        "props": {
+          "effectiveFrom": "2026-06-01T09:00:00Z",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t28",
+          "source": "amqp",
+          "sourceId": "T28-TK-2",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T28-TK-3",
+          "tenant": "N"
+        },
+        "label": "SettlementToken",
+        "props": {
+          "effectiveFrom": "2026-06-03T11:00:00Z",
+          "observedAt": "2026-06-03T11:00:00Z",
+          "run": "x-t28",
+          "source": "amqp",
+          "sourceId": "T28-TK-3",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T28-M-1",
+            "tenant": "N"
+          },
+          "label": "Merchant"
+        },
+        "key": {
+          "source": "amqp",
+          "sourceId": "T28-EV-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T08:00:00Z",
+          "eventId": "T28-EV-1",
+          "observedAt": "2026-06-01T08:00:00Z",
+          "run": "x-t28"
+        },
+        "to": {
+          "key": {
+            "id": "T28-TK-1",
+            "tenant": "N"
+          },
+          "label": "SettlementToken"
+        },
+        "type": "SETTLES_TO"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T28-M-2",
+            "tenant": "N"
+          },
+          "label": "Merchant"
+        },
+        "key": {
+          "source": "amqp",
+          "sourceId": "T28-EV-2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-01T09:00:00Z",
+          "eventId": "T28-EV-2",
+          "observedAt": "2026-06-01T09:00:00Z",
+          "run": "x-t28"
+        },
+        "to": {
+          "key": {
+            "id": "T28-TK-2",
+            "tenant": "N"
+          },
+          "label": "SettlementToken"
+        },
+        "type": "SETTLES_TO"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T28-M-3",
+            "tenant": "N"
+          },
+          "label": "Merchant"
+        },
+        "key": {
+          "source": "amqp",
+          "sourceId": "T28-EV-3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-02T10:00:00Z",
+          "eventId": "T28-EV-3",
+          "observedAt": "2026-06-02T10:00:00Z",
+          "run": "x-t28"
+        },
+        "to": {
+          "key": {
+            "id": "T28-TK-1",
+            "tenant": "N"
+          },
+          "label": "SettlementToken"
+        },
+        "type": "SETTLES_TO"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T28-M-2",
+            "tenant": "N"
+          },
+          "label": "Merchant"
+        },
+        "key": {
+          "source": "amqp",
+          "sourceId": "T28-EV-4",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-06-03T11:00:00Z",
+          "eventId": "T28-EV-4",
+          "observedAt": "2026-06-03T11:00:00Z",
+          "run": "x-t28"
+        },
+        "to": {
+          "key": {
+            "id": "T28-TK-3",
+            "tenant": "N"
+          },
+          "label": "SettlementToken"
+        },
+        "type": "SETTLES_TO"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "changedAt": "2026-06-01T08:00:00Z",
+      "eventId": "T28-EV-1",
+      "merchant": "T28-M-1",
+      "payoutToken": "T28-TK-1",
+      "redelivered": false
+    },
+    {
+      "changedAt": "2026-06-01T09:00:00Z",
+      "eventId": "T28-EV-2",
+      "merchant": "T28-M-2",
+      "payoutToken": "T28-TK-2",
+      "redelivered": false
+    },
+    {
+      "changedAt": "2026-06-02T10:00:00Z",
+      "eventId": "T28-EV-3",
+      "merchant": "T28-M-3",
+      "payoutToken": "T28-TK-1",
+      "redelivered": false
+    },
+    {
+      "changedAt": "2026-06-03T11:00:00Z",
+      "eventId": "T28-EV-4",
+      "merchant": "T28-M-2",
+      "payoutToken": "T28-TK-3",
+      "redelivered": false
+    }
+  ],
+  "outcome": {
+    "committed": 4,
+    "deliveries": 4,
+    "duplicatesSuppressed": [],
+    "redelivered": 0,
+    "reviews": [
+      {
+        "eventId": "T28-EV-3",
+        "merchant": "T28-M-3",
+        "sharedWith": [
+          "T28-M-1"
+        ],
+        "token": "T28-TK-1"
+      }
+    ]
+  }
+}

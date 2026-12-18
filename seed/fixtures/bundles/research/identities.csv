@@ -1,0 +1,3 @@
+fromId,toId,verified,method,source,observedAt,effectiveFrom,effectiveTo
+RS-P-KERR1,RS-P-KERR2,true,registry match on passport,identity-resolution,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-P-HALE1,RS-P-HALE2,false,name similarity only,identity-resolution,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,

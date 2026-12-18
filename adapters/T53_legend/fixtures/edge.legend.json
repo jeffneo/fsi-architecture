@@ -1,0 +1,552 @@
+{
+  "_type": "data",
+  "elements": [
+    {
+      "_type": "profile",
+      "name": "Release",
+      "package": "T53::governance",
+      "stereotypes": [],
+      "tags": [
+        {
+          "value": "version"
+        },
+        {
+          "value": "releasedOn"
+        },
+        {
+          "value": "status"
+        }
+      ]
+    },
+    {
+      "_type": "Enumeration",
+      "name": "ReportAction",
+      "package": "T53::supervision",
+      "stereotypes": [],
+      "taggedValues": [],
+      "values": [
+        {
+          "stereotypes": [],
+          "taggedValues": [],
+          "value": "NEWT"
+        },
+        {
+          "stereotypes": [],
+          "taggedValues": [],
+          "value": "MODI"
+        },
+        {
+          "stereotypes": [],
+          "taggedValues": [],
+          "value": "TERM"
+        }
+      ]
+    },
+    {
+      "_type": "class",
+      "constraints": [],
+      "name": "TradeReportSubmission",
+      "originalMilestonedProperties": [],
+      "package": "T53::supervision",
+      "properties": [
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "String"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "uti",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "T53::supervision::ReportAction"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "action",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "StrictDate"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "reportDate",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "StrictDate"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "submittedAt",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "String"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "reporterLei",
+          "stereotypes": [],
+          "taggedValues": []
+        },
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "Integer"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 0,
+            "upperBound": 1
+          },
+          "name": "notionalMinor",
+          "stereotypes": [],
+          "taggedValues": []
+        }
+      ],
+      "qualifiedProperties": [],
+      "stereotypes": [],
+      "superTypes": [],
+      "taggedValues": [
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "version"
+          },
+          "value": "2.0.0"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "releasedOn"
+          },
+          "value": "2026-06-10"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "status"
+          },
+          "value": "approved"
+        }
+      ]
+    },
+    {
+      "_type": "class",
+      "constraints": [],
+      "name": "ComplaintCase",
+      "originalMilestonedProperties": [],
+      "package": "T53::supervision",
+      "properties": [
+        {
+          "genericType": {
+            "multiplicityArguments": [],
+            "rawType": {
+              "_type": "packageableType",
+              "fullPath": "String"
+            },
+            "typeArguments": [],
+            "typeVariableValues": []
+          },
+          "multiplicity": {
+            "lowerBound": 1,
+            "upperBound": 1
+          },
+          "name": "caseRef",
+          "stereotypes": [],
+          "taggedValues": []
+        }
+      ],
+      "qualifiedProperties": [],
+      "stereotypes": [],
+      "superTypes": [],
+      "taggedValues": [
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "version"
+          },
+          "value": "2.1.0-SNAPSHOT"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "releasedOn"
+          },
+          "value": "2026-06-12"
+        },
+        {
+          "tag": {
+            "profile": "T53::governance::Release",
+            "value": "status"
+          },
+          "value": "draft"
+        }
+      ]
+    },
+    {
+      "_type": "relational",
+      "filters": [],
+      "includedStores": [],
+      "joins": [],
+      "name": "ReportingDb",
+      "package": "T53::store",
+      "schemas": [
+        {
+          "name": "reg",
+          "tables": [
+            {
+              "columns": [
+                {
+                  "name": "UTI",
+                  "nullable": false,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 52
+                  }
+                },
+                {
+                  "name": "UTI_PREFIX",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 20
+                  }
+                },
+                {
+                  "name": "ACTION_CD",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 4
+                  }
+                },
+                {
+                  "name": "RPT_DATE",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Date"
+                  }
+                },
+                {
+                  "name": "SUBMITTED_AT",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Date"
+                  }
+                },
+                {
+                  "name": "REPORTER_LEI",
+                  "nullable": true,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 20
+                  }
+                }
+              ],
+              "milestoning": [],
+              "name": "TRADE_REPORT",
+              "primaryKey": [
+                "UTI"
+              ]
+            },
+            {
+              "columns": [
+                {
+                  "name": "CASE_REF",
+                  "nullable": false,
+                  "type": {
+                    "_type": "Varchar",
+                    "size": 20
+                  }
+                }
+              ],
+              "milestoning": [],
+              "name": "COMPLAINT",
+              "primaryKey": [
+                "CASE_REF"
+              ]
+            }
+          ],
+          "tabularFunctions": [],
+          "views": []
+        }
+      ],
+      "stereotypes": []
+    },
+    {
+      "_type": "mapping",
+      "associationMappings": [],
+      "classMappings": [
+        {
+          "_type": "relational",
+          "class": "T53::supervision::TradeReportSubmission",
+          "distinct": false,
+          "groupBy": [],
+          "mainTable": {
+            "_type": "Table",
+            "database": "T53::store::ReportingDb",
+            "mainTableDb": "T53::store::ReportingDb",
+            "schema": "reg",
+            "table": "TRADE_REPORT"
+          },
+          "primaryKey": [],
+          "propertyMappings": [
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::TradeReportSubmission",
+                "property": "uti"
+              },
+              "relationalOperation": {
+                "_type": "dynaFunc",
+                "funcName": "concat",
+                "parameters": [
+                  {
+                    "_type": "column",
+                    "column": "UTI_PREFIX",
+                    "table": {
+                      "_type": "Table",
+                      "database": "T53::store::ReportingDb",
+                      "mainTableDb": "T53::store::ReportingDb",
+                      "schema": "reg",
+                      "table": "TRADE_REPORT"
+                    },
+                    "tableAlias": "TRADE_REPORT"
+                  },
+                  {
+                    "_type": "column",
+                    "column": "UTI",
+                    "table": {
+                      "_type": "Table",
+                      "database": "T53::store::ReportingDb",
+                      "mainTableDb": "T53::store::ReportingDb",
+                      "schema": "reg",
+                      "table": "TRADE_REPORT"
+                    },
+                    "tableAlias": "TRADE_REPORT"
+                  }
+                ]
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "enumMappingId": "ReportActionMap",
+              "property": {
+                "class": "T53::supervision::TradeReportSubmission",
+                "property": "action"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "ACTION_CD",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::ReportingDb",
+                  "mainTableDb": "T53::store::ReportingDb",
+                  "schema": "reg",
+                  "table": "TRADE_REPORT"
+                },
+                "tableAlias": "TRADE_REPORT"
+              }
+            },
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::TradeReportSubmission",
+                "property": "reportDate"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "RPT_DATE",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::ReportingDb",
+                  "mainTableDb": "T53::store::ReportingDb",
+                  "schema": "reg",
+                  "table": "TRADE_REPORT"
+                },
+                "tableAlias": "TRADE_REPORT"
+              }
+            }
+          ],
+          "root": false
+        },
+        {
+          "_type": "relational",
+          "class": "T53::supervision::ComplaintCase",
+          "distinct": false,
+          "groupBy": [],
+          "mainTable": {
+            "_type": "Table",
+            "database": "T53::store::ReportingDb",
+            "mainTableDb": "T53::store::ReportingDb",
+            "schema": "reg",
+            "table": "COMPLAINT"
+          },
+          "primaryKey": [],
+          "propertyMappings": [
+            {
+              "_type": "relationalPropertyMapping",
+              "property": {
+                "class": "T53::supervision::ComplaintCase",
+                "property": "caseRef"
+              },
+              "relationalOperation": {
+                "_type": "column",
+                "column": "CASE_REF",
+                "table": {
+                  "_type": "Table",
+                  "database": "T53::store::ReportingDb",
+                  "mainTableDb": "T53::store::ReportingDb",
+                  "schema": "reg",
+                  "table": "COMPLAINT"
+                },
+                "tableAlias": "COMPLAINT"
+              }
+            }
+          ],
+          "root": false
+        }
+      ],
+      "enumerationMappings": [
+        {
+          "enumValueMappings": [
+            {
+              "enumValue": "NEWT",
+              "sourceValues": [
+                {
+                  "_type": "stringSourceValue",
+                  "value": "N"
+                },
+                {
+                  "_type": "stringSourceValue",
+                  "value": "NEWT"
+                }
+              ]
+            },
+            {
+              "enumValue": "MODI",
+              "sourceValues": [
+                {
+                  "_type": "stringSourceValue",
+                  "value": "M"
+                }
+              ]
+            },
+            {
+              "enumValue": "TERM",
+              "sourceValues": [
+                {
+                  "_type": "stringSourceValue",
+                  "value": "T"
+                }
+              ]
+            }
+          ],
+          "enumeration": {
+            "path": "T53::supervision::ReportAction",
+            "type": "ENUMERATION"
+          },
+          "id": "ReportActionMap"
+        }
+      ],
+      "includedMappings": [],
+      "name": "ReportingMapping",
+      "package": "T53::mapping",
+      "tests": []
+    },
+    {
+      "_type": "sectionIndex",
+      "name": "SectionIndex",
+      "package": "__internal__",
+      "sections": [
+        {
+          "_type": "importAware",
+          "elements": [],
+          "imports": [],
+          "parserName": "Pure"
+        },
+        {
+          "_type": "importAware",
+          "elements": [
+            "T53::governance::Release",
+            "T53::supervision::ReportAction",
+            "T53::supervision::TradeReportSubmission",
+            "T53::supervision::ComplaintCase"
+          ],
+          "imports": [],
+          "parserName": "Pure"
+        },
+        {
+          "_type": "default",
+          "elements": [
+            "T53::store::ReportingDb"
+          ],
+          "parserName": "Relational"
+        },
+        {
+          "_type": "importAware",
+          "elements": [
+            "T53::mapping::ReportingMapping"
+          ],
+          "imports": [],
+          "parserName": "Mapping"
+        }
+      ]
+    }
+  ]
+}

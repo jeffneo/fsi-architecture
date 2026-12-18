@@ -1,0 +1,123 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T46-prod-eu-west-1",
+          "tenant": "N"
+        },
+        "label": "Cluster",
+        "props": {
+          "effectiveFrom": "2026-12-10T14:24:12Z",
+          "name": "prod-eu-west-1",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "platform": "kubernetes",
+          "run": "x-t46",
+          "source": "argocd",
+          "sourceId": "prod-eu-west-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T46-graph-graph-prod",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-10T14:24:12Z",
+          "name": "graph-prod",
+          "namespace": "graph",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t46",
+          "source": "argocd",
+          "sourceId": "argocd/graph-prod",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T46-graph-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "argocd",
+          "sourceId": "T46-graph-graph-prod@prod-eu-west-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-10T14:24:12Z",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t46"
+        },
+        "to": {
+          "key": {
+            "id": "T46-prod-eu-west-1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "SCHEDULED_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "application": "graph-prod",
+      "chart": "charts/neo4j",
+      "cluster": "prod-eu-west-1",
+      "deployStartedAt": "2026-12-01T10:00:02Z",
+      "deployedAt": "2026-12-01T10:03:41Z",
+      "id": 7,
+      "initiatedBy": "automated",
+      "namespace": "graph",
+      "repoURL": "https://git.nw.test/platform/graph-deploy.git",
+      "revision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"
+    },
+    {
+      "application": "graph-prod",
+      "chart": "charts/neo4j",
+      "cluster": "prod-eu-west-1",
+      "deployStartedAt": "2026-12-10T14:20:05Z",
+      "deployedAt": "2026-12-10T14:24:12Z",
+      "id": 8,
+      "initiatedBy": "automated",
+      "namespace": "graph",
+      "repoURL": "https://git.nw.test/platform/graph-deploy.git",
+      "revision": "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433"
+    }
+  ],
+  "outcome": {
+    "application": "graph-prod",
+    "automatedPrune": false,
+    "cluster": "prod-eu-west-1",
+    "gitRevision": "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433",
+    "health": "Healthy",
+    "pendingVolumePrunes": [],
+    "problems": [],
+    "releases": [
+      {
+        "from": "2026-12-01T10:03:41Z",
+        "initiatedBy": "automated",
+        "revision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+        "to": "2026-12-10T14:24:12Z"
+      },
+      {
+        "from": "2026-12-10T14:24:12Z",
+        "initiatedBy": "automated",
+        "revision": "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433",
+        "to": null
+      }
+    ],
+    "rollbacks": [],
+    "runningRevision": "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433",
+    "syncStatus": "Synced",
+    "volumeChangesGated": true
+  }
+}

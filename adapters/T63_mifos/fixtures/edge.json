@@ -1,0 +1,220 @@
+{
+ "exportedAt": "2026-03-05T07:00:00Z",
+ "tenantIdentifier": "default",
+ "clients": [
+  {
+   "client": {
+    "id": 21,
+    "accountNo": "000000021",
+    "externalId": "T63-C4",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     10
+    ],
+    "firstname": "Nia",
+    "lastname": "Asante",
+    "displayName": "Nia Asante",
+    "mobileNo": "+00 555 0300",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": [
+    {
+     "id": 3,
+     "client_id": 21,
+     "household_ref": "T63-HH2",
+     "verified": true,
+     "verified_by": "officer.k.mensah",
+     "verified_on": [
+      2026,
+      2,
+      10
+     ],
+     "consent_given": true,
+     "consent_ref": "T63-CONSENT-21",
+     "corrected_on": null
+    }
+   ]
+  },
+  {
+   "client": {
+    "id": 22,
+    "accountNo": "000000022",
+    "externalId": "T63-C5",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     10
+    ],
+    "firstname": "Yaw",
+    "lastname": "Asante",
+    "displayName": "Yaw Asante",
+    "mobileNo": "+00 555 0300",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": []
+  },
+  {
+   "client": {
+    "id": 23,
+    "accountNo": "000000023",
+    "externalId": "T63-C6",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     14
+    ],
+    "firstname": "Esi",
+    "lastname": "Darko",
+    "displayName": "Esi Darko",
+    "mobileNo": "+00 555 0300",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": [
+    {
+     "id": 4,
+     "client_id": 23,
+     "household_ref": "T63-HH2",
+     "verified": true,
+     "verified_by": "officer.k.mensah",
+     "verified_on": [
+      2026,
+      2,
+      10
+     ],
+     "consent_given": true,
+     "consent_ref": "T63-CONSENT-23",
+     "corrected_on": [
+      2026,
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "client": {
+    "id": 24,
+    "accountNo": "000000024",
+    "externalId": "T63-C7",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     15
+    ],
+    "firstname": "Kwame",
+    "lastname": "Ofori",
+    "displayName": "Kwame Ofori",
+    "mobileNo": "+00 555 0411",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": [
+    {
+     "id": 5,
+     "client_id": 24,
+     "household_ref": "T63-HH3",
+     "verified": true,
+     "verified_by": "officer.k.mensah",
+     "verified_on": [
+      2026,
+      2,
+      12
+     ],
+     "consent_given": false,
+     "consent_ref": null,
+     "corrected_on": null
+    }
+   ]
+  },
+  {
+   "client": {
+    "id": 25,
+    "accountNo": "000000025",
+    "externalId": "T63-C8",
+    "status": {
+     "id": 300,
+     "code": "clientStatusType.active",
+     "value": "Active"
+    },
+    "active": true,
+    "activationDate": [
+     2026,
+     1,
+     16
+    ],
+    "firstname": "Abena",
+    "lastname": "Owusu",
+    "displayName": "Abena Owusu",
+    "mobileNo": "+00 555 0412",
+    "officeId": 1,
+    "officeName": "Head Office",
+    "legalForm": {
+     "id": 1,
+     "code": "legalFormType.person",
+     "value": "Person"
+    }
+   },
+   "household": [
+    {
+     "id": 6,
+     "client_id": 25,
+     "household_ref": "T63-HH3",
+     "verified": false,
+     "verified_by": null,
+     "verified_on": null,
+     "consent_given": true,
+     "consent_ref": "T63-CONSENT-25",
+     "corrected_on": null
+    }
+   ]
+  }
+ ]
+}

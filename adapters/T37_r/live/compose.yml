@@ -1,0 +1,18 @@
+# T37 live check: a real R (rocker/r-ver 4.6.2) with the arrow package (26.0.1.1, binary from the dated Posit Package
+# Manager snapshot 2026-12-01). Run by `make verify-live ID=T37` as compose project cf-live-t37; removed afterwards.
+# No ports: the check runs Rscript inside the container on the mounted fixture and reads ./out.
+services:
+  r:
+    image: rocker/r-ver:4.6.2
+    command: ["sh", "-c", "Rscript -e 'options(repos = c(CRAN = \"https://p3m.dev/cran/__linux__/resolute/2026-12-01\")); install.packages(\"arrow\", quiet = TRUE); stopifnot(packageVersion(\"arrow\") == \"26.0.1.1\")' && touch /tmp/ready && sleep infinity"]
+    volumes:
+      - ../fixtures:/in:ro
+      - ./roundtrip.R:/work/roundtrip.R:ro
+      - ./out:/out
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 3s
+      timeout: 3s
+      retries: 100
+      start_period: 10s
+    mem_limit: 1g

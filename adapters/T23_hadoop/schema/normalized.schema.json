@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T23 normalized loan-book row: obligor, facility, vintage and how the obligor resolved",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["obligor", "facility", "vintage", "resolvedObligor", "gap"],
+  "properties": {
+    "obligor": {"type": "string", "minLength": 1},
+    "facility": {"type": "string", "minLength": 1},
+    "vintage": {"type": "integer", "minimum": 1900},
+    "resolvedObligor": {"type": ["string", "null"]},
+    "gap": {"type": "boolean"}
+  }
+}

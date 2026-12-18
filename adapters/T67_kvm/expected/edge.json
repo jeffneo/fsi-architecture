@@ -1,0 +1,636 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T67-graph-prod",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "name": "graph-prod",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "graph-prod",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "t67-graph-core-1",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "hostname": "t67-graph-core-1",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000001",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-graph-core-2",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "hostname": "t67-graph-core-2",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000002",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-graph-core-3",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-01T06:00:00Z",
+          "hostname": "t67-graph-core-3",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000003",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-graph-dr-1",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "hostname": "t67-graph-dr-1",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000004",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-hv-a1",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "hostname": "t67-hv-a1",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "t67-hv-a1",
+          "version": 1,
+          "virtualization": "bare-metal"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-hv-b1",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "hostname": "t67-hv-b1",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "t67-hv-b1",
+          "version": 1,
+          "virtualization": "bare-metal"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-hv-b2",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-01T06:00:00Z",
+          "hostname": "t67-hv-b2",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "t67-hv-b2",
+          "version": 1,
+          "virtualization": "bare-metal"
+        }
+      },
+      {
+        "key": {
+          "id": "t67-hv-c1",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-14T06:00:00Z",
+          "hostname": "t67-hv-c1",
+          "observedAt": "2026-12-14T06:00:00Z",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "t67-hv-c1",
+          "version": 1,
+          "virtualization": "bare-metal"
+        }
+      },
+      {
+        "key": {
+          "id": "T67-dc1-hall-a",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "name": "dc1-hall-a",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "region": "dc1",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "dc1-hall-a",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T67-dc1-hall-b",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "name": "dc1-hall-b",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "region": "dc1",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "dc1-hall-b",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T67-dc2-hall-a",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-14T06:00:00Z",
+          "name": "dc2-hall-a",
+          "observedAt": "2026-12-14T06:00:00Z",
+          "region": "dc2",
+          "run": "x-t67",
+          "source": "libvirt",
+          "sourceId": "dc2-hall-a",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "t67-graph-core-1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000001@dc1-hall-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-graph-core-2",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000002@dc1-hall-b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-b",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-graph-core-3",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000003@dc1-hall-b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-01T06:00:00Z",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-b",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-graph-dr-1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "6b1f0c2e-67a0-4c3b-9d1e-000000000004@dc1-hall-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-hv-a1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "t67-hv-a1@dc1-hall-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-hv-b1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "t67-hv-b1@dc1-hall-b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-b",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-hv-b2",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "t67-hv-b2@dc1-hall-b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-01T06:00:00Z",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc1-hall-b",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "t67-hv-c1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "t67-hv-c1@dc2-hall-a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T06:00:00Z",
+          "observedAt": "2026-12-14T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "T67-dc2-hall-a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T67-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "graph-prod/6b1f0c2e-67a0-4c3b-9d1e-000000000001",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "t67-graph-core-1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T67-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "graph-prod/6b1f0c2e-67a0-4c3b-9d1e-000000000002",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "t67-graph-core-2",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T67-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "graph-prod/6b1f0c2e-67a0-4c3b-9d1e-000000000003",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-01T06:00:00Z",
+          "observedAt": "2026-12-01T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "t67-graph-core-3",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T67-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "libvirt",
+          "sourceId": "graph-prod/6b1f0c2e-67a0-4c3b-9d1e-000000000004",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-15T06:00:00Z",
+          "observedAt": "2026-12-15T06:00:00Z",
+          "run": "x-t67"
+        },
+        "to": {
+          "key": {
+            "id": "t67-graph-dr-1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "db": "graph-prod",
+      "hypervisor": "t67-hv-a1",
+      "memoryMiB": 32768,
+      "observedAt": "2026-12-15T06:00:00Z",
+      "previousHypervisor": null,
+      "role": "primary",
+      "uuid": "6b1f0c2e-67a0-4c3b-9d1e-000000000001",
+      "vcpu": 8,
+      "vm": "t67-graph-core-1",
+      "zone": "dc1-hall-a"
+    },
+    {
+      "db": "graph-prod",
+      "hypervisor": "t67-hv-b1",
+      "memoryMiB": 32768,
+      "observedAt": "2026-12-15T06:00:00Z",
+      "previousHypervisor": null,
+      "role": "primary",
+      "uuid": "6b1f0c2e-67a0-4c3b-9d1e-000000000002",
+      "vcpu": 8,
+      "vm": "t67-graph-core-2",
+      "zone": "dc1-hall-b"
+    },
+    {
+      "db": "graph-prod",
+      "hypervisor": "t67-hv-b2",
+      "memoryMiB": 32768,
+      "observedAt": "2026-12-01T06:00:00Z",
+      "previousHypervisor": null,
+      "role": "primary",
+      "uuid": "6b1f0c2e-67a0-4c3b-9d1e-000000000003",
+      "vcpu": 8,
+      "vm": "t67-graph-core-3",
+      "zone": "dc1-hall-b"
+    },
+    {
+      "db": "graph-prod",
+      "hypervisor": "t67-hv-a1",
+      "memoryMiB": 32768,
+      "observedAt": "2026-12-15T06:00:00Z",
+      "previousHypervisor": "t67-hv-c1",
+      "role": "recovery",
+      "uuid": "6b1f0c2e-67a0-4c3b-9d1e-000000000004",
+      "vcpu": 8,
+      "vm": "t67-graph-dr-1",
+      "zone": "dc1-hall-a"
+    }
+  ],
+  "outcome": {
+    "coLocatedRecovery": [
+      {
+        "primary": "t67-graph-core-1",
+        "recovery": "t67-graph-dr-1",
+        "shared": "hypervisor",
+        "where": "t67-hv-a1"
+      }
+    ],
+    "hypervisors": 4,
+    "lastVerified": {
+      "t67-graph-core-1": "2026-12-15T06:00:00Z",
+      "t67-graph-core-2": "2026-12-15T06:00:00Z",
+      "t67-graph-core-3": "2026-12-01T06:00:00Z",
+      "t67-graph-dr-1": "2026-12-15T06:00:00Z"
+    },
+    "liveMigrations": [
+      {
+        "from": "t67-hv-c1",
+        "seenAt": "2026-12-15T06:00:00Z",
+        "to": "t67-hv-a1",
+        "vm": "t67-graph-dr-1"
+      }
+    ],
+    "primariesSharingZone": [
+      {
+        "db": "graph-prod",
+        "primaries": [
+          "t67-graph-core-2",
+          "t67-graph-core-3"
+        ],
+        "zone": "dc1-hall-b"
+      }
+    ],
+    "staleNeedsVerification": [
+      "t67-graph-core-3"
+    ],
+    "vms": 4
+  }
+}

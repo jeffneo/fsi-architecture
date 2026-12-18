@@ -1,0 +1,120 @@
+{
+ "registeredModels": [
+  {
+   "name": "credit-limit",
+   "usedBy": [
+    "OSDP-CLI"
+   ],
+   "versions": [
+    {
+     "id": "OSMV-CL-3",
+     "version": "3",
+     "status": "approved",
+     "registeredAt": "2026-02-20T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-BUREAU"
+     ],
+     "features": [
+      "OSFE-VEL30"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "fraud-score",
+   "usedBy": [
+    "OSDP-PFS"
+   ],
+   "versions": [
+    {
+     "id": "OSMV-FS-4",
+     "version": "4",
+     "status": "approved",
+     "registeredAt": "2026-03-15T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-TXN"
+     ],
+     "features": []
+    },
+    {
+     "id": "OSMV-FS-5",
+     "version": "5",
+     "status": "pending",
+     "registeredAt": "2026-05-25T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-TXN"
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "name": "collections-priority",
+   "usedBy": [
+    "OSDP-COLL"
+   ],
+   "versions": [
+    {
+     "id": "OSMV-CP-2",
+     "version": "2",
+     "status": "conditional",
+     "registeredAt": "2026-04-10T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-COLL"
+     ],
+     "features": [
+      "OSFE-VEL7",
+      "OSFE-DPD"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "onboarding-risk",
+   "usedBy": [
+    "OSDP-ONB"
+   ],
+   "versions": [
+    {
+     "id": "OSMV-OR-1",
+     "version": "1",
+     "status": "approved",
+     "registeredAt": "2025-12-01T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-APPS-LEGACY"
+     ],
+     "features": []
+    },
+    {
+     "id": "OSMV-OR-2",
+     "version": "2",
+     "status": "approved",
+     "registeredAt": "2026-06-01T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-APPS"
+     ],
+     "features": []
+    }
+   ]
+  },
+  {
+   "name": "sar-triage",
+   "usedBy": [
+    "OSDP-SAR"
+   ],
+   "scope": "fincrime",
+   "versions": [
+    {
+     "id": "OSMV-ST-1",
+     "version": "1",
+     "status": "approved",
+     "registeredAt": "2026-02-01T00:00:00Z",
+     "trainedOn": [
+      "OS-DS-SAR"
+     ],
+     "features": []
+    }
+   ]
+  }
+ ]
+}

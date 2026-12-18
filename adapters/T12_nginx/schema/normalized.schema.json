@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T12 normalized portal request: one access log line, case and correlation ids, route, decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["correlationId", "caseId", "method", "route", "status", "bodyBytes", "portalUser", "upstream", "limit"],
+  "properties": {
+    "correlationId": {"type": ["string", "null"]},
+    "caseId": {"type": ["string", "null"]},
+    "method": {"type": "string"},
+    "route": {"type": "string", "pattern": "^/"},
+    "status": {"type": "integer", "minimum": 100, "maximum": 599},
+    "bodyBytes": {"type": "integer", "minimum": 0},
+    "portalUser": {"type": ["string", "null"]},
+    "upstream": {"type": ["string", "null"]},
+    "limit": {"type": ["string", "null"], "enum": ["PASSED", "REJECTED", "DELAYED", "REJECTED_DRY_RUN", "DELAYED_DRY_RUN", null]}
+  }
+}

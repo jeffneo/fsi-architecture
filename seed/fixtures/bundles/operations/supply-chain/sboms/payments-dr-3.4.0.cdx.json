@@ -1,0 +1,50 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.6",
+ "serialNumber": "urn:uuid:3f1c0a52-0001-4b6e-9a10-000000000005",
+ "version": 1,
+ "metadata": {
+  "tools": {
+   "components": [
+    {
+     "type": "library",
+     "group": "org.cyclonedx",
+     "name": "cyclonedx-maven-plugin",
+     "version": "2.9.3"
+    }
+   ]
+  },
+  "component": {
+   "type": "application",
+   "bom-ref": "pkg:maven/com.example.payments/payments-dr@3.4.0?type=jar",
+   "publisher": "Payments engineering",
+   "group": "com.example.payments",
+   "name": "payments-dr",
+   "version": "3.4.0",
+   "purl": "pkg:maven/com.example.payments/payments-dr@3.4.0?type=jar"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "pkg:maven/com.example.report/pdfgen@3.2.0?type=jar",
+   "group": "com.example.report",
+   "name": "pdfgen",
+   "version": "3.2.0",
+   "scope": "required",
+   "purl": "pkg:maven/com.example.report/pdfgen@3.2.0?type=jar"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "pkg:maven/com.example.payments/payments-dr@3.4.0?type=jar",
+   "dependsOn": [
+    "pkg:maven/com.example.report/pdfgen@3.2.0?type=jar"
+   ]
+  },
+  {
+   "ref": "pkg:maven/com.example.report/pdfgen@3.2.0?type=jar",
+   "dependsOn": []
+  }
+ ]
+}

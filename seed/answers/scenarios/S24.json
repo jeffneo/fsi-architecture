@@ -1,0 +1,185 @@
+{
+  "scenario": "S24",
+  "question": "Where do treaty chains return exposure to the same group or leave gaps?",
+  "cases": {
+    "positive": {
+      "params": {
+        "programId": "IN-PRG-A",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-A1",
+          "IN-LY-A2",
+          "IN-LY-A3"
+        ],
+        "gaps": [],
+        "returnsToGroup": [
+          {
+            "layer": "IN-LY-A1",
+            "reinsurer": "IN-P-RE2",
+            "group": "IN-P-GRP",
+            "shareBps": 4000
+          }
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-A1",
+          "IN-LY-A2",
+          "IN-LY-A3"
+        ],
+        "gaps": [],
+        "returnsToGroup": [
+          {
+            "layer": "IN-LY-A1",
+            "reinsurer": "IN-P-RE2",
+            "group": "IN-P-GRP",
+            "shareBps": 4000
+          }
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-A1",
+          "IN-LY-A3",
+          "IN-LY-A2"
+        ],
+        "gaps": [
+          [
+            1500000000,
+            2500000000
+          ],
+          [
+            2500000000,
+            5000000000
+          ]
+        ],
+        "returnsToGroup": []
+      },
+      "why": "In waterfall order the layers run 5m-15m, 15m-25m and 25m-50m above a 5m retention: no gap. Tidewater Re, 40% of the first layer, has belonged to Harbourline Group (the cedent's own parent) since 2025-11-01, so that share returns to the group. The spreadsheet lists the 25m layer before the 15m one and reports two false gaps; Tidewater's name does not carry the Harbourline brand, so it misses the return."
+    },
+    "near_miss": {
+      "params": {
+        "programId": "IN-PRG-B",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-B1",
+          "IN-LY-B2"
+        ],
+        "gaps": [],
+        "returnsToGroup": []
+      },
+      "graph": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-B1",
+          "IN-LY-B2"
+        ],
+        "gaps": [],
+        "returnsToGroup": []
+      },
+      "baseline": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-B1",
+          "IN-LY-B2"
+        ],
+        "gaps": [],
+        "returnsToGroup": [
+          {
+            "layer": "IN-LY-B1",
+            "reinsurer": "IN-P-RE4",
+            "group": "IN-P-CED",
+            "shareBps": 10000
+          }
+        ]
+      },
+      "why": "Harbourline Specialty Re shares the cedent's brand but belongs to Velmont Reinsurance Group: no return to the group. The name check flags it."
+    },
+    "out_of_time": {
+      "params": {
+        "programId": "IN-PRG-C",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-C1",
+          "IN-LY-C3"
+        ],
+        "gaps": [
+          [
+            400000000,
+            700000000
+          ]
+        ],
+        "returnsToGroup": []
+      },
+      "graph": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-C1",
+          "IN-LY-C3"
+        ],
+        "gaps": [
+          [
+            400000000,
+            700000000
+          ]
+        ],
+        "returnsToGroup": []
+      },
+      "baseline": {
+        "visible": true,
+        "waterfall": [
+          "IN-LY-C1",
+          "IN-LY-C2",
+          "IN-LY-C3"
+        ],
+        "gaps": [],
+        "returnsToGroup": []
+      },
+      "why": "The 4m-7m layer expired on 2026-04-01 and was not renewed. As of 2026-06-30 the programme has a gap between 4m and 7m; the spreadsheet does not track expiry and shows full cover."
+    },
+    "restricted": {
+      "params": {
+        "programId": "IN-PRG-D",
+        "asOf": "2026-06-30T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "The political risk programme is ceded-confidential; without the scope it is not visible, including its placement with Tidewater Re."
+    }
+  },
+  "comparison": {
+    "metric": "gaps and returns to the cedent's group over the four cases: found, missed and false findings",
+    "graph": {
+      "found": 2,
+      "missed": 0,
+      "falseFindings": 0
+    },
+    "baseline": {
+      "found": 0,
+      "missed": 2,
+      "falseFindings": 3
+    }
+  }
+}

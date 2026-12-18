@@ -1,0 +1,221 @@
+{
+  "scenario": "S07",
+  "question": "When a guarantor weakens, how quickly can you identify every potentially affected issue?",
+  "cases": {
+    "positive": {
+      "params": {
+        "guarantorId": "FD-P-HALV",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "issues": [
+          {
+            "issueId": "FD-S-B1",
+            "support": [
+              "contractual",
+              "group"
+            ]
+          },
+          {
+            "issueId": "FD-S-B2",
+            "support": [
+              "contractual"
+            ]
+          },
+          {
+            "issueId": "FD-S-B3",
+            "support": [
+              "group"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "issues": [
+          {
+            "issueId": "FD-S-B1",
+            "support": [
+              "contractual",
+              "group"
+            ]
+          },
+          {
+            "issueId": "FD-S-B2",
+            "support": [
+              "contractual"
+            ]
+          },
+          {
+            "issueId": "FD-S-B3",
+            "support": [
+              "group"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "issues": [
+          {
+            "issueId": "FD-S-B1",
+            "support": [
+              "watchlist"
+            ]
+          },
+          {
+            "issueId": "FD-S-B3",
+            "support": [
+              "watchlist"
+            ]
+          },
+          {
+            "issueId": "FD-S-B4",
+            "support": [
+              "watchlist"
+            ]
+          }
+        ]
+      },
+      "why": "Halvard Holdings guarantees B1 (issued by its finance subsidiary: two paths, one issue listed once with both kinds of support) and B2 (issued by unrelated Nordlys Energi, guarantee from 2026-03-15), and controls Halvard Real Estate (60%, filed, from 2026-04-01), issuer of B3. The watchlist misses B2 and refers B4 of Halvard Shipping, a name-alike outside the group."
+    },
+    "near_miss": {
+      "params": {
+        "guarantorId": "FD-P-VEST",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "issues": [
+          {
+            "issueId": "FD-S-B5",
+            "support": [
+              "contractual"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "issues": [
+          {
+            "issueId": "FD-S-B5",
+            "support": [
+              "contractual"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "issues": [
+          {
+            "issueId": "FD-S-B5",
+            "support": [
+              "watchlist"
+            ]
+          },
+          {
+            "issueId": "FD-S-B6",
+            "support": [
+              "watchlist"
+            ]
+          }
+        ]
+      },
+      "why": "Vestmark's keepwell supports B5 (contractual). Its 15% stake in Grauberg Chemie is an inferred, unverified group link, not support: B6 must not be referred. The watchlist refers it."
+    },
+    "out_of_time": {
+      "params": {
+        "guarantorId": "FD-P-HALV",
+        "asOf": "2026-02-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "issues": [
+          {
+            "issueId": "FD-S-B1",
+            "support": [
+              "contractual",
+              "group"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "issues": [
+          {
+            "issueId": "FD-S-B1",
+            "support": [
+              "contractual",
+              "group"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "issues": [
+          {
+            "issueId": "FD-S-B1",
+            "support": [
+              "watchlist"
+            ]
+          },
+          {
+            "issueId": "FD-S-B4",
+            "support": [
+              "watchlist"
+            ]
+          }
+        ]
+      },
+      "why": "On 2026-02-01 the B2 guarantee (2026-03-15) and the Halvard Real Estate acquisition (2026-04-01) were not in force: only B1 is affected. The watchlist as it stood then still refers the name-alike B4."
+    },
+    "restricted": {
+      "params": {
+        "guarantorId": "FD-P-KORA",
+        "asOf": "2026-06-01T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "issues": [
+          {
+            "issueId": "FD-S-B8",
+            "support": [
+              "issuer"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "issues": [
+          {
+            "issueId": "FD-S-B8",
+            "support": [
+              "issuer"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "issues": [
+          {
+            "issueId": "FD-S-B8",
+            "support": [
+              "watchlist"
+            ]
+          }
+        ]
+      },
+      "why": "Kora's guarantee of the private placement B7 is private-side; a public-side analyst sees only Kora's own bond B8, with no hint of B7. The watchlist entry for B7 is private-side too."
+    }
+  },
+  "comparison": {
+    "metric": "affected issues missed (recall) and irrelevant referrals, over the four cases",
+    "graph": {
+      "missedIssues": 0,
+      "irrelevantReferrals": 0
+    },
+    "baseline": {
+      "missedIssues": 1,
+      "irrelevantReferrals": 3
+    }
+  }
+}

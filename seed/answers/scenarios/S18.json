@@ -1,0 +1,551 @@
+{
+  "scenario": "S18",
+  "question": "How long does it take to reconstruct an order through retries, venue hops and cancels?",
+  "cases": {
+    "positive": {
+      "params": {
+        "orderKey": "TRSOR->TRFIRM|2026-06-02|P-700",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "orders": [
+          "C-701",
+          "C-702",
+          "C-703",
+          "C-704",
+          "P-700"
+        ],
+        "timeline": [
+          [
+            1,
+            "P-700",
+            "new"
+          ],
+          [
+            2,
+            "C-701",
+            "new"
+          ],
+          [
+            3,
+            "C-701",
+            "trade"
+          ],
+          [
+            4,
+            "C-702",
+            "replaced"
+          ],
+          [
+            5,
+            "C-702",
+            "trade"
+          ],
+          [
+            6,
+            "C-703",
+            "canceled"
+          ],
+          [
+            7,
+            "C-704",
+            "new"
+          ],
+          [
+            8,
+            "C-704",
+            "trade"
+          ],
+          [
+            9,
+            "C-704",
+            "trade"
+          ]
+        ],
+        "fills": [
+          [
+            "C-701",
+            "C-701-E1",
+            200
+          ],
+          [
+            "C-702",
+            "C-702-E1",
+            100
+          ],
+          [
+            "C-704",
+            "C-704-E1",
+            300
+          ],
+          [
+            "C-704",
+            "C-704-E2",
+            400
+          ]
+        ],
+        "filledQty": 1000,
+        "gaps": [
+          [
+            "TRSOR->TRFIRM",
+            8,
+            8,
+            true
+          ]
+        ]
+      },
+      "graph": {
+        "visible": true,
+        "orders": [
+          "C-701",
+          "C-702",
+          "C-703",
+          "C-704",
+          "P-700"
+        ],
+        "timeline": [
+          [
+            1,
+            "P-700",
+            "new"
+          ],
+          [
+            2,
+            "C-701",
+            "new"
+          ],
+          [
+            3,
+            "C-701",
+            "trade"
+          ],
+          [
+            4,
+            "C-702",
+            "replaced"
+          ],
+          [
+            5,
+            "C-702",
+            "trade"
+          ],
+          [
+            6,
+            "C-703",
+            "canceled"
+          ],
+          [
+            7,
+            "C-704",
+            "new"
+          ],
+          [
+            8,
+            "C-704",
+            "trade"
+          ],
+          [
+            9,
+            "C-704",
+            "trade"
+          ]
+        ],
+        "fills": [
+          [
+            "C-701",
+            "C-701-E1",
+            200
+          ],
+          [
+            "C-702",
+            "C-702-E1",
+            100
+          ],
+          [
+            "C-704",
+            "C-704-E1",
+            300
+          ],
+          [
+            "C-704",
+            "C-704-E2",
+            400
+          ]
+        ],
+        "filledQty": 1000,
+        "gaps": [
+          [
+            "TRSOR->TRFIRM",
+            8,
+            8,
+            true
+          ]
+        ]
+      },
+      "baseline": {
+        "visible": true,
+        "orders": [
+          "C-701",
+          "C-702",
+          "C-703",
+          "C-704",
+          "P-700"
+        ],
+        "timeline": [
+          [
+            1,
+            "P-700",
+            "new"
+          ],
+          [
+            2,
+            "C-701",
+            "new"
+          ],
+          [
+            3,
+            "C-701",
+            "trade"
+          ],
+          [
+            4,
+            "C-702",
+            "replaced"
+          ],
+          [
+            5,
+            "C-702",
+            "trade"
+          ],
+          [
+            6,
+            "C-703",
+            "canceled"
+          ],
+          [
+            7,
+            "C-704",
+            "new"
+          ],
+          [
+            9,
+            "C-704",
+            "trade"
+          ],
+          [
+            5,
+            "C-702",
+            "trade"
+          ]
+        ],
+        "fills": [
+          [
+            "C-701",
+            "C-701-E1",
+            200
+          ],
+          [
+            "C-702",
+            "C-702-E1",
+            100
+          ],
+          [
+            "C-704",
+            "C-704-E2",
+            400
+          ],
+          [
+            "C-702",
+            "C-702-E1",
+            100
+          ]
+        ],
+        "filledQty": 800,
+        "gaps": []
+      },
+      "why": "P-700 routed C-701, replaced it with C-702, cancelled C-703 and sent C-704. The drop copy lost seq 8 (C-704-E1, 300) and resent seq 5 as PossDup. The Aeron replay fills the gap, and the replay is dropped: 4 distinct fills, 1000. Log search counts C-702-E1 twice and misses C-704-E1 (800)."
+    },
+    "near_miss": {
+      "params": {
+        "orderKey": "TRSOR->TRFIRM|2026-06-02|P-800",
+        "asOf": "2026-06-04T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "orders": [
+          "C-801",
+          "P-800"
+        ],
+        "timeline": [
+          [
+            10,
+            "P-800",
+            "new"
+          ],
+          [
+            11,
+            "C-801",
+            "new"
+          ],
+          [
+            12,
+            "C-801",
+            "trade"
+          ]
+        ],
+        "fills": [
+          [
+            "C-801",
+            "C-801-E1",
+            500
+          ]
+        ],
+        "filledQty": 500,
+        "gaps": []
+      },
+      "graph": {
+        "visible": true,
+        "orders": [
+          "C-801",
+          "P-800"
+        ],
+        "timeline": [
+          [
+            10,
+            "P-800",
+            "new"
+          ],
+          [
+            11,
+            "C-801",
+            "new"
+          ],
+          [
+            12,
+            "C-801",
+            "trade"
+          ]
+        ],
+        "fills": [
+          [
+            "C-801",
+            "C-801-E1",
+            500
+          ]
+        ],
+        "filledQty": 500,
+        "gaps": []
+      },
+      "baseline": {
+        "visible": true,
+        "orders": [
+          "C-801",
+          "P-800"
+        ],
+        "timeline": [
+          [
+            10,
+            "P-800",
+            "new"
+          ],
+          [
+            11,
+            "C-801",
+            "new"
+          ],
+          [
+            12,
+            "C-801",
+            "trade"
+          ],
+          [
+            1,
+            "P-800",
+            "new"
+          ],
+          [
+            2,
+            "C-801",
+            "new"
+          ],
+          [
+            3,
+            "C-801",
+            "trade"
+          ]
+        ],
+        "fills": [
+          [
+            "C-801",
+            "C-801-E1",
+            500
+          ],
+          [
+            "C-801",
+            "C-801-E1",
+            200
+          ]
+        ],
+        "filledQty": 700,
+        "gaps": []
+      },
+      "why": "P-800/C-801 on 2026-06-02 filled 500. On 2026-06-03 the router reused the same ClOrdIDs and ExecID for 200 more. Scoped by trade date the order has 500; the log search mixes in the next day (700)."
+    },
+    "out_of_time": {
+      "params": {
+        "orderKey": "TRSOR->TRFIRM|2026-06-02|P-700",
+        "asOf": "2026-06-02T13:00:01.200Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": true,
+        "orders": [
+          "C-701",
+          "C-702",
+          "P-700"
+        ],
+        "timeline": [
+          [
+            1,
+            "P-700",
+            "new"
+          ],
+          [
+            2,
+            "C-701",
+            "new"
+          ],
+          [
+            3,
+            "C-701",
+            "trade"
+          ],
+          [
+            4,
+            "C-702",
+            "replaced"
+          ]
+        ],
+        "fills": [
+          [
+            "C-701",
+            "C-701-E1",
+            200
+          ]
+        ],
+        "filledQty": 200,
+        "gaps": []
+      },
+      "graph": {
+        "visible": true,
+        "orders": [
+          "C-701",
+          "C-702",
+          "P-700"
+        ],
+        "timeline": [
+          [
+            1,
+            "P-700",
+            "new"
+          ],
+          [
+            2,
+            "C-701",
+            "new"
+          ],
+          [
+            3,
+            "C-701",
+            "trade"
+          ],
+          [
+            4,
+            "C-702",
+            "replaced"
+          ]
+        ],
+        "fills": [
+          [
+            "C-701",
+            "C-701-E1",
+            200
+          ]
+        ],
+        "filledQty": 200,
+        "gaps": []
+      },
+      "baseline": {
+        "visible": true,
+        "orders": [
+          "C-701",
+          "C-702",
+          "P-700"
+        ],
+        "timeline": [
+          [
+            1,
+            "P-700",
+            "new"
+          ],
+          [
+            2,
+            "C-701",
+            "new"
+          ],
+          [
+            3,
+            "C-701",
+            "trade"
+          ],
+          [
+            4,
+            "C-702",
+            "replaced"
+          ]
+        ],
+        "fills": [
+          [
+            "C-701",
+            "C-701-E1",
+            200
+          ]
+        ],
+        "filledQty": 200,
+        "gaps": []
+      },
+      "why": "At 13:00:01.200 only C-701-E1 (200) has filled and C-702 is the live replacement; the gap has not happened yet. Both methods agree."
+    },
+    "restricted": {
+      "params": {
+        "orderKey": "TRSOR->TRFIRM|2026-06-02|P-900",
+        "asOf": "2026-06-03T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "visible": false
+      },
+      "graph": {
+        "visible": false
+      },
+      "baseline": {
+        "visible": false
+      },
+      "why": "P-900 is on TR-ACC-R1 (surveillance-restricted); the persona has no scopes."
+    }
+  },
+  "comparison": {
+    "metric": "missing and extra fills against the true distinct executions",
+    "graph": {
+      "missingFills": 0,
+      "extraFills": 0
+    },
+    "baseline": {
+      "missingFills": 1,
+      "extraFills": 2
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-E1",
+      "lastPx": 251000,
+      "lastQty": 100,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-E3",
+      "lastPx": 251200,
+      "lastQty": 200,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-E5",
+      "lastPx": 251300,
+      "lastQty": 300,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O1"
+    },
+    {
+      "batch": 1,
+      "duplicate": false,
+      "execId": "T60-E2",
+      "lastPx": 251100,
+      "lastQty": 500,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O2"
+    },
+    {
+      "batch": 2,
+      "duplicate": false,
+      "execId": "T60-E4",
+      "lastPx": 250900,
+      "lastQty": 50,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O3"
+    },
+    {
+      "batch": 2,
+      "duplicate": false,
+      "execId": "T60-E6",
+      "lastPx": 250800,
+      "lastQty": 75,
+      "orderKey": "T60BRK->T60FIRM|2026-06-02|T60-O3"
+    }
+  ],
+  "outcome": {
+    "batchLimit": 4,
+    "batches": 2,
+    "duplicates": 0,
+    "filledQtyByOrder": {
+      "T60BRK->T60FIRM|2026-06-02|T60-O1": 600,
+      "T60BRK->T60FIRM|2026-06-02|T60-O2": 500,
+      "T60BRK->T60FIRM|2026-06-02|T60-O3": 125
+    },
+    "fills": 6,
+    "maxBatchSize": 4,
+    "maxFillsPerOrder": 3,
+    "orders": 3,
+    "records": 6,
+    "singleValueMapWouldKeep": 3
+  }
+}

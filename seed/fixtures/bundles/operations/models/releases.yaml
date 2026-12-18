@@ -1,0 +1,16 @@
+# Model serving releases (release digests, synthetic): which model version each endpoint served when, and whether
+# the release went out under a validation override.
+endpoints:
+  - {id: OSEP-CL-PROD, name: credit-limit-prod}
+  - {id: OSEP-FS-PROD, name: fraud-score-prod}
+  - {id: OSEP-OR-PROD, name: onboarding-risk-prod}
+  - {id: OSEP-COLL-RULES, name: collections-rules-engine}
+  - {id: OSEP-ST-PROD, name: sar-triage-prod, scope: fincrime}
+releases:
+  - {id: OSRL-CL-3, endpoint: OSEP-CL-PROD, model: OSMV-CL-3, from: "2026-03-01T00:00:00Z", override: false}
+  - {id: OSRL-FS-4, endpoint: OSEP-FS-PROD, model: OSMV-FS-4, from: "2026-04-01T00:00:00Z", override: true}
+  - {id: OSRL-OR-1, endpoint: OSEP-OR-PROD, model: OSMV-OR-1, from: "2026-01-01T00:00:00Z", to: "2026-06-10T00:00:00Z",
+     override: false}
+  - {id: OSRL-OR-2, endpoint: OSEP-OR-PROD, model: OSMV-OR-2, from: "2026-06-10T00:00:00Z", override: false}
+  - {id: OSRL-ST-1, endpoint: OSEP-ST-PROD, model: OSMV-ST-1, from: "2026-02-15T00:00:00Z", override: false,
+     scope: fincrime}

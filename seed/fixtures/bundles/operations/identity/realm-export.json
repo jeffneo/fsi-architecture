@@ -1,0 +1,122 @@
+{
+ "realm": "cf-ops",
+ "enabled": true,
+ "roles": {
+  "realm": [
+   {
+    "name": "default-roles-cf-ops",
+    "composite": true,
+    "composites": {
+     "realm": [
+      "offline_access"
+     ]
+    }
+   },
+   {
+    "name": "offline_access"
+   },
+   {
+    "name": "pii-reader",
+    "description": "Read customer master data"
+   },
+   {
+    "name": "risk-reader",
+    "composite": true,
+    "composites": {
+     "realm": [
+      "pii-reader"
+     ]
+    },
+    "description": "Risk analytics; includes PII read"
+   },
+   {
+    "name": "sar-reader",
+    "description": "Read suspicious activity reports"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "risk-readers",
+   "path": "/risk-readers",
+   "realmRoles": [
+    "risk-reader"
+   ],
+   "subGroups": [
+    {
+     "name": "ops-analysts",
+     "path": "/risk-readers/ops-analysts",
+     "realmRoles": [],
+     "subGroups": []
+    }
+   ]
+  },
+  {
+   "name": "contractors",
+   "path": "/contractors",
+   "realmRoles": [],
+   "subGroups": []
+  },
+  {
+   "name": "fincrime-analysts",
+   "path": "/fincrime-analysts",
+   "realmRoles": [
+    "sar-reader"
+   ],
+   "subGroups": []
+  }
+ ],
+ "users": [
+  {
+   "id": "OU-ALICE",
+   "username": "ops-alice",
+   "enabled": true,
+   "email": "ops-alice@example.test",
+   "emailVerified": true,
+   "groups": [
+    "/risk-readers/ops-analysts"
+   ],
+   "realmRoles": [
+    "default-roles-cf-ops"
+   ]
+  },
+  {
+   "id": "OU-BOB",
+   "username": "ops-bob",
+   "enabled": true,
+   "email": "ops-bob@example.test",
+   "emailVerified": true,
+   "groups": [
+    "/contractors"
+   ],
+   "realmRoles": [
+    "default-roles-cf-ops",
+    "pii-reader"
+   ]
+  },
+  {
+   "id": "OU-CAROL",
+   "username": "ops-carol",
+   "enabled": true,
+   "email": "ops-carol@example.test",
+   "emailVerified": true,
+   "groups": [],
+   "realmRoles": [
+    "default-roles-cf-ops"
+   ]
+  },
+  {
+   "id": "OU-DAN",
+   "username": "ops-dan",
+   "enabled": true,
+   "email": "ops-dan@example.test",
+   "emailVerified": true,
+   "groups": [
+    "/fincrime-analysts"
+   ],
+   "realmRoles": [
+    "default-roles-cf-ops"
+   ]
+  }
+ ]
+}

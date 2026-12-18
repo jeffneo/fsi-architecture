@@ -1,0 +1,20 @@
+# Runtime inventory (dependency YAML, synthetic): which workload runs which image when, and who owns each application.
+# Image digests and builds are in releases.json (release digests); SBOMs per build in sboms/.
+owners:
+  trading-api: Trading platform team
+  trading-dr: Trading platform team
+  payments-api: Payments engineering
+  payments-dr: Payments engineering
+  screening-api: Financial crime engineering
+workloads:
+  - {id: OS-W-TRD, name: trading-api, namespace: trading, replicas: 3, app: trading-api,
+     images: [{image: OS-I-TRD-1, from: "2026-05-20T06:00:00Z"}]}
+  - {id: OS-W-TRDDR, name: trading-dr, namespace: trading-dr, replicas: 2, app: trading-dr,
+     images: [{image: OS-I-TRDDR-1, from: "2026-05-20T06:30:00Z"}]}
+  - {id: OS-W-PAY, name: payments-api, namespace: payments, replicas: 3, app: payments-api,
+     images: [{image: OS-I-PAY-1, from: "2026-05-01T06:00:00Z"}]}
+  - {id: OS-W-PAYDR, name: payments-dr, namespace: payments-dr, replicas: 2, app: payments-dr,
+     images: [{image: OS-I-PAYDR-1, from: "2026-04-01T06:00:00Z", to: "2026-06-01T06:00:00Z"},
+              {image: OS-I-PAYDR-2, from: "2026-06-01T06:00:00Z"}]}
+  - {id: OS-W-SCR, name: screening-api, namespace: fincrime, replicas: 2, app: screening-api, scope: fincrime,
+     images: [{image: OS-I-SCR-1, from: "2026-05-01T06:00:00Z"}]}

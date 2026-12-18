@@ -1,0 +1,105 @@
+# T83 happy fixture: an excerpt of FIBO (EDM Council, MIT licence), release master_2026Q3, modules
+# BE/LegalEntities/LegalPersons and BE/OwnershipAndControl/{OwnershipParties,ControlParties,CorporateOwnership,
+# CorporateControl}. Only the aligned classes' type, label, definition, subClassOf, equivalentClass and
+# disjointWith triples (with their anonymous class expressions) and each module's versionIRI are kept.
+@prefix cmns-cls: <https://www.omg.org/spec/Commons/Classifiers/> .
+@prefix cmns-org: <https://www.omg.org/spec/Commons/Organizations/> .
+@prefix cmns-pts: <https://www.omg.org/spec/Commons/PartiesAndSituations/> .
+@prefix cmns-rlcmp: <https://www.omg.org/spec/Commons/RolesAndCompositions/> .
+@prefix fibo-be-le-fbo: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/FormalBusinessOrganizations/> .
+@prefix fibo-be-le-lei: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LEIEntities/> .
+@prefix fibo-be-le-lp: <https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/> .
+@prefix fibo-be-oac-cctl: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateControl/> .
+@prefix fibo-be-oac-cown: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/CorporateOwnership/> .
+@prefix fibo-be-oac-cpty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/ControlParties/> .
+@prefix fibo-be-oac-opty: <https://spec.edmcouncil.org/fibo/ontology/BE/OwnershipAndControl/OwnershipParties/> .
+@prefix fibo-fnd-agr-ctr: <https://spec.edmcouncil.org/fibo/ontology/FND/Agreements/Contracts/> .
+@prefix fibo-fnd-oac-ctl: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Control/> .
+@prefix fibo-fnd-oac-own: <https://spec.edmcouncil.org/fibo/ontology/FND/OwnershipAndControl/Ownership/> .
+@prefix fibo-fnd-rel-rel: <https://spec.edmcouncil.org/fibo/ontology/FND/Relations/Relations/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+fibo-be-le-lp: a owl:Ontology ;
+    owl:versionIRI <https://spec.edmcouncil.org/fibo/ontology/BE/20251201/LegalEntities/LegalPersons/> .
+
+fibo-be-oac-cpty: a owl:Ontology ;
+    owl:versionIRI <https://spec.edmcouncil.org/fibo/ontology/BE/20250301/OwnershipAndControl/ControlParties/> .
+
+fibo-be-oac-cpty:ControlledParty a owl:Class ;
+    rdfs:label "controlled party" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass cmns-pts:Party ;
+            owl:onProperty cmns-rlcmp:isPlayedBy ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        fibo-fnd-oac-ctl:ControlledThing ;
+    skos:definition "person or organization over which some party exercises some form of authority or influence with respect to some situation" .
+
+fibo-be-oac-cpty:EntityControllingParty a owl:Class ;
+    rdfs:label "entity controlling party" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-oac-ctl:isControllingPartyOf ;
+            owl:someValuesFrom cmns-org:LegalEntity ],
+        fibo-fnd-oac-ctl:ControllingParty ;
+    skos:definition "party that has the authority to control some legal entity" .
+
+fibo-be-oac-cctl: a owl:Ontology ;
+    owl:versionIRI <https://spec.edmcouncil.org/fibo/ontology/BE/20250301/OwnershipAndControl/CorporateControl/> .
+
+fibo-be-oac-cctl:GlobalUltimateParent a owl:Class ;
+    rdfs:label "global ultimate parent" ;
+    rdfs:subClassOf fibo-be-oac-cctl:TotalControllingInterestParty ;
+    skos:definition "party that is recognized as the ultimate parent of a given organization world-wide" .
+
+fibo-be-oac-cown: a owl:Ontology ;
+    owl:versionIRI <https://spec.edmcouncil.org/fibo/ontology/BE/20260701/OwnershipAndControl/CorporateOwnership/> .
+
+fibo-be-oac-opty: a owl:Ontology ;
+    owl:versionIRI <https://spec.edmcouncil.org/fibo/ontology/BE/20250301/OwnershipAndControl/OwnershipParties/> .
+
+fibo-be-oac-opty:EntityOwner a owl:Class ;
+    rdfs:label "entity owner" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-fnd-rel-rel:holds ;
+            owl:someValuesFrom fibo-fnd-oac-own:OwnersEquity ],
+        fibo-fnd-oac-own:Owner ;
+    skos:definition "owner (person, group of people, or other business entity) that owns, or holds an ownership interest in, a formal business organization" .
+
+fibo-be-oac-opty:EntityOwnership a owl:Class ;
+    rdfs:label "entity ownership" ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty fibo-be-oac-opty:hasOwningEntity ;
+            owl:someValuesFrom cmns-org:LegalPerson ],
+        [ a owl:Restriction ;
+            owl:onClass fibo-be-le-lei:RelationshipStatus ;
+            owl:onProperty cmns-cls:isClassifiedBy ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onDataRange xsd:decimal ;
+            owl:onProperty fibo-be-le-lei:hasOwnershipPercentage ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass fibo-be-le-lei:RelationshipQualifier ;
+            owl:onProperty fibo-fnd-agr-ctr:isQualifiedBy ],
+        [ a owl:Restriction ;
+            owl:minQualifiedCardinality "0"^^xsd:nonNegativeInteger ;
+            owl:onClass [ a owl:Class ;
+                    owl:unionOf ( fibo-fnd-oac-own:OwnersEquity fibo-fnd-agr-ctr:Contract ) ] ;
+            owl:onProperty fibo-fnd-rel-rel:isConferredBy ],
+        [ a owl:Restriction ;
+            owl:onProperty fibo-be-oac-opty:hasOwnedEntity ;
+            owl:someValuesFrom [ a owl:Class ;
+                    owl:unionOf ( fibo-be-le-fbo:NotForProfitOrganization fibo-be-le-lp:BusinessEntity cmns-org:LegalEntity ) ] ],
+        fibo-fnd-oac-own:Ownership ;
+    skos:definition "ownership by some party of an interest in some non-governmental formal organization" .
+
+cmns-org:LegalEntity a owl:Class ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass <https://www.omg.org/spec/Commons/RegulatoryAgencies/Jurisdiction> ;
+            owl:onProperty <https://www.omg.org/spec/Commons/RegulatoryAgencies/isOrganizedIn> ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ] .
+

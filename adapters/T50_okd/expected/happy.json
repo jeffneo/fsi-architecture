@@ -1,0 +1,102 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T50-CL1",
+          "tenant": "N"
+        },
+        "label": "Cluster",
+        "props": {
+          "effectiveFrom": "2026-11-20T10:12:00Z",
+          "name": "okd-platform",
+          "observedAt": "2026-11-20T10:12:00Z",
+          "platform": "openshift",
+          "platformVersion": "4.20.0-okd-scos.11",
+          "run": "x-t50",
+          "source": "okd",
+          "sourceId": "clusterversion/version",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T50-graph-graph-prod",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-11-20T10:12:00Z",
+          "name": "graph-prod",
+          "namespace": "graph",
+          "observedAt": "2026-11-20T10:12:00Z",
+          "replicas": 1,
+          "run": "x-t50",
+          "source": "okd",
+          "sourceId": "graph/graph-prod",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T50-graph-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "okd",
+          "sourceId": "T50-graph-graph-prod@T50-CL1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-11-20T10:12:00Z",
+          "observedAt": "2026-11-20T10:12:00Z",
+          "run": "x-t50"
+        },
+        "to": {
+          "key": {
+            "id": "T50-CL1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "SCHEDULED_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "boltService": "LoadBalancer",
+      "distribution": "OKD",
+      "fsGroup": 1000680000,
+      "namespace": "graph",
+      "release": "graph-prod",
+      "routes": [
+        {
+          "name": "browser",
+          "targetPort": "http",
+          "termination": "edge"
+        }
+      ],
+      "runAsUser": 1000680000,
+      "storageClass": "zonal-ssd-csi",
+      "storageClassExists": true,
+      "uidRange": "1000680000/10000",
+      "version": "4.20.0-okd-scos.11",
+      "volumeBindingMode": "WaitForFirstConsumer"
+    }
+  ],
+  "outcome": {
+    "blockers": [],
+    "deployable": true,
+    "distribution": "OKD 4.20.0-okd-scos.11",
+    "release": "graph-prod",
+    "remaining": "non-root volume permissions need a pod writing to the bound volume on the cluster",
+    "vendorSupport": "unconfirmed: confirm Neo4j support for OKD 4.20.0-okd-scos.11 exactly"
+  }
+}

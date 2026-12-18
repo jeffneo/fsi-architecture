@@ -1,0 +1,143 @@
+{
+  "scenario": "S29",
+  "question": "Which vulnerable library versions actually reach critical deployed trading services?",
+  "cases": {
+    "positive": {
+      "params": {
+        "vulnerabilityId": "OV-2026-0001",
+        "criticality": "critical",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affected": [
+          {
+            "service": "OS-TRD",
+            "application": "trading-api",
+            "package": "com.example.xml:fastxml-parser@2.3.1",
+            "owner": "Trading platform team"
+          }
+        ],
+        "unassessed": [
+          {
+            "service": "OS-TRD",
+            "application": "trading-dr",
+            "package": "com.example.xml:fastxml-parser@2.3.1",
+            "owner": "Trading platform team"
+          }
+        ]
+      },
+      "graph": {
+        "affected": [
+          {
+            "service": "OS-TRD",
+            "application": "trading-api",
+            "package": "com.example.xml:fastxml-parser@2.3.1",
+            "owner": "Trading platform team"
+          }
+        ],
+        "unassessed": [
+          {
+            "service": "OS-TRD",
+            "application": "trading-dr",
+            "package": "com.example.xml:fastxml-parser@2.3.1",
+            "owner": "Trading platform team"
+          }
+        ]
+      },
+      "baseline": {
+        "affected": [
+          {
+            "service": "OS-PAY",
+            "application": "payments-api",
+            "package": "com.example.xml:fastxml-parser@2.3.1",
+            "owner": "Payments engineering"
+          }
+        ],
+        "unassessed": []
+      },
+      "why": "fastxml-parser 2.3.1 ships in three deployed builds: transitively (through fixengine 5.0.0) in trading-api and trading-dr, directly in payments-api. VEX marks trading-api exploitable and payments-api not affected; trading-dr has no statement, so it is unassessed, not exploitable. The repository heads have moved trading to fixengine 5.1.0, so the repository search misses what is deployed and flags payments-api, which VEX clears."
+    },
+    "near_miss": {
+      "params": {
+        "vulnerabilityId": "OV-2026-0002",
+        "criticality": "critical",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affected": [],
+        "unassessed": []
+      },
+      "graph": {
+        "affected": [],
+        "unassessed": []
+      },
+      "baseline": {
+        "affected": [
+          {
+            "service": "OS-TRD",
+            "application": "trading-api",
+            "package": "com.example.json:tinyjson-schema@1.9.0",
+            "owner": "Trading platform team"
+          }
+        ],
+        "unassessed": []
+      },
+      "why": "The advisory is for com.example.json:tinyjson 1.9.0. trading-api ships tinyjson-schema 1.9.0, a different artifact with the same version; no build includes tinyjson. A substring search on the artifact name matches it."
+    },
+    "out_of_time": {
+      "params": {
+        "vulnerabilityId": "OV-2026-0003",
+        "criticality": "critical",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affected": [],
+        "unassessed": []
+      },
+      "graph": {
+        "affected": [],
+        "unassessed": []
+      },
+      "baseline": {
+        "affected": [],
+        "unassessed": []
+      },
+      "why": "pdfgen 3.1.0 was in payments-dr's image OS-I-PAYDR-1, replaced on 2026-06-01T06:00Z by OS-I-PAYDR-2 (pdfgen 3.2.0). On 2026-06-05 nothing deployed carries it, although the VEX statement for payments-dr still says exploitable. The repository head also has 3.2.0, so both are right."
+    },
+    "restricted": {
+      "params": {
+        "vulnerabilityId": "OV-2026-0004",
+        "criticality": "critical",
+        "asOf": "2026-06-05T00:00:00Z",
+        "scopes": []
+      },
+      "truth": {
+        "affected": [],
+        "unassessed": []
+      },
+      "graph": {
+        "affected": [],
+        "unassessed": []
+      },
+      "baseline": {
+        "affected": [],
+        "unassessed": []
+      },
+      "why": "namematch 0.8.0 is deployed only in screening-api (service OS-SCR, scope fincrime). A reviewer without fincrime sees nothing; both apply the scope."
+    }
+  },
+  "comparison": {
+    "metric": "missed / false affected services",
+    "graph": {
+      "missed": 0,
+      "false": 0
+    },
+    "baseline": {
+      "missed": 1,
+      "false": 2
+    }
+  }
+}

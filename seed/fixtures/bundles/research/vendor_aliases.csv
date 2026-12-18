@@ -1,0 +1,8 @@
+vendorName,partyId,method,source,observedAt,effectiveFrom,effectiveTo
+CORVANE PLASTICS GMBH,RS-P-CPLA,exact,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+Corvane Plastics,RS-P-CPLA,alias-table,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+Polymerwerk Saale,RS-P-PWS,alias-table,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+Corvane Logistics GmbH,RS-P-CLOG,exact,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+Corvane Plastics GmbH,RS-P-CPLA,exact,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+Corvan Plastik A.S.,RS-P-CPAS,exact,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+Lyonnaise Moulage,RS-P-LYMT,alias-table,vendor-master,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,

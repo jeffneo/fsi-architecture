@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T11 normalized replay container: compose service, image digest, edition, plugins, fixture mounts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "service", "image", "imageDigest", "edition", "plugins", "fixtureMounts", "credentialsInConfig"],
+  "properties": {
+    "project": {"type": ["string", "null"]},
+    "service": {"type": ["string", "null"]},
+    "image": {"type": "string", "minLength": 1},
+    "imageDigest": {"type": ["string", "null"], "pattern": "@sha256:[0-9a-f]{64}$"},
+    "edition": {"type": ["string", "null"], "enum": ["enterprise", "community", null]},
+    "plugins": {"type": "array", "items": {"type": "string"}},
+    "fixtureMounts": {"type": "array", "items": {"type": "string"}},
+    "credentialsInConfig": {"type": "array", "items": {"type": "string", "description": "variable names only, never values"}}
+  }
+}

@@ -1,0 +1,694 @@
+{
+  "collectedAt": "2026-12-15T09:00:00Z",
+  "production": {
+    "image": "neo4j:2026.11.0-enterprise",
+    "edition": "enterprise",
+    "plugins": [
+      "apoc",
+      "graph-data-science"
+    ]
+  },
+  "containers": [
+    {
+      "Id": "0597f7fdc32e4a100f2ddb5b222c335a4cfc72e93f9fa3688c3d5685f2fabe0e",
+      "Created": "2026-12-18T12:45:14.06585372Z",
+      "Path": "tini",
+      "Args": [
+        "-g",
+        "--",
+        "/startup/docker-entrypoint.sh",
+        "neo4j"
+      ],
+      "State": {
+        "Status": "created",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "0001-01-01T00:00:00Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "Image": "sha256:483d0402a3cbf889832b113dda32439fe690ee2420b6575f9e0ce11ba53127e7",
+      "ResolvConfPath": "",
+      "HostnamePath": "",
+      "HostsPath": "",
+      "LogPath": "",
+      "Name": "/t11-cap-happy",
+      "RestartCount": 0,
+      "Driver": "overlay2",
+      "Platform": "linux",
+      "MountLabel": "",
+      "ProcessLabel": "",
+      "AppArmorProfile": "",
+      "ExecIDs": null,
+      "HostConfig": {
+        "Binds": null,
+        "ContainerIDFile": "",
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {}
+        },
+        "NetworkMode": "bridge",
+        "PortBindings": {},
+        "RestartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        },
+        "AutoRemove": false,
+        "VolumeDriver": "",
+        "VolumesFrom": null,
+        "ConsoleSize": [
+          0,
+          0
+        ],
+        "CapAdd": null,
+        "CapDrop": null,
+        "CgroupnsMode": "private",
+        "Dns": [],
+        "DnsOptions": [],
+        "DnsSearch": [],
+        "ExtraHosts": null,
+        "GroupAdd": null,
+        "IpcMode": "private",
+        "Cgroup": "",
+        "Links": null,
+        "OomScoreAdj": 0,
+        "PidMode": "",
+        "Privileged": false,
+        "PublishAllPorts": false,
+        "ReadonlyRootfs": false,
+        "SecurityOpt": null,
+        "UTSMode": "",
+        "UsernsMode": "",
+        "ShmSize": 67108864,
+        "Runtime": "runc",
+        "Isolation": "",
+        "CpuShares": 0,
+        "Memory": 0,
+        "NanoCpus": 0,
+        "CgroupParent": "",
+        "BlkioWeight": 0,
+        "BlkioWeightDevice": [],
+        "BlkioDeviceReadBps": [],
+        "BlkioDeviceWriteBps": [],
+        "BlkioDeviceReadIOps": [],
+        "BlkioDeviceWriteIOps": [],
+        "CpuPeriod": 0,
+        "CpuQuota": 0,
+        "CpuRealtimePeriod": 0,
+        "CpuRealtimeRuntime": 0,
+        "CpusetCpus": "",
+        "CpusetMems": "",
+        "Devices": [],
+        "DeviceCgroupRules": null,
+        "DeviceRequests": null,
+        "MemoryReservation": 0,
+        "MemorySwap": 0,
+        "MemorySwappiness": null,
+        "OomKillDisable": false,
+        "PidsLimit": null,
+        "Ulimits": [],
+        "CpuCount": 0,
+        "CpuPercent": 0,
+        "IOMaximumIOps": 0,
+        "IOMaximumBandwidth": 0,
+        "Mounts": [
+          {
+            "Type": "volume",
+            "Source": "t11-replay_fixtures",
+            "Target": "/import",
+            "ReadOnly": true
+          }
+        ],
+        "MaskedPaths": [
+          "/proc/asound",
+          "/proc/acpi",
+          "/proc/interrupts",
+          "/proc/kcore",
+          "/proc/keys",
+          "/proc/latency_stats",
+          "/proc/timer_list",
+          "/proc/timer_stats",
+          "/proc/sched_debug",
+          "/proc/scsi",
+          "/sys/firmware",
+          "/sys/devices/virtual/powercap"
+        ],
+        "ReadonlyPaths": [
+          "/proc/bus",
+          "/proc/fs",
+          "/proc/irq",
+          "/proc/sys",
+          "/proc/sysrq-trigger"
+        ]
+      },
+      "GraphDriver": {
+        "Data": {
+          "ID": "0597f7fdc32e4a100f2ddb5b222c335a4cfc72e93f9fa3688c3d5685f2fabe0e",
+          "LowerDir": "/var/lib/docker/overlay2/a6d6e8e1768b08b79d8d694270332ff3284ba3fb7f66d93edb7c9865660ce027-init/diff:/var/lib/docker/overlay2/4833c442584ba7cf21c7ea5850e723256a5bf443c68dd536202cb751e51175db/diff:/var/lib/docker/overlay2/997c83f9d850a0a16d8516f5f40ca04f9abdce22df28ad93e6759959eb055d43/diff:/var/lib/docker/overlay2/e5338e0b6ab834c6d5c2e0b7e4a6d1bb05b22f12d79fbaefafae2e2c104c4903/diff:/var/lib/docker/overlay2/d5cbfa62e4476d5c8789518fad2d0cb6f74b6ca5ee0a241b5124a6e5a7f65717/diff:/var/lib/docker/overlay2/0f6c1df8311c565c269878606845ed89e492c38c0a3882dbe7b6046455d6f5ca/diff",
+          "MergedDir": "/var/lib/docker/overlay2/a6d6e8e1768b08b79d8d694270332ff3284ba3fb7f66d93edb7c9865660ce027/merged",
+          "UpperDir": "/var/lib/docker/overlay2/a6d6e8e1768b08b79d8d694270332ff3284ba3fb7f66d93edb7c9865660ce027/diff",
+          "WorkDir": "/var/lib/docker/overlay2/a6d6e8e1768b08b79d8d694270332ff3284ba3fb7f66d93edb7c9865660ce027/work"
+        },
+        "Name": "overlay2"
+      },
+      "Mounts": [
+        {
+          "Type": "volume",
+          "Name": "919f7da437b51d2365c2de1f2eff07fc328864aee6b070bccb270d74a455c340",
+          "Source": "/var/lib/docker/volumes/919f7da437b51d2365c2de1f2eff07fc328864aee6b070bccb270d74a455c340/_data",
+          "Destination": "/logs",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        },
+        {
+          "Type": "volume",
+          "Name": "t11-replay_fixtures",
+          "Source": "/var/lib/docker/volumes/t11-replay_fixtures/_data",
+          "Destination": "/import",
+          "Driver": "local",
+          "Mode": "z",
+          "RW": false,
+          "Propagation": ""
+        },
+        {
+          "Type": "volume",
+          "Name": "1b49716c59f6d6f4bc0a5cb8ec9d679722027c08df1577be8052aedb4cdf4257",
+          "Source": "/var/lib/docker/volumes/1b49716c59f6d6f4bc0a5cb8ec9d679722027c08df1577be8052aedb4cdf4257/_data",
+          "Destination": "/data",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        }
+      ],
+      "Config": {
+        "Hostname": "0597f7fdc32e",
+        "Domainname": "",
+        "User": "",
+        "AttachStdin": false,
+        "AttachStdout": true,
+        "AttachStderr": true,
+        "ExposedPorts": {
+          "7473/tcp": {},
+          "7474/tcp": {},
+          "7687/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "NEO4J_PLUGINS=[\"apoc\"]",
+          "NEO4J_ACCEPT_LICENSE_AGREEMENT=eval",
+          "NEO4J_AUTH_PATH=/run/secrets/neo4j_auth",
+          "PATH=/var/lib/neo4j/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "NEO4J_SHA256=62dc802466f9d3696ef90eb6ae1dee93d174cb6168ea7542335a92c66f7dcde4",
+          "NEO4J_TARBALL=neo4j-enterprise-2026.11.0-unix.tar.gz",
+          "NEO4J_EDITION=enterprise",
+          "NEO4J_HOME=/var/lib/neo4j",
+          "LANG=C.UTF-8"
+        ],
+        "Cmd": [
+          "neo4j"
+        ],
+        "Image": "neo4j:2026.11.0-enterprise",
+        "Volumes": {
+          "/data": {},
+          "/logs": {}
+        },
+        "WorkingDir": "/var/lib/neo4j",
+        "Entrypoint": [
+          "tini",
+          "-g",
+          "--",
+          "/startup/docker-entrypoint.sh"
+        ],
+        "OnBuild": null,
+        "Labels": {
+          "com.docker.compose.project": "t11-replay",
+          "com.docker.compose.service": "graph"
+        }
+      },
+      "NetworkSettings": {
+        "Bridge": "",
+        "SandboxID": "",
+        "SandboxKey": "",
+        "Ports": {},
+        "HairpinMode": false,
+        "LinkLocalIPv6Address": "",
+        "LinkLocalIPv6PrefixLen": 0,
+        "SecondaryIPAddresses": null,
+        "SecondaryIPv6Addresses": null,
+        "EndpointID": "",
+        "Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "IPAddress": "",
+        "IPPrefixLen": 0,
+        "IPv6Gateway": "",
+        "MacAddress": "",
+        "Networks": {
+          "bridge": {
+            "IPAMConfig": null,
+            "Links": null,
+            "Aliases": null,
+            "MacAddress": "",
+            "DriverOpts": null,
+            "GwPriority": 0,
+            "NetworkID": "",
+            "EndpointID": "",
+            "Gateway": "",
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "DNSNames": null
+          }
+        }
+      }
+    },
+    {
+      "Id": "5a217d2b26a114f078026c0c27552a139a9dd9a434ce74d59b895528287c9415",
+      "Created": "2026-12-18T12:45:14.191672845Z",
+      "Path": "tini",
+      "Args": [
+        "-g",
+        "--",
+        "/startup/docker-entrypoint.sh",
+        "neo4j"
+      ],
+      "State": {
+        "Status": "created",
+        "Running": false,
+        "Paused": false,
+        "Restarting": false,
+        "OOMKilled": false,
+        "Dead": false,
+        "Pid": 0,
+        "ExitCode": 0,
+        "Error": "",
+        "StartedAt": "0001-01-01T00:00:00Z",
+        "FinishedAt": "0001-01-01T00:00:00Z"
+      },
+      "Image": "sha256:130ca0ca8699f3b7330ae0f16ca1c61315b8d8a8f7dc338316c672188fd23a8f",
+      "ResolvConfPath": "",
+      "HostnamePath": "",
+      "HostsPath": "",
+      "LogPath": "",
+      "Name": "/t11-cap-edge",
+      "RestartCount": 0,
+      "Driver": "overlay2",
+      "Platform": "linux",
+      "MountLabel": "",
+      "ProcessLabel": "",
+      "AppArmorProfile": "",
+      "ExecIDs": null,
+      "HostConfig": {
+        "Binds": null,
+        "ContainerIDFile": "",
+        "LogConfig": {
+          "Type": "json-file",
+          "Config": {}
+        },
+        "NetworkMode": "bridge",
+        "PortBindings": {},
+        "RestartPolicy": {
+          "Name": "no",
+          "MaximumRetryCount": 0
+        },
+        "AutoRemove": false,
+        "VolumeDriver": "",
+        "VolumesFrom": null,
+        "ConsoleSize": [
+          0,
+          0
+        ],
+        "CapAdd": null,
+        "CapDrop": null,
+        "CgroupnsMode": "private",
+        "Dns": [],
+        "DnsOptions": [],
+        "DnsSearch": [],
+        "ExtraHosts": null,
+        "GroupAdd": null,
+        "IpcMode": "private",
+        "Cgroup": "",
+        "Links": null,
+        "OomScoreAdj": 0,
+        "PidMode": "",
+        "Privileged": false,
+        "PublishAllPorts": false,
+        "ReadonlyRootfs": false,
+        "SecurityOpt": null,
+        "UTSMode": "",
+        "UsernsMode": "",
+        "ShmSize": 67108864,
+        "Runtime": "runc",
+        "Isolation": "",
+        "CpuShares": 0,
+        "Memory": 0,
+        "NanoCpus": 0,
+        "CgroupParent": "",
+        "BlkioWeight": 0,
+        "BlkioWeightDevice": [],
+        "BlkioDeviceReadBps": [],
+        "BlkioDeviceWriteBps": [],
+        "BlkioDeviceReadIOps": [],
+        "BlkioDeviceWriteIOps": [],
+        "CpuPeriod": 0,
+        "CpuQuota": 0,
+        "CpuRealtimePeriod": 0,
+        "CpuRealtimeRuntime": 0,
+        "CpusetCpus": "",
+        "CpusetMems": "",
+        "Devices": [],
+        "DeviceCgroupRules": null,
+        "DeviceRequests": null,
+        "MemoryReservation": 0,
+        "MemorySwap": 0,
+        "MemorySwappiness": null,
+        "OomKillDisable": false,
+        "PidsLimit": null,
+        "Ulimits": [],
+        "CpuCount": 0,
+        "CpuPercent": 0,
+        "IOMaximumIOps": 0,
+        "IOMaximumBandwidth": 0,
+        "Mounts": [
+          {
+            "Type": "volume",
+            "Source": "t11-replay_fixtures",
+            "Target": "/import",
+            "ReadOnly": true
+          }
+        ],
+        "MaskedPaths": [
+          "/proc/asound",
+          "/proc/acpi",
+          "/proc/interrupts",
+          "/proc/kcore",
+          "/proc/keys",
+          "/proc/latency_stats",
+          "/proc/timer_list",
+          "/proc/timer_stats",
+          "/proc/sched_debug",
+          "/proc/scsi",
+          "/sys/firmware",
+          "/sys/devices/virtual/powercap"
+        ],
+        "ReadonlyPaths": [
+          "/proc/bus",
+          "/proc/fs",
+          "/proc/irq",
+          "/proc/sys",
+          "/proc/sysrq-trigger"
+        ]
+      },
+      "GraphDriver": {
+        "Data": {
+          "ID": "5a217d2b26a114f078026c0c27552a139a9dd9a434ce74d59b895528287c9415",
+          "LowerDir": "/var/lib/docker/overlay2/e8070c579d0c6102d09400a69ab65855b10c91bbe436c2c9833832e7da8a7f7f-init/diff:/var/lib/docker/overlay2/8e689c7c15fa65dd2d378c7270bcd07885219e33ae57a9029d1264870e3c6580/diff:/var/lib/docker/overlay2/3e9cc0a5194537890bc291b4cfd9db19d7f7144a08504f345dc1e2fc66eaa40c/diff:/var/lib/docker/overlay2/62e81b99e5f9e1b54d84779f5e402b119273c4acaa67d9bcf5e32fdc9da1a549/diff:/var/lib/docker/overlay2/130745c973d679113ee2bf324ea9dfee3b3890ddc1a54a735acc1c39d8bbc3d1/diff:/var/lib/docker/overlay2/0f6c1df8311c565c269878606845ed89e492c38c0a3882dbe7b6046455d6f5ca/diff",
+          "MergedDir": "/var/lib/docker/overlay2/e8070c579d0c6102d09400a69ab65855b10c91bbe436c2c9833832e7da8a7f7f/merged",
+          "UpperDir": "/var/lib/docker/overlay2/e8070c579d0c6102d09400a69ab65855b10c91bbe436c2c9833832e7da8a7f7f/diff",
+          "WorkDir": "/var/lib/docker/overlay2/e8070c579d0c6102d09400a69ab65855b10c91bbe436c2c9833832e7da8a7f7f/work"
+        },
+        "Name": "overlay2"
+      },
+      "Mounts": [
+        {
+          "Type": "volume",
+          "Name": "c5a018959fb22d7965dbd3541032a8b76b7b2d33b0b8cda4c459984a5c4bb107",
+          "Source": "/var/lib/docker/volumes/c5a018959fb22d7965dbd3541032a8b76b7b2d33b0b8cda4c459984a5c4bb107/_data",
+          "Destination": "/logs",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        },
+        {
+          "Type": "volume",
+          "Name": "fba36aa391ccc93c89c91abf39e3189a55f1d6067a5eb8185ecfe62715682aef",
+          "Source": "/var/lib/docker/volumes/fba36aa391ccc93c89c91abf39e3189a55f1d6067a5eb8185ecfe62715682aef/_data",
+          "Destination": "/data",
+          "Driver": "local",
+          "Mode": "",
+          "RW": true,
+          "Propagation": ""
+        },
+        {
+          "Type": "volume",
+          "Name": "t11-replay_fixtures",
+          "Source": "/var/lib/docker/volumes/t11-replay_fixtures/_data",
+          "Destination": "/import",
+          "Driver": "local",
+          "Mode": "z",
+          "RW": false,
+          "Propagation": ""
+        }
+      ],
+      "Config": {
+        "Hostname": "5a217d2b26a1",
+        "Domainname": "",
+        "User": "",
+        "AttachStdin": false,
+        "AttachStdout": true,
+        "AttachStderr": true,
+        "ExposedPorts": {
+          "7473/tcp": {},
+          "7474/tcp": {},
+          "7687/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+          "NEO4J_PLUGINS=[\"apoc\"]",
+          "NEO4J_ACCEPT_LICENSE_AGREEMENT=eval",
+          "NEO4J_AUTH=neo4j/t11-dummy-pass-0000",
+          "PATH=/var/lib/neo4j/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "NEO4J_SHA256=46a1484145d57073a6094b1ac958bf6ae1ec25b5f6969f248d1403df46715950",
+          "NEO4J_TARBALL=neo4j-enterprise-2026.10.2-unix.tar.gz",
+          "NEO4J_EDITION=enterprise",
+          "NEO4J_HOME=/var/lib/neo4j",
+          "LANG=C.UTF-8"
+        ],
+        "Cmd": [
+          "neo4j"
+        ],
+        "Image": "neo4j:2026.10.2-enterprise",
+        "Volumes": {
+          "/data": {},
+          "/logs": {}
+        },
+        "WorkingDir": "/var/lib/neo4j",
+        "Entrypoint": [
+          "tini",
+          "-g",
+          "--",
+          "/startup/docker-entrypoint.sh"
+        ],
+        "OnBuild": null,
+        "Labels": {
+          "com.docker.compose.project": "t11-replay",
+          "com.docker.compose.service": "graph-prev"
+        }
+      },
+      "NetworkSettings": {
+        "Bridge": "",
+        "SandboxID": "",
+        "SandboxKey": "",
+        "Ports": {},
+        "HairpinMode": false,
+        "LinkLocalIPv6Address": "",
+        "LinkLocalIPv6PrefixLen": 0,
+        "SecondaryIPAddresses": null,
+        "SecondaryIPv6Addresses": null,
+        "EndpointID": "",
+        "Gateway": "",
+        "GlobalIPv6Address": "",
+        "GlobalIPv6PrefixLen": 0,
+        "IPAddress": "",
+        "IPPrefixLen": 0,
+        "IPv6Gateway": "",
+        "MacAddress": "",
+        "Networks": {
+          "bridge": {
+            "IPAMConfig": null,
+            "Links": null,
+            "Aliases": null,
+            "MacAddress": "",
+            "DriverOpts": null,
+            "GwPriority": 0,
+            "NetworkID": "",
+            "EndpointID": "",
+            "Gateway": "",
+            "IPAddress": "",
+            "IPPrefixLen": 0,
+            "IPv6Gateway": "",
+            "GlobalIPv6Address": "",
+            "GlobalIPv6PrefixLen": 0,
+            "DNSNames": null
+          }
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "Id": "sha256:483d0402a3cbf889832b113dda32439fe690ee2420b6575f9e0ce11ba53127e7",
+      "RepoTags": [
+        "neo4j:2026.11.0-enterprise",
+        "neo4j:enterprise"
+      ],
+      "RepoDigests": [
+        "neo4j@sha256:9713fd248aaecad2e8201de9f859c7f4119f5112277cadd750c5bb3337231878"
+      ],
+      "Parent": "",
+      "Comment": "buildkit.dockerfile.v0",
+      "Created": "2026-12-10T20:17:57.731917481Z",
+      "DockerVersion": "",
+      "Author": "",
+      "Architecture": "arm64",
+      "Variant": "v8",
+      "Os": "linux",
+      "Size": 911531373,
+      "GraphDriver": {
+        "Data": {
+          "LowerDir": "/var/lib/docker/overlay2/997c83f9d850a0a16d8516f5f40ca04f9abdce22df28ad93e6759959eb055d43/diff:/var/lib/docker/overlay2/e5338e0b6ab834c6d5c2e0b7e4a6d1bb05b22f12d79fbaefafae2e2c104c4903/diff:/var/lib/docker/overlay2/d5cbfa62e4476d5c8789518fad2d0cb6f74b6ca5ee0a241b5124a6e5a7f65717/diff:/var/lib/docker/overlay2/0f6c1df8311c565c269878606845ed89e492c38c0a3882dbe7b6046455d6f5ca/diff",
+          "MergedDir": "/var/lib/docker/overlay2/4833c442584ba7cf21c7ea5850e723256a5bf443c68dd536202cb751e51175db/merged",
+          "UpperDir": "/var/lib/docker/overlay2/4833c442584ba7cf21c7ea5850e723256a5bf443c68dd536202cb751e51175db/diff",
+          "WorkDir": "/var/lib/docker/overlay2/4833c442584ba7cf21c7ea5850e723256a5bf443c68dd536202cb751e51175db/work"
+        },
+        "Name": "overlay2"
+      },
+      "RootFS": {
+        "Type": "layers",
+        "Layers": [
+          "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+          "sha256:572349f647897a8c1cf94c7596db56a3e74d66a86044ed28f430329028272152",
+          "sha256:c009871d3b82332f64e4704bd71968d5ebdddde1ad14d5eb513f5821725738f2",
+          "sha256:95732dd0cc2b5aa762de2e864e4e384af81e657f5cdf0c9141b033d51b9d791f",
+          "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+        ]
+      },
+      "Metadata": {
+        "LastTagTime": "0001-01-01T00:00:00Z"
+      },
+      "Config": {
+        "Cmd": [
+          "neo4j"
+        ],
+        "Entrypoint": [
+          "tini",
+          "-g",
+          "--",
+          "/startup/docker-entrypoint.sh"
+        ],
+        "Env": [
+          "PATH=/var/lib/neo4j/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "NEO4J_SHA256=62dc802466f9d3696ef90eb6ae1dee93d174cb6168ea7542335a92c66f7dcde4",
+          "NEO4J_TARBALL=neo4j-enterprise-2026.11.0-unix.tar.gz",
+          "NEO4J_EDITION=enterprise",
+          "NEO4J_HOME=/var/lib/neo4j",
+          "LANG=C.UTF-8"
+        ],
+        "ExposedPorts": {
+          "7473/tcp": {},
+          "7474/tcp": {},
+          "7687/tcp": {}
+        },
+        "Labels": null,
+        "OnBuild": null,
+        "User": "",
+        "Volumes": {
+          "/data": {},
+          "/logs": {}
+        },
+        "WorkingDir": "/var/lib/neo4j"
+      }
+    },
+    {
+      "Id": "sha256:130ca0ca8699f3b7330ae0f16ca1c61315b8d8a8f7dc338316c672188fd23a8f",
+      "RepoTags": [
+        "neo4j:2026.10.2-enterprise"
+      ],
+      "RepoDigests": [
+        "neo4j@sha256:c567abc73a76f3ae5ebc1b4d325deb18deb1d4a386011b6a44753793fddbc1e2"
+      ],
+      "Parent": "",
+      "Comment": "buildkit.dockerfile.v0",
+      "Created": "2026-12-02T06:18:23.37248999Z",
+      "DockerVersion": "",
+      "Author": "",
+      "Architecture": "arm64",
+      "Variant": "v8",
+      "Os": "linux",
+      "Size": 871963629,
+      "GraphDriver": {
+        "Data": {
+          "LowerDir": "/var/lib/docker/overlay2/3e9cc0a5194537890bc291b4cfd9db19d7f7144a08504f345dc1e2fc66eaa40c/diff:/var/lib/docker/overlay2/62e81b99e5f9e1b54d84779f5e402b119273c4acaa67d9bcf5e32fdc9da1a549/diff:/var/lib/docker/overlay2/130745c973d679113ee2bf324ea9dfee3b3890ddc1a54a735acc1c39d8bbc3d1/diff:/var/lib/docker/overlay2/0f6c1df8311c565c269878606845ed89e492c38c0a3882dbe7b6046455d6f5ca/diff",
+          "MergedDir": "/var/lib/docker/overlay2/8e689c7c15fa65dd2d378c7270bcd07885219e33ae57a9029d1264870e3c6580/merged",
+          "UpperDir": "/var/lib/docker/overlay2/8e689c7c15fa65dd2d378c7270bcd07885219e33ae57a9029d1264870e3c6580/diff",
+          "WorkDir": "/var/lib/docker/overlay2/8e689c7c15fa65dd2d378c7270bcd07885219e33ae57a9029d1264870e3c6580/work"
+        },
+        "Name": "overlay2"
+      },
+      "RootFS": {
+        "Type": "layers",
+        "Layers": [
+          "sha256:1f75ccad0a0d377a87a5f8c58b8a254a5dcfb680fe54cc9cce526208b85968ea",
+          "sha256:c1848762d2a6fd00d78fc50e7d470fc604a0b1fddecc311f81a7c41b375c4b81",
+          "sha256:2fdb6da6e87e0b65d35bdbce6bd812ef98bc4eecfccfcafe328205b8794b9e59",
+          "sha256:c126f4c993ca16822a5382d81d3e9113fa059e0f6d37deb73c8808b5b3c4df7b",
+          "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+        ]
+      },
+      "Metadata": {
+        "LastTagTime": "0001-01-01T00:00:00Z"
+      },
+      "Config": {
+        "Cmd": [
+          "neo4j"
+        ],
+        "Entrypoint": [
+          "tini",
+          "-g",
+          "--",
+          "/startup/docker-entrypoint.sh"
+        ],
+        "Env": [
+          "PATH=/var/lib/neo4j/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "JAVA_HOME=/opt/java/openjdk",
+          "NEO4J_SHA256=46a1484145d57073a6094b1ac958bf6ae1ec25b5f6969f248d1403df46715950",
+          "NEO4J_TARBALL=neo4j-enterprise-2026.10.2-unix.tar.gz",
+          "NEO4J_EDITION=enterprise",
+          "NEO4J_HOME=/var/lib/neo4j",
+          "LANG=C.UTF-8"
+        ],
+        "ExposedPorts": {
+          "7473/tcp": {},
+          "7474/tcp": {},
+          "7687/tcp": {}
+        },
+        "Labels": null,
+        "OnBuild": null,
+        "User": "",
+        "Volumes": {
+          "/data": {},
+          "/logs": {}
+        },
+        "WorkingDir": "/var/lib/neo4j"
+      }
+    }
+  ]
+}

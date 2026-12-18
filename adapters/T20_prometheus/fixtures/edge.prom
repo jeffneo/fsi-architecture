@@ -1,0 +1,16 @@
+# Synthetic scrape: the database is healthy but the payments feed has stalled for six hours; an exporter puts
+# customer identifiers in labels; the page cache metric is missing (a Community edition or renamed prefix).
+# TYPE neo4j_dbms_bolt_connections_running gauge
+neo4j_dbms_bolt_connections_running 5
+# TYPE neo4j_database_neo4j_transaction_committed_total counter
+neo4j_database_neo4j_transaction_committed_total 190211
+# TYPE neo4j_database_neo4j_transaction_active_read gauge
+neo4j_database_neo4j_transaction_active_read 2
+# TYPE cf_feed_lag_seconds gauge
+cf_feed_lag_seconds{db="neo4j",feed="payments"} 21600 1780653600000
+cf_feed_lag_seconds{db="neo4j",feed="positions"} 38 1780653600000
+# TYPE cf_case_lookup_seconds gauge
+cf_case_lookup_seconds{api="investigation",account_id="AC-55120",customer="Northwind Fabrics Ltd"} 0.91
+cf_case_lookup_seconds{api="investigation",party="PA-77310"} 0.42
+# TYPE cf_query_latency_p99_seconds gauge
+cf_query_latency_p99_seconds{db="neo4j",api="investigation"} 0.079

@@ -1,0 +1,70 @@
+[
+  {
+    "payload_bytes": 103,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 3,
+    "properties": {
+      "message_id": "T28-EV-1",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-1\",\"payoutToken\":\"T28-TK-1\",\"eventId\":\"T28-EV-1\",\"changedAt\":\"2026-06-01T08:00:00Z\"}",
+    "payload_encoding": "string"
+  },
+  {
+    "payload_bytes": 103,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 2,
+    "properties": {
+      "message_id": "T28-EV-2",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-2\",\"payoutToken\":\"T28-TK-2\",\"eventId\":\"T28-EV-2\",\"changedAt\":\"2026-06-01T09:00:00Z\"}",
+    "payload_encoding": "string"
+  },
+  {
+    "payload_bytes": 103,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 1,
+    "properties": {
+      "message_id": "T28-EV-3",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-3\",\"payoutToken\":\"T28-TK-1\",\"eventId\":\"T28-EV-3\",\"changedAt\":\"2026-06-02T10:00:00Z\"}",
+    "payload_encoding": "string"
+  },
+  {
+    "payload_bytes": 103,
+    "redelivered": false,
+    "exchange": "",
+    "routing_key": "cf.merchant.changes",
+    "message_count": 0,
+    "properties": {
+      "message_id": "T28-EV-4",
+      "content_type": "application/json",
+      "delivery_mode": 2,
+      "headers": {
+        "schema": "merchant-change/1"
+      }
+    },
+    "payload": "{\"merchant\":\"T28-M-2\",\"payoutToken\":\"T28-TK-3\",\"eventId\":\"T28-EV-4\",\"changedAt\":\"2026-06-03T11:00:00Z\"}",
+    "payload_encoding": "string"
+  }
+]

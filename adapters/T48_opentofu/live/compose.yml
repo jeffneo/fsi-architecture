@@ -1,0 +1,14 @@
+# T48 live check: OpenTofu 1.10.7 plans the happy configuration (live/happy/main.tf, built-in terraform_data only, no
+# provider download) and prints the plan as JSON. Run as compose project cf-live-t48; removed afterwards.
+services:
+  tofu:
+    image: ghcr.io/opentofu/opentofu:1.10.7
+    entrypoint: ["sleep", "infinity"]
+    volumes:
+      - ./happy:/cfg:ro
+    healthcheck:
+      test: ["CMD", "tofu", "version"]
+      interval: 2s
+      timeout: 10s
+      retries: 15
+    mem_limit: 256m

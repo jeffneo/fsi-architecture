@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T15 normalized cluster member: resolved role, zone, certificate reference and groups",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["member", "groups", "role", "zone", "certRef", "cluster"],
+  "properties": {
+    "member": {"type": "string", "minLength": 1},
+    "groups": {"type": "array", "items": {"type": "string"}},
+    "role": {"type": ["string", "null"], "enum": ["primary", "secondary", null]},
+    "zone": {"type": ["string", "null"]},
+    "certRef": {"type": ["string", "null"], "pattern": "^vault:"},
+    "cluster": {"type": ["string", "null"]}
+  }
+}

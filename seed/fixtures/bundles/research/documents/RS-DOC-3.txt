@@ -1,0 +1,7 @@
+id: RS-DOC-3
+title: Sorrel Automotive AG: press release
+scope: research
+published: 2026-06-02
+format: text (stands in for a scoped PDF)
+---
+Sorrel Automotive confirms that sensor wafers for its driver-assistance modules come from Helix Wafer Corp; it is assessing the effect of the Tainan fire on deliveries.

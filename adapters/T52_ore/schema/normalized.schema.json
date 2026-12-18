@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T52 normalized exposure: one ORE exposure file (netting set, run, peak EPE) with its netting boundary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["runId", "nettingSetId", "asOfDate", "peakEpeMinor", "currency", "legallyReviewed", "activeCsa",
+               "trades"],
+  "properties": {
+    "runId": {"type": "string", "minLength": 1},
+    "nettingSetId": {"type": "string", "minLength": 1},
+    "asOfDate": {"type": "string", "format": "date"},
+    "peakEpeMinor": {"type": "integer", "minimum": 0},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "legallyReviewed": {"type": "boolean"},
+    "activeCsa": {"type": "boolean"},
+    "trades": {"type": "array", "items": {"type": "string"}}
+  }
+}

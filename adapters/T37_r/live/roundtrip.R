@@ -1,0 +1,10 @@
+# T37 live check, run inside rocker/r-ver: read the happy extract with arrow, aggregate in R, write it back.
+suppressPackageStartupMessages(library(arrow))
+df <- as.data.frame(read_parquet("/in/happy.parquet"))
+sums <- tapply(df$exposureMinor, df$group, sum)
+cat(sprintf("r=%s.%s\n", R.version$major, R.version$minor))
+cat(sprintf("arrow=%s\n", as.character(packageVersion("arrow"))))
+cat(sprintf("classes=%s\n", paste(names(df), vapply(df, function(x) class(x)[1], ""), sep = ":", collapse = ",")))
+cat(sprintf("levels=%s\n", paste(levels(df$group), collapse = "|")))
+for (g in names(sums)) cat(sprintf("sum:%s=%s\n", g, format(sums[[g]], scientific = FALSE)))
+write_parquet(df, "/out/roundtrip.parquet")

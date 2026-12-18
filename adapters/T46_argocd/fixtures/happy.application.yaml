@@ -1,0 +1,55 @@
+# T46 happy: `kubectl get application graph-prod -n argocd -o yaml` for the Neo4j release reconciled from Git.
+# Synthetic repository, cluster and revisions.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: graph-prod
+  namespace: argocd
+spec:
+  project: graph-platform
+  source:
+    repoURL: https://git.nw.test/platform/graph-deploy.git
+    path: charts/neo4j
+    targetRevision: main
+    helm:
+      valueFiles: [values-prod.yaml]
+  destination:
+    name: prod-eu-west-1
+    namespace: graph
+  syncPolicy:
+    automated: {prune: false, selfHeal: true}
+    syncOptions: [CreateNamespace=false, Prune=confirm]
+status:
+  sync:
+    status: Synced
+    revision: 4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433
+    comparedTo:
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      destination: {name: prod-eu-west-1, namespace: graph}
+  health: {status: Healthy}
+  resources:
+    - {version: v1, kind: Service, namespace: graph, name: graph-prod, status: Synced, health: {status: Healthy}}
+    - {group: apps, version: v1, kind: StatefulSet, namespace: graph, name: graph-prod, status: Synced, health: {status: Healthy}}
+    - {version: v1, kind: PersistentVolumeClaim, namespace: graph, name: data-graph-prod-0, status: Synced, health: {status: Healthy}}
+  history:
+    - id: 7
+      revision: 9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b
+      deployStartedAt: "2026-12-01T10:00:02Z"
+      deployedAt: "2026-12-01T10:03:41Z"
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      initiatedBy: {automated: true}
+    - id: 8
+      revision: 4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433
+      deployStartedAt: "2026-12-10T14:20:05Z"
+      deployedAt: "2026-12-10T14:24:12Z"
+      source: {repoURL: https://git.nw.test/platform/graph-deploy.git, path: charts/neo4j, targetRevision: main}
+      initiatedBy: {automated: true}
+  operationState:
+    phase: Succeeded
+    message: successfully synced (all tasks run)
+    startedAt: "2026-12-10T14:20:05Z"
+    finishedAt: "2026-12-10T14:24:12Z"
+    operation:
+      sync: {revision: 4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433}
+      initiatedBy: {automated: true}
+  reconciledAt: "2026-12-15T09:00:00Z"

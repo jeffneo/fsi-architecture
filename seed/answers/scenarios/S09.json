@@ -1,0 +1,191 @@
+{
+  "scenario": "S09",
+  "question": "Which holdings depend on a company in the news through customers or suppliers?",
+  "cases": {
+    "positive": {
+      "params": {
+        "portfolioId": "RS-PF-EVT",
+        "siteId": "RS-SITE-TAINAN",
+        "asOf": "2026-05-20T00:00:00Z",
+        "scopes": [
+          "research"
+        ]
+      },
+      "truth": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HELX",
+            "hops": 0,
+            "evidence": []
+          },
+          {
+            "securityId": "RS-S-NORV",
+            "hops": 1,
+            "evidence": [
+              "RS-DOC-1#p2"
+            ]
+          },
+          {
+            "securityId": "RS-S-QUIN",
+            "hops": 2,
+            "evidence": [
+              "RS-DOC-2#p1",
+              "RS-DOC-1#p2"
+            ]
+          }
+        ]
+      },
+      "graph": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HELX",
+            "hops": 0,
+            "evidence": []
+          },
+          {
+            "securityId": "RS-S-NORV",
+            "hops": 1,
+            "evidence": [
+              "RS-DOC-1#p2"
+            ]
+          },
+          {
+            "securityId": "RS-S-QUIN",
+            "hops": 2,
+            "evidence": [
+              "RS-DOC-2#p1",
+              "RS-DOC-1#p2"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HELX",
+            "hops": 0,
+            "evidence": []
+          },
+          {
+            "securityId": "RS-S-HLXB",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "why": "Fire at Helix Wafer's Tainan fab on 2026-05-20. The fund holds Helix's bond; Norvale buys Helix wafers (annual report, 2026-02-10, paragraph 2); Quintar buys Norvale ICs (supplier day, 2025-11-03). Sorrel's link was published on 2026-06-02, after the event (hindsight), and Tavish's comes from a wall-crossed source (mnpi), which this licensed-research persona does not hold. Name search finds Helix and the name-alike Helixa Biotech."
+    },
+    "near_miss": {
+      "params": {
+        "portfolioId": "RS-PF-EVT",
+        "siteId": "RS-SITE-MALMO",
+        "asOf": "2026-05-20T00:00:00Z",
+        "scopes": [
+          "research"
+        ]
+      },
+      "truth": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HLXB",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "graph": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HLXB",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "baseline": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HLXB",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "why": "A Malmo plant outage hits Helixa Biotech only; Helix Wafer's customers are unrelated. Both methods agree."
+    },
+    "out_of_time": {
+      "params": {
+        "portfolioId": "RS-PF-EVT",
+        "siteId": "RS-SITE-TAINAN",
+        "asOf": "2026-01-15T00:00:00Z",
+        "scopes": [
+          "research"
+        ]
+      },
+      "truth": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HELX",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "graph": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HELX",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "baseline": {
+        "impacted": [
+          {
+            "securityId": "RS-S-HELX",
+            "hops": 0,
+            "evidence": []
+          },
+          {
+            "securityId": "RS-S-HLXB",
+            "hops": 0,
+            "evidence": []
+          }
+        ]
+      },
+      "why": "Replaying an event on 2026-01-15: the Norvale-Helix link was published on 2026-02-10, so neither Norvale nor Quintar may count. Only the direct bond."
+    },
+    "restricted": {
+      "params": {
+        "portfolioId": "RS-PF-EVT",
+        "siteId": "RS-SITE-OSLO",
+        "asOf": "2026-05-20T00:00:00Z",
+        "scopes": [
+          "research"
+        ]
+      },
+      "truth": {
+        "impacted": []
+      },
+      "graph": {
+        "impacted": []
+      },
+      "baseline": {
+        "impacted": []
+      },
+      "why": "Vardo Sensors' only known customer link (Tavish) is from a wall-crossed source in the mnpi scope: the persona sees no impacted holding and no hint of the link."
+    }
+  },
+  "comparison": {
+    "metric": "relevant holdings missed and irrelevant names returned (every list is shorter than the README's top 20)",
+    "graph": {
+      "relevantMissed": 0,
+      "irrelevantNames": 0
+    },
+    "baseline": {
+      "relevantMissed": 2,
+      "irrelevantNames": 2
+    }
+  }
+}

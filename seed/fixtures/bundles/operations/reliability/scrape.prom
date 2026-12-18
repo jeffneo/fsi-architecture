@@ -1,0 +1,15 @@
+# Synthetic scrape at 2026-06-05T00:00:00Z (Prometheus text exposition 0.0.4, explicit sample timestamps in ms).
+# The node exporters' up series, and the batch scheduler's last-success heartbeat per workflow. The scheduler
+# reports success for every run, including runs that reconciled nothing new: the heartbeat is not a watermark.
+# HELP up Whether the target was reachable at the last scrape.
+# TYPE up gauge
+up{job="node",instance="OH-21"} 1 1780617600000
+up{job="node",instance="OH-22"} 1 1780617600000
+up{job="node",instance="OH-23"} 1 1780617600000
+up{job="node",instance="OH-24"} 0 1780617600000
+up{job="node",instance="OH-25"} 1 1780617600000
+# HELP cf_workflow_last_success_timestamp_seconds Unix time of the workflow's last successful scheduler run.
+# TYPE cf_workflow_last_success_timestamp_seconds gauge
+cf_workflow_last_success_timestamp_seconds{job="scheduler",workflow="OW-PAYNET"} 1780615800 1780617600000
+cf_workflow_last_success_timestamp_seconds{job="scheduler",workflow="OW-TRDNET"} 1780615800 1780617600000
+cf_workflow_last_success_timestamp_seconds{job="scheduler",workflow="OW-SARNET"} 1780615800 1780617600000

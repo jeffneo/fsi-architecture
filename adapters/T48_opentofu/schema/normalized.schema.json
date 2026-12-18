@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T48 normalized resource change: one planned change, sanitized (no sensitive value is ever copied)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["address", "kind", "role", "zone", "actions", "cidr", "routeTable", "sensitivePaths"],
+  "properties": {
+    "address": {"type": "string", "minLength": 1},
+    "kind": {"type": ["string", "null"]},
+    "role": {"type": ["string", "null"], "enum": ["primary", "backup", null]},
+    "zone": {"type": ["string", "null"]},
+    "actions": {"type": "array", "items": {"enum": ["no-op", "create", "read", "update", "delete", "forget"]}},
+    "cidr": {"type": ["string", "null"]},
+    "routeTable": {"type": ["string", "null"]},
+    "sensitivePaths": {"type": "array", "items": {"type": "string"}}
+  }
+}

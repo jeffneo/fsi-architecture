@@ -1,0 +1,5 @@
+# T19 happy: feature publisher writes (valkey-cli input)
+SET cf:feat:N:T19-E1:m3 '{"entity":"T19-E1","version":"m3","asOf":"2026-06-02T09:00:00Z","score":0.82,"ttl":300,"dependsOn":["T19-A1","T19-D1"]}' EX 300
+SET cf:feat:N:T19-E2:m3 '{"entity":"T19-E2","version":"m3","asOf":"2026-06-02T09:01:00Z","score":0.15,"ttl":300,"dependsOn":["T19-A1"]}' EX 300
+SET cf:feat:N:T19-E3:m3 '{"entity":"T19-E3","version":"m3","asOf":"2026-06-02T09:02:00Z","score":0.4,"ttl":300,"dependsOn":["T19-D2"]}' EX 300
+XADD cf:invalidations 1780390920000-0 entity T19-A1 reason graph-change at 2026-06-02T09:02:00Z

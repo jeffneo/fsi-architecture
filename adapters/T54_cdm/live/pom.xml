@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- T54 live check (kind "library"): the real FINOS CDM Java distribution from Maven Central deserialises the happy
+     fixture into cdm.event.common.BusinessEvent, validates it with the CDM's own type validator, and writes it back as
+     CDM JSON. adapters/T54_cdm/contract.py (live_check) copies this project to a temporary directory, builds and runs it. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>cf.live</groupId>
+  <artifactId>t54-cdm-live</artifactId>
+  <version>1.0.0</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <cdm.version>7.13.0</cdm.version>
+  </properties>
+  <dependencies>
+    <dependency>
+      <groupId>org.finos.cdm</groupId>
+      <artifactId>cdm-java</artifactId>
+      <version>${cdm.version}</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.8.1</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

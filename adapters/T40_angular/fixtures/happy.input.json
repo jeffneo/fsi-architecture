@@ -1,0 +1,73 @@
+{
+ "claimId": "T40-CL1",
+ "viewerScopes": [
+  "claims"
+ ],
+ "maxHops": 3,
+ "paths": [
+  {
+   "nodes": [
+    {
+     "id": "T40-CL1",
+     "caption": "Claim CL1"
+    },
+    {
+     "id": "T40-PO1",
+     "caption": "Policy PO1"
+    },
+    {
+     "id": "T40-PA1",
+     "caption": "Party PA1"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "T40-R1",
+     "from": "T40-CL1",
+     "to": "T40-PO1",
+     "caption": "UNDER_POLICY"
+    },
+    {
+     "id": "T40-R2",
+     "from": "T40-PO1",
+     "to": "T40-PA1",
+     "caption": "HELD_BY"
+    }
+   ]
+  },
+  {
+   "nodes": [
+    {
+     "id": "T40-CL1",
+     "caption": "Claim CL1"
+    },
+    {
+     "id": "T40-PA2",
+     "caption": "Party PA2"
+    },
+    {
+     "id": "T40-DV1",
+     "caption": "Device DV1"
+    }
+   ],
+   "relationships": [
+    {
+     "id": "T40-R3",
+     "from": "T40-CL1",
+     "to": "T40-PA2",
+     "caption": "CLAIMANT"
+    },
+    {
+     "id": "T40-R4",
+     "from": "T40-PA2",
+     "to": "T40-DV1",
+     "caption": "USED_DEVICE"
+    }
+   ]
+  }
+ ],
+ "outputs": {
+  "expand": null,
+  "selected": "T40-PA1"
+ }
+}

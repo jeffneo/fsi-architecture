@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="graph-release">
+  <testsuite name="golden-paths" tests="3" failures="1" errors="0" skipped="0" time="1.137" timestamp="2026-12-16T09:10:00" hostname="t13-agent-1">
+    <properties>
+      <property name="build" value="graph-release#2"/>
+    </properties>
+    <testcase classname="golden-paths" name="ring_T13-R1_edges[budget=250ms]" time="0.191">
+      <failure message="missing expected edge (:Account {id:'T13-A1'})-[:SENT]-&gt;(:Payment {id:'T13-P9'})" type="AssertionError">expected 4 SENT edges on ring T13-R1, found 3
+missing expected edge (:Account {id:'T13-A1'})-[:SENT]-&gt;(:Payment {id:'T13-P9'})</failure>
+    </testcase>
+    <testcase classname="golden-paths" name="mule_chain_T13-R2_edges[budget=250ms]" time="0.731"/>
+    <testcase classname="golden-paths" name="constraint_migration_v15[budget=500ms]" time="0.215"/>
+  </testsuite>
+  <testsuite name="historical-cases" tests="3" failures="1" errors="0" skipped="1" time="0.171" timestamp="2026-12-16T09:10:01" hostname="t13-agent-1">
+    <properties>
+      <property name="build" value="graph-release#2"/>
+    </properties>
+    <testcase classname="historical-cases" name="case_T13-C1_outcome[budget=200ms]" time="0.082"/>
+    <testcase classname="historical-cases" name="case_T13-C7_outcome[budget=200ms]" time="0.089">
+      <failure message="case T13-C7 outcome changed: was 'ring', now 'no-ring'" type="AssertionError">case T13-C7 outcome changed: was 'ring', now 'no-ring'</failure>
+    </testcase>
+    <testcase classname="historical-cases" name="case_T13-C8_outcome[budget=200ms]" time="0.000">
+      <skipped message="fixture T13-C8 not loaded"/>
+    </testcase>
+  </testsuite>
+</testsuites>

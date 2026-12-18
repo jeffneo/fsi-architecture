@@ -1,0 +1,79 @@
+{
+  "effect": null,
+  "normalized": [
+    {
+      "changed": [
+        "run",
+        "source",
+        "sourceId",
+        "tenant",
+        "version"
+      ],
+      "cursor": "1:0",
+      "entityKey": "CONFIRMED(source=case-mgmt,sourceId=T70-K9:attribution,tenant=N,version=1)",
+      "entityType": "relationship",
+      "label": "CONFIRMED",
+      "operation": "delete",
+      "version": 1
+    },
+    {
+      "changed": [
+        "id",
+        "run",
+        "tenant",
+        "version"
+      ],
+      "cursor": "1:1",
+      "entityKey": "Case(id=T70-K9,tenant=N)",
+      "entityType": "node",
+      "label": "Case",
+      "operation": "delete",
+      "version": 1
+    }
+  ],
+  "outcome": {
+    "checkpoint": "EVxQTqGya5WIAAAAAAAAABAAAAAAAAAAAAAAAaKJOD-f",
+    "deletes": [
+      "CONFIRMED(source=case-mgmt,sourceId=T70-K9:attribution,tenant=N,version=1)",
+      "Case(id=T70-K9,tenant=N)"
+    ],
+    "reads": [
+      {
+        "events": 0,
+        "from": "ETrilFq0uxCgAAAAAAAAAAQAAAAAAAAAAAAAAaKIfV1g",
+        "ignored": 0,
+        "selected": 0,
+        "status": "resync: checkpoint not accepted (Neo.ClientError.ChangeDataCapture.InvalidIdentifier): older than db.cdc.earliest() after log pruning, or issued by another database; changes may have been missed"
+      },
+      {
+        "events": 0,
+        "from": "EVxQTqGya5WIAAAAAAAAABB__________wAAAaKJODnv",
+        "ignored": 0,
+        "selected": 0,
+        "status": "refused: change data capture needs Neo4j Enterprise with txLogEnrichment FULL or DIFF"
+      },
+      {
+        "events": 3,
+        "from": "EVxQTqGya5WIAAAAAAAAAAwAAAAAAAAAAgAAAaKJOD-J",
+        "ignored": 0,
+        "selected": 3,
+        "status": "ok"
+      }
+    ],
+    "refreshKeys": [],
+    "rejected": [
+      {
+        "cursor": "2:0",
+        "label": "Party",
+        "reason": "no entity key: no key constraint and no tenant/id in the change state"
+      }
+    ],
+    "resyncPlan": [
+      "record db.cdc.current() as the new checkpoint before exporting anything",
+      "export the selected labels and types (Account, Case, Device, Party; CONFIRMED, HOLDS, USED) from a consistent read",
+      "replace the case queue's copy: keys missing from the export are deletes the consumer missed",
+      "resume db.cdc.query from the recorded checkpoint; replayed changes are idempotent by entity key and version"
+    ],
+    "resyncRequired": true
+  }
+}

@@ -1,0 +1,582 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T01-graph-analytics",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "name": "graph-analytics",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "graph-analytics",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T01-graph-prod",
+          "tenant": "N"
+        },
+        "label": "Application",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "name": "graph-prod",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "graph-prod",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T01-H1",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "hostname": "T01-H1",
+          "kernel": "6.12.48+deb13-cloud-arm64",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "os": "Debian GNU/Linux 13 (trixie)",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "T01-H1",
+          "storageClass": "xfs/ssd",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "T01-H2",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "hostname": "T01-H2",
+          "kernel": "6.12.48+deb13-cloud-arm64",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "os": "Debian GNU/Linux 13 (trixie)",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "T01-H2",
+          "storageClass": "xfs/ssd",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "T01-H3",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "hostname": "T01-H3",
+          "kernel": "6.12.48+deb13-cloud-arm64",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "os": "Debian GNU/Linux 13 (trixie)",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "T01-H3",
+          "storageClass": "xfs/ssd",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "T01-H4",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "hostname": "T01-H4",
+          "kernel": "6.12.48+deb13-cloud-arm64",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "os": "Debian GNU/Linux 13 (trixie)",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "T01-H4",
+          "storageClass": "xfs/ssd",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "T01-H5",
+          "tenant": "N"
+        },
+        "label": "Host",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "hostname": "T01-H5",
+          "kernel": "5.14.0-570.17.1.el9_6.aarch64",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "os": "Rocky Linux 9.6 (Blue Onyx)",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "T01-H5",
+          "storageClass": "xfs/ssd",
+          "version": 1,
+          "virtualization": "kvm"
+        }
+      },
+      {
+        "key": {
+          "id": "T01-eu-west-1a",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "name": "eu-west-1a",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "region": "eu-west-1",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "eu-west-1a",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T01-eu-west-1b",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "name": "eu-west-1b",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "region": "eu-west-1",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "eu-west-1b",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T01-eu-west-1c",
+          "tenant": "N"
+        },
+        "label": "Zone",
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "name": "eu-west-1c",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "region": "eu-west-1",
+          "run": "x-t01",
+          "source": "linux-inventory",
+          "sourceId": "eu-west-1c",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T01-H1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "T01-H1@eu-west-1a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-eu-west-1a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-H2",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "T01-H2@eu-west-1b",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-eu-west-1b",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-H3",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "T01-H3@eu-west-1c",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-eu-west-1c",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-H4",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "T01-H4@eu-west-1a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-eu-west-1a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-H5",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "T01-H5@eu-west-1a",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-eu-west-1a",
+            "tenant": "N"
+          },
+          "label": "Zone"
+        },
+        "type": "IN_ZONE"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-graph-analytics",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "graph-analytics/secondary-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-H4",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-graph-analytics",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "graph-analytics/secondary-2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-H5",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "graph-prod/primary-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-H1",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "graph-prod/primary-2",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-H2",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      },
+      {
+        "from": {
+          "key": {
+            "id": "T01-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Application"
+        },
+        "key": {
+          "source": "linux-inventory",
+          "sourceId": "graph-prod/primary-3",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-14T02:00:00Z",
+          "observedAt": "2026-12-14T02:00:00Z",
+          "run": "x-t01"
+        },
+        "to": {
+          "key": {
+            "id": "T01-H3",
+            "tenant": "N"
+          },
+          "label": "Host"
+        },
+        "type": "RUNS_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "dataDevice": "/dev/nvme1n1",
+      "dataFs": "xfs",
+      "dataPath": "/data",
+      "dataSizeBytes": 536870912000,
+      "dataUsedPct": 20.0,
+      "db": "graph-prod",
+      "hostname": "T01-H1",
+      "kernel": "6.12.48+deb13-cloud-arm64",
+      "member": "primary-1",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "persistent": true,
+      "region": "eu-west-1",
+      "rotational": false,
+      "virtualization": "kvm",
+      "zone": "eu-west-1a"
+    },
+    {
+      "dataDevice": "/dev/nvme1n1",
+      "dataFs": "xfs",
+      "dataPath": "/data",
+      "dataSizeBytes": 536870912000,
+      "dataUsedPct": 20.0,
+      "db": "graph-prod",
+      "hostname": "T01-H2",
+      "kernel": "6.12.48+deb13-cloud-arm64",
+      "member": "primary-2",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "persistent": true,
+      "region": "eu-west-1",
+      "rotational": false,
+      "virtualization": "kvm",
+      "zone": "eu-west-1b"
+    },
+    {
+      "dataDevice": "/dev/nvme1n1",
+      "dataFs": "xfs",
+      "dataPath": "/data",
+      "dataSizeBytes": 536870912000,
+      "dataUsedPct": 20.0,
+      "db": "graph-prod",
+      "hostname": "T01-H3",
+      "kernel": "6.12.48+deb13-cloud-arm64",
+      "member": "primary-3",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "persistent": true,
+      "region": "eu-west-1",
+      "rotational": false,
+      "virtualization": "kvm",
+      "zone": "eu-west-1c"
+    },
+    {
+      "dataDevice": "/dev/nvme1n1",
+      "dataFs": "xfs",
+      "dataPath": "/data",
+      "dataSizeBytes": 536870912000,
+      "dataUsedPct": 20.0,
+      "db": "graph-analytics",
+      "hostname": "T01-H4",
+      "kernel": "6.12.48+deb13-cloud-arm64",
+      "member": "secondary-1",
+      "os": "Debian GNU/Linux 13 (trixie)",
+      "persistent": true,
+      "region": "eu-west-1",
+      "rotational": false,
+      "virtualization": "kvm",
+      "zone": "eu-west-1a"
+    },
+    {
+      "dataDevice": "/dev/nvme1n1",
+      "dataFs": "xfs",
+      "dataPath": "/data",
+      "dataSizeBytes": 536870912000,
+      "dataUsedPct": 20.0,
+      "db": "graph-analytics",
+      "hostname": "T01-H5",
+      "kernel": "5.14.0-570.17.1.el9_6.aarch64",
+      "member": "secondary-2",
+      "os": "Rocky Linux 9.6 (Blue Onyx)",
+      "persistent": true,
+      "region": "eu-west-1",
+      "rotational": false,
+      "virtualization": "kvm",
+      "zone": "eu-west-1a"
+    }
+  ],
+  "outcome": {
+    "hosts": 5,
+    "nonPersistentData": [],
+    "placed": 5,
+    "quorumAtRisk": [
+      {
+        "db": "graph-analytics",
+        "members": 2,
+        "membersLost": 2,
+        "zone": "eu-west-1a"
+      }
+    ],
+    "rejected": [],
+    "sharedFailureDomains": [
+      {
+        "db": "graph-analytics",
+        "hosts": [
+          "T01-H4",
+          "T01-H5"
+        ],
+        "zone": "eu-west-1a"
+      }
+    ]
+  }
+}

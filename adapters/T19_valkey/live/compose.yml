@@ -1,0 +1,13 @@
+# T19 live check: a real Valkey server (8.1.4). Run as compose project cf-live-t19 by
+# `make verify-adapter ID=T19 LIVE=1`; removed with its volumes afterwards. No ports are published: the check runs
+# valkey-cli inside the container.
+services:
+  valkey:
+    image: valkey/valkey:8.1.4
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "PING"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    mem_limit: 128m

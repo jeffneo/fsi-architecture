@@ -1,0 +1,154 @@
+{
+  "effect": {
+    "nodes": [
+      {
+        "key": {
+          "id": "T46-prod-eu-west-1",
+          "tenant": "N"
+        },
+        "label": "Cluster",
+        "props": {
+          "effectiveFrom": "2026-12-12T08:12:30Z",
+          "name": "prod-eu-west-1",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "platform": "kubernetes",
+          "run": "x-t46",
+          "source": "argocd",
+          "sourceId": "prod-eu-west-1",
+          "version": 1
+        }
+      },
+      {
+        "key": {
+          "id": "T46-graph-graph-prod",
+          "tenant": "N"
+        },
+        "label": "Workload",
+        "props": {
+          "effectiveFrom": "2026-12-12T08:12:30Z",
+          "name": "graph-prod",
+          "namespace": "graph",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t46",
+          "source": "argocd",
+          "sourceId": "argocd/graph-prod",
+          "version": 1
+        }
+      }
+    ],
+    "rels": [
+      {
+        "from": {
+          "key": {
+            "id": "T46-graph-graph-prod",
+            "tenant": "N"
+          },
+          "label": "Workload"
+        },
+        "key": {
+          "source": "argocd",
+          "sourceId": "T46-graph-graph-prod@prod-eu-west-1",
+          "tenant": "N",
+          "version": 1
+        },
+        "props": {
+          "effectiveFrom": "2026-12-12T08:12:30Z",
+          "observedAt": "2026-12-15T09:00:00Z",
+          "run": "x-t46"
+        },
+        "to": {
+          "key": {
+            "id": "T46-prod-eu-west-1",
+            "tenant": "N"
+          },
+          "label": "Cluster"
+        },
+        "type": "SCHEDULED_ON"
+      }
+    ]
+  },
+  "normalized": [
+    {
+      "application": "graph-prod",
+      "chart": "charts/neo4j",
+      "cluster": "prod-eu-west-1",
+      "deployStartedAt": "2026-12-01T10:00:02Z",
+      "deployedAt": "2026-12-01T10:03:41Z",
+      "id": 7,
+      "initiatedBy": "automated",
+      "namespace": "graph",
+      "repoURL": "https://git.nw.test/platform/graph-deploy.git",
+      "revision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"
+    },
+    {
+      "application": "graph-prod",
+      "chart": "charts/neo4j",
+      "cluster": "prod-eu-west-1",
+      "deployStartedAt": "2026-12-10T14:20:05Z",
+      "deployedAt": "2026-12-10T14:24:12Z",
+      "id": 8,
+      "initiatedBy": "automated",
+      "namespace": "graph",
+      "repoURL": "https://git.nw.test/platform/graph-deploy.git",
+      "revision": "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433"
+    },
+    {
+      "application": "graph-prod",
+      "chart": "charts/neo4j",
+      "cluster": "prod-eu-west-1",
+      "deployStartedAt": "2026-12-12T08:10:00Z",
+      "deployedAt": "2026-12-12T08:12:30Z",
+      "id": 9,
+      "initiatedBy": "release-manager",
+      "namespace": "graph",
+      "repoURL": "https://git.nw.test/platform/graph-deploy.git",
+      "revision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"
+    }
+  ],
+  "outcome": {
+    "application": "graph-prod",
+    "automatedPrune": true,
+    "cluster": "prod-eu-west-1",
+    "gitRevision": "0c0ffee0d15ea5e0b16b00b5feedfacecafe1234",
+    "health": "Degraded",
+    "pendingVolumePrunes": [
+      "graph/data-graph-prod-0"
+    ],
+    "problems": [
+      "automated prune without Prune=confirm: a values change can delete data volumes unreviewed",
+      "the next sync would prune graph/data-graph-prod-0",
+      "Git is at 0c0ffee0d15e but 9a8b7c6d5e4f is deployed (OutOfSync)"
+    ],
+    "releases": [
+      {
+        "from": "2026-12-01T10:03:41Z",
+        "initiatedBy": "automated",
+        "revision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+        "to": "2026-12-10T14:24:12Z"
+      },
+      {
+        "from": "2026-12-10T14:24:12Z",
+        "initiatedBy": "automated",
+        "revision": "4f1c2a9e8b7d6c5f4e3d2c1b0a99887766554433",
+        "to": "2026-12-12T08:12:30Z"
+      },
+      {
+        "from": "2026-12-12T08:12:30Z",
+        "initiatedBy": "release-manager",
+        "revision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+        "to": null
+      }
+    ],
+    "rollbacks": [
+      {
+        "by": "release-manager",
+        "id": 9,
+        "note": "rollback restores manifests only; test data recovery separately",
+        "toRevision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"
+      }
+    ],
+    "runningRevision": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b",
+    "syncStatus": "OutOfSync",
+    "volumeChangesGated": false
+  }
+}

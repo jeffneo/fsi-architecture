@@ -1,0 +1,5 @@
+id,name,restrictionType,memoRef,scope,source,observedAt,effectiveFrom,effectiveTo
+RS-M-1,Sell-side mandate: Tarrant Holdings,sell-side-advisory,CNS-2026-014,counsel,conflicts-register,2026-06-05T00:00:00Z,2025-11-01T00:00:00Z,
+RS-M-2,Fenwick Capital: litigation hold,litigation,CNS-2025-031,counsel,conflicts-register,2026-06-05T00:00:00Z,2025-06-01T00:00:00Z,
+RS-M-3,Wren Logistics refinancing,lender-side,CNS-2025-002,counsel,conflicts-register,2026-06-05T00:00:00Z,2025-01-01T00:00:00Z,
+RS-M-4,Brannock Partners fund raise,placement-agent,CNS-2026-020,counsel,conflicts-register,2026-06-05T00:00:00Z,2026-04-15T00:00:00Z,
