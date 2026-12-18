@@ -25,8 +25,9 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Phase 2 · C (M2) | Built and committed 2026-12-17. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
 | Phase 3 · D (M3) | Built and committed 2026-12-17. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
 | Phase 4 · E (M4) | Built and committed 2026-12-17. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
-| Phase 5 · F (M5) | Built 2026-12-18, not committed. `GET /incidents/PX7/impact`; OpenFGA in the local profile, Trino in flagship, DataHub on demand (`make datahub-up`); `make demo SCENE=F`, `make incident-baseline`. See the Phase 5 section. |
-| Phases 6–8 | Unbuilt |
+| Phase 5 · F (M5) | Built and committed 2026-12-18. `GET /incidents/PX7/impact`; OpenFGA in the local profile, Trino in flagship, DataHub on demand (`make datahub-up`); `make demo SCENE=F`, `make incident-baseline`. See the Phase 5 section. |
+| Phase 6 · G (M6) | Built 2026-12-18, not committed. Two business definitions of control as Apache Ossie documents (`contracts/ossie`), the T82 bridge, `GET /ontology/diff`, the metric through dbt MetricFlow outside Neo4j (`ossie` extra), the manual-change baseline; `make demo SCENE=G`. T83 (FIBO) deferred. See the Phase 6 section. |
+| Phases 7–8 | Unbuilt |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -305,7 +306,90 @@ Original task list:
 - `GET /incidents/PX7/impact` returning the exact answer key; baseline = separate federated query + catalog search + entitlement checks, timed.
 - T78 Denodo stays `blocked` until a licensed instance exists.
 
-## Phase 6 · G (→ M6)
+## Phase 6 · G (→ M6) · built
+
+What was built:
+- **Ossie documents** (`contracts/ossie`, pinned: spec 0.3.0.dev0 at `apache/ossie@42f87ad`, schemas vendored; converters at `apache/ossie-converters@a94596d`).
+  - Each of two versions of `cf-control` is an ontology (Party, OwnershipAssertion, Security, Portfolio, Snapshot, Position, value types, `controls`, `ultimately_controls`, `in_group_of`), a semantic model (positions, ownership, issuer groups; metrics `group_exposure_minor` and `portfolio_value_minor`) and a mapping document.
+  - `cf-control@1` is approved: verified control on every hop. `cf-control@2` is proposed: a stake above 5000 bps on every hop, a policy choice and not evidence of legal control.
+  - They differ only in `Party.controls`, the semantic model's `ownership.controls` field and the group view it reads.
+  - `make ossie-validate` checks both against the vendored schemas and the pinned Ossie SDK.
+- **T82 bridge** (`adapters/T82_ossie`).
+  - `documents.py` validates references, mappings and annotations beyond the schema.
+  - `rules.py` reads the control rule from `derived_by`. Two forms are supported; anything else is refused, not approximated.
+  - `bridge.py` generates one Neo4j Ontology Graph Spec document per version (`graph/generated/ontology/cf-control.v*.yaml`: nodes, relationships, KEY constraints, FIBO IRIs as `reference`, data source tables and mappings, and the version's literal `group_exposure` query).
+  - Tests round-trip each generated document back to the Ossie projection and hold it in step with the main contract (labels, keys, property types, endpoints).
+  - It also writes `graph/generated/definitions.json` for the gateway: concepts, constraints, canonical queries, metrics with their inputs, exclusions, the pin and the content hash. `make contracts` runs it.
+- **Contract 0.7.0** (42 tools).
+  - `OntologyVersion` gains `status`, `approvedBy`, `proposedBy`, `summary`, `controlExpression` and `contentHash`, all loaded from the documents through the bridge. The seed loads the definitions for every tenant in a run (reference data: tenant X and the adverse runs need them too).
+  - `ownership_paths` and `position_group_assignments` take a `definitionId` and dispatch on the loaded definition's rule. `ownership_paths` adds per-hop `controls` and a `controlPrefix` beside the unchanged verified evidence.
+  - New tools: `ontology_versions`, and `group_exposure` (the bridge's dispatch render).
+- **Which definition.**
+  - `services/definitions.py` and `Definitions.java` choose: the one named, else the single approved one as of asOf.
+  - A definition that is not loaded is refused (404 `unknown_definition`). None or two approved is a 409. A malformed ID is a 400.
+  - In the gateway, a definition whose graph content hash differs from its Ossie documents is a 409 `definition_out_of_step`.
+  - B, C and E responses carry `definition`. `GET /parties/{id}/control` adds `controlPaths`.
+  - `?definition=` and the research body field `definition` select a definition. The Spark C job takes `--definition` and reads definitions through the connector.
+- **E states the definition it used.**
+  - Graph answers append "Definition used: cf-control@N (version N, status): summary", and templates describe the rule actually applied ("with a stake above 50% on every hop").
+  - The response carries `definition` and `definitionUsed`.
+- **`GET /ontology/diff?from=&to=&asOf=`** (portfolio_risk persona).
+  - Changed concepts, constraints, canonical queries and Ossie metrics, each with both values.
+  - The canonical tools that read a definition, and per scene whether any tool it runs is one of them.
+  - Every such scene's probe (B: CO's control; C: FUND1's groups; E: "Why did Atlas exceed 40% on June 1?") recomputed under both definitions. Computed values are compared for `moved`; what the answer says about itself is shown under `stated`.
+  - The lossy conversions of both versions. `make ontology-diff` calls it.
+- **Outside Neo4j** (`adapters/T82_ossie/metric.py`, `make metric-external`).
+  - The dbt MetricFlow converter turns each semantic model into a MetricFlow manifest, and MetricFlow writes the PostgreSQL.
+  - The SQL runs over rows staged from the seed run's holdings files and the B system of record (`contracts/sql/g_semantic.sql`), with the bridge's recursive group view per version. All of it happens in one transaction that is rolled back.
+  - Neo4j is read only afterwards, to compare.
+- **Manual baseline** (`jobs/g_definition/baseline.py`, `make definition-baseline`).
+  - Three hand-kept copies of `cf-control@1`: a PostgreSQL view, a BI metric definition and a Cypher query (`jobs/g_definition/manual`).
+  - They are edited the way a person would, one team at a time, with every figure recomputed after each edit.
+
+Result on demo42 (FUND1, Atlas group, B correction applied for June 3):
+
+| | June 3 `cf-control@1` | June 3 `cf-control@2` | June 1 both |
+| --- | --- | --- | --- |
+| graph (C service, `group_exposure`, gateway) | 20%, 30% disputed | 50% | 50% |
+| MetricFlow SQL in PostgreSQL (external) | 20% | 50% | 50% |
+
+`GET /ontology/diff` as of June 3: moved B, C, E; unmoved A, D, F (they run no tool that reads a definition). As of June 1 nothing moves.
+
+| Same change, cf-control@1 → @2 | Systems touched | Edits | Mismatched figures | Consistent after |
+| --- | --- | --- | --- | --- |
+| by hand: SQL view, BI metric, Cypher | 3 (3 teams) | 4 (the Cypher copy holds the rule twice) | 4 across 3 inconsistent intermediate states | the 4th edit |
+| ontology path | 1 (`contracts/ossie`, then `make contracts`) | 0 per consumer (a `definitionId`) | 0 | immediately |
+
+Time to a consistent answer by hand is not measured: the scripted edits take under a second, and a person's time to find and edit each copy is the real cost.
+
+Tests:
+- `tests/unit/test_scene_g.py` (25) covers:
+  - schema and SDK validity; rules equal to the fixture; Cypher predicates read back;
+  - unsupported rules refused; the versions differ only in the control rule;
+  - generated documents valid, round-tripped and in step with the main contract;
+  - the main contract dispatching; generated files fresh;
+  - definition choice (default, named, unknown, malformed, none or two approved);
+  - the MetricFlow conversion with no converter issues; the baseline's edits each finding exactly one place.
+- `tests/golden/test_scene_g.py` (19) covers:
+  - definitions loaded with matching hashes;
+  - C and B moving on June 3 and not on June 1, with the evidence unchanged;
+  - each version's literal query equal to the dispatching tool;
+  - MetricFlow equal to the graph for both versions and dates; the manual baseline's numbers;
+  - the diff (moved B, C, E; unmoved A, D, F; changes; exclusions);
+  - E stating the definition; gateway parity with Python under both definitions;
+  - 404 or 400 for unknown or malformed definitions; fraud_analyst and data_platform denied.
+- `DefinitionsTest` (Java) covers the choice and the section diff.
+
+Deviations and notes:
+- **The converter is dbt MetricFlow** (open decision 6), through `apache-ossie-dbt` from git. Ossie is not on PyPI while it incubates, so the `ossie` extra is a uv git source.
+- **The pinned schema predates main's renames.** At the pin, the ontology root is `ontology:` and each component names itself with `concept:`. The SDK has no standalone mapping-document model, so concept mappings are checked one at a time.
+- **Definitions are data, not contract versions.** The contract is 0.7.0 and the definitions are `cf-control@1` and `@2`. Responses carry both, and neither is inferred from the other.
+- **Version 1 is in force from 2000-01-01** in the fixture (the long-standing definition A to F use), so as-of questions before 2026 still have an approved definition. Version 2 is known from 2026-01-01.
+- **The external metric has no disputed or review state.** It assigns each position to the group its definition gives, and lists that as an exclusion. Equality with the graph is on assigned group values and the total.
+- **The diff recomputes; it does not replay.** Probe answers come from the live graph as of asOf under each definition. A, D and F are reported as reading no definition, from the tools each scene runs, not recomputed.
+- **T83 (FIBO) is deferred.** The Ossie concepts carry FIBO IRIs (for example LegalEntity on Party), but no OWL → LinkML import was built.
+
+Original task list:
 
 - Author the control and group-exposure concepts as an Apache Ossie ontology, a mapping document to the holdings/ownership datasets and a semantic model with the group exposure metric. Pin the Ossie spec version (incubating; schema still moving).
 - T82 bridge: Ossie concepts and mappings → the T81 Neo4j ontology document; round-trip test keeps both in step.
@@ -335,5 +419,5 @@ Local profile (Neo4j, PostgreSQL, API, UI) should fit in ~6 GB. Flagship service
 3. ~~Gateway shape~~ Resolved in Phase 4: Spring Boot gateway (authorization, render filter) plus an internal Python retrieval service.
 4. Iceberg catalog flavour (REST catalog container vs Hadoop catalog on disk). Partly addressed in Phase 5: Trino's lake uses a JDBC catalog in PostgreSQL; scene C's Spark lake still uses a Hadoop catalog. One shared catalog is still to decide.
 5. Owners for each milestone and for the adapter manifest.
-6. Which open-source semantic layer receives the Ossie export in G, and whether FIBO alignment (T83) is in scope for the first pass.
-7. Who owns the ontology document and approves definition changes (the G story assumes a named approver).
+6. ~~Which open-source semantic layer receives the Ossie export in G~~ Resolved in Phase 6: dbt MetricFlow through `apache-ossie-dbt`. Whether FIBO alignment (T83) is in scope is still open; it was deferred.
+7. Who owns the ontology document and approves definition changes. Phase 6 records roles, not people: `role:chief-data-officer` approved `cf-control@1`, `role:head-of-portfolio-risk` proposed `@2`. Promoting a proposed definition is a new document version with status approved; no approval workflow is built.

@@ -1,4 +1,4 @@
-"""`make demo SCENE=A|B|C|D|E|F`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
+"""`make demo SCENE=A|B|C|D|E|F|G`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
 through the same canonical tools the gateway uses. Read-only: run `make seed` first.
 
   A  payment P7 at decision time: direct prior-case lookup beside the two-hop device expansion
@@ -13,6 +13,11 @@ through the same canonical tools the gateway uses. Read-only: run `make seed` fi
   F  "What did the bad PX7 price touch, and who must hear about it?" for the data platform persona: the separate
      federated query, catalog search and entitlement checks beside GET /incidents/PX7/impact, with the dependencies
      the baseline missed. Needs make up (gateway, OpenFGA); uses Trino and DataHub when they run, else the run's files.
+  G  "What changes if control means a stake above 50% instead of verified control?" for the portfolio risk persona:
+     the same change made by hand in a SQL view, a BI metric and a Cypher query beside one definition change in the
+     Ossie documents: GET /ontology/diff, B and C under both definitions, and the metric computed outside Neo4j through
+     MetricFlow (with the ossie extra). On the seeded run nothing moves; apply the B correction to see June 3 move
+     (tests/golden/test_scene_g.py does, then restores the run).
 """
 
 from __future__ import annotations
@@ -133,9 +138,48 @@ def scene_f(run: str = "demo42") -> dict:
             "dependencyCoverage": deps["overall"]}
 
 
+def scene_g(s, run: str = "demo42") -> dict:
+    from jobs.g_definition import baseline
+    from services import definitions, ontology_diff
+    from services.exposure.exposure import exposure
+
+    as_of = "2026-06-03T00:00:00Z"
+    loaded = definitions.available(s, "N", as_of)
+    per_definition = {}
+    for d in loaded:
+        e = exposure(s, "N", "FUND1", as_of, definition=d["definitionId"])
+        b = control(s, "N", "CO", as_of, definition=d["definitionId"])
+        per_definition[d["definitionId"]] = {
+            "status": d["status"], "summary": d["summary"],
+            "B controlPaths into CO": b["controlPaths"],
+            "C groups": [{k: g[k] for k in ("groupId", "bps", "breached")} for g in e["groups"]],
+            "C disputed": [{k: g[k] for k in ("groupId", "bps")} for g in e["disputed"]]}
+    out = {"question": "What changes if control means a stake above 50% on every hop instead of verified control?",
+           "asOf": as_of, "persona": "portfolio_risk", "definitions": per_definition}
+    try:
+        status, diff = ontology_diff.fetch("cf-control@1", "cf-control@2", as_of)
+        out["graph"] = ontology_diff.summary(diff) if status == 200 else {"status": status, **diff}
+    except OSError as e:
+        out["graph"] = {"unavailable": f"gateway not reachable ({e}); run make up"}
+    m = baseline.run(run, as_of)["manual"]
+    out["baseline"] = {"method": "the same change made by hand in a SQL view, a BI metric and a Cypher query",
+                       "systemsTouched": m["systemsTouched"], "edits": m["ruleOccurrencesEdited"],
+                       "mismatchedFigures": m["mismatchedFigures"], "editsUntilConsistent": m["editsUntilConsistent"],
+                       "steps": [{"after": x["after"], "AT bps": x["probeBps"]} for x in m["steps"]]}
+    try:
+        from adapters.T82_ossie import metric
+
+        rep = metric.compute(run, as_of)
+        out["externalMetric"] = {r["definitionId"]: {"groups": r["groups"], "matchesGraph": r["matchesGraph"]}
+                                 for r in rep["versions"].values()}
+    except ImportError:
+        out["externalMetric"] = "needs the ossie extra: make metric-external"
+    return out
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D", "E", "F"])
+    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D", "E", "F", "G"])
     ap.add_argument("--run", default="demo42")
     a = ap.parse_args(argv)
     if a.scene == "F":
@@ -143,7 +187,7 @@ def main(argv: list[str]) -> int:
         return 0
     drv, db = driver()
     with drv, drv.session(database=db) as s:
-        out = scene_e(s, drv, db) if a.scene == "E" else \
+        out = scene_e(s, drv, db) if a.scene == "E" else scene_g(s, a.run) if a.scene == "G" else \
             {"A": scene_a, "B": scene_b, "C": scene_c, "D": scene_d}[a.scene](s)
     print(json.dumps(out, indent=2, default=str))
     return 0

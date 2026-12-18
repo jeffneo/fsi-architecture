@@ -22,7 +22,7 @@ public class Scenes {
     static final String FAR_FUTURE = "9999-12-31T23:59:59Z";
     static final List<String> NETWORK_TOOLS =
             List.of("payment_as_of", "account_prior_cases", "account_device_network", "alert_candidates");
-    static final List<String> CONTROL_TOOLS = List.of("ownership_paths");
+    static final List<String> CONTROL_TOOLS = List.of("ontology_versions", "ownership_paths");
 
     private final ToolRunner tools;
 
@@ -109,12 +109,16 @@ public class Scenes {
         return out;
     }
 
-    /** Scene B: ownership paths, cumulative stakes, verified control chains, disputed links and evidence. */
+    /**
+     * Scene B: ownership paths, cumulative stakes, verified control chains, control chains under the business
+     * definition in use (scene G), disputed links and evidence.
+     */
     @SuppressWarnings("unchecked")
-    public Map<String, Object> control(Caller caller, String partyId, String asOf) {
-        List<Map<String, Object>> rows = tools.run(caller, "ownership_paths",
-                Map.of("tenant", caller.tenant(), "partyId", partyId, "asOf", asOf, "limit", MAX_PATHS));
+    public Map<String, Object> control(Caller caller, String partyId, String asOf, Map<String, Object> definition) {
+        List<Map<String, Object>> rows = tools.run(caller, "ownership_paths", Map.of("tenant", caller.tenant(),
+                "partyId", partyId, "asOf", asOf, "definitionId", definition.get("definitionId"), "limit", MAX_PATHS));
         List<List<String>> prefixes = new ArrayList<>();
+        List<List<String>> controlPrefixes = new ArrayList<>();
         List<Map<String, Object>> indirect = new ArrayList<>();
         Set<List<String>> disputed = new TreeSet<>(Scenes::compareLists);
         Set<List<String>> unverified = new TreeSet<>(Scenes::compareLists);
@@ -138,6 +142,10 @@ public class Scenes {
             if (!isCircular && !prefix.isEmpty() && !prefixes.contains(prefix)) {
                 prefixes.add(prefix);
             }
+            List<String> cp = (List<String>) r.get("controlPrefix");
+            if (!isCircular && !cp.isEmpty() && !controlPrefixes.contains(cp)) {
+                controlPrefixes.add(cp);
+            }
             for (int i = 0; i < hops.size(); i++) {
                 var h = hops.get(i);
                 List<String> link = List.of(chain.get(i), chain.get(i + 1));
@@ -152,24 +160,32 @@ public class Scenes {
                 }
             }
         }
-        List<List<String>> maximal = new ArrayList<>();
-        for (var p : prefixes) {
-            if (prefixes.stream().noneMatch(q -> contained(p, q))) {
-                maximal.add(p);
-            }
-        }
-        maximal.sort(Scenes::compareLists);
+        List<List<String>> maximal = maximal(prefixes);
+        List<List<String>> controlPaths = maximal(controlPrefixes);
         Map<String, Object> out = new LinkedHashMap<>();
         out.put("partyId", partyId);
         out.put("asOf", asOf);
         out.put("indirectInterest", indirect);
         out.put("verifiedControlPaths", maximal);
+        out.put("controlPaths", controlPaths);
+        out.put("definition", Definitions.stated(definition));
         out.put("disputedLinks", List.copyOf(disputed));
         out.put("unverifiedLinks", List.copyOf(unverified));
         out.put("flags", ordered("circular", circular, "truncated", truncated));
         out.put("paths", rows);
         out.put("evidenceIds", List.copyOf(evidence));
         out.put("limits", ordered("hops", 6, "paths", MAX_PATHS));
+        return out;
+    }
+
+    static List<List<String>> maximal(List<List<String>> prefixes) {
+        List<List<String>> out = new ArrayList<>();
+        for (var p : prefixes) {
+            if (prefixes.stream().noneMatch(q -> contained(p, q))) {
+                out.add(p);
+            }
+        }
+        out.sort(Scenes::compareLists);
         return out;
     }
 

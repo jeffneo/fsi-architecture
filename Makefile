@@ -15,6 +15,7 @@ PY      := uv run python
 
 .PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job history models \
         rag-index research-suite federate datahub-up datahub-down catalog-sync catalog-import incident-baseline \
+        ossie-validate ontology-diff metric-external definition-baseline \
         test test-unit test-golden lint manifest-check inventory checksums verify-adapter
 
 # ---------- environment ----------
@@ -131,6 +132,25 @@ incident-baseline:
 SCENE ?= A
 demo:
 	@$(PY) -m services.demo --scene '$(SCENE)' --run '$(RUN)'
+
+# Scene G: business definitions of control as Apache Ossie documents (contracts/ossie), bridged to the graph contract
+# by T82 (make contracts). ossie-validate adds the pinned Ossie SDK's check; metric-external computes the group
+# exposure metric outside Neo4j through the dbt MetricFlow converter (ossie extra); definition-baseline makes the same
+# change by hand in a SQL view, a BI metric and a Cypher query. The figures move as of June 3 only after the B correction.
+DEF_FROM ?= cf-control@1
+DEF_TO   ?= cf-control@2
+AS_OF_G  ?= 2026-06-03T00:00:00Z
+ossie-validate:
+	@uv run --extra ossie python -m adapters.T82_ossie.documents --sdk
+
+ontology-diff:
+	@$(PY) -m services.ontology_diff --from '$(DEF_FROM)' --to '$(DEF_TO)' --as-of '$(AS_OF_G)'
+
+metric-external:
+	@uv run --extra ossie python -m adapters.T82_ossie.metric --run '$(RUN)' --as-of '$(AS_OF_G)'
+
+definition-baseline:
+	@$(PY) -m jobs.g_definition.baseline --run '$(RUN)' --as-of '$(AS_OF_G)'
 
 contracts:
 	@$(PY) -m graph.contract --write

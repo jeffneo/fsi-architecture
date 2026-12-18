@@ -1,0 +1,85 @@
+# Apache Ossie semantic model: holdings, current ownership and the group exposure metric, version 1 (README scene G).
+# Datasets are PostgreSQL relations in schema g_semantic, staged per computation by adapters/T82_ossie/metric.py
+# (contracts/sql/g_semantic.sql): positions of one published snapshot, the ownership assertions current at the cutoff
+# (from the scene B system of record) and the issuer groups the T82 bridge derives from the ontology's control rule.
+# The DBT nonportable extensions carry what MetricFlow needs and Ossie cannot express (time spine, aggregation time);
+# they are reported as exclusions wherever this model is converted.
+version: "0.3.0.dev0"
+name: cf_holdings_v1
+description: >-
+  Holdings of one published snapshot, ownership assertions current at the cutoff and issuer groups under ontology
+  cf_control_v1 (control is a verified-control assertion on every hop).
+ai_context:
+  instructions: >-
+    Group exposure of a portfolio: group_exposure_minor by issuer_id__group_id, divided by portfolio_value_minor.
+    Positions whose issuer has no group (conflict, circular or truncated chain) keep their value in the denominator.
+    Never add amounts in different currencies.
+datasets:
+  - name: positions
+    description: Valued positions of one published holdings snapshot.
+    source: g_semantic.positions
+    primary_key: [position_id]
+    fields:
+      - {name: tenant, expression: {sql: tenant}, datatype: String}
+      - {name: source, expression: {sql: source}, datatype: String}
+      - {name: source_id, expression: {sql: source_id}, datatype: String}
+      - {name: record_version, expression: {sql: record_version}, datatype: Integer}
+      - {name: position_id, expression: {sql: position_id}, datatype: String}
+      - {name: portfolio_id, expression: {sql: portfolio_id}, datatype: String, dimension: {is_time: false}}
+      - {name: security_id, expression: {sql: security_id}, datatype: String}
+      - {name: issuer_id, expression: {sql: issuer_id}, datatype: String}
+      - {name: snapshot_id, expression: {sql: snapshot_id}, datatype: String, dimension: {is_time: false}}
+      - {name: market_value_minor, expression: {sql: market_value_minor}, datatype: Integer}
+      - {name: currency, expression: {sql: currency}, datatype: String, dimension: {is_time: false}}
+      - {name: published_at, expression: {sql: published_at}, datatype: Date, dimension: {is_time: true}}
+    nonportable_extensions:
+      - vendor_name: DBT
+        data: {defaults: {agg_time_dimension: published_at}}
+  - name: ownership
+    description: Ownership assertions current at the cutoff (latest version observed and effective by then).
+    source: g_semantic.ownership_asof
+    primary_key: [link_id]
+    fields:
+      - {name: tenant, expression: {sql: tenant}, datatype: String}
+      - {name: source, expression: {sql: source}, datatype: String}
+      - {name: link_id, expression: {sql: link_id}, datatype: String}
+      - {name: record_version, expression: {sql: record_version}, datatype: Integer}
+      - {name: owner_id, expression: {sql: owner_id}, datatype: String}
+      - {name: owned_id, expression: {sql: owned_id}, datatype: String}
+      - {name: stake_bps, expression: {sql: stake_bps}, datatype: Integer}
+      - {name: verified_control, expression: {sql: verified_control}, datatype: Boolean}
+      - {name: doc_id, expression: {sql: doc_id}, datatype: String}
+      - name: controls
+        description: One hop of control under cf_control_v1 (Party.controls).
+        expression: {sql: verified_control}
+        datatype: Boolean
+  - name: issuer_groups
+    description: >-
+      Party.in_group_of under cf_control_v1, materialized by the T82 bridge as a recursive SQL view over
+      ownership.controls: the one group head per issuer, or no row when the issuer has none or more than one.
+    source: g_semantic.issuer_group_v1
+    primary_key: [issuer_id]
+    fields:
+      - {name: issuer_id, expression: {sql: issuer_id}, datatype: String}
+      - {name: group_id, expression: {sql: group_id}, datatype: String, dimension: {is_time: false}}
+relationships:
+  - name: position_issuer_group
+    from: positions
+    to: issuer_groups
+    from_columns: [issuer_id]
+    to_columns: [issuer_id]
+metrics:
+  - name: group_exposure_minor
+    description: Value of positions whose issuer is in a group, in minor units; query by issuer_id__group_id.
+    expression: {sql: SUM(positions.market_value_minor)}
+    datatype: Integer
+  - name: portfolio_value_minor
+    description: Value of all positions, in minor units; the denominator, unresolved positions included.
+    expression: {sql: SUM(positions.market_value_minor)}
+    datatype: Integer
+nonportable_extensions:
+  - vendor_name: DBT
+    data:
+      time_spines:
+        - node_relation: {alias: time_spine, schema_name: g_semantic, relation_name: g_semantic.time_spine}
+          primary_column: {name: date_day, time_granularity: day}

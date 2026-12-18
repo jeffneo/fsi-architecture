@@ -1,0 +1,14 @@
+# Hand-maintained BI metric definition (scene G manual baseline), in the shape a semantic-layer or BI tool keeps it:
+# a measure, a dimension and the hierarchy the dimension rolls up through, with its own copy of the control rule.
+# jobs/g_definition/baseline.py renders it to SQL, standing in for the BI tool. Edited by hand by the BI team.
+metric: group_exposure_minor
+label: Group exposure (minor units)
+measure: {table: g_semantic.positions, sql: SUM(market_value_minor)}
+dimension: group_id
+hierarchy:
+  links: g_semantic.ownership_asof
+  parent: owner_id
+  child: owned_id
+  link_filter: verified_control
+  max_levels: 6
+  leaf: issuer_id

@@ -2,7 +2,7 @@
 # Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
 # Validate: make validate-ontology
 schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
-version: 0.6.0
+version: 0.7.0
 id: connected-finance
 name: Connected Finance graph model
 description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
@@ -770,6 +770,30 @@ nodes:
       thresholdBps:
         type: INTEGER
         description: Stake threshold for stake-based rules.
+      status:
+        type: STRING
+        description: Governance status of the definition. Unasked, computations use the approved one.
+        must_exist: true
+        one_of: [approved, proposed]
+      approvedBy:
+        type: STRING
+        description: Role that approved the definition.
+      proposedBy:
+        type: STRING
+        description: Role that proposed the definition.
+      summary:
+        type: STRING
+        description: The definition of control in one sentence, as responses state it.
+        must_exist: true
+      controlExpression:
+        type: STRING
+        description: The Ossie derived_by of Party.controls the rule was read from.
+        must_exist: true
+      contentHash:
+        type: STRING
+        description: sha256 over the version's three Ossie documents; the gateway refuses a definition whose loaded
+          hash differs from graph/generated/definitions.json.
+        must_exist: true
     constraints:
       ontology_version_key:
         type: KEY
@@ -2261,6 +2285,12 @@ extensions:
       - {name: ontologyVersion, type: string, nullable: true}
       - {name: controlRule, type: string, nullable: true}
       - {name: thresholdBps, type: string, nullable: true}
+      - {name: status, type: string, nullable: true}
+      - {name: approvedBy, type: string, nullable: true}
+      - {name: proposedBy, type: string, nullable: true}
+      - {name: summary, type: string, nullable: true}
+      - {name: controlExpression, type: string, nullable: true}
+      - {name: contentHash, type: string, nullable: true}
       custom:
         connected_finance:
           description: A version of a business definition used to compute results (scene G).
@@ -2822,6 +2852,12 @@ extensions:
         ontologyVersion: {column: ontologyVersion}
         controlRule: {column: controlRule}
         thresholdBps: {column: thresholdBps}
+        status: {column: status}
+        approvedBy: {column: approvedBy}
+        proposedBy: {column: proposedBy}
+        summary: {column: summary}
+        controlExpression: {column: controlExpression}
+        contentHash: {column: contentHash}
     - type: RELATIONSHIP
       id: map_holds
       relationship: holds
@@ -3508,26 +3544,33 @@ extensions:
         when it was observed and effective by then and no superseding version was observed by then. A path stops at the
         first repeated party and is flagged circular; a 6-hop path whose top still has an owner is flagged truncated.
         Cumulative stake is rounded half up to whole basis points at each hop. verifiedPrefix is the chain from the top
-        down to the first hop without verified control. Control is never inferred from stakes.
+        down to the first hop without verified control (the evidence); controlPrefix is the chain from the top down to
+        the first hop that is not control under the business definition definitionId (scene G), whose rule is read from
+        the loaded OntologyVersion. Under cf-control@1 the two are the same.
       query: |-
+        MATCH (ov:OntologyVersion {tenant: $tenant, id: $definitionId})
         MATCH (t:Party {tenant: $tenant, id: $partyId})
         MATCH (t) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
           WHERE a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
             AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
             AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){1,6} (top:Party)
-        WITH top, reverse([t] + y) AS chain, reverse(a) AS hops
-        WITH top, chain, hops, chain[1..] AS below
+        WITH ov, top, reverse([t] + y) AS chain, reverse(a) AS hops
+        WITH ov, top, chain, hops, chain[1..] AS below
         WHERE size(below) = size(reduce(s = [], p IN below | CASE WHEN p IN s THEN s ELSE s + [p] END))
-        WITH top, chain, hops, top IN below AS circular,
-             [i IN range(0, size(hops) - 1) WHERE NOT hops[i].verifiedControl] AS unverified
-        WITH top, chain, hops, circular, CASE WHEN size(unverified) = 0 THEN size(hops) ELSE unverified[0] END AS verifiedHops
-        WITH top, chain, hops, circular, verifiedHops, [p IN chain | p.id] AS ids
+        WITH ov, top, chain, hops, top IN below AS circular,
+             [i IN range(0, size(hops) - 1) WHERE NOT hops[i].verifiedControl] AS unverified,
+             [i IN range(0, size(hops) - 1) WHERE NOT coalesce(CASE ov.controlRule WHEN 'verified_control_each_hop' THEN hops[i].verifiedControl WHEN 'stake_above_threshold_each_hop' THEN hops[i].stakeBps > ov.thresholdBps END, false)] AS uncontrolled
+        WITH ov, top, chain, hops, circular, CASE WHEN size(unverified) = 0 THEN size(hops) ELSE unverified[0] END AS verifiedHops,
+             CASE WHEN size(uncontrolled) = 0 THEN size(hops) ELSE uncontrolled[0] END AS controlHops
+        WITH ov, top, chain, hops, circular, verifiedHops, controlHops, [p IN chain | p.id] AS ids
         RETURN ids AS chain,
                [h IN hops | {assertionId: h.id, version: h.version, stakeBps: h.stakeBps,
-                             verifiedControl: h.verifiedControl, docId: h.docId, supersedesDocId: h.supersedesDocId,
+                             verifiedControl: h.verifiedControl, controls: coalesce(CASE ov.controlRule WHEN 'verified_control_each_hop' THEN h.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN h.stakeBps > ov.thresholdBps END, false),
+                             docId: h.docId, supersedesDocId: h.supersedesDocId,
                              observedAt: toString(h.observedAt)}] AS hops,
                reduce(s = 10000, h IN hops | (s * h.stakeBps + 5000) / 10000) AS cumulativeStakeBps,
                CASE WHEN verifiedHops = 0 THEN [] ELSE ids[0..verifiedHops + 1] END AS verifiedPrefix,
+               CASE WHEN controlHops = 0 THEN [] ELSE ids[0..controlHops + 1] END AS controlPrefix,
                circular,
                size(hops) = 6 AND NOT circular AND EXISTS {
                  MATCH (top)<-[:OWNED]-(up:OwnershipAssertion)
@@ -3547,6 +3590,9 @@ extensions:
         asOf:
           type: STRING
           description: ISO 8601 UTC cutoff.
+        definitionId:
+          type: STRING
+          description: Loaded business definition of control, e.g. cf-control@1 (scene G).
         limit:
           type: INTEGER
           description: Maximum paths returned (display cap, not traversal cost).
@@ -3801,27 +3847,31 @@ extensions:
     position_group_assignments:
       type: CANONICAL_READ_QUERY
       name: One ultimate group per position (scene C)
-      description: For each valued position of one portfolio in one snapshot, walks the issuer's current verified-control
-        assertions upward, at most 6 hops, to the parties nobody controls (tops). Exactly one top is the position's group
+      description: For each valued position of one portfolio in one snapshot, walks the issuer's current control hops
+        upward, at most 6 hops, to the parties nobody controls (tops). A hop is control when it satisfies the rule of the
+        business definition definitionId, read from the loaded OntologyVersion (scene G; cf-control@1 is verified
+        control on every hop). Exactly one top is the position's group
         (standalone when the issuer itself is the top); alternate paths to the same top are returned but the position is
         counted once. More than one top is a conflict for review; no top is circular or truncated; a security without an
         issuer is missing-issuer. Unresolved positions keep their value and stay in the denominator. A second walk also
         follows current hops that withdrew verified control from an earlier version (disputed); when it reaches a different
-        single top, that top is the disputedGroupId. Control comes from assertions, never from multiplying stakes.
+        single top, that top is the disputedGroupId. Control comes from assertions and the definition, never from
+        multiplying stakes.
       query: |-
+        MATCH (ov:OntologyVersion {tenant: $tenant, id: $definitionId})
         MATCH (:Snapshot {tenant: $tenant, id: $snapshotId})<-[:IN_SNAPSHOT]-(pos:Position)<-[:HAS]-(:Portfolio {tenant: $tenant, id: $portfolioId})
         WHERE pos.marketValueMinor IS NOT NULL
         MATCH (pos)-[:IN]->(sec:Security {tenant: $tenant})
         OPTIONAL MATCH (sec)-[:ISSUED_BY]->(iss:Party {tenant: $tenant})
-        CALL (iss) {
+        CALL (iss, ov) {
           OPTIONAL MATCH (iss) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
-            WHERE a.verifiedControl AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+            WHERE CASE ov.controlRule WHEN 'verified_control_each_hop' THEN a.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN a.stakeBps > ov.thresholdBps END AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
                 AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
                 AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){0,6} (top:Party)
           WITH top, [iss.id] + [p IN y | p.id] AS ids, a AS hops
           WITH top, ids, hops, NOT EXISTS {
                  MATCH (top)<-[:OWNED]-(u:OwnershipAssertion)-[:OWNER]->(:Party)
-                 WHERE u.verifiedControl AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
+                 WHERE CASE ov.controlRule WHEN 'verified_control_each_hop' THEN u.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN u.stakeBps > ov.thresholdBps END AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
                      AND (u.effectiveTo IS NULL OR u.effectiveTo > datetime($asOf))
                      AND NOT EXISTS { (m:OwnershipAssertion)-[:SUPERSEDES]->(u) WHERE m.observedAt <= datetime($asOf) } } AS isTop
           ORDER BY size(ids), ids
@@ -3829,15 +3879,15 @@ extensions:
                               docIds: [h IN hops WHERE h.docId IS NOT NULL | h.docId]} END) AS verified,
                  count(CASE WHEN top IS NOT NULL AND top.id IN ids[0..size(ids) - 1] THEN 1 END) > 0 AS circular
         }
-        CALL (iss) {
+        CALL (iss, ov) {
           OPTIONAL MATCH (iss) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
-            WHERE (a.verifiedControl OR EXISTS { (a)-[:SUPERSEDES]->(:OwnershipAssertion {verifiedControl: true}) }) AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+            WHERE (CASE ov.controlRule WHEN 'verified_control_each_hop' THEN a.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN a.stakeBps > ov.thresholdBps END OR EXISTS { (a)-[:SUPERSEDES]->(:OwnershipAssertion {verifiedControl: true}) }) AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
                 AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
                 AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){0,6} (top:Party)
           WITH top, [iss.id] + [p IN y | p.id] AS ids, a AS hops
           WHERE top IS NOT NULL AND NOT EXISTS {
                  MATCH (top)<-[:OWNED]-(u:OwnershipAssertion)-[:OWNER]->(:Party)
-                 WHERE (u.verifiedControl OR EXISTS { (u)-[:SUPERSEDES]->(:OwnershipAssertion {verifiedControl: true}) }) AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
+                 WHERE (CASE ov.controlRule WHEN 'verified_control_each_hop' THEN u.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN u.stakeBps > ov.thresholdBps END OR EXISTS { (u)-[:SUPERSEDES]->(:OwnershipAssertion {verifiedControl: true}) }) AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
                      AND (u.effectiveTo IS NULL OR u.effectiveTo > datetime($asOf))
                      AND NOT EXISTS { (m:OwnershipAssertion)-[:SUPERSEDES]->(u) WHERE m.observedAt <= datetime($asOf) } }
           ORDER BY size(ids), ids
@@ -3884,6 +3934,9 @@ extensions:
         asOf:
           type: STRING
           description: ISO 8601 UTC cutoff for which ownership assertions are current.
+        definitionId:
+          type: STRING
+          description: Loaded business definition of control, e.g. cf-control@1 (scene G).
         limit:
           type: INTEGER
           description: Maximum positions; the caller treats a full page as an error, never as a total.
@@ -4699,3 +4752,78 @@ extensions:
         retractedAt:
           type: STRING
           description: ISO 8601 UTC time of the import that found them gone.
+    ontology_versions:
+      type: CANONICAL_READ_QUERY
+      name: Business definitions loaded for an ontology, as of a time (scene G)
+      description: The versions of one business ontology (e.g. cf-control) known and effective at asOf, with their
+        status, rule and the content hash of the Ossie documents they were loaded from. Callers resolve the one
+        approved version when no definition is requested, and refuse a requested one that is not loaded.
+      query: |-
+        MATCH (ov:OntologyVersion {tenant: $tenant, ontologyId: $ontologyId})
+        WHERE ov.observedAt <= datetime($asOf) AND ov.effectiveFrom <= datetime($asOf)
+          AND (ov.effectiveTo IS NULL OR ov.effectiveTo > datetime($asOf))
+        RETURN ov.id AS definitionId, ov.ontologyId AS ontologyId, ov.ontologyVersion AS version, ov.status AS status,
+               ov.approvedBy AS approvedBy, ov.proposedBy AS proposedBy, ov.summary AS summary,
+               ov.controlRule AS controlRule, ov.thresholdBps AS thresholdBps, ov.controlExpression AS controlExpression,
+               ov.contentHash AS contentHash
+        ORDER BY toInteger(ov.ontologyVersion)
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        ontologyId:
+          type: STRING
+          description: Business ontology, e.g. cf-control.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+    group_exposure:
+      type: CANONICAL_READ_QUERY
+      name: Group exposure of a portfolio under a definition of control (scene G)
+      description: >-
+        Generated by the T82 bridge from the Ossie ontology (Party.controls, ultimately_controls, in_group_of): the
+        control rule of the OntologyVersion named by definitionId. One row per group head with the value assigned to
+        it and the portfolio total; a null groupId carries the unresolved value (conflict, circular, truncated,
+        missing issuer), which stays in the denominator.
+      query: |-
+        MATCH (ov:OntologyVersion {tenant: $tenant, id: $definitionId})
+        MATCH (:Snapshot {tenant: $tenant, id: $snapshotId})<-[:IN_SNAPSHOT]-(pos:Position)<-[:HAS]-(:Portfolio {tenant: $tenant, id: $portfolioId})
+        WHERE pos.marketValueMinor IS NOT NULL
+        MATCH (pos)-[:IN]->(sec:Security {tenant: $tenant})
+        OPTIONAL MATCH (sec)-[:ISSUED_BY]->(iss:Party {tenant: $tenant})
+        CALL (iss, ov) {
+          OPTIONAL MATCH (iss) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
+            WHERE CASE ov.controlRule WHEN 'verified_control_each_hop' THEN a.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN a.stakeBps > ov.thresholdBps END AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+              AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
+              AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){0,6} (top:Party)
+          WITH DISTINCT top
+          WHERE top IS NOT NULL AND NOT EXISTS {
+            MATCH (top)<-[:OWNED]-(u:OwnershipAssertion)-[:OWNER]->(:Party)
+            WHERE CASE ov.controlRule WHEN 'verified_control_each_hop' THEN u.verifiedControl WHEN 'stake_above_threshold_each_hop' THEN u.stakeBps > ov.thresholdBps END AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
+              AND (u.effectiveTo IS NULL OR u.effectiveTo > datetime($asOf))
+              AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(u) WHERE n.observedAt <= datetime($asOf) } }
+          RETURN collect(top.id) AS tops
+        }
+        WITH pos, CASE WHEN size(tops) = 1 THEN tops[0] END AS groupId
+        WITH collect({groupId: groupId, valueMinor: pos.marketValueMinor, positionId: pos.id, currency: pos.currency}) AS rows
+        UNWIND rows AS r
+        WITH rows, r.groupId AS groupId, sum(r.valueMinor) AS groupMinor, collect(r.positionId) AS positionIds
+        RETURN groupId, groupMinor, positionIds, reduce(s = 0, x IN rows | s + x.valueMinor) AS totalMinor,
+               reduce(s = [], x IN rows | CASE WHEN x.currency IN s THEN s ELSE s + x.currency END) AS currencies
+        ORDER BY groupMinor DESC, groupId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        portfolioId:
+          type: STRING
+          description: Portfolio.
+        snapshotId:
+          type: STRING
+          description: Holdings snapshot, from exposure_snapshot.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff for which ownership assertions are current.
+        definitionId:
+          type: STRING
+          description: Loaded business definition, e.g. cf-control@1 (scene G).

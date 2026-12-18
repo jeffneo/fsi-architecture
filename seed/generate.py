@@ -94,8 +94,14 @@ def build(run: str, fixtures: tuple[str, ...]) -> Tables:
         _e_research(t)
     if "f-pricing" in fixtures:
         _f_pricing(t)
+    # Business definitions are reference data every control and exposure question needs (scene G): load them for
+    # every tenant in the run, and for the fixture's tenant when g-ontology is asked for by name.
+    tenants = {r["tenant"] for table, rows in t.rows.items() if table != "ontology_versions" for r in rows
+               if r.get("tenant")}
     if "g-ontology" in fixtures:
-        _g_ontology(t)
+        tenants.add(_json(FIXTURES / "g-ontology/versions.json")["tenant"])
+    if tenants:
+        _g_ontology(t, sorted(tenants))
     for rows in t.rows.values():
         rows.sort(key=lambda r: tuple(_cell(r[c]) for c in ("tenant", "source", "sourceId", "version")))
     return t
@@ -326,13 +332,25 @@ def fga_key(tu: dict, ptype: dict[str, str]) -> str:
     return f"{user}|{tu['relation']}|{obj}"
 
 
-def _g_ontology(t: Tables) -> None:
+def _g_ontology(t: Tables, tenants: list[str]) -> None:
+    """Load each business definition from its Ossie documents (contracts/ossie) through the T82 bridge: the rule,
+    threshold, status and content hash come from the documents; the fixture supplies the dates."""
+    from adapters.T82_ossie import bridge
+
     fx = _json(FIXTURES / "g-ontology/versions.json")
-    for v in fx["versions"]:
-        oid = f"{fx['ontologyId']}@{v['ontologyVersion']}"
-        t.add("ontology_versions", tenant=fx["tenant"], source="ontology", sourceId=oid, observedAt=v["observedAt"],
-              effectiveFrom=v["effectiveFrom"], id=oid, ontologyId=fx["ontologyId"],
-              ontologyVersion=v["ontologyVersion"], controlRule=v["controlRule"], thresholdBps=v["thresholdBps"])
+    defs = bridge.definitions_doc()["versions"]
+    for tenant in tenants:
+        for v in fx["versions"]:
+            _definition_row(t, tenant, v, defs[v["ontologyVersion"]])
+
+
+def _definition_row(t: Tables, tenant: str, v: dict, d: dict) -> None:
+    t.add("ontology_versions", tenant=tenant, source="ontology", sourceId=d["definitionId"],
+          observedAt=v["observedAt"], effectiveFrom=v["effectiveFrom"], id=d["definitionId"],
+          ontologyId=d["ontologyId"], ontologyVersion=d["version"], controlRule=d["controlRule"],
+          thresholdBps=d["thresholdBps"], status=d["status"], approvedBy=d["approvedBy"],
+          proposedBy=d["proposedBy"], summary=d["summary"], controlExpression=d["controlExpression"],
+          contentHash=d["contentHash"])
 
 
 def render(t: Tables) -> dict[str, bytes]:

@@ -36,6 +36,11 @@ public class Contract {
     }
 
     @SuppressWarnings("unchecked")
+    public Set<String> toolIds() {
+        return new TreeSet<>(((Map<String, Object>) tools.get("tools")).keySet());
+    }
+
+    @SuppressWarnings("unchecked")
     public Map<String, Object> tool(String id) {
         Map<String, Object> t = (Map<String, Object>) ((Map<String, Object>) tools.get("tools")).get(id);
         if (t == null) {

@@ -3,6 +3,9 @@
 graph/generated/sink.json   sink statements per feed table and per Kafka topic (graph/sink.py)
 graph/generated/tools.json  the ontology's canonical tools with declared parameters, the labels and relationship types
                             each one touches, and the access matrix personas
+graph/generated/definitions.json and graph/generated/ontology/*.yaml
+                            the business definitions of scene G and the graph documents the T82 bridge generates from
+                            the Ossie documents in contracts/ossie (adapters/T82_ossie/bridge.py)
 
 Usage: python -m graph.contract --write | --check
 """
@@ -41,14 +44,17 @@ def tools_doc() -> dict:
 
 
 def files() -> dict[Path, str]:
+    from adapters.T82_ossie import bridge
+
     return {GEN / "sink.json": json.dumps(sink.generated(), indent=2) + "\n",
-            GEN / "tools.json": json.dumps(tools_doc(), indent=2) + "\n"}
+            GEN / "tools.json": json.dumps(tools_doc(), indent=2) + "\n", **bridge.files()}
 
 
 def main(argv: list[str]) -> int:
     if "--write" in argv:
         GEN.mkdir(parents=True, exist_ok=True)
         for p, data in files().items():
+            p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(data)
             print(f"contract: wrote {p.relative_to(ROOT)}")
         return 0

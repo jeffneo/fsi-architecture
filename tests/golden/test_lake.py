@@ -12,6 +12,7 @@ from adapters.T07_postgresql import sync
 from graph.reset import reset
 from graph.tools import run_tool
 from seed.pipeline import seed_run
+from services import definitions
 from services.exposure.exposure import exposure
 from tests.golden.conftest import RUN, reseed, stable
 
@@ -93,7 +94,9 @@ def connector_equals_driver(session, spark, tenant, portfolio, as_of, snapshot="
                  .collect()]
     via_driver = run_tool(session, "exposure_snapshot", **params)
     assert via_spark == via_driver
-    params |= {"snapshotId": via_driver[0]["snapshotId"], "limit": 1001}
+    definition = job.read_definition(spark, tenant, as_of)
+    assert definition == definitions.resolve(session, tenant, as_of)
+    params |= {"snapshotId": via_driver[0]["snapshotId"], "definitionId": definition["definitionId"], "limit": 1001}
     via_spark = [{**r.asDict(recursive=True), "valueMinor": int(r["valueMinor"])}
                  for r in lake.tool_read(spark, "position_group_assignments", rows_schema, **params).collect()]
     via_driver = run_tool(session, "position_group_assignments", **params)

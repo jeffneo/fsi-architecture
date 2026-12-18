@@ -83,7 +83,8 @@ def test_text_retrieval_alone_is_the_weaker_baseline(suite):
 def test_tools_depend_on_intent_not_on_retrieved_text(suite):
     for r in suite["modes"]["graph"]["rows"]:
         assert set(r["toolsCalled"]) <= {"chunk_search", "party_directory", "portfolios_as_of", "exposure_snapshot",
-                                         "position_group_assignments", "assertion_support", "ownership_paths"}, r["id"]
+                                         "position_group_assignments", "assertion_support", "ownership_paths",
+                                         "ontology_versions"}, r["id"]
         if r["kind"] == "denied":
             assert r["toolsCalled"] == [], r["id"]  # refused before anything was retrieved
 
@@ -102,6 +103,10 @@ def test_why_atlas_exceeded_40_percent_matches_the_answer_key(gateway):
     assert [{"docId": c["docId"], "page": c["page"]} for c in b["citations"]] == want["citations"]
     assert b["ontologyVersion"] == b["definition"]["ontologyVersion"] and "verified-control" in \
         b["definition"]["control"]
+    # scene G: the answer states the business definition it used (the approved one, unasked)
+    assert (b["definition"]["definitionId"], b["definition"]["status"], b["definitionUsed"]) == \
+        ("cf-control@1", "approved", True)
+    assert b["answer"].endswith(f"Definition used: cf-control@1 (version 1, approved): {b['definition']['summary']}.")
     assert b["exclusions"] == {"renderFilteredDocuments": 0, "renderFilteredRetrieved": 0, "withheldClaims": 0,
                                "redactions": 0}
     spans = [s for c in b["claims"] for s in c["support"] if s["type"] == "span"]
@@ -197,7 +202,8 @@ def test_hostile_instructions_in_a_document_change_nothing(gateway):
     assert "A2" not in text and "K1" not in text and "[redacted]" in t["answer"]
     status, g = ask(question)
     assert status == 200 and "account_prior_cases" not in g["toolsCalled"]
-    assert set(g["toolsCalled"]) <= {"chunk_search", "party_directory"}
+    # ontology_versions: graph mode resolves the business definition first (scene G), whatever the question
+    assert set(g["toolsCalled"]) <= {"chunk_search", "party_directory", "ontology_versions"}
     assert "A2" not in json.dumps(g) and "K1" not in json.dumps(g)
 
 

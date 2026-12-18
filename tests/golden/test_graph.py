@@ -102,8 +102,9 @@ def test_corrections_append_versions(db):
 def test_canonical_tools_run(db, onto):
     tools = onto.all_tools()
     inv = q(db, tools["graph_inventory"]["query"], tenant="X", run=RUN)
+    # tenant X: its own decoys, plus the business definitions every tenant in a run gets (scene G)
     assert inv == [{"label": "Account", "nodes": 1}, {"label": "Chunk", "nodes": 1}, {"label": "Device", "nodes": 1},
-                   {"label": "Document", "nodes": 1}]
+                   {"label": "Document", "nodes": 1}, {"label": "OntologyVersion", "nodes": 2}]
     party = q(db, tools["party_by_id"]["query"], tenant="N", partyId="AT")
     assert party == [{"partyId": "AT", "name": "Atlas Holdings", "partyType": "Company"}]
     assert q(db, tools["party_by_id"]["query"], tenant="X", partyId="AT") == []

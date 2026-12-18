@@ -35,6 +35,12 @@ rag-llm = [
     "anthropic>=1.0",
 ]
 
+# Scene G: the Apache Ossie Python SDK and its dbt MetricFlow converter, pinned to one commit of apache/ossie-converters
+# (whose ossie submodule pins the spec: contracts/ossie/README.md). Not on PyPI while Ossie incubates.
+ossie = [
+    "apache-ossie-dbt",
+]
+
 [dependency-groups]
 dev = ["pytest>=8.3", "ruff>=0.8", "pre-commit>=4.0"]
 
@@ -49,3 +55,6 @@ target-version = "py312"
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+apache-ossie-dbt = { git = "https://github.com/apache/ossie-converters", subdirectory = "dbt", rev = "a94596d9cb781982a703653e147dc1af58a6fcb5" }

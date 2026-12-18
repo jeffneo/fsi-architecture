@@ -12,6 +12,10 @@ Authorization happens three times: the planner refuses a question that needs a l
 anything is retrieved; the vector index lookup itself filters tenant, document scope and cutoff; and the gateway
 re-checks every cited document and redacts denied identifiers before rendering.
 
+Definitions (scene G): control and group answers depend on the business definition of control. The caller may name a
+loaded definition; otherwise the one approved as of asOf applies. The response's definition field and the answer text
+both say which one was used, and templates describe the rule that definition applies, never a different one.
+
 Abstention reasons: not_permitted (the question needs data the persona may not read), insufficient_evidence (no
 authorized passage or graph fact answers it, or a hop the answer depends on has no citable source).
 """
@@ -22,6 +26,7 @@ import re
 import time
 
 from seed.chunking import sentences
+from services import definitions
 from services.exposure.exposure import ExposureError, exposure
 from services.retrieval.embedders import tokens
 from services.retrieval.retriever import ToolVectorRetriever
@@ -30,7 +35,16 @@ from services.retrieval.scope import Context, NotPermitted, contract
 TOP_K = 8
 MAX_PARTIES = 1000
 MAX_PORTFOLIOS = 20
-CONTROL_DEFINITION = "control is a verified-control assertion on every hop; stakes alone never imply control"
+
+def rule_phrase(d: dict) -> str:
+    """How a definition decides control on one hop, for answer templates."""
+    if d["controlRule"] == "verified_control_each_hop":
+        return "with verified control on every hop"
+    return f"with a stake above {pct(d['thresholdBps'])} on every hop"
+
+
+def definition_line(d: dict) -> str:
+    return (f"Definition used: {d['definitionId']} (version {d['version']}, {d['status']}): {d['summary']}.")
 
 # A question that names objects of these labels needs data of that label, whatever else it asks.
 LABEL_TERMS = {
@@ -119,7 +133,9 @@ class Abstain(Exception):
 
 
 class Answer:
-    def __init__(self):
+    def __init__(self, definition: dict | None = None):
+        self.definition = definition
+        self.uses_definition = False
         self.lines: list[str] = []
         self.claims: list[dict] = []
         self.paths: list[dict] = []
@@ -189,7 +205,8 @@ def exposure_answer(ctx, session, question, as_of, linked, names, a: Answer) -> 
     for pf in named or pfs:
         ctx.calls += ["exposure_snapshot", "position_group_assignments"]
         try:
-            e = exposure(session, ctx.tenant, pf, as_of)
+            e = exposure(session, ctx.tenant, pf, as_of, definition=a.definition["definitionId"])
+            a.uses_definition = True
         except ExposureError as err:
             raise Abstain("insufficient_evidence", str(err)) from None
         groups = {g["groupId"]: g for g in e["groups"]}
@@ -243,12 +260,14 @@ def explain_group(ctx, session, e, gid, g, d, names, as_of, a: Answer) -> None:
         chain = list(reversed(r["groupPaths"][0]))
         hids = list(reversed(r["groupHopIds"][0]))
         spans = [s for h in hids for s in hops[h]["spans"][:1]]
+        verified = all(hops[h]["current"]["verifiedControl"] for h in hids)
         a.claim(f"{r['positionId']}: {r['securityId']} issued by {names.get(r['issuerId'], r['issuerId'])}, "
                 f"{money(r['valueMinor'], cur)} ({pct(rb)}), controlled through "
-                f"{' → '.join(names.get(p, p) for p in chain)} with verified control on every hop.", "holding",
+                f"{' → '.join(names.get(p, p) for p in chain)} {rule_phrase(a.definition)}.", "holding",
                 [record("Position", r["positionId"])] + spans, valueMinor=r["valueMinor"], bps=rb,
                 relation="controlled", path=chain, hopIds=hids)
-        a.paths.append({"positionId": r["positionId"], "chain": chain, "hopIds": hids, "verifiedControl": True})
+        a.paths.append({"positionId": r["positionId"], "chain": chain, "hopIds": hids, "controls": True,
+                        "verifiedControl": verified})
         for h in hids:
             a.claim(hop_text(hops[h], names), "ownership", hops[h]["spans"][:1], hopId=h,
                     stakeBps=hops[h]["current"]["stakeBps"], verifiedControl=hops[h]["current"]["verifiedControl"])
@@ -261,7 +280,8 @@ def explain_group(ctx, session, e, gid, g, d, names, as_of, a: Answer) -> None:
     if d:
         hd = [hops[h] for h in d["hopIds"]]
         a.claim(f"A further {money(d['valueMinor'], cur)} ({pct(d['bps'])}, {', '.join(d['positionIds'])}) is "
-                f"disputed and not counted in the verified view: " + " ".join(hop_text(h, names) for h in hd),
+                f"disputed and not counted under {a.definition['definitionId']}: "
+                + " ".join(hop_text(h, names) for h in hd),
                 "disputed", [record("Position", p) for p in d["positionIds"]] + [s for h in hd for s in h["spans"][:1]],
                 disputedMinor=d["valueMinor"], disputedBps=d["bps"], hopIds=d["hopIds"])
         calc.update(disputedMinor=d["valueMinor"], disputedBps=d["bps"])
@@ -271,6 +291,7 @@ def explain_group(ctx, session, e, gid, g, d, names, as_of, a: Answer) -> None:
 def control_answer(ctx, session, question, as_of, linked, names, a: Answer, docs_only: bool = False) -> None:
     if not linked:
         raise Abstain("insufficient_evidence", "the question names no party known in your tenant.")
+    did = a.definition["definitionId"]
     if len(linked) >= 2:
         x, y = linked[0], linked[1]
         hops = hop_evidence(ctx, session, [f"{x}-{y}", f"{y}-{x}"], as_of, names)
@@ -284,16 +305,17 @@ def control_answer(ctx, session, question, as_of, linked, names, a: Answer, docs
             return docs_line(a) if docs_only else None
         for top, below in ((x, y), (y, x)):
             paths = [p for p in ctx.run(session, "ownership_paths", tenant=ctx.tenant, partyId=below, asOf=as_of,
-                                        limit=50) if p["chain"][0] == top]
+                                        definitionId=did, limit=50) if p["chain"][0] == top]
             if paths:
                 return path_answer(ctx, session, paths[0], as_of, names, a, docs_only)
         raise Abstain("insufficient_evidence", f"no ownership chain between {names[x]} and {names[y]} is known "
                                                f"as of {as_of}.")
-    paths = ctx.run(session, "ownership_paths", tenant=ctx.tenant, partyId=linked[0], asOf=as_of, limit=50)
+    paths = ctx.run(session, "ownership_paths", tenant=ctx.tenant, partyId=linked[0], asOf=as_of,
+                    definitionId=did, limit=50)
     if not paths:
         raise Abstain("insufficient_evidence", f"no ownership assertion into {names[linked[0]]} is known as of "
                                                f"{as_of}.")
-    best = max(paths, key=lambda p: (len(p["verifiedPrefix"]), len(p["chain"])))
+    best = max(paths, key=lambda p: (len(p["controlPrefix"]), len(p["chain"])))
     return path_answer(ctx, session, best, as_of, names, a, docs_only, ultimate=True)
 
 
@@ -302,27 +324,30 @@ def path_answer(ctx, session, p, as_of, names, a: Answer, docs_only: bool, ultim
     hids = [h["assertionId"] for h in p["hops"]]
     hops = hop_evidence(ctx, session, hids, as_of, names)
     require_cited(hops, hids, f"The chain {' → '.join(chain)}")
+    a.uses_definition = True
+    d = a.definition
     verified = all(hops[h]["current"]["verifiedControl"] for h in hids)
+    controls = all(h["controls"] for h in p["hops"])  # the graph applied the definition's rule to each hop
     stakes = " × ".join(pct(hops[h]["current"]["stakeBps"]) for h in hids)
     via = [names[c] for c in chain[1:-1]]
+    phrase = rule_phrase(d)
     if ultimate:
         lead = (f"As of {as_of}, {names[chain[0]]} ultimately controls {names[chain[-1]]}"
-                + (f" through {', '.join(via)}" if via else "")
-                + (", with verified control on every hop." if verified else "") if verified else
-                f"As of {as_of}, {names[chain[0]]} is the top economic owner of {names[chain[-1]]}, but control is "
-                f"not verified on every hop.")
+                + (f" through {', '.join(via)}" if via else "") + f", {phrase}." if controls else
+                f"As of {as_of}, {names[chain[0]]} is the top economic owner of {names[chain[-1]]}, but not "
+                f"{phrase.removeprefix('with ')}.")
     else:
         lead = (f"As of {as_of}, {names[chain[0]]} holds an indirect economic interest of "
                 f"{pct(p['cumulativeStakeBps'])} in {names[chain[-1]]}"
                 + (f" through {', '.join(via)} ({stakes})" if via else "")
-                + ("; verified control on every hop puts it in the " + names[chain[0]] + " group." if verified else
-                   "; control is not verified on every hop, so it is not counted in that group."))
+                + (f"; {phrase.removeprefix('with ')} puts it in the {names[chain[0]]} group." if controls else
+                   f"; not {phrase.removeprefix('with ')}, so it is not counted in that group."))
     a.claim(lead, "ownership-path", [s for h in hids for s in hops[h]["spans"][:1]], chain=chain, hopIds=hids,
-            cumulativeStakeBps=p["cumulativeStakeBps"], verifiedControl=verified)
+            cumulativeStakeBps=p["cumulativeStakeBps"], verifiedControl=verified, controls=controls)
     for h in hids:
         a.claim(hop_text(hops[h], names), "ownership", hops[h]["spans"][:1], hopId=h,
                 stakeBps=hops[h]["current"]["stakeBps"], verifiedControl=hops[h]["current"]["verifiedControl"])
-    a.paths.append({"chain": chain, "hopIds": hids, "verifiedControl": verified})
+    a.paths.append({"chain": chain, "hopIds": hids, "controls": controls, "verifiedControl": verified})
     if docs_only:
         docs_line(a)
 
@@ -359,21 +384,32 @@ def fact_answer(chunks, question, linked, names, a: Answer, strict: bool) -> Non
 
 # ---------- entry point ----------
 def ask(session, driver, database: str, ctx: Context, question: str, as_of: str, retrieval: str = "graph",
-        embedder=None, explainer=None) -> dict:
+        embedder=None, explainer=None, definition: str | None = None) -> dict:
+    """definition: a loaded business definition (e.g. cf-control@2); unasked, the one approved as of as_of.
+    Raises definitions.DefinitionError when the named one is not loaded or none is approved: never a silent switch."""
     if retrieval not in ("graph", "text"):
         raise ValueError("retrieval must be graph or text")
+    if definition is not None and not definitions.DEFINITION_ID.match(definition):
+        raise definitions.DefinitionError("bad_definition", "definition must look like cf-control@1")
     t0 = time.perf_counter()
-    out = {"retrieval": retrieval, "answerMode": "extractive-offline", "asOf": as_of,
-           "definition": {"control": CONTROL_DEFINITION, "ontologyVersion": contract()["ontologyVersion"]},
+    out = {"retrieval": retrieval, "answerMode": "extractive-offline", "asOf": as_of, "definition": None,
            "abstained": False, "abstentionReason": None, "retrieved": [], "claims": [], "citations": [],
            "paths": [], "calculation": [], "evidenceIds": []}
     a = Answer()
+    d = None
     timings = {}
     try:
         denied = sorted(implied_labels(question) - ctx.allowed)
         if denied:
             raise Abstain("not_permitted", f"this question needs data your role may not read ({', '.join(denied)}). "
                                            "Nothing was retrieved.")
+        # graph mode resolves the definition before any answer is built; a named one that is not loaded is an error
+        if retrieval == "graph":
+            d = definitions.choose(ctx.run(session, "ontology_versions", tenant=ctx.tenant,
+                                           ontologyId=definitions.ONTOLOGY_ID, asOf=as_of), as_of, definition)
+            a.definition = d
+            out["definition"] = {**definitions.stated(d), "control": d["summary"],
+                                 "ontologyVersion": contract()["ontologyVersion"], "requested": definition}
         from services.retrieval.embedders import make_embedder
 
         embedder = embedder or make_embedder()
@@ -407,6 +443,9 @@ def ask(session, driver, database: str, ctx: Context, question: str, as_of: str,
         a = Answer()
         out.update(abstained=True, abstentionReason="not_permitted")
         a.lines = [f"I can't answer that: {np}."]
+    if a.uses_definition and not out["abstained"]:
+        a.lines.append(definition_line(d))
+    out["definitionUsed"] = a.uses_definition and not out["abstained"]
     out["answer"] = " ".join(a.lines)
     out.update(claims=a.claims, paths=a.paths, calculation=a.calculation, evidenceIds=sorted(a.evidence))
     cites = {}

@@ -2006,18 +2006,18 @@ adapters:
   - https://ossie.apache.org/
   - https://neo4j.com/docs/ontology-graph-spec/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: 'spec 0.3.0.dev0 (apache/ossie@42f87ad); converters apache/ossie-converters@a94596d'
+  license: Apache-2.0
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T82
+  testCommand: make ossie-validate && make metric-external && uv run pytest -q tests/unit/test_scene_g.py tests/golden/test_scene_g.py
   evidenceArtifact: evidence/adapters/T82/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "Scene G. Two business definitions of control (cf-control@1 approved, @2 proposed) as Ossie ontology, semantic model and mapping documents in contracts/ossie, valid against the vendored pinned schemas and the pinned SDK. adapters/T82_ossie generates one T81 document per version (graph/generated/ontology), round-trips it, holds it in step with the main contract, and writes graph/generated/definitions.json for the gateway; the main contract's tools dispatch on the loaded definition. The semantic model goes through the dbt MetricFlow converter (ossie extra) and the metric, computed in PostgreSQL outside Neo4j, equals the graph for both versions (20%/50% on June 3, 50%/50% on June 1). Lossy steps are reported as exclusions. tests/unit/test_scene_g.py, tests/golden/test_scene_g.py."
 - id: T83
   name: FIBO
   connectionType: Bridge

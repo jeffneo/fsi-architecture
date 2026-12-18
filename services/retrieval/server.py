@@ -1,6 +1,6 @@
 """Scene E retrieval service (T69): HTTP behind the gateway, never called by clients directly.
 
-POST /ask   {"context": {...}, "question": str, "asOf": str, "retrieval": "graph"|"text"}
+POST /ask   {"context": {...}, "question": str, "asOf": str, "retrieval": "graph"|"text", "definition": "cf-control@2"?}
             context (tenant, persona, scopes, allowedLabels) is built by the gateway from the authenticated token and
             the access matrix. The request must carry X-CF-Internal-Token (RETRIEVAL_SHARED_SECRET); the service has no
             published port in deploy/docker-compose.yml, so only the gateway on the compose network can reach it.
@@ -20,6 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from graph.connection import driver
 from graph.ontology import Ontology
+from services.definitions import DefinitionError
 from services.retrieval.answer import ask
 from services.retrieval.embedders import make_embedder
 from services.retrieval.llm import make_explainer
@@ -48,7 +49,7 @@ class Service:
                       allowed=frozenset(c["allowedLabels"]))
         with self.driver.session(database=self.db) as s:
             return ask(s, self.driver, self.db, ctx, body["question"], body["asOf"], body.get("retrieval", "graph"),
-                       embedder=self.embedder, explainer=self.explainer)
+                       embedder=self.embedder, explainer=self.explainer, definition=body.get("definition"))
 
 
 def handler(svc: Service):
@@ -75,6 +76,8 @@ def handler(svc: Service):
             try:
                 body = json.loads(self.rfile.read(n))
                 return self._send(200, svc.ask(body))
+            except DefinitionError as e:
+                return self._send(404 if e.code == "unknown_definition" else 400, {"error": e.code, "message": str(e)})
             except (KeyError, ValueError, TypeError) as e:
                 return self._send(400, {"error": "bad_request", "message": str(e)})
 

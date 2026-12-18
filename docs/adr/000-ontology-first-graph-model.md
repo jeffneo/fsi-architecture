@@ -16,3 +16,9 @@ The README requires one contract for the graph model that drives constraints, im
 - Validation has two layers: the JSON Schema, and our reference-rule check (`graph/ontology.py`), because the schema cannot check references inside a document.
 - The spec's own libraries (JVM, JS/TS, Go, Rust) are not used yet. Python reads the YAML directly. Revisit if we need the spec's own rule validators.
 - The document grows phase by phase. Projection relationships for later scenes are declared now so queries can be checked against them.
+
+## Note · Phase 6 (scene G), 2026-12-18
+- Ossie was pinned when G started: spec 0.3.0.dev0 at `apache/ossie@42f87ad`, converters at `apache/ossie-converters@a94596d` (`contracts/ossie/README.md`).
+- The direction held. The Ossie documents for each business definition generate a graph document per version (`graph/generated/ontology/`) that is held in step with this contract by test, never merged into it automatically.
+- A business definition is data, not schema. The definitions are loaded as `OntologyVersion` nodes, and the canonical tools that depend on one take a `definitionId` and dispatch on its rule. Choosing or comparing definitions is a parameter, not a contract change, and this contract's version (0.7.0) stays distinct from the business definition's version (`cf-control@1`, `@2`).
+- Only two rule forms are supported (verified control on every hop, stake above a threshold on every hop). Any other is refused by the bridge rather than translated approximately.

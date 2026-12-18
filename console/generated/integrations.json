@@ -816,8 +816,8 @@
       "name": "Apache Ossie",
       "connectionType": "Bridge",
       "group": "Ontology and semantic interchange",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "spec 0.3.0.dev0 (apache/ossie@42f87ad); converters apache/ossie-converters@a94596d",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T82/"
     },

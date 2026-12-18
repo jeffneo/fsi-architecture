@@ -22,7 +22,7 @@ import org.springframework.stereotype.Component;
 public class Exposure {
     static final int LIMIT_BPS = 4000;
     static final int MAX_POSITIONS = 1000;
-    static final List<String> TOOLS = List.of("exposure_snapshot", "position_group_assignments");
+    static final List<String> TOOLS = List.of("ontology_versions", "exposure_snapshot", "position_group_assignments");
     static final Set<String> UNRESOLVED = Set.of("conflict", "circular", "truncated", "missing-issuer");
     static final BigInteger TEN_K = BigInteger.valueOf(10000);
 
@@ -49,7 +49,8 @@ public class Exposure {
     }
 
     @SuppressWarnings("unchecked")
-    public Map<String, Object> exposure(Caller caller, String portfolioId, String asOf, String snapshotId) {
+    public Map<String, Object> exposure(Caller caller, String portfolioId, String asOf, String snapshotId,
+                                        Map<String, Object> definition) {
         Map<String, Object> snap = tools.run(caller, "exposure_snapshot", Map.of("tenant", caller.tenant(),
                 "portfolioId", portfolioId, "asOf", asOf, "snapshotId", snapshotId)).get(0);
         if (snap.get("snapshotId") == null) {
@@ -59,7 +60,7 @@ public class Exposure {
         }
         List<Map<String, Object>> rows = tools.run(caller, "position_group_assignments", Map.of("tenant",
                 caller.tenant(), "portfolioId", portfolioId, "snapshotId", snap.get("snapshotId"), "asOf", asOf,
-                "limit", MAX_POSITIONS + 1));
+                "definitionId", definition.get("definitionId"), "limit", MAX_POSITIONS + 1));
         if (rows.size() > MAX_POSITIONS) {
             throw new ApiException(HttpStatus.UNPROCESSABLE_CONTENT, "too_many_positions",
                     "more than " + MAX_POSITIONS + " positions; use the Spark job");
@@ -172,6 +173,7 @@ public class Exposure {
         out.put("reconciliation", Scenes.ordered("positions", rows.size(), "positionsMinor", total.longValueExact(),
                 "assignedMinor", assigned.longValueExact(), "unknownMinor", unknownMinor.longValueExact(),
                 "balanced", assigned.add(unknownMinor).equals(total)));
+        out.put("definition", Definitions.stated(definition));
         out.put("evidenceIds", new ArrayList<>(evidence));
         return out;
     }

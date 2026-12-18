@@ -10,6 +10,7 @@ from graph.ontology import Ontology
 from graph.reset import reset
 from graph.sink import apply_events, event_from_row
 from graph.tools import run_tool
+from services import definitions
 from services.ownership.control import control
 from tests.golden.conftest import ANSWERS, RUN, reseed
 
@@ -20,11 +21,17 @@ ADVERSE = "btest"
 
 
 def graph_rows(session, tenant, party, as_of):
-    return run_tool(session, "ownership_paths", tenant=tenant, partyId=party, asOf=as_of, limit=200)
+    d = definitions.resolve(session, tenant, as_of)
+    return run_tool(session, "ownership_paths", tenant=tenant, partyId=party, asOf=as_of,
+                    definitionId=d["definitionId"], limit=200)
 
 
 def assert_same_as_sql(session, tenant, party, as_of):
     g = graph_rows(session, tenant, party, as_of)
+    # the approved definition (cf-control@1) is verified control on every hop, the rule the SQL baseline encodes
+    for r in g:
+        assert r.pop("controlPrefix") == r["verifiedPrefix"]
+        assert all(h.pop("controls") == h["verifiedControl"] for h in r["hops"])
     s = sync.baseline(tenant, party, as_of)
     key = lambda r: (len(r["chain"]), r["chain"])
     assert sorted(g, key=key) == sorted(s, key=key), f"graph and SQL differ for {tenant}/{party} at {as_of}"

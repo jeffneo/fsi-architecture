@@ -36,9 +36,14 @@ public class ApiController {
     private final ToolRunner tools;
     private final Contract contract;
     private final CfProperties props;
+    private final Definitions definitions;
+    private final OntologyDiff diff;
 
     public ApiController(Scenes scenes, Exposure exposure, Research research, Incident incident, Replay replay,
-                         ToolRunner tools, Contract contract, CfProperties props) {
+                         ToolRunner tools, Contract contract, CfProperties props, Definitions definitions,
+                         OntologyDiff diff) {
+        this.definitions = definitions;
+        this.diff = diff;
         this.scenes = scenes;
         this.exposure = exposure;
         this.research = research;
@@ -67,11 +72,14 @@ public class ApiController {
     @GetMapping("/parties/{partyId}/control")
     public Map<String, Object> control(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
                                        @PathVariable String partyId,
-                                       @RequestParam String asOf) {
+                                       @RequestParam String asOf,
+                                       @RequestParam(required = false) String definition) {
         id(partyId);
         asOf(asOf);
+        Definitions.check(definition);
         tools.authorize(caller, Scenes.CONTROL_TOOLS);
-        Map<String, Object> body = scenes.control(caller, partyId, asOf);
+        Map<String, Object> body = scenes.control(caller, partyId, asOf,
+                definitions.resolve(caller, asOf, definition));
         @SuppressWarnings("unchecked")
         Map<String, Object> flags = (Map<String, Object>) body.get("flags");
         return envelope(props.run(), asOf, body, Map.of("circularPaths", flags.get("circular"),
@@ -82,14 +90,17 @@ public class ApiController {
     public Map<String, Object> exposure(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
                                         @PathVariable String portfolioId,
                                         @RequestParam String asOf,
-                                        @RequestParam(required = false, defaultValue = "") String snapshot) {
+                                        @RequestParam(required = false, defaultValue = "") String snapshot,
+                                        @RequestParam(required = false) String definition) {
         id(portfolioId);
         asOf(asOf);
         if (!snapshot.isEmpty()) {
             id(snapshot);
         }
+        Definitions.check(definition);
         tools.authorize(caller, Exposure.TOOLS);
-        Map<String, Object> body = exposure.exposure(caller, portfolioId, asOf, snapshot);
+        Map<String, Object> body = exposure.exposure(caller, portfolioId, asOf, snapshot,
+                definitions.resolve(caller, asOf, definition));
         @SuppressWarnings("unchecked")
         Map<String, Object> snap = (Map<String, Object>) body.get("snapshot");
         @SuppressWarnings("unchecked")
@@ -131,7 +142,9 @@ public class ApiController {
     /**
      * Scene E: answer a research question with evidence. Body: question, asOf, and retrieval (graph, the default:
      * passages plus authorized ownership paths plus the deterministic C calculation; or text: passages alone, the
-     * baseline). Tenant, persona and document scopes come from the token; the body cannot widen them.
+     * baseline), and optionally definition (scene G: a loaded business definition such as cf-control@2; unasked, the
+     * approved one; the answer states which one it used). Tenant, persona and document scopes come from the token;
+     * the body cannot widen them.
      */
     @PostMapping("/research/ask")
     public Map<String, Object> ask(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
@@ -150,12 +163,20 @@ public class ApiController {
             throw new ApiException(HttpStatus.BAD_REQUEST, "bad_retrieval", "retrieval must be graph or text");
         }
         for (String k : req.keySet()) {
-            if (!List.of("question", "asOf", "retrieval").contains(k)) {
+            if (!List.of("question", "asOf", "retrieval", "definition").contains(k)) {
                 throw new ApiException(HttpStatus.BAD_REQUEST, "unknown_field", "unknown field " + k);
             }
         }
+        Object def = req.get("definition");
+        if (def != null && !(def instanceof String)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_definition", "definition must look like cf-control@1");
+        }
+        Definitions.check((String) def);
         tools.authorize(caller, Research.toolsFor((String) r));
-        Map<String, Object> body = research.ask(caller, question, asOf, (String) r);
+        if ("graph".equals(r)) {  // refused here, before the retrieval service sees the question, if not loaded
+            definitions.resolve(caller, asOf, (String) def);
+        }
+        Map<String, Object> body = research.ask(caller, question, asOf, (String) r, (String) def);
         @SuppressWarnings("unchecked")
         Map<String, Object> excl = (Map<String, Object>) body.remove("renderExclusions");
         return envelope(props.run(), asOf, body, excl);
@@ -174,6 +195,27 @@ public class ApiController {
         asOf(asOf);
         tools.authorize(caller, Incident.TOOLS);
         Map<String, Object> body = incident.impact(caller, priceId, asOf);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> excl = (Map<String, Object>) body.remove("exclusions");
+        return envelope(props.run(), asOf, body, excl);
+    }
+
+    /**
+     * Scene G: what changes between two business definitions of control, and which scene answers move as of asOf.
+     * Concepts, constraints, canonical queries and Ossie metrics come from the definitions' Ossie documents (through
+     * the T82 bridge); results are recomputed under both definitions for every scene whose tools read the definition.
+     * Persona portfolio_risk.
+     */
+    @GetMapping("/ontology/diff")
+    public Map<String, Object> ontologyDiff(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                            @RequestParam String from,
+                                            @RequestParam String to,
+                                            @RequestParam String asOf) {
+        Definitions.check(from);
+        Definitions.check(to);
+        asOf(asOf);
+        tools.authorize(caller, OntologyDiff.TOOLS);
+        Map<String, Object> body = diff.diff(caller, from, to, asOf);
         @SuppressWarnings("unchecked")
         Map<String, Object> excl = (Map<String, Object>) body.remove("exclusions");
         return envelope(props.run(), asOf, body, excl);

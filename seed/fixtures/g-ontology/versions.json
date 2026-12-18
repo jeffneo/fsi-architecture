@@ -1,12 +1,18 @@
 {
-  "_comment": "README 'Ontology fixture'. Business definitions of control. Ossie documents for these are authored in Phase 6.",
+  "_comment": "README 'Ontology fixture'. The definitions themselves are authored as Apache Ossie documents in contracts/ossie (one ontology, semantic model and mapping per version); the T82 bridge derives the rule and threshold from them, and tests/unit/test_scene_g.py holds the bridge to the values below, which the oracle (tests/golden/oracle.py) uses independently. probes: the question each scene's result is compared on in GET /ontology/diff.",
   "tenant": "N",
   "ontologyId": "cf-control",
   "versions": [
-    {"ontologyVersion": "1", "controlRule": "verified_control_each_hop", "thresholdBps": null,
-     "effectiveFrom": "2026-01-01T00:00:00Z", "observedAt": "2026-01-01T00:00:00Z"},
-    {"ontologyVersion": "2", "controlRule": "stake_above_threshold_each_hop", "thresholdBps": 5000,
+    {"ontologyVersion": "1", "controlRule": "verified_control_each_hop", "thresholdBps": null, "status": "approved",
+     "effectiveFrom": "2000-01-01T00:00:00Z", "observedAt": "2000-01-01T00:00:00Z",
+     "_note": "The long-standing approved definition A-F use, in force before any fixture data."},
+    {"ontologyVersion": "2", "controlRule": "stake_above_threshold_each_hop", "thresholdBps": 5000, "status": "proposed",
      "effectiveFrom": "2026-01-01T00:00:00Z", "observedAt": "2026-01-01T00:00:00Z",
      "_note": "A policy choice for the demo, not evidence of legal control."}
-  ]
+  ],
+  "probes": {
+    "B": {"endpoint": "GET /parties/{partyId}/control", "partyId": "CO"},
+    "C": {"endpoint": "GET /portfolios/{portfolioId}/exposure", "portfolioId": "FUND1"},
+    "E": {"endpoint": "POST /research/ask", "question": "Why did Atlas exceed 40% on June 1?"}
+  }
 }

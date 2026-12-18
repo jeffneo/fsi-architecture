@@ -39,7 +39,7 @@ import tools.jackson.databind.json.JsonMapper;
 public class Research {
     static final List<String> TEXT_TOOLS = List.of("chunk_search", "documents_by_id");
     static final List<String> GRAPH_TOOLS = List.of("chunk_search", "documents_by_id", "party_directory",
-            "assertion_support", "ownership_paths");
+            "assertion_support", "ontology_versions", "ownership_paths");
     static final String REDACTED = "[redacted]";
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
@@ -60,14 +60,17 @@ public class Research {
     }
 
     @SuppressWarnings("unchecked")
-    public Map<String, Object> ask(Caller caller, String question, String asOf, String retrieval) {
+    public Map<String, Object> ask(Caller caller, String question, String asOf, String retrieval, String definition) {
         Map<String, Object> context = new LinkedHashMap<>();
         context.put("tenant", caller.tenant());
         context.put("persona", caller.persona());
         context.put("scopes", new ArrayList<>(contract.documentScopes(caller.persona())));
         context.put("allowedLabels", new ArrayList<>(contract.allowedLabels(caller.persona())));
-        Map<String, Object> req = Map.of("context", context, "question", question, "asOf", asOf,
-                "retrieval", retrieval);
+        Map<String, Object> req = new LinkedHashMap<>(Map.of("context", context, "question", question, "asOf", asOf,
+                "retrieval", retrieval));
+        if (definition != null) {
+            req.put("definition", definition);
+        }
         HttpResponse<String> res;
         try {
             res = http.send(HttpRequest.newBuilder(URI.create(props.retrieval().url() + "/ask"))

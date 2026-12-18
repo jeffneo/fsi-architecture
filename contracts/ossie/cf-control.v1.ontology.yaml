@@ -1,0 +1,257 @@
+# Apache Ossie ontology: control and group exposure, version 1 (README scene G). Spec and pin: contracts/ossie/README.md.
+# Version 1 defines control as a verified-control assertion on every hop: the definition scenes A–F use.
+# Authored once here; the T82 bridge (adapters/T82_ossie) generates the matching Neo4j ontology document from it.
+# Annotations: neo4j:* tell the bridge how a concept or relationship lands in the graph; cf:* carry demo metadata.
+version: "0.3.0.dev0"
+name: cf_control_v1
+description: >-
+  Ownership, control and group exposure for the Connected Finance demo. A party controls another when an ownership
+  assertion between them carries verified control. Group exposure assigns the full value of positions whose issuer
+  belongs to the group headed by a party nobody controls. Ownership assertions are versioned records: only the
+  version current at the cutoff counts (docs/adr/002); that rule is part of the record envelope, not of this
+  definition.
+annotations:
+  cf:ontologyId: cf-control
+  cf:version: "1"
+  cf:status: approved
+  cf:approvedBy: role:chief-data-officer
+  cf:summary: control is a verified-control assertion on every hop; stakes alone never imply control
+ontology:
+  # ---------- value types ----------
+  - concept: PartyId
+    type: ValueType
+    extends: [String]
+  - concept: PartyName
+    type: ValueType
+    extends: [String]
+  - concept: LinkId
+    type: ValueType
+    description: Logical ownership link, owner and owned party, e.g. AT-BR.
+    extends: [String]
+  - concept: RecordVersion
+    type: ValueType
+    extends: [Integer]
+    requires: ["RecordVersion >= 1"]
+  - concept: BasisPoints
+    type: ValueType
+    extends: [Integer]
+    requires: ["BasisPoints >= 0", "BasisPoints <= 10000"]
+  - concept: MoneyMinor
+    type: ValueType
+    description: Signed amount in the currency's minor units.
+    extends: [Integer]
+  - concept: CurrencyCode
+    type: ValueType
+    description: ISO 4217 code.
+    extends: [String]
+    requires: ["CHAR_LENGTH(CurrencyCode) = 3"]
+  - concept: DocumentId
+    type: ValueType
+    extends: [String]
+  - concept: SecurityId
+    type: ValueType
+    extends: [String]
+  - concept: PortfolioId
+    type: ValueType
+    extends: [String]
+  - concept: PositionId
+    type: ValueType
+    extends: [String]
+  - concept: SnapshotId
+    type: ValueType
+    extends: [String]
+  - concept: PublishedAt
+    type: ValueType
+    extends: [DateTime]
+
+  # ---------- parties and control ----------
+  - concept: Party
+    type: EntityType
+    description: A legal entity or person.
+    iri: https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegalEntity
+    identify_by: [id]
+    annotations: {neo4j:node: party, neo4j:label: Party}
+    relationships:
+      - name: id
+        roles: [{concept: PartyId}]
+        multiplicity: OneToOne
+        verbalizes: ["{Party} is identified by {PartyId}"]
+        annotations: {neo4j:property: id}
+      - name: name
+        roles: [{concept: PartyName}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Party} is named {PartyName}"]
+        annotations: {neo4j:property: name}
+      - name: controls
+        description: >-
+          The definition of control. One hop: the current ownership assertion from Party to the controlled party
+          carries verified control, which only a source document can assert.
+        roles: [{concept: Party, name: controlled}]
+        verbalizes: ["{Party} controls {Party:controlled}", "{Party:controlled} is controlled by {Party}"]
+        derived_by:
+          - >-
+            EXISTS ( OwnershipAssertion.owner(Party) AND OwnershipAssertion.owned(controlled)
+            AND OwnershipAssertion.verified_control )
+      - name: ultimately_controls
+        description: Control on every hop of a chain, at most 6 hops, never through the same party twice.
+        roles: [{concept: Party, name: controlled}]
+        verbalizes: ["{Party} ultimately controls {Party:controlled}"]
+        derived_by:
+          - "Party.controls(controlled)"
+          - "Party.ultimately_controls.controls(controlled)"
+        annotations: {cf:maxHops: 6}
+      - name: is_group_head
+        description: A party nobody controls heads its own group.
+        verbalizes: ["{Party} heads a group"]
+        derived_by:
+          - "NOT EXISTS ( controller.controls(Party) )"
+      - name: in_group_of
+        description: >-
+          The one group head that ultimately controls a party, or the party itself when it heads a group. A party with
+          more than one head is a conflict for review; one with none (circular or truncated chain) is unresolved.
+          Neither is in a group, and both keep their value in the denominator.
+        roles: [{concept: Party, name: head}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Party} is in the group of {Party:head}"]
+        derived_by:
+          - "Party = head AND head.is_group_head"
+          - "head.ultimately_controls(Party) AND head.is_group_head"
+
+  - concept: OwnershipAssertion
+    type: EntityType
+    description: A versioned assertion that one party holds an interest in another, with or without verified control.
+    identify_by: [link, version]
+    annotations:
+      neo4j:node: ownership
+      neo4j:label: OwnershipAssertion
+      neo4j:implied: [Assertion]
+      neo4j:key: [tenant, source, sourceId, version]
+    relationships:
+      - name: link
+        roles: [{concept: LinkId}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} is about link {LinkId}"]
+        annotations: {neo4j:property: id}
+      - name: version
+        roles: [{concept: RecordVersion}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} is version {RecordVersion}"]
+        annotations: {neo4j:property: version}
+      - name: owner
+        roles: [{concept: Party}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} names {Party} as owner"]
+        annotations: {neo4j:type: OWNER, neo4j:relationship: ownership_owner}
+      - name: owned
+        roles: [{concept: Party}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} names {Party} as owned"]
+        annotations: {neo4j:type: OWNED, neo4j:relationship: ownership_owned}
+      - name: stake
+        roles: [{concept: BasisPoints}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} asserts an economic interest of {BasisPoints}"]
+        annotations: {neo4j:property: stakeBps}
+      - name: verified_control
+        description: True only when a source document asserts control. Never inferred from stakes.
+        verbalizes: ["{OwnershipAssertion} asserts verified control"]
+        annotations: {neo4j:property: verifiedControl}
+      - name: document
+        roles: [{concept: DocumentId}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} is supported by {DocumentId}"]
+        annotations: {neo4j:property: docId}
+      - name: supersedes
+        roles: [{concept: OwnershipAssertion, name: superseded}]
+        multiplicity: ManyToOne
+        verbalizes: ["{OwnershipAssertion} supersedes {OwnershipAssertion:superseded}"]
+        annotations: {neo4j:type: SUPERSEDES, neo4j:relationship: ownership_supersedes}
+
+  # ---------- holdings ----------
+  - concept: Security
+    type: EntityType
+    identify_by: [id]
+    annotations: {neo4j:node: security, neo4j:label: Security}
+    relationships:
+      - name: id
+        roles: [{concept: SecurityId}]
+        multiplicity: OneToOne
+        verbalizes: ["{Security} is identified by {SecurityId}"]
+        annotations: {neo4j:property: id}
+      - name: issued_by
+        roles: [{concept: Party}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Security} is issued by {Party}"]
+        annotations: {neo4j:type: ISSUED_BY, neo4j:relationship: security_issued_by}
+
+  - concept: Portfolio
+    type: EntityType
+    identify_by: [id]
+    annotations: {neo4j:node: portfolio, neo4j:label: Portfolio}
+    relationships:
+      - name: id
+        roles: [{concept: PortfolioId}]
+        multiplicity: OneToOne
+        verbalizes: ["{Portfolio} is identified by {PortfolioId}"]
+        annotations: {neo4j:property: id}
+      - name: has
+        roles: [{concept: Position}]
+        verbalizes: ["{Portfolio} has {Position}"]
+        annotations: {neo4j:type: HAS, neo4j:relationship: portfolio_has}
+
+  - concept: Snapshot
+    type: EntityType
+    description: A published holdings snapshot.
+    identify_by: [id]
+    annotations: {neo4j:node: snapshot, neo4j:label: Snapshot}
+    relationships:
+      - name: id
+        roles: [{concept: SnapshotId}]
+        multiplicity: OneToOne
+        verbalizes: ["{Snapshot} is identified by {SnapshotId}"]
+        annotations: {neo4j:property: id}
+      - name: published_at
+        roles: [{concept: PublishedAt}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Snapshot} was published at {PublishedAt}"]
+        annotations: {neo4j:property: publishedAt}
+
+  - concept: Position
+    type: EntityType
+    identify_by: [id]
+    annotations: {neo4j:node: position, neo4j:label: Position}
+    relationships:
+      - name: id
+        roles: [{concept: PositionId}]
+        multiplicity: OneToOne
+        verbalizes: ["{Position} is identified by {PositionId}"]
+        annotations: {neo4j:property: id}
+      - name: market_value
+        roles: [{concept: MoneyMinor}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Position} has market value {MoneyMinor}"]
+        annotations: {neo4j:property: marketValueMinor}
+      - name: currency
+        roles: [{concept: CurrencyCode}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Position} is valued in {CurrencyCode}"]
+        annotations: {neo4j:property: currency}
+      - name: in_security
+        roles: [{concept: Security}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Position} is in {Security}"]
+        annotations: {neo4j:type: IN, neo4j:relationship: position_in}
+      - name: in_snapshot
+        roles: [{concept: Snapshot}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Position} is in {Snapshot}"]
+        annotations: {neo4j:type: IN_SNAPSHOT, neo4j:relationship: position_in_snapshot}
+      - name: in_group_of
+        description: >-
+          The group a position counts toward: the group of its security's issuer. Group exposure assigns the full
+          value of controlled issuers; a pro rata ownership calculation is a different measure.
+        roles: [{concept: Party, name: head}]
+        multiplicity: ManyToOne
+        verbalizes: ["{Position} counts toward the group of {Party:head}"]
+        derived_by:
+          - "Position.in_security.issued_by.in_group_of(head)"

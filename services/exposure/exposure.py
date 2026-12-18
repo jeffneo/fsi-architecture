@@ -16,6 +16,7 @@ Rules (README scene C):
 from __future__ import annotations
 
 from graph.tools import run_tool
+from services import definitions
 
 LIMIT_BPS = 4000  # synthetic concentration limit (README: 40%)
 MAX_POSITIONS = 1000
@@ -38,7 +39,7 @@ def breached(value: int, total: int, limit_bps: int) -> bool:
 
 
 def shape(snap: dict, rows: list[dict], as_of: str, portfolio_id: str, limit_bps: int = LIMIT_BPS,
-          parents: dict[str, str] | None = None) -> dict:
+          parents: dict[str, str] | None = None, definition: dict | None = None) -> dict:
     """Pure function of the tool rows (and, optionally, the hierarchy-join parent table)."""
     currencies = sorted({r["currency"] for r in rows})
     if len(currencies) > 1:
@@ -83,6 +84,7 @@ def shape(snap: dict, rows: list[dict], as_of: str, portfolio_id: str, limit_bps
         "portfolioId": portfolio_id,
         "asOf": as_of,
         "snapshot": snap,
+        "definition": definitions.stated(definition) if definition else None,
         "stale": snap["stale"],
         "currency": currencies[0] if currencies else None,
         "totalMinor": total,
@@ -112,14 +114,17 @@ def shape(snap: dict, rows: list[dict], as_of: str, portfolio_id: str, limit_bps
 
 
 def exposure(session, tenant: str, portfolio_id: str, as_of: str, snapshot_id: str = "",
-             limit_bps: int = LIMIT_BPS, parents: dict[str, str] | None = None) -> dict:
+             limit_bps: int = LIMIT_BPS, parents: dict[str, str] | None = None,
+             definition: str | None = None) -> dict:
+    d = definitions.resolve(session, tenant, as_of, definition)
     snap = run_tool(session, "exposure_snapshot", tenant=tenant, portfolioId=portfolio_id, asOf=as_of,
                     snapshotId=snapshot_id)[0]
     if snap["snapshotId"] is None:
         what = f"snapshot {snapshot_id}" if snapshot_id else "no valued holdings snapshot"
         raise ExposureError("no_snapshot", f"{what} published by {as_of} for {portfolio_id}")
     rows = run_tool(session, "position_group_assignments", tenant=tenant, portfolioId=portfolio_id,
-                    snapshotId=snap["snapshotId"], asOf=as_of, limit=MAX_POSITIONS + 1)
+                    snapshotId=snap["snapshotId"], asOf=as_of, definitionId=d["definitionId"],
+                    limit=MAX_POSITIONS + 1)
     if len(rows) > MAX_POSITIONS:
         raise ExposureError("too_many_positions", f"more than {MAX_POSITIONS} positions; use the Spark job")
-    return shape(snap, rows, as_of, portfolio_id, limit_bps, parents)
+    return shape(snap, rows, as_of, portfolio_id, limit_bps, parents, d)

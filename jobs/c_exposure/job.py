@@ -1,8 +1,10 @@
 """Scene C batch job: group exposure for one portfolio, computed in Spark with decimal arithmetic.
 
 Inputs
-- The holdings snapshot and one approved group assignment per position, read by Spark through the Neo4j connector
-  with the ontology's canonical tools (exposure_snapshot, position_group_assignments): the tool queries run unchanged
+- The business definition of control (scene G: the approved one as of the date, or the one named with
+  --definition), the holdings snapshot and one approved group assignment per position, read by Spark through the
+  Neo4j connector with the ontology's canonical tools (ontology_versions, exposure_snapshot,
+  position_group_assignments): the tool queries run unchanged
   with bound parameters (lake.tool_read: the connector's script option carries the parameter map, apoc.cypher.run
   binds it).
 - The customer's best hierarchy join, computed in Spark from the PostgreSQL ownership table read over JDBC: the current
@@ -15,7 +17,7 @@ Outputs
 - evidence/runs/<run>/c-exposure-<portfolio>-<asOf>.json with timings (compute cost per refresh).
 
 Usage: uv run --extra spark python -m jobs.c_exposure.job --run demo42 --tenant N --portfolio FUND1 \\
-         --as-of 2026-06-01T12:00:00Z [--snapshot H1]
+         --as-of 2026-06-01T12:00:00Z [--snapshot H1] [--definition cf-control@2]
 """
 
 from __future__ import annotations
@@ -32,6 +34,7 @@ from adapters.T07_postgresql.sync import pg_settings
 from adapters.T24_iceberg import lake
 from graph.connection import assert_run_id
 from graph.ontology import Ontology
+from services import definitions
 from services.exposure.exposure import LIMIT_BPS, MAX_POSITIONS, UNRESOLVED, ExposureError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,7 +65,28 @@ def _schemas():
     return snapshot, assignments
 
 
-def read_inputs(spark, tenant: str, portfolio: str, as_of: str, snapshot: str) -> tuple[dict, object]:
+def definitions_schema():
+    from pyspark.sql.types import LongType, StringType, StructField, StructType
+
+    s = StringType()
+    return StructType([StructField(k, s) for k in ("definitionId", "ontologyId", "version", "status", "approvedBy",
+                                                   "proposedBy", "summary", "controlRule")]
+                      + [StructField("thresholdBps", LongType())]
+                      + [StructField(k, s) for k in ("controlExpression", "contentHash")])
+
+
+def read_definition(spark, tenant: str, as_of: str, requested: str | None = None) -> dict:
+    """The business definition the job computes with, read through the connector and chosen as services do."""
+    rows = [r.asDict() for r in lake.tool_read(spark, "ontology_versions", definitions_schema(), tenant=tenant,
+                                                ontologyId=definitions.ONTOLOGY_ID, asOf=as_of).collect()]
+    try:
+        return definitions.choose(rows, as_of, requested)
+    except definitions.DefinitionError as e:
+        raise ExposureError(e.code, str(e)) from e
+
+
+def read_inputs(spark, tenant: str, portfolio: str, as_of: str, snapshot: str,
+                definition: dict) -> tuple[dict, object]:
     """The snapshot (one row, as a dict) and the assignments (a DataFrame), both read through the connector."""
     snap_schema, rows_schema = _schemas()
     first = lake.tool_read(spark, "exposure_snapshot", snap_schema, tenant=tenant, portfolioId=portfolio,
@@ -73,7 +97,8 @@ def read_inputs(spark, tenant: str, portfolio: str, as_of: str, snapshot: str) -
     if snap["snapshotId"] is None:
         raise ExposureError("no_snapshot", f"no valued holdings snapshot published by {as_of} for {portfolio}")
     rows = lake.tool_read(spark, "position_group_assignments", rows_schema, tenant=tenant, portfolioId=portfolio,
-                          snapshotId=snap["snapshotId"], asOf=as_of, limit=MAX_POSITIONS + 1).cache()
+                          snapshotId=snap["snapshotId"], asOf=as_of, definitionId=definition["definitionId"],
+                          limit=MAX_POSITIONS + 1).cache()
     if rows.count() > MAX_POSITIONS:
         raise ExposureError("too_many_positions", f"more than {MAX_POSITIONS} positions")
     return snap, rows
@@ -193,7 +218,8 @@ def write_export(spark, run: str, portfolio: str, as_of: str, export) -> dict:
     return {"parquet": str(path.relative_to(ROOT)), "table": table, "tableSnapshotId": str(snap["snapshot_id"])}
 
 
-def run_job(run: str, tenant: str, portfolio: str, as_of: str, snapshot: str = "", spark=None) -> dict:
+def run_job(run: str, tenant: str, portfolio: str, as_of: str, snapshot: str = "", spark=None,
+            definition: str | None = None) -> dict:
     assert_run_id(run)
     if not AS_OF.match(as_of):
         raise ValueError("as_of must be UTC ISO 8601 like 2026-06-01T12:00:00Z")
@@ -201,9 +227,11 @@ def run_job(run: str, tenant: str, portfolio: str, as_of: str, snapshot: str = "
     spark = spark or lake.spark_session("cf-c-exposure")
     try:
         t0 = time.perf_counter()
-        snap, rows = read_inputs(spark, tenant, portfolio, as_of, snapshot)
+        d = read_definition(spark, tenant, as_of, definition)
+        snap, rows = read_inputs(spark, tenant, portfolio, as_of, snapshot, d)
         t1 = time.perf_counter()
         report, export = compute(spark, snap, rows, tenant, portfolio, as_of)
+        report["definition"] = definitions.stated(d)
         report["export"] = write_export(spark, run, portfolio, as_of, export)
         t2 = time.perf_counter()
     finally:
@@ -226,9 +254,10 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--portfolio", default="FUND1")
     ap.add_argument("--as-of", default="2026-06-01T12:00:00Z")
     ap.add_argument("--snapshot", default="")
+    ap.add_argument("--definition", default=None, help="a loaded business definition, e.g. cf-control@2")
     a = ap.parse_args(argv)
-    rep = run_job(a.run, a.tenant, a.portfolio, a.as_of, a.snapshot)
-    print(json.dumps({k: rep[k] for k in ("totalMinor", "groups", "unknown", "breaches", "hierarchyJoin", "export",
+    rep = run_job(a.run, a.tenant, a.portfolio, a.as_of, a.snapshot, definition=a.definition)
+    print(json.dumps({k: rep[k] for k in ("definition", "totalMinor", "groups", "unknown", "breaches", "hierarchyJoin", "export",
                                           "timings")}, indent=2))
     return 0
 
