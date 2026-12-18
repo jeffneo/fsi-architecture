@@ -77,9 +77,10 @@ def test_no_relationship_crosses_tenants(db):
 
 
 def test_tenant_x_d9_is_not_tenant_n_d9(db):
-    rows = q(db, "MATCH (d:Device {id: 'D9'})<-[:USED]-(a:Account) RETURN d.tenant AS t, collect(a.id) AS accts ORDER BY t")
-    assert rows == [{"t": "N", "accts": sorted(rows[0]["accts"])}, {"t": "X", "accts": ["XA1"]}]
-    assert set(rows[0]["accts"]) == {"A1", "A2"}
+    # collect() keeps match order, which Cypher does not define (it follows store layout after a reseed): sort it
+    rows = q(db, "MATCH (d:Device {id: 'D9', run: $run})<-[:USED]-(a:Account) "
+                 "RETURN d.tenant AS t, collect(a.id) AS accts ORDER BY t", run=RUN)
+    assert [(r["t"], sorted(r["accts"])) for r in rows] == [("N", ["A1", "A2"]), ("X", ["XA1"])]
 
 
 def test_every_record_carries_the_envelope(db):

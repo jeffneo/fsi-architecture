@@ -10,6 +10,7 @@ import pytest
 
 from adapters.T07_postgresql import sync
 from graph.reset import reset
+from graph.tools import run_tool
 from seed.pipeline import seed_run
 from services.exposure.exposure import exposure
 from tests.golden.conftest import RUN, reseed
@@ -83,6 +84,37 @@ def test_snapshot_names_the_iceberg_table_snapshot_it_came_from(db, lake_seeded,
         ("H1:FUND1:S1", 2000000), ("H1:FUND1:S2", 3000000), ("H1:FUND1:S3", 5000000)]
 
 
+def connector_equals_driver(session, spark, tenant, portfolio, as_of, snapshot=""):
+    """The governed reads through the Spark connector return exactly what the Python driver returns."""
+    snap_schema, rows_schema = job._schemas()
+    params = {"tenant": tenant, "portfolioId": portfolio, "asOf": as_of, "snapshotId": snapshot}
+    via_spark = [r.asDict(recursive=True) for r in lake.tool_read(spark, "exposure_snapshot", snap_schema, **params)
+                 .collect()]
+    via_driver = run_tool(session, "exposure_snapshot", **params)
+    assert via_spark == via_driver
+    params |= {"snapshotId": via_driver[0]["snapshotId"], "limit": 1001}
+    via_spark = [{**r.asDict(recursive=True), "valueMinor": int(r["valueMinor"])}
+                 for r in lake.tool_read(spark, "position_group_assignments", rows_schema, **params).collect()]
+    via_driver = run_tool(session, "position_group_assignments", **params)
+    assert sorted(via_spark, key=lambda r: r["positionId"]) == sorted(via_driver, key=lambda r: r["positionId"])
+    return via_driver
+
+
+def test_connector_reads_equal_the_driver(lake_seeded, session, spark):
+    rows = connector_equals_driver(session, spark, "N", "FUND1", JUNE1)
+    assert {r["positionId"]: r["groupId"] for r in rows}["H1:FUND1:S2"] == "AT"
+
+
+def test_connector_read_parameters_are_values_not_cypher(db, spark):
+    # quotes and backslashes in a parameter stay data: no snapshot is found, and nothing errors
+    snap_schema, _ = job._schemas()
+    row = lake.tool_read(spark, "exposure_snapshot", snap_schema, tenant="N", portfolioId="F' OR true //\\",
+                         asOf=JUNE1, snapshotId="").first()
+    assert row["snapshotId"] is None and row["available"] == []
+    with pytest.raises(Exception, match="parameters"):
+        lake.tool_read(spark, "exposure_snapshot", snap_schema, tenant="N")
+
+
 def test_spark_job_equals_the_python_service(lake_seeded, session, spark):
     rep = job.run_job(RUN, "N", "FUND1", JUNE1, spark=spark)
     py = exposure(session, "N", "FUND1", JUNE1, parents=sync.hierarchy_parents("N", JUNE1))
@@ -123,6 +155,9 @@ def test_spark_job_with_the_correction(lake_seeded, session, spark):
 def test_spark_job_on_the_adverse_fixture(db, session, spark):
     try:
         reseed("ctest", fixtures=("c-adverse",))
+        adverse = connector_equals_driver(session, spark, "T", "FUNDT", "2026-06-01T00:00:00Z")
+        assert {r["status"] for r in adverse} >= {"resolved", "conflict", "circular", "missing-issuer"}
+        connector_equals_driver(session, spark, "T", "FUNDT", JUNE3, "HT1")
         for as_of, snap in (("2026-06-01T00:00:00Z", ""), (JUNE3, "HT1")):
             rep = job.run_job("ctest", "T", "FUNDT", as_of, snap, spark=spark)
             py = exposure(session, "T", "FUNDT", as_of, snap, parents=sync.hierarchy_parents("T", as_of))

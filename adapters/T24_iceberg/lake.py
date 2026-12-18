@@ -13,6 +13,9 @@
 Writes that touch the same node are kept in one partition (securities by issuer, positions by portfolio), and the
 connector retries a failed batch; the statements are idempotent MERGEs on constrained keys, so a retry cannot duplicate.
 
+Governed reads for Spark jobs (tool_read): the ontology's canonical read tools run through the connector unchanged,
+with their parameters bound (script + apoc.cypher.run), so jobs read the graph in Spark rather than through a driver.
+
 Usage: uv run --extra spark python -m adapters.T24_iceberg.lake --run demo42
 """
 
@@ -28,7 +31,7 @@ from adapters.T24_iceberg import holdings
 from graph.connection import assert_local_write_target, assert_run_id, driver, settings
 from graph.ontology import Ontology
 from graph.sink import column_types
-from graph.tools import run_tool
+from graph.tools import check_params, run_tool
 
 ROOT = Path(__file__).resolve().parents[2]
 WAREHOUSE = ROOT / "seed/out/lake/warehouse"
@@ -99,9 +102,47 @@ def connector_query(statement: str) -> str:
     """The connector parses and re-renders write queries (it wraps them in UNWIND $events AS event), which does not
     preserve every construct the generated statements use. As in the Kafka connector, the statement runs unchanged
     inside apoc.cypher.doIt with the row bound as __value; it is passed as an escaped string literal because the
-    connector has no query parameters."""
+    connector's write query takes no parameter map of ours."""
     literal = statement.replace("\\", "\\\\").replace("'", "\\'")
     return f"CALL apoc.cypher.doIt('{literal}', {{__value: event}}) YIELD value FINISH"
+
+
+def cypher_literal(v) -> str:
+    """A checked parameter value as a Cypher literal (strings escaped like connector_query; integers and booleans as
+    written). Only these types reach a script: the tools' parameters are checked against their declared types first."""
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, int):
+        return str(v)
+    if isinstance(v, str):
+        return "'" + v.replace("\\", "\\\\").replace("'", "\\'") + "'"
+    raise TypeError(f"no Cypher literal for {type(v).__name__}")
+
+
+def tool_read(spark, tool_id: str, schema, **params):
+    """Run a canonical read tool through the connector, its query unchanged and its parameters bound.
+
+    The connector's `query` option takes no parameter map. Its `script` option runs first and its result reaches the
+    read query as scriptResult, so the script returns the checked parameter map, and the tool's query runs inside
+    apoc.cypher.run with that map as real parameters. The tool text travels as a string literal, which the connector
+    does not parse. Each row comes back as one JSON string parsed against `schema`, so the column types never depend
+    on the connector's sampling (all-null or empty columns stay typed). The connector samples the query for a schema
+    before the script's result exists; the IS NOT NULL guard makes that sample empty instead of a parameter error,
+    and the empty sample yields the single string column `json`. One partition and no retries: a partitioned
+    read pages through SKIP/LIMIT windows of an unordered result, and a retried read can repeat rows."""
+    from pyspark.sql import functions as F
+
+    tool = check_params(tool_id, params)
+    if tool["type"] != "CANONICAL_READ_QUERY":
+        raise ValueError(f"{tool_id} is not a read tool")
+    script = "RETURN {" + ", ".join(f"`{k}`: {cypher_literal(v)}" for k, v in sorted(params.items())) + "} AS params"
+    literal = tool["query"].replace("\\", "\\\\").replace("'", "\\'")
+    query = (f"WITH scriptResult[0].params AS params WHERE params IS NOT NULL "
+             f"CALL apoc.cypher.run('{literal}', params) YIELD value "
+             "RETURN apoc.convert.toJson(value) AS json")
+    raw = (spark.read.format(NEO4J).options(**neo4j_options()).option("script", script).option("query", query)
+           .option("partitions", "1").option("transaction.retries", "0").load())
+    return raw.select(F.from_json("json", schema, {"mode": "FAILFAST"}).alias("r")).select("r.*")
 
 
 def publish(spark, run: str) -> dict:

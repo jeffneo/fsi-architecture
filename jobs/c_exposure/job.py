@@ -1,10 +1,10 @@
 """Scene C batch job: group exposure for one portfolio, computed in Spark with decimal arithmetic.
 
 Inputs
-- The holdings snapshot and one approved group assignment per position, read through the ontology's canonical tools
-  (exposure_snapshot, position_group_assignments). The Spark connector's read options cannot bind query parameters, so
-  the governed read goes through the tools with bound parameters; the connector is used for the writes and for the
-  reconciliation read-back (adapters/T24_iceberg/lake.py).
+- The holdings snapshot and one approved group assignment per position, read by Spark through the Neo4j connector
+  with the ontology's canonical tools (exposure_snapshot, position_group_assignments): the tool queries run unchanged
+  with bound parameters (lake.tool_read: the connector's script option carries the parameter map, apoc.cypher.run
+  binds it).
 - The customer's best hierarchy join, computed in Spark from the PostgreSQL ownership table read over JDBC: the current
   majority owner, one level deep (the same rule as adapters/T07_postgresql/hierarchy_join.sql).
 
@@ -30,9 +30,8 @@ from pathlib import Path
 
 from adapters.T07_postgresql.sync import pg_settings
 from adapters.T24_iceberg import lake
-from graph.connection import assert_run_id, driver
+from graph.connection import assert_run_id
 from graph.ontology import Ontology
-from graph.tools import run_tool
 from services.exposure.exposure import LIMIT_BPS, MAX_POSITIONS, UNRESOLVED, ExposureError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -45,31 +44,39 @@ def graph_version() -> str:
     return f"{doc['id']}@{doc['version']}"
 
 
-def read_inputs(tenant: str, portfolio: str, as_of: str, snapshot: str) -> tuple[dict, list[dict]]:
-    drv, db = driver()
-    with drv, drv.session(database=db) as s:
-        snap = run_tool(s, "exposure_snapshot", tenant=tenant, portfolioId=portfolio, asOf=as_of, snapshotId=snapshot)[0]
-        if snap["snapshotId"] is None:
-            raise ExposureError("no_snapshot", f"no valued holdings snapshot published by {as_of} for {portfolio}")
-        rows = run_tool(s, "position_group_assignments", tenant=tenant, portfolioId=portfolio,
-                        snapshotId=snap["snapshotId"], asOf=as_of, limit=MAX_POSITIONS + 1)
-    if len(rows) > MAX_POSITIONS:
-        raise ExposureError("too_many_positions", f"more than {MAX_POSITIONS} positions")
-    return snap, rows
-
-
-def assignments_df(spark, rows: list[dict]):
-    from pyspark.sql.types import ArrayType, DecimalType, StringType, StructField, StructType
+def _schemas():
+    from pyspark.sql.types import ArrayType, BooleanType, DecimalType, StringType, StructField, StructType
 
     s, arr = StringType(), ArrayType(StringType())
-    schema = StructType([
+    snapshot = StructType([
+        StructField("snapshotId", s), StructField("publishedAt", s), StructField("tableName", s),
+        StructField("tableSnapshotId", s), StructField("latestSnapshotId", s), StructField("stale", BooleanType()),
+        StructField("available", arr)])
+    assignments = StructType([
         StructField("positionId", s, False), StructField("securityId", s), StructField("issuerId", s),
         StructField("valueMinor", DecimalType(38, 0), False), StructField("currency", s), StructField("status", s),
         StructField("groupId", s), StructField("candidateGroupIds", arr), StructField("groupPaths", ArrayType(arr)),
         StructField("groupHopIds", ArrayType(arr)), StructField("disputedGroupId", s),
-        StructField("disputedHopIds", ArrayType(arr)), StructField("evidenceIds", arr)])
-    data = [{**{f: r[f] for f in schema.fieldNames()}, "valueMinor": Decimal(r["valueMinor"])} for r in rows]
-    return spark.createDataFrame(data, schema)
+        StructField("disputedPaths", ArrayType(arr)), StructField("disputedHopIds", ArrayType(arr)),
+        StructField("evidenceIds", arr)])
+    return snapshot, assignments
+
+
+def read_inputs(spark, tenant: str, portfolio: str, as_of: str, snapshot: str) -> tuple[dict, object]:
+    """The snapshot (one row, as a dict) and the assignments (a DataFrame), both read through the connector."""
+    snap_schema, rows_schema = _schemas()
+    first = lake.tool_read(spark, "exposure_snapshot", snap_schema, tenant=tenant, portfolioId=portfolio,
+                           asOf=as_of, snapshotId=snapshot).first()
+    if first is None:  # the tool always returns one row; none means the read itself went wrong
+        raise RuntimeError("exposure_snapshot returned no row through the connector")
+    snap = first.asDict(recursive=True)
+    if snap["snapshotId"] is None:
+        raise ExposureError("no_snapshot", f"no valued holdings snapshot published by {as_of} for {portfolio}")
+    rows = lake.tool_read(spark, "position_group_assignments", rows_schema, tenant=tenant, portfolioId=portfolio,
+                          snapshotId=snap["snapshotId"], asOf=as_of, limit=MAX_POSITIONS + 1).cache()
+    if rows.count() > MAX_POSITIONS:
+        raise ExposureError("too_many_positions", f"more than {MAX_POSITIONS} positions")
+    return snap, rows
 
 
 def hierarchy_parents_df(spark, tenant: str, as_of: str):
@@ -97,11 +104,10 @@ def hierarchy_parents_df(spark, tenant: str, as_of: str):
             .select(F.col("owned").alias("issuerId"), F.col("owner").alias("parentId")))
 
 
-def compute(spark, snap: dict, rows: list[dict], tenant: str, portfolio: str, as_of: str,
+def compute(spark, snap: dict, df, tenant: str, portfolio: str, as_of: str,
             limit_bps: int = LIMIT_BPS) -> tuple[dict, object]:
     from pyspark.sql import functions as F
 
-    df = assignments_df(spark, rows).cache()
     n = df.count()
     if df.select("positionId").distinct().count() != n:
         raise ExposureError("duplicate_position", "a position appears more than once in the assignments")
@@ -191,11 +197,11 @@ def run_job(run: str, tenant: str, portfolio: str, as_of: str, snapshot: str = "
     assert_run_id(run)
     if not AS_OF.match(as_of):
         raise ValueError("as_of must be UTC ISO 8601 like 2026-06-01T12:00:00Z")
-    t0 = time.perf_counter()
-    snap, rows = read_inputs(tenant, portfolio, as_of, snapshot)
     own = spark is None
     spark = spark or lake.spark_session("cf-c-exposure")
     try:
+        t0 = time.perf_counter()
+        snap, rows = read_inputs(spark, tenant, portfolio, as_of, snapshot)
         t1 = time.perf_counter()
         report, export = compute(spark, snap, rows, tenant, portfolio, as_of)
         report["export"] = write_export(spark, run, portfolio, as_of, export)
@@ -205,7 +211,7 @@ def run_job(run: str, tenant: str, portfolio: str, as_of: str, snapshot: str = "
             spark.stop()
     report["graphVersion"] = graph_version()
     report["timings"] = {"graphReadSeconds": round(t1 - t0, 2), "sparkSeconds": round(t2 - t1, 2),
-                         "conditions": "local[2] Spark on one laptop; JVM start and package resolution excluded"}
+                         "conditions": "local[2] Spark on one laptop; graph read through the Neo4j connector; JVM start and package resolution excluded"}
     report["versions"] = lake.VERSIONS
     stamp = as_of.replace("-", "").replace(":", "")
     (EVIDENCE / run).mkdir(parents=True, exist_ok=True)
