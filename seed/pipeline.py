@@ -7,8 +7,9 @@
 5. scene C holdings                        (T24: local apply, or Parquet + Iceberg + Spark connector -> sink)
 6. file-fed relationships                  (graph.load, phase relationships)
 7. scene A event streams                   (T05 local replay -> sink, alert candidates; events.jsonl)
+8. scene E index                           (T69: embed chunks with the configured embedder, offline by default)
 
-Usage: python -m seed.pipeline --run demo42 [--seed 42] [--scale tiny] [--fixtures tiny,f-pricing,g-ontology]
+Usage: python -m seed.pipeline --run demo42 [--seed 42] [--scale tiny] [--fixtures tiny,e-research,f-pricing,g-ontology]
                                [--stream local|kafka] [--holdings local|spark]
        python -m seed.pipeline --run std42 --scale standard [--multiplier 0.1]   (scene D history: seed_history)
 """
@@ -25,6 +26,7 @@ from graph import load as loader
 from graph.connection import UnsafeTarget
 from graph.load import LoadError
 from graph.migrate import migrate
+from jobs.e_rag import index as rag_index
 from seed import generate
 
 
@@ -82,7 +84,10 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
             f"rejected {p['rejected']}, pending {p['pendingRetry']}; alerts opened {rep['alerts']['opened']}")
         if rep["rejected"] or rep["pending"]:
             raise LoadError(f"replay left rejected/pending events: {rep['rejected'] or rep['pending']}")
-    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "holdings": hold, "relationships": rels, "replay": rep}
+    idx = rag_index.index(run)
+    say(f"E index: {idx['embedded']} chunks embedded with {idx['embedder']} (offline unless CF_EMBEDDER says otherwise)")
+    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "holdings": hold, "relationships": rels, "replay": rep,
+            "index": idx}
 
 
 def _via_kafka(run: str, say) -> dict:

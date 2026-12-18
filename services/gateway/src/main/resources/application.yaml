@@ -19,3 +19,7 @@ cf:
     user: ${NEO4J_USER:neo4j}
     password: ${NEO4J_PASSWORD:}
     database: ${NEO4J_DATABASE:neo4j}
+  retrieval:
+    url: ${CF_RETRIEVAL_URL:http://127.0.0.1:8091}
+    secret: ${RETRIEVAL_SHARED_SECRET:}
+    timeout-ms: ${CF_RETRIEVAL_TIMEOUT_MS:15000}

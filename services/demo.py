@@ -1,4 +1,4 @@
-"""`make demo SCENE=A|B|C|D`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
+"""`make demo SCENE=A|B|C|D|E`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
 through the same canonical tools the gateway uses. Read-only: run `make seed` first.
 
   A  payment P7 at decision time: direct prior-case lookup beside the two-hop device expansion
@@ -7,6 +7,9 @@ through the same canonical tools the gateway uses. Read-only: run `make seed` fi
      aggregation and the one-level hierarchy join beside the graph's verified group assignment
   D  the recorded model comparison (make history && make models): baseline columns beside graph features at the same
      daily review budget, with paired day-level intervals and P7's explanation
+  E  "Why did Atlas exceed 40% on June 1?" for the research persona: vector-only text retrieval beside graph
+     retrieval (cited assertions, the exposure calculation and the evidence path); the gateway's render filter and
+     the 30-question suite are `make research-suite`
 """
 
 from __future__ import annotations
@@ -90,13 +93,32 @@ def scene_d(s) -> dict:
             "explanation": r["explanation"], "notes": r["notes"]}
 
 
+def scene_e(s, drv=None, db=None) -> dict:
+    from services.retrieval.answer import ask
+    from services.retrieval.scope import Context
+
+    q, as_of = "Why did Atlas exceed 40% on June 1?", AS_OF_C
+    keep = ("answerMode", "abstained", "abstentionReason", "answer", "citations", "calculation", "paths",
+            "evidenceIds", "toolsCalled")
+    out = {}
+    for mode in ("text", "graph"):
+        r = ask(s, drv, db, Context.for_persona("research"), q, as_of, mode)
+        out[mode] = {k: r[k] for k in keep if r.get(k) not in (None, [], {})}
+    return {"question": q, "asOf": as_of, "persona": "research",
+            "baseline": {"method": "vector-only retrieval over authorized chunks", **out["text"]},
+            "graph": {"method": "cited ownership assertions, the exposure job and the evidence path", **out["graph"]},
+            "note": "This is the retrieval service's raw answer. POST /research/ask adds the gateway's render filter "
+                    "and redaction; make research-suite runs all 30 questions through it."}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D"])
+    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D", "E"])
     a = ap.parse_args(argv)
     drv, db = driver()
     with drv, drv.session(database=db) as s:
-        out = {"A": scene_a, "B": scene_b, "C": scene_c, "D": scene_d}[a.scene](s)
+        out = scene_e(s, drv, db) if a.scene == "E" else \
+            {"A": scene_a, "B": scene_b, "C": scene_c, "D": scene_d}[a.scene](s)
     print(json.dumps(out, indent=2, default=str))
     return 0
 

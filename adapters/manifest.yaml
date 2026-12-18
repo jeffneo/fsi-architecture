@@ -1668,7 +1668,7 @@ adapters:
   references:
   - https://neo4j.com/docs/neo4j-graphrag-python/current/index.html
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '1.24.0'
   license: null
   supportedTargets: []
   dependencies: []
@@ -1678,8 +1678,8 @@ adapters:
   testCommand: make verify-adapter ID=T69
   evidenceArtifact: evidence/adapters/T69/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "neo4j-graphrag 1.24.0 Retriever, Embedder and TextSplitter interfaces behind POST /research/ask (services/retrieval, jobs/e_rag): paragraph chunks with offsets and hashes in a VECTOR index filtered on tenant, scope and observedAt; offline hashing embedder by default (others configurable, external inference refused unless allowed); extractive answers with source spans, abstention and gateway render filter. tests/golden/test_scene_e.py, make research-suite. Generative explanation (Claude) optional and off by default."
 - id: T70
   name: Neo4j CDC
   connectionType: Direct

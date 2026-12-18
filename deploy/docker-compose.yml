@@ -107,6 +107,45 @@ services:
       retries: 20
 
   # -------------------------------------------------------------------------
+  # Scene E retrieval service (T69, Python, neo4j-graphrag). Behind the gateway
+  # only: no published port, and every request must carry the shared secret.
+  # Offline by default (hashing embedder, extractive answers). Code is mounted
+  # read-only; the image holds dependencies only.
+  # -------------------------------------------------------------------------
+  retrieval:
+    build:
+      context: ..
+      dockerfile: services/retrieval/Dockerfile
+      args:
+        EXTRAS: "${RETRIEVAL_EXTRAS:-}"
+    image: connected-finance/retrieval:0.1.0
+    container_name: cf-retrieval
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    environment:
+      NEO4J_URI: neo4j://neo4j:7687
+      NEO4J_PASSWORD: "${NEO4J_PASSWORD}"
+      RETRIEVAL_SHARED_SECRET: "${RETRIEVAL_SHARED_SECRET:?run make env first}"
+      CF_EMBEDDER: "${CF_EMBEDDER:-hashing}"
+      CF_EMBED_MODEL: "${CF_EMBED_MODEL:-}"
+      CF_LLM_PROVIDER: "${CF_LLM_PROVIDER:-none}"
+      CF_LLM_MODEL: "${CF_LLM_MODEL:-claude-opus-5-5}"
+      CF_ALLOW_EXTERNAL_INFERENCE: "${CF_ALLOW_EXTERNAL_INFERENCE:-false}"
+    volumes:
+      - ../graph:/app/graph:ro
+      - ../services:/app/services:ro
+      - ../contracts:/app/contracts:ro
+      - ../seed/__init__.py:/app/seed/__init__.py:ro
+      - ../seed/chunking.py:/app/seed/chunking.py:ro
+    healthcheck:
+      test: ["CMD", "/opt/venv/bin/python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  # -------------------------------------------------------------------------
   # Case gateway (Spring Boot). Runs only the ontology's canonical tools.
   # Auth is a signed dev token stub (docs/adr/004), labelled as such.
   # -------------------------------------------------------------------------
@@ -128,6 +167,8 @@ services:
       NEO4J_URI: neo4j://neo4j:7687
       NEO4J_PASSWORD: "${NEO4J_PASSWORD}"
       GATEWAY_DEV_TOKEN_SECRET: "${GATEWAY_DEV_TOKEN_SECRET:?run make env first}"
+      CF_RETRIEVAL_URL: http://retrieval:8091
+      RETRIEVAL_SHARED_SECRET: "${RETRIEVAL_SHARED_SECRET:?run make env first}"
     volumes:
       - ../graph/generated:/contract:ro
       - ../seed/out:/seed-out:ro

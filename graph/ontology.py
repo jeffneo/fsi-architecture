@@ -150,9 +150,12 @@ class Ontology:
                     if cp not in props:
                         p.append(f"node {nid} constraint {cid}: unknown property {cp}")
             for iid, idx in n.get("extensions", {}).get("indexes", {}).items():
-                for ip in idx["properties"]:
+                for ip in [*idx["properties"], *(idx.get("custom") or {}).get("filter_properties", [])]:
                     if ip not in props:
                         p.append(f"node {nid} index {iid}: unknown property {ip}")
+                if idx["type"] == "VECTOR" and (len(idx["properties"]) != 1
+                                                or props.get(idx["properties"][0], {}).get("type") != "LIST<FLOAT>"):
+                    p.append(f"node {nid} index {iid}: a VECTOR index covers one LIST<FLOAT> property")
             try:
                 self.key(nid)
             except KeyError as e:
@@ -302,6 +305,9 @@ class Ontology:
             for iid, idx in n.get("extensions", {}).get("indexes", {}).items():
                 name = idx.get("name") or f"{nid}_{iid}"
                 lab = idx["labels"][0]
+                if idx["type"] == "VECTOR":
+                    add(Statement(name, _vector_index(name, lab, idx), "index"))
+                    continue
                 plist = ", ".join(f"n.{x}" for x in idx["properties"])
                 add(Statement(name, f"CREATE {idx['type']} INDEX {name} IF NOT EXISTS FOR (n:{lab}) ON ({plist})", "index"))
         for rid, r in self.relationships.items():
@@ -351,6 +357,16 @@ def _constraint(name, pattern, var, ctype, props, prop_defs, rel: bool) -> str:
 
 
 _STRINGS = re.compile(r"'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\"")
+
+
+def _vector_index(name: str, label: str, idx: dict) -> str:
+    """Vector index with filter properties (searched with Cypher 25 SEARCH ... WHERE, so access filters apply inside
+    the index lookup). No fixed dimension: the configured embedder decides it, and embeddingModel keeps them apart."""
+    with_ = ", ".join(f"n.{x}" for x in (idx.get("custom") or {}).get("filter_properties", []))
+    sim = (idx.get("options") or {}).get("vector.similarity_function", "cosine")
+    return (f"CREATE VECTOR INDEX {name} IF NOT EXISTS FOR (n:{label}) ON n.{idx['properties'][0]}"
+            + (f" WITH [{with_}]" if with_ else "")
+            + f" OPTIONS {{indexConfig: {{`vector.similarity_function`: '{sim}'}}}}")
 
 
 def _cypher_type(t: str) -> str:

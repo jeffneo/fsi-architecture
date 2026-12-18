@@ -8,6 +8,7 @@ import csv
 import importlib.util
 import json
 import math
+import os
 import random
 import shutil
 from collections import defaultdict
@@ -24,6 +25,8 @@ pytestmark = pytest.mark.neo4j
 RUN = "dtest"
 MODELS_EXTRA = all(importlib.util.find_spec(m) for m in ("pandas", "pyarrow", "xgboost", "torch"))
 needs_models = pytest.mark.skipif(not MODELS_EXTRA, reason="needs the models extra: uv run --extra models pytest")
+# Components come from GDS WCC; CI has no GDS licence (CF_SKIP_GDS, as in test_graph.py)
+needs_gds = pytest.mark.skipif(bool(os.environ.get("CF_SKIP_GDS")), reason="GDS not licensed in this environment (CI)")
 
 
 def parse(s):
@@ -40,6 +43,7 @@ def test_tiny_p7_one_prior_confirmed_neighbour_and_no_direct_case(session):
     assert {"accountId": "A1", "caseId": "K2", "knownAt": "2026-06-10T00:00:00Z"} in cases
 
 
+@needs_gds
 def test_tiny_component_is_read_from_the_day_start_projection(session):
     # A1 first used D9 at 11:55 on the decision day, so the day-start projection does not contain A1 yet
     rows = run_tool(session, "device_components_as_of", tenant="N", run="demo42", cutoff="2026-06-01T00:00:00Z",

@@ -2,7 +2,7 @@
 # Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
 # Validate: make validate-ontology
 schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
-version: 0.4.0
+version: 0.5.0
 id: connected-finance
 name: Connected Finance graph model
 description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
@@ -207,6 +207,20 @@ nodes:
         type: STRING
         description: Exact source text.
         must_exist: true
+      paragraph:
+        type: INTEGER
+        description: Paragraph number within the page, from 1. A chunk is one paragraph of one page.
+        must_exist: true
+      published:
+        type: DATE
+        description: Publication date, copied from the document.
+        must_exist: true
+      embedding:
+        type: LIST<FLOAT>
+        description: Vector from the configured embedder. Written only by the chunk_embeddings_set tool.
+      embeddingModel:
+        type: STRING
+        description: Embedder that produced the vector (provider:model:dimensions). Retrieval filters on it.
       offsetStart:
         type: INTEGER
         description: Start offset in the page text.
@@ -236,6 +250,16 @@ nodes:
           labels: [Chunk]
           properties: [run]
           name: chunk_run
+        chunk_embedding:
+          type: VECTOR
+          labels: [Chunk]
+          properties: [embedding]
+          options:
+            type: VECTOR
+            vector.similarity_function: cosine
+          custom:
+            filter_properties: [tenant, scope, observedAt, embeddingModel]
+          name: chunk_embedding
   security:
     labels:
       identifier: Security
@@ -1194,6 +1218,25 @@ relationships:
         type: KEY
         properties: [tenant, source, sourceId, version]
         name: rel_part_of_key
+  chunk_mentions:
+    type: MENTIONS
+    from: {node: chunk}
+    to: {node: party}
+    description: The chunk names the party by its registered name (exact match at seed time). Entity linking for E.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      chunk_mentions_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_mentions_key
   security_issued_by:
     type: ISSUED_BY
     from: {node: security}
@@ -1817,9 +1860,27 @@ extensions:
       - {name: contentHash, type: string, nullable: true}
       - {name: scope, type: string, nullable: true}
       - {name: documentId, type: string, nullable: true}
+      - {name: paragraph, type: string, nullable: true}
+      - {name: published, type: string, nullable: true}
       custom:
         connected_finance:
           description: A page or paragraph of a document, with exact offsets.
+    chunk_mentions:
+      source: seed/out/{run}/chunk_mentions.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: chunkId, type: string, nullable: true}
+      - {name: partyId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: Parties named in a chunk.
     securities:
       source: seed/out/{run}/securities.csv
       columns:
@@ -2373,6 +2434,8 @@ extensions:
         offsetEnd: {column: offsetEnd}
         contentHash: {column: contentHash}
         scope: {column: scope}
+        paragraph: {column: paragraph}
+        published: {column: published}
     - type: NODE
       id: map_security
       node: security
@@ -2865,6 +2928,27 @@ extensions:
       to_node_identifier:
       - {node_property: tenant, relationship_column: tenant}
       - {node_property: id, relationship_column: documentId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_chunk_mentions
+      relationship: chunk_mentions
+      table: chunk_mentions
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: chunkId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: partyId}
       properties:
         tenant: {column: tenant}
         source: {column: source}
@@ -3942,3 +4026,180 @@ extensions:
         attempted:
           type: INTEGER
           description: 1 when this update records a re-publish, else 0.
+    chunk_search:
+      type: CANONICAL_READ_QUERY
+      name: Authorized passages nearest a question (scene E)
+      description: Vector search over chunks with the access filter inside the index lookup, so nothing outside the
+        caller's tenant, document scopes, publication cutoff or embedder is ever a candidate. Filter before retrieval;
+        the gateway filters again before rendering. Ties are broken by chunk ID.
+      query: |-
+        CYPHER 25
+        MATCH (c:Chunk)
+          SEARCH c IN (VECTOR INDEX chunk_embedding FOR $embedding
+            WHERE c.tenant = $tenant AND c.scope IN $scopes AND c.observedAt <= datetime($asOf)
+              AND c.embeddingModel = $model
+            LIMIT $k) SCORE AS score
+        MATCH (c)-[:PART_OF]->(d:Document {tenant: $tenant})
+        WHERE d.scope IN $scopes AND d.observedAt <= datetime($asOf)
+          AND (c.effectiveTo IS NULL OR c.effectiveTo > datetime($asOf))
+        RETURN c.id AS chunkId, d.id AS docId, c.page AS page, c.paragraph AS paragraph, c.text AS text,
+               c.offsetStart AS offsetStart, c.offsetEnd AS offsetEnd, c.contentHash AS contentHash,
+               c.scope AS scope, toString(c.published) AS published, score,
+               COLLECT { MATCH (c)-[:MENTIONS]->(p:Party {tenant: $tenant}) RETURN p.id ORDER BY p.id } AS entityIds
+        ORDER BY score DESC, chunkId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        scopes:
+          type: LIST<STRING>
+          description: Document scopes the persona may read (contracts/access/matrix.yaml), from the gateway.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff; chunks observed later are not candidates.
+        embedding:
+          type: LIST<FLOAT>
+          description: Query vector from the same embedder.
+        model:
+          type: STRING
+          description: Embedder identity; only chunks embedded by it are candidates.
+        k:
+          type: INTEGER
+          description: Maximum passages.
+    chunk_embed_queue:
+      type: CANONICAL_READ_QUERY
+      name: Chunks whose embedding is missing or from another embedder
+      description: Platform job input for the E index (jobs/e_index). Run-scoped, every tenant of the run, by chunk ID.
+      query: |-
+        MATCH (c:Chunk {run: $run})
+        WHERE c.embeddingModel IS NULL OR c.embeddingModel <> $model
+        RETURN c.tenant AS tenant, c.id AS chunkId, c.text AS text
+        ORDER BY tenant, chunkId
+        LIMIT $limit
+      parameters:
+        run:
+          type: STRING
+          description: Seed run.
+        model:
+          type: STRING
+          description: Embedder identity the index should hold.
+        limit:
+          type: INTEGER
+          description: Batch size.
+    chunk_embeddings_set:
+      type: CANONICAL_WRITE_QUERY
+      name: Store chunk vectors (E index)
+      description: Idempotent. Parallel lists, one entry per chunk; vectors arrive concatenated. Writes only the vector
+        and the embedder identity.
+      query: |-
+        UNWIND range(0, size($chunkIds) - 1) AS i
+        MATCH (c:Chunk {tenant: $tenants[i], id: $chunkIds[i]})
+        WHERE c.run = $run
+        SET c.embedding = $embeddings[i * $dimensions .. (i + 1) * $dimensions], c.embeddingModel = $model
+        RETURN count(c) AS updated
+      parameters:
+        run:
+          type: STRING
+          description: Seed run.
+        tenants:
+          type: LIST<STRING>
+          description: Tenant of each chunk.
+        chunkIds:
+          type: LIST<STRING>
+          description: Chunk IDs.
+        embeddings:
+          type: LIST<FLOAT>
+          description: The vectors concatenated in chunk order (the spec has no nested list type).
+        dimensions:
+          type: INTEGER
+          description: Length of each vector.
+        model:
+          type: STRING
+          description: Embedder identity.
+    party_directory:
+      type: CANONICAL_READ_QUERY
+      name: Party names for entity linking (scene E)
+      description: Registered party names in the caller's tenant, for linking names in a question. Bounded.
+      query: |-
+        MATCH (p:Party {tenant: $tenant})
+        RETURN p.id AS partyId, p.name AS name
+        ORDER BY partyId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        limit:
+          type: INTEGER
+          description: Maximum parties.
+    portfolios_as_of:
+      type: CANONICAL_READ_QUERY
+      name: Portfolios with a valued snapshot published by a cutoff (scene E)
+      description: The portfolios a research question about group exposure can be answered for, as of a time.
+      query: |-
+        MATCH (f:Portfolio {tenant: $tenant})-[:HAS]->(p:Position)-[:IN_SNAPSHOT]->(s:Snapshot {tenant: $tenant})
+        WHERE p.marketValueMinor IS NOT NULL AND s.publishedAt <= datetime($asOf)
+        RETURN DISTINCT f.id AS portfolioId
+        ORDER BY portfolioId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+        limit:
+          type: INTEGER
+          description: Maximum portfolios.
+    assertion_support:
+      type: CANONICAL_READ_QUERY
+      name: Ownership hops with every version known by a cutoff and their authorized source passages (scene E)
+      description: For each ownership link, the versions observed and effective by asOf, newest first, each with the
+        chunks that support it. A chunk is returned only when its scope is one the caller may read and its document
+        was observed by asOf. The newest version is the current one; older ones show what a correction superseded.
+      query: |-
+        UNWIND $hopIds AS hid
+        MATCH (a:OwnershipAssertion {tenant: $tenant, id: hid})
+        WHERE a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+        MATCH (a)-[:OWNER]->(o:Party), (a)-[:OWNED]->(t:Party)
+        OPTIONAL MATCH (a)-[:SUPPORTED_BY]->(c:Chunk)-[:PART_OF]->(d:Document)
+          WHERE c.tenant = $tenant AND c.scope IN $scopes AND d.observedAt <= datetime($asOf)
+        WITH hid, a, o, t, collect(CASE WHEN c IS NULL THEN null ELSE {chunkId: c.id, docId: d.id, page: c.page,
+             paragraph: c.paragraph, text: c.text, offsetStart: c.offsetStart, offsetEnd: c.offsetEnd,
+             contentHash: c.contentHash, scope: c.scope, published: toString(c.published)} END) AS chunks
+        ORDER BY hid, a.version DESC
+        RETURN hid AS hopId, o.id AS ownerId, o.name AS ownerName, t.id AS ownedId, t.name AS ownedName,
+               collect({version: a.version, stakeBps: a.stakeBps, verifiedControl: a.verifiedControl,
+                        observedAt: toString(a.observedAt), supersedesDocId: a.supersedesDocId, chunks: chunks}) AS versions
+        ORDER BY hopId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        hopIds:
+          type: LIST<STRING>
+          description: Ownership link IDs, e.g. AT-BR.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+        scopes:
+          type: LIST<STRING>
+          description: Document scopes the persona may read.
+    documents_by_id:
+      type: CANONICAL_READ_QUERY
+      name: Document scope and publication, for the render filter
+      description: The gateway re-checks every cited document against the caller's scopes and the cutoff before it
+        renders an answer, independently of the retrieval service. Unknown IDs return nothing.
+      query: |-
+        UNWIND $docIds AS did
+        MATCH (d:Document {tenant: $tenant, id: did})
+        RETURN d.id AS docId, d.scope AS scope, toString(d.observedAt) AS observedAt
+        ORDER BY docId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        docIds:
+          type: LIST<STRING>
+          description: Cited documents.

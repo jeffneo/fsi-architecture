@@ -7,7 +7,7 @@ Scale tiny builds the golden fixtures. Scale standard (seed/standard.py, scene D
 in its own run; large is standard times 10, and --multiplier scales either. Standard and large write their injected
 truth to seed/out/<run>/truth/ with its own checksums in manifest.json under "truth": the loader never reads it.
 
-Usage: python -m seed.generate --run demo42 --seed 42 --scale tiny [--fixtures tiny,f-pricing,g-ontology]
+Usage: python -m seed.generate --run demo42 --seed 42 --scale tiny [--fixtures tiny,e-research,f-pricing,g-ontology]
        python -m seed.generate --run std42 --seed 42 --scale standard [--multiplier 0.1]
 """
 
@@ -23,12 +23,13 @@ from pathlib import Path
 
 from graph.connection import assert_run_id
 from graph.ontology import Ontology
+from seed.chunking import chunk_id, content_hash, mentions, paragraphs
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "seed/fixtures"
 OUT = ROOT / "seed/out"
-DEFAULT_FIXTURES = ("tiny", "f-pricing", "g-ontology")
-ALL_FIXTURES = ("tiny", "b-correction", "b-adverse", "c-adverse", "f-pricing", "g-ontology")
+DEFAULT_FIXTURES = ("tiny", "e-research", "f-pricing", "g-ontology")
+ALL_FIXTURES = ("tiny", "b-correction", "b-adverse", "c-adverse", "e-research", "f-pricing", "g-ontology")
 GENERATOR_VERSION = "0.1.0"
 
 
@@ -87,6 +88,10 @@ def build(run: str, fixtures: tuple[str, ...]) -> Tables:
         _b_adverse(t)
     if "c-adverse" in fixtures:
         _c_adverse(t)
+    if "e-research" in fixtures:
+        if "tiny" not in fixtures:
+            raise ValueError("e-research applies on top of tiny")
+        _e_research(t)
     if "f-pricing" in fixtures:
         _f_pricing(t)
     if "g-ontology" in fixtures:
@@ -94,6 +99,40 @@ def build(run: str, fixtures: tuple[str, ...]) -> Tables:
     for rows in t.rows.values():
         rows.sort(key=lambda r: tuple(_cell(r[c]) for c in ("tenant", "source", "sourceId", "version")))
     return t
+
+
+def _jsonl(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()]
+
+
+def _documents(t: Tables, pages: list[dict], default_tenant: str, parties: dict[str, dict[str, str]]) -> None:
+    """One Document per docId, one Chunk per paragraph of each page (seed.chunking: exact offsets into the page text,
+    SHA-256 of the chunk text), and a MENTIONS row for each registered party name the chunk contains. Documents are
+    observed and effective at publication."""
+    seen = set()
+    for pg in pages:
+        n = pg.get("tenant", default_tenant)
+        at = f"{pg['published']}T00:00:00Z"
+        if (n, pg["docId"]) not in seen:
+            seen.add((n, pg["docId"]))
+            t.add("documents", tenant=n, source="docstore", sourceId=pg["docId"], observedAt=at, effectiveFrom=at,
+                  id=pg["docId"], scope=pg["scope"], published=pg["published"])
+        for i, (start, end, text) in enumerate(paragraphs(pg["text"]), start=1):
+            cid = chunk_id(pg["docId"], pg["page"], i)
+            t.add("chunks", tenant=n, source="docstore", sourceId=cid, observedAt=at, effectiveFrom=at, id=cid,
+                  documentId=pg["docId"], page=pg["page"], paragraph=i, text=text, offsetStart=start,
+                  offsetEnd=end, contentHash=content_hash(text), scope=pg["scope"], published=pg["published"])
+            for pid in mentions(text, parties.get(n, {})):
+                t.add("chunk_mentions", tenant=n, source="docstore", sourceId=f"{cid}>{pid}", observedAt=at,
+                      effectiveFrom=at, chunkId=cid, partyId=pid)
+
+
+def _e_research(t: Tables) -> None:
+    """Scene E research corpus on top of tiny (README E): filings for direct questions, a near-miss name, a filing
+    published after the cutoff, a fraud-scope note, a hostile instruction inside a research document, and a document in
+    tenant X. It adds documents only; no other scene's golden answer reads them."""
+    parties = {"N": {p["partyId"]: p["name"] for p in _read_csv(FIXTURES / "tiny/parties.csv")}}
+    _documents(t, _jsonl(FIXTURES / "e-research/documents.jsonl"), "N", parties)
 
 
 def _tiny(t: Tables) -> None:
@@ -104,21 +143,14 @@ def _tiny(t: Tables) -> None:
         t.add("parties", tenant=n, source="registry", sourceId=p["partyId"], id=p["partyId"], name=p["name"],
               partyType=p["type"])
     # documents and chunks: observed and effective at publication (narrative.documentObservedAtPublished)
-    for doc in (json.loads(x) for x in (d / "documents.jsonl").read_text().splitlines() if x.strip()):
-        at = f"{doc['published']}T00:00:00Z"
-        t.add("documents", tenant=n, source="docstore", sourceId=doc["docId"], observedAt=at, effectiveFrom=at,
-              id=doc["docId"], scope=doc["scope"], published=doc["published"])
-        chunk_id = f"{doc['docId']}#p{doc['page']}"
-        t.add("chunks", tenant=n, source="docstore", sourceId=chunk_id, observedAt=at, effectiveFrom=at,
-              id=chunk_id, documentId=doc["docId"], page=doc["page"], text=doc["text"], offsetStart=0,
-              offsetEnd=len(doc["text"]), contentHash=hashlib.sha256(doc["text"].encode()).hexdigest(),
-              scope=doc["scope"])
-    pages = {json.loads(x)["docId"]: json.loads(x)["page"] for x in (d / "documents.jsonl").read_text().splitlines() if x.strip()}
+    parties = {p["partyId"]: p["name"] for p in _read_csv(d / "parties.csv")}
+    _documents(t, _jsonl(d / "documents.jsonl"), n, {n: parties})
+    pages = {x["docId"]: x["page"] for x in _jsonl(d / "documents.jsonl")}
     for o in _read_csv(d / "ownership.csv"):
         link = f"{o['ownerId']}-{o['ownedId']}"
         t.add("ownership", tenant=n, source="registry", sourceId=link, id=link, ownerId=o["ownerId"],
               ownedId=o["ownedId"], stakeBps=int(o["stakeBps"]), verifiedControl=o["verifiedControl"] == "true",
-              docId=o["docId"] or None, chunkId=f"{o['docId']}#p{pages[o['docId']]}" if o["docId"] else None)
+              docId=o["docId"] or None, chunkId=chunk_id(o["docId"], pages[o["docId"]], 1) if o["docId"] else None)
     accounts, devices = set(), {}
     for obs in _read_csv(d / "device_observations.csv"):
         accounts.add(obs["accountId"])

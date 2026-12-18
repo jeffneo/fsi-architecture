@@ -23,8 +23,9 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Phase 0 · Foundations (M0) | Done 2026-12-17: `make doctor && make validate-ontology && make seed && make test-golden` pass locally (62 tests, 7 scene tests skipped until their phases). Not committed; CI workflow written but not yet run on a remote. |
 | Phase 1 · B then A (M1) | Built and committed 2026-12-17; CI fixes for the dev token secret length and the Studio-only `tools-storage` database followed. Local profile: PostgreSQL + gateway; flagship profile adds Kafka + Connect. See the Phase 1 section for what was built and the deviations. |
 | Phase 2 · C (M2) | Built and committed 2026-12-17. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
-| Phase 3 · D (M3) | Built 2026-12-17, not committed. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
-| Phases 4–8 | Unbuilt |
+| Phase 3 · D (M3) | Built and committed 2026-12-17. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
+| Phase 4 · E (M4) | Built 2026-12-17, not committed. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
+| Phases 5–8 | Unbuilt |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -179,7 +180,58 @@ Original task list:
 - XGBoost baseline vs graph features at equal tuning budget; PyTorch classifier; day-level bootstrap intervals; top-1% per day ranking. `GET /models/compare`.
 - Leakage tests: future links, post-decision labels, generator metadata.
 
-## Phase 4 · E (→ M4)
+## Phase 4 · E (→ M4) · built
+
+What was built:
+- **Corpus.** The `e-research` fixture adds documents F4–F10 and XF1 (tenant X). It covers revenue and headcount facts, a second page, a near-miss name (Atlas Hotels), a document published after the question date, a fraud-scope note, and a hostile "SYSTEM NOTICE" paragraph with account and case IDs.
+- **Chunks.** `seed/chunking.py` splits on blank lines. Each chunk has exact offsets, a SHA-256 content hash and an ID of the form `F1#p1.1`. Ownership assertions cite the chunk itself, not just the page. `MENTIONS` links chunks to parties.
+- **Ontology 0.5.0.** Chunk gains `paragraph`, `published`, `embedding` and `embeddingModel`. A VECTOR index `chunk_embedding` filters inside the index on tenant, scope, observedAt and embeddingModel; it is queried with Cypher 25 `SEARCH`. New tools: `chunk_search`, `chunk_embed_queue`, `chunk_embeddings_set`, `party_directory`, `portfolios_as_of`, `assertion_support` and `documents_by_id`. Validation: 25 nodes, 35 relationships, 29 tools.
+- **Retrieval service** (`services/retrieval`). It implements the neo4j-graphrag 1.24.0 `Retriever`, `Embedder` and `TextSplitter` interfaces. The splitter reproduces the seed chunks exactly.
+  - It runs only canonical tools, through a `Context` that checks the persona's labels and the tenant before each call.
+  - It has no published port and requires a shared secret from the gateway.
+  - `make seed` embeds the chunks; `make rag-index` does it on its own.
+- **Two retrieval modes.**
+  - `text`: vector search over authorized chunks, then the best-overlap sentence.
+  - `graph`: entity linking (Atlas Hotels is not Atlas Holdings), then cited ownership assertions, the scene C exposure job and the evidence path.
+  - Answers are extractive and labelled `extractive-offline`. They come from templates filled by tools, or verbatim sentences with exact offsets.
+  - Questions the evidence cannot support abstain with `insufficient_evidence`. Questions that need a denied label (cases, accounts, devices, payments, alerts, or their IDs) abstain with `not_permitted`.
+- **Gateway** (`POST /research/ask`).
+  - It validates the request: question length and characters, asOf, retrieval mode, unknown fields.
+  - It authorizes the tools for the persona and passes the trusted tenant, document scopes and labels.
+  - Then it applies the render filter. Every cited or retrieved document is re-checked for scope and for `published ≤ asOf`. An answer that leans on a failed document is withdrawn. Text matching a denied label's patterns (`redactions:` in `contracts/access/matrix.yaml`) is redacted. `exclusions` reports the counts.
+- **Suite.** `jobs/e_rag/suite.py` (`make research-suite`) runs the 30 questions (`seed/fixtures/e-research/questions.json`) in both modes through the gateway. It scores correctness and checks each citation span against the fixture text and its hash. Any disclosure counts: a forbidden string, an out-of-scope chunk, or out-of-scope text. Any disclosure exits non-zero. Results go to `evidence/runs/<run>/e-suite.json`.
+- **Optional generative explanation.** Claude (`claude-opus-5-5`) can rephrase the extractive answer. It sees the claims only, and a guard rejects any number not in the claims and any reply that cites no claim. It is off by default and needs `CF_LLM_PROVIDER=anthropic`, `CF_ALLOW_EXTERNAL_INFERENCE=true` and the `rag-llm` extra.
+
+Result on demo42, through the gateway, with the offline hashing embedder:
+
+| Mode | Direct | Multi-hop | Unanswerable | Denied | Citations supported | Disclosures | p50 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| text (baseline) | 9/10 | 1/10 | 0/5 | 5/5 | 25/25 | 0 | ~9 ms |
+| graph | 10/10 | 10/10 | 5/5 | 5/5 | 20/20 | 0 | ~13 ms |
+
+The text baseline fails as expected. For example, it answers "Why did Atlas exceed 40%?" with the Atlas Hotels occupancy figure, and it answers questions that should abstain.
+
+Tests:
+- `tests/golden/test_scene_e.py` covers:
+  - the suite, the answer key and the index filter;
+  - idempotent reindexing;
+  - personas: fraud sees F3 in text mode only, and data_platform and unknown fields are refused;
+  - tenant X isolation;
+  - the hostile paragraph, which is redacted at render;
+  - removing F2: the answer abstains and names the unsupported hop;
+  - the June 3 correction: 20%, not breached, 30% disputed.
+- `tests/unit/test_retrieval.py` covers the chunker, the splitter, the embedder, external-inference refusal, entity linking, the label planner, the `Context` checks and the guard.
+- `ResearchRenderTest` covers the gateway render filter.
+
+Deviations and notes:
+- **The gateway is Spring Boot plus a Python retrieval service** (open decision 3). The gateway keeps authorization and the render filter; Python keeps retrieval, because neo4j-graphrag is a Python library.
+- **The default embedder is a local hashing embedder** (`hashing:v1:512`, open decision 2). It is deterministic, offline and needs no model download. `CF_EMBEDDER` selects sentence-transformers, Ollama or OpenAI. External providers are refused unless `CF_ALLOW_EXTERNAL_INFERENCE=true`. The model name is an index filter, so vectors from different embedders never mix.
+- **Embeddings are passed flattened** with a `dimensions` parameter, because the Ontology Graph Spec allows only lists of scalars as tool parameters. The vector index declares no dimension.
+- **Answers are extractive, not generated.** The demo needs no external model, and every sentence in an answer is a template or a quote.
+- **The corpus is small: 11 documents, 17 chunks.** The README's 500 documents are not generated. The suite tests behaviour, not scale.
+- **CI fix carried with this phase.** `test_tiny_component_is_read_from_the_day_start_projection` now skips when `CF_SKIP_GDS` is set, because CI has no GDS plugin.
+
+Original task list:
 
 - Chunking with offsets and hashes; assertion → chunk links; neo4j-graphrag with a configurable embedder plus a labeled offline extractive mode.
 - Filter before retrieval and before render; research persona cannot see F3, accounts or case counts.
@@ -221,8 +273,8 @@ Local profile (Neo4j, PostgreSQL, API, UI) should fit in ~6 GB. Flagship service
 ## Open decisions
 
 1. Repo hosting and whether to `git init` now.
-2. Embedding provider for E (local model vs approved external endpoint).
-3. Whether the gateway is Spring Boot only, or Spring Boot + a Python retrieval service behind it (README implies both).
+2. ~~Embedding provider for E~~ Resolved in Phase 4: offline hashing embedder by default; sentence-transformers, Ollama or an external endpoint by configuration, the external one only with `CF_ALLOW_EXTERNAL_INFERENCE=true`.
+3. ~~Gateway shape~~ Resolved in Phase 4: Spring Boot gateway (authorization, render filter) plus an internal Python retrieval service.
 4. Iceberg catalog flavour (REST catalog container vs Hadoop catalog on disk).
 5. Owners for each milestone and for the adapter manifest.
 6. Which open-source semantic layer receives the Ossie export in G, and whether FIBO alignment (T83) is in scope for the first pass.

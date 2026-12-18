@@ -54,6 +54,7 @@ jobs:
       POSTGRES_PASSWORD: ci-only-password
       # 32+ characters: the gateway and services/devtoken.py refuse shorter secrets
       GATEWAY_DEV_TOKEN_SECRET: ci-only-dev-token-secret-not-for-real-use
+      RETRIEVAL_SHARED_SECRET: ci-only-retrieval-secret-not-for-real-use
       CF_SKIP_GDS: "1"
     steps:
       - uses: actions/checkout@v4
@@ -64,16 +65,25 @@ jobs:
         env: {PGHOST: localhost, PGUSER: cf, PGDATABASE: connected_finance, PGPASSWORD: ci-only-password}
       - name: Seed demo42 (files, T07 bootstrap, T05 local replay)
         run: uv run python -m seed.pipeline --run demo42
+      - name: Retrieval service (scene E, offline hashing embedder)
+        run: |
+          docker build -t connected-finance/retrieval:ci -f services/retrieval/Dockerfile .
+          docker run -d --name cf-retrieval --network host \
+            -e NEO4J_URI=neo4j://localhost:7687 -e NEO4J_PASSWORD -e RETRIEVAL_SHARED_SECRET \
+            -v "$PWD/graph:/app/graph:ro" -v "$PWD/services:/app/services:ro" -v "$PWD/contracts:/app/contracts:ro" \
+            -v "$PWD/seed/__init__.py:/app/seed/__init__.py:ro" -v "$PWD/seed/chunking.py:/app/seed/chunking.py:ro" \
+            connected-finance/retrieval:ci
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8091/health && break; sleep 2; done
       - name: Gateway
         run: |
           docker build -t connected-finance/gateway:ci services/gateway
           docker run -d --name cf-gateway --network host \
             -e CF_MODE=local -e CF_RUN=demo42 -e CF_CONTRACT_DIR=/contract -e CF_SEED_DIR=/seed-out \
             -e CF_FIXTURES_DIR=/fixtures -e NEO4J_URI=neo4j://localhost:7687 -e NEO4J_PASSWORD \
-            -e GATEWAY_DEV_TOKEN_SECRET \
+            -e GATEWAY_DEV_TOKEN_SECRET -e RETRIEVAL_SHARED_SECRET -e CF_RETRIEVAL_URL=http://127.0.0.1:8091 \
             -v "$PWD/graph/generated:/contract:ro" -v "$PWD/seed/out:/seed-out:ro" -v "$PWD/seed/fixtures:/fixtures:ro" \
             connected-finance/gateway:ci
           for i in $(seq 60); do curl -sf http://127.0.0.1:8090/health && break; sleep 2; done
       - run: uv run pytest -q tests/golden -rs
       - if: failure()
-        run: docker logs cf-gateway || true
+        run: docker logs cf-gateway; docker logs cf-retrieval || true

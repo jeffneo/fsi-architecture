@@ -8,6 +8,7 @@ dependencies = [
   "pyyaml>=6.0",
   "jsonschema>=4.23",
   "psycopg[binary]>=3.2",
+  "neo4j-graphrag>=1.24",
 ]
 
 [project.optional-dependencies]
@@ -26,6 +27,12 @@ models = [
     "pyarrow",
     "xgboost",
     "torch",
+]
+
+# Scene E optional generative explanation (Claude via the Anthropic SDK). Off by default: the offline extractive mode
+# and the hashing embedder need only the core dependencies (neo4j-graphrag).
+rag-llm = [
+    "anthropic>=1.0",
 ]
 
 [dependency-groups]

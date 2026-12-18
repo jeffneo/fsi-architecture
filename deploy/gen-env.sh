@@ -10,5 +10,6 @@ add NEO4J_PASSWORD "$(openssl rand -hex 16)"
 add TOOLS_PASSWORD "$(openssl rand -hex 16)"
 add POSTGRES_PASSWORD "$(openssl rand -hex 16)"
 add GATEWAY_DEV_TOKEN_SECRET "$(openssl rand -hex 32)"
+add RETRIEVAL_SHARED_SECRET "$(openssl rand -hex 32)"
 add NEO4J_HEAP 2G
 add NEO4J_PAGECACHE 1G

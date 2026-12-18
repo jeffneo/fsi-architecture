@@ -686,8 +686,8 @@
       "name": "Neo4j GraphRAG for Python",
       "connectionType": "Direct",
       "group": "Runtime and graph capabilities",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "1.24.0",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T69/"
     },

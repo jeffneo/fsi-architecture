@@ -1,11 +1,10 @@
 """Scene-level golden tests not yet built. Each is skipped until its phase builds the query; the answer keys already
 exist (seed/answers/tiny.json) and are cross-checked by test_answer_keys.py. Built scenes: test_scene_a.py and
-test_scene_b.py (Phase 1), test_scene_c.py and test_lake.py (Phase 2)."""
+test_scene_b.py (Phase 1), test_scene_c.py and test_lake.py (Phase 2), test_scene_d.py (Phase 3), test_scene_e.py (Phase 4)."""
 
 import pytest
 
 PENDING = {
-    "E": "Phase 4: GraphRAG with citations",
     "F": "Phase 5: pricing incident impact",
     "G": "Phase 6: ontology version diff",
 }

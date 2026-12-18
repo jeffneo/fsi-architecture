@@ -8,11 +8,12 @@ SEED    ?= 42
 SCALE   ?= tiny
 STREAM  ?= $(if $(filter flagship,$(PROFILE)),kafka,local)
 HOLDINGS ?= $(if $(filter flagship,$(PROFILE)),spark,local)
-FIXTURES ?= tiny,f-pricing,g-ontology
+FIXTURES ?= tiny,e-research,f-pricing,g-ontology
 COMPOSE := docker compose --env-file deploy/.env -f deploy/docker-compose.yml
 PY      := uv run python
 
 .PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job history models \
+        rag-index research-suite \
         test test-unit test-golden lint manifest-check inventory checksums verify-adapter
 
 # ---------- environment ----------
@@ -24,6 +25,7 @@ up: env contracts-check
 	@test -f nes.license || { echo "missing nes.license in repo root"; exit 1; }
 	@mkdir -p seed/out
 	$(COMPOSE) up -d --wait neo4j postgres
+	$(COMPOSE) up -d --build --wait retrieval
 	$(COMPOSE) up -d --build --force-recreate --wait gateway
 	$(COMPOSE) up -d enterprise-studio
 ifeq ($(PROFILE),flagship)
@@ -90,6 +92,14 @@ history:
 
 models:
 	@uv run --extra models python -m jobs.d_lift.run --run '$(HISTORY_RUN)' --explain-run '$(RUN)'
+
+# Scene E: embed any chunks the seed left unembedded (make seed already does this), then run the 30-question suite
+# through POST /research/ask in both retrieval modes. Any disclosure fails the target. Needs `make up`.
+rag-index:
+	@$(PY) -m jobs.e_rag.index --run '$(RUN)'
+
+research-suite:
+	@$(PY) -m jobs.e_rag.suite --run '$(RUN)'
 
 # The scene's question, the baseline's answer and the graph's answer (read-only; make seed first).
 SCENE ?= A

@@ -51,6 +51,18 @@ public class Contract {
     }
 
     @SuppressWarnings("unchecked")
+    public Set<String> documentScopes(String persona) {
+        Map<String, Object> p = (Map<String, Object>) ((Map<String, Object>) tools.get("personas")).get(persona);
+        return p == null ? Set.of() : new TreeSet<>((List<String>) p.getOrDefault("documentScopes", List.of()));
+    }
+
+    /** Redaction patterns per label (contracts/access/matrix.yaml): applied for every label the persona may not read. */
+    @SuppressWarnings("unchecked")
+    public Map<String, List<String>> redactions() {
+        return (Map<String, List<String>>) tools.getOrDefault("redactions", Map.of());
+    }
+
+    @SuppressWarnings("unchecked")
     public String personaPurpose(String persona) {
         Map<String, Object> p = (Map<String, Object>) ((Map<String, Object>) tools.get("personas")).get(persona);
         return p == null ? null : (String) p.get("purpose");

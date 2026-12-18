@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * README endpoints built in Phases 1 to 3. Every response carries the stable fields: requestId, snapshotId, ontologyId,
+ * README endpoints built in Phases 1 to 4. Every response carries the stable fields: requestId, snapshotId, ontologyId,
  * ontologyVersion, asOf, sourceWatermarks, evidenceIds, exclusions, stale. No endpoint accepts Cypher.
  */
 @RestController
@@ -27,16 +27,20 @@ public class ApiController {
     static final List<String> MODEL_TOOLS = List.of("model_run_latest");
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
+    static final int MAX_QUESTION = 500;
     private final Scenes scenes;
     private final Exposure exposure;
+    private final Research research;
     private final Replay replay;
     private final ToolRunner tools;
     private final Contract contract;
     private final CfProperties props;
 
-    public ApiController(Scenes scenes, Exposure exposure, Replay replay, ToolRunner tools, Contract contract, CfProperties props) {
+    public ApiController(Scenes scenes, Exposure exposure, Research research, Replay replay, ToolRunner tools,
+                         Contract contract, CfProperties props) {
         this.scenes = scenes;
         this.exposure = exposure;
+        this.research = research;
         this.replay = replay;
         this.tools = tools;
         this.contract = contract;
@@ -120,6 +124,39 @@ public class ApiController {
         Map<String, Object> out = envelope(dataRun, (String) row.get("createdAt"), body, Map.of());
         out.put("stale", false);  // a recorded comparison: its own dates (splits, createdAt) say how old it is
         return out;
+    }
+
+    /**
+     * Scene E: answer a research question with evidence. Body: question, asOf, and retrieval (graph, the default:
+     * passages plus authorized ownership paths plus the deterministic C calculation; or text: passages alone, the
+     * baseline). Tenant, persona and document scopes come from the token; the body cannot widen them.
+     */
+    @PostMapping("/research/ask")
+    public Map<String, Object> ask(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                   @RequestBody Map<String, Object> req) {
+        if (!(req.get("question") instanceof String question) || question.isBlank()
+                || question.length() > MAX_QUESTION || question.chars().anyMatch(ch -> ch < 0x20 && ch != ' ')) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_question",
+                    "question must be 1 to " + MAX_QUESTION + " characters of plain text");
+        }
+        if (!(req.get("asOf") instanceof String asOf)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_as_of", "asOf is required");
+        }
+        asOf(asOf);
+        Object r = req.getOrDefault("retrieval", "graph");
+        if (!"graph".equals(r) && !"text".equals(r)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_retrieval", "retrieval must be graph or text");
+        }
+        for (String k : req.keySet()) {
+            if (!List.of("question", "asOf", "retrieval").contains(k)) {
+                throw new ApiException(HttpStatus.BAD_REQUEST, "unknown_field", "unknown field " + k);
+            }
+        }
+        tools.authorize(caller, Research.toolsFor((String) r));
+        Map<String, Object> body = research.ask(caller, question, asOf, (String) r);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> excl = (Map<String, Object>) body.remove("renderExclusions");
+        return envelope(props.run(), asOf, body, excl);
     }
 
     @PostMapping("/demo/replay")
