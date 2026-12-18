@@ -12,7 +12,7 @@ FIXTURES ?= tiny,f-pricing,g-ontology
 COMPOSE := docker compose --env-file deploy/.env -f deploy/docker-compose.yml
 PY      := uv run python
 
-.PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job \
+.PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job history models \
         test test-unit test-golden lint manifest-check inventory checksums verify-adapter
 
 # ---------- environment ----------
@@ -79,6 +79,17 @@ AS_OF     ?= 2026-06-01T12:00:00Z
 exposure-job:
 	@uv run --extra spark python -m jobs.c_exposure.job --run '$(RUN)' --tenant '$(TENANT_C)' \
 	  --portfolio '$(PORTFOLIO)' --as-of '$(AS_OF)'
+
+# Scene D: 180 days of payment history in its own run (standard scale; MULTIPLIER scales it, large = 10), bulk-loaded
+# through the ontology mappings; then features, the XGBoost pair and the PyTorch models, evaluated at a top-1%-per-day
+# review budget and recorded for GET /models/compare. Needs the models extra. P7 is explained from RUN (demo42).
+HISTORY_RUN ?= std42
+MULTIPLIER  ?= 1
+history:
+	@$(PY) -m seed.pipeline --run '$(HISTORY_RUN)' --seed '$(SEED)' --scale standard --multiplier '$(MULTIPLIER)'
+
+models:
+	@uv run --extra models python -m jobs.d_lift.run --run '$(HISTORY_RUN)' --explain-run '$(RUN)'
 
 # The scene's question, the baseline's answer and the graph's answer (read-only; make seed first).
 SCENE ?= A

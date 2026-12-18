@@ -142,7 +142,7 @@ adapters:
   - https://neo4j.com/docs/python-manual/current/
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '3.14.7'
   license: null
   supportedTargets: []
   dependencies: []
@@ -152,8 +152,8 @@ adapters:
   testCommand: make verify-adapter ID=T06
   evidenceArtifact: evidence/adapters/T06/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "Python 3.14.7 with the Neo4j Python driver: scene D features are read through the canonical tools as point-in-time extracts stamped with cutoff, feature version and ontology version (jobs/d_lift/features.py); GDS weakly connected components run on a historical projection per day through a canonical tool (Cypher projection, dropped after each run), not the GDS Python client. tests/golden/test_scene_d.py."
 - id: T07
   name: PostgreSQL
   connectionType: Bridge
@@ -752,7 +752,7 @@ adapters:
   references:
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '3.1.2'
   license: null
   supportedTargets: []
   dependencies: []
@@ -762,8 +762,8 @@ adapters:
   testCommand: make verify-adapter ID=T31
   evidenceArtifact: evidence/adapters/T31/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "pandas 3.1.2 (models extra): the scene D feature table, matured labels and evaluation frames, joined one-to-one on payment ID with validated cardinality (jobs/d_lift). The README's exposure-path join is covered by scene C's Python service and Spark job instead. tests/golden/test_scene_d.py."
 - id: T32
   name: NumPy
   connectionType: Bridge
@@ -776,7 +776,7 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '2.5.5'
   license: null
   supportedTargets: []
   dependencies: []
@@ -786,8 +786,8 @@ adapters:
   testCommand: make verify-adapter ID=T32
   evidenceArtifact: evidence/adapters/T32/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "NumPy 2.5.5: time-filtered edge_index exported as int64 [2, E] arrays over an immutable, append-only ID map (accounts and devices), and the day-level bootstrap. Shock vectors for scenario runs not built. tests/golden/test_scene_d.py."
 - id: T33
   name: Jupyter
   connectionType: Bridge
@@ -848,7 +848,7 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '3.4.1'
   license: null
   supportedTargets: []
   dependencies: []
@@ -858,8 +858,8 @@ adapters:
   testCommand: make verify-adapter ID=T35
   evidenceArtifact: evidence/adapters/T35/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "XGBoost 3.4.1 (models extra): baseline columns and graph columns trained with an identical 12-configuration tuning budget, compared at a fixed top-1%-per-day review budget on out-of-time test days with paired day-level bootstrap intervals; SHAP contributions explain P7 (jobs/d_lift/train_xgb.py). Runs in its own process: on macOS XGBoost and PyTorch each bundle an OpenMP runtime. tests/golden/test_scene_d.py."
 - id: T36
   name: PyTorch
   connectionType: Bridge
@@ -873,7 +873,7 @@ adapters:
   references:
   - https://neo4j.com/docs/graph-data-science-client/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '2.16.0'
   license: null
   supportedTargets: []
   dependencies: []
@@ -883,8 +883,8 @@ adapters:
   testCommand: make verify-adapter ID=T36
   evidenceArtifact: evidence/adapters/T36/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "PyTorch 2.16.0 (models extra, CPU): an MLP on the graph features and a separate neighbourhood aggregation experiment over the exported edge_index (one round of mean aggregation, day-start clock); scores written back to the graph as versioned ModelScore nodes linked to their ModelRun (jobs/d_lift/train_torch.py). Benchmarked against simple counts (the XGBoost pair); unseen networks reported separately. tests/golden/test_scene_d.py."
 - id: T37
   name: R
   connectionType: Bridge

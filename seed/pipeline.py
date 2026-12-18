@@ -10,6 +10,7 @@
 
 Usage: python -m seed.pipeline --run demo42 [--seed 42] [--scale tiny] [--fixtures tiny,f-pricing,g-ontology]
                                [--stream local|kafka] [--holdings local|spark]
+       python -m seed.pipeline --run std42 --scale standard [--multiplier 0.1]   (scene D history: seed_history)
 """
 
 from __future__ import annotations
@@ -27,9 +28,22 @@ from graph.migrate import migrate
 from seed import generate
 
 
+def seed_history(run: str, seed: int, scale: str, multiplier: float, say) -> dict:
+    """Standard or large history for scene D: generated, then bulk-loaded through the same ontology mappings in
+    chunked transactions (no PostgreSQL bootstrap, event replay or alert worker: this run is model data)."""
+    man = generate.generate(run, seed, scale, (), multiplier=multiplier)
+    say(f"generate: run {run} scale {scale} x{multiplier}: {sum(man['rows'].values())} rows, "
+        f"sha256 {man['combinedSha256'][:16]}; truth kept apart in seed/out/{run}/truth/")
+    migrate()
+    nodes = loader.load(run, "nodes", include_feeds=True, chunk=10_000)
+    rels = loader.load(run, "relationships", include_feeds=True, chunk=10_000)
+    say(f"load (bulk): {nodes['nodesWritten']} nodes, {rels['relationshipsWritten']} relationships")
+    return {"manifest": man, "nodes": nodes, "relationships": rels}
+
+
 def seed_run(run: str, seed: int = 42, scale: str = "tiny",
              fixtures: tuple[str, ...] = generate.DEFAULT_FIXTURES, quiet: bool = False, stream: str = "local",
-             holdings: str = "local", spark=None) -> dict:
+             holdings: str = "local", spark=None, multiplier: float = 1.0) -> dict:
     """stream: local (deterministic file replay) or kafka (publish to Kafka; the Neo4j sink connector writes).
     holdings: local (apply the holdings rows directly) or spark (Parquet + Iceberg, Spark writes via the connector)."""
     if stream not in ("local", "kafka"):
@@ -37,6 +51,8 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
     if holdings not in ("local", "spark"):
         raise ValueError(f"holdings {holdings!r} must be local or spark")
     say = (lambda *_: None) if quiet else print
+    if scale != "tiny":
+        return seed_history(run, seed, scale, multiplier, say)
     man = generate.generate(run, seed, scale, fixtures)
     say(f"generate: run {run} {sum(man['rows'].values())} rows, sha256 {man['combinedSha256'][:16]}")
     migrate()
@@ -94,10 +110,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--fixtures", default=",".join(generate.DEFAULT_FIXTURES))
     ap.add_argument("--stream", default="local", choices=["local", "kafka"])
     ap.add_argument("--holdings", default="local", choices=["local", "spark"])
+    ap.add_argument("--multiplier", type=float, default=1.0)
     a = ap.parse_args(argv)
     try:
         seed_run(a.run, a.seed, a.scale, tuple(x for x in a.fixtures.split(",") if x), stream=a.stream,
-                 holdings=a.holdings)
+                 holdings=a.holdings, multiplier=a.multiplier)
     except NotImplementedError as e:
         print(f"seed: {e}", file=sys.stderr)
         return 2

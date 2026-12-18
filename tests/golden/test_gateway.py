@@ -160,3 +160,36 @@ def test_exposure_refuses_other_personas_and_validates_input(gateway):
 def test_exposure_tenant_comes_from_the_token(gateway):
     status, body = call(f"/portfolios/FUND1/exposure?asOf={JUNE1}", mint("portfolio_risk", tenant="X"))
     assert (status, body.get("error")) == (404, "no_snapshot")
+
+
+def _model_runs(db):
+    drv, name = db[0], db[1]
+    return drv.execute_query("MATCH (m:ModelRun {tenant: 'N'}) RETURN m.id AS id, m.report AS report "
+                             "ORDER BY m.observedAt DESC, m.id DESC", database_=name).records
+
+
+def test_models_compare_serves_the_recorded_run(gateway, db):
+    runs = _model_runs(db)
+    status, body = call("/models/compare", mint("fraud_analyst"))
+    if not runs:  # make history && make models has not been run on this stack
+        assert (status, body.get("error")) == (404, "no_model_run")
+        return
+    assert status == 200 and STABLE <= set(body)
+    report = json.loads(runs[0]["report"])
+    assert body["modelRunId"] == report["modelRunId"] and body["evidenceIds"] == [f"modelRun:{report['modelRunId']}"]
+    for k in ("splits", "reviewBudget", "models", "lift", "modelVersions", "test"):
+        assert body[k] == report[k], k
+    assert body["snapshotId"] == report["dataRun"] and body["stale"] is False
+    status, named = call(f"/models/compare?modelRun={report['modelRunId']}", mint("fraud_analyst"))
+    assert status == 200 and named["modelRunId"] == report["modelRunId"]
+
+
+def test_models_compare_refuses_other_personas_and_validates_input(gateway):
+    for persona in ("portfolio_risk", "credit_analyst", "research", "data_platform"):
+        assert call("/models/compare", mint(persona))[0] == 403, persona
+    status, body = call("/models/compare?modelRun=x%27%20OR%201", mint("fraud_analyst"))
+    assert (status, body.get("error")) == (400, "bad_id")
+    status, body = call("/models/compare?modelRun=d-none", mint("fraud_analyst"))
+    assert (status, body.get("error")) == (404, "no_model_run")
+    status, body = call("/models/compare", mint("fraud_analyst", tenant="X"))
+    assert (status, body.get("error")) == (404, "no_model_run")

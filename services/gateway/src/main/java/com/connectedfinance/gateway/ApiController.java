@@ -14,15 +14,18 @@ import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
- * README endpoints built in Phases 1 and 2. Every response carries the stable fields: requestId, snapshotId, ontologyId,
+ * README endpoints built in Phases 1 to 3. Every response carries the stable fields: requestId, snapshotId, ontologyId,
  * ontologyVersion, asOf, sourceWatermarks, evidenceIds, exclusions, stale. No endpoint accepts Cypher.
  */
 @RestController
 public class ApiController {
     static final Pattern AS_OF = Pattern.compile("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$");
     static final Pattern ID = Pattern.compile("^[A-Za-z0-9_-]{1,64}$");
+    static final List<String> MODEL_TOOLS = List.of("model_run_latest");
+    private static final JsonMapper JSON = JsonMapper.builder().build();
 
     private final Scenes scenes;
     private final Exposure exposure;
@@ -88,6 +91,34 @@ public class ApiController {
         Map<String, Object> out = envelope(props.run(), asOf, body, Map.of("unresolvedPositions",
                 unknown.get("positions"), "conflictsForReview", body.get("review")));
         out.put("stale", Boolean.TRUE.equals(out.get("stale")) || Boolean.TRUE.equals(snap.get("stale")));
+        return out;
+    }
+
+    /**
+     * Scene D: the recorded model comparison (jobs/d_lift/run.py). Split dates, review budget, measured metrics with
+     * paired day-level intervals, model versions and P7's explanation, exactly as the run recorded them; the gateway
+     * computes nothing here. modelRun names a run; empty means the latest in the caller's tenant.
+     */
+    @GetMapping("/models/compare")
+    public Map<String, Object> compare(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                       @RequestParam(required = false, defaultValue = "") String modelRun) {
+        if (!modelRun.isEmpty()) {
+            id(modelRun);
+        }
+        tools.authorize(caller, MODEL_TOOLS);
+        List<Map<String, Object>> rows = tools.run(caller, "model_run_latest",
+                Map.of("tenant", caller.tenant(), "modelRunId", modelRun));
+        if (rows.isEmpty()) {
+            throw new ApiException(HttpStatus.NOT_FOUND, "no_model_run",
+                    "no model comparison recorded; run make models");
+        }
+        Map<String, Object> row = rows.get(0);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> body = JSON.readValue((String) row.get("report"), LinkedHashMap.class);
+        body.put("evidenceIds", List.of("modelRun:" + row.get("modelRunId")));
+        String dataRun = (String) row.get("dataRun");
+        Map<String, Object> out = envelope(dataRun, (String) row.get("createdAt"), body, Map.of());
+        out.put("stale", false);  // a recorded comparison: its own dates (splits, createdAt) say how old it is
         return out;
     }
 

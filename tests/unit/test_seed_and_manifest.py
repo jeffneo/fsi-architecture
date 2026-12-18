@@ -54,9 +54,16 @@ def test_b_correction_is_opt_in_and_needs_tiny():
         generate.build("demo42", ("b-correction",))
 
 
-def test_only_tiny_scale_exists_yet():
-    with pytest.raises(NotImplementedError):
-        generate.generate("demo42", scale="standard", write=False)
+def test_scales_and_the_standard_truth_store():
+    with pytest.raises(ValueError):
+        generate.generate("demo42", scale="huge", write=False)
+    man = generate.generate("utest", scale="standard", fixtures=(), write=False, multiplier=0.05)
+    assert man["scale"] == "standard" and man["rows"]["payments.csv"] > 0
+    assert man["history"] == {"tenant": "N", "start": "2025-12-01T00:00:00Z", "days": 180, "labelHorizonDays": 20}
+    assert set(man["truth"]["sha256"]) == {"accounts.csv", "payments.csv", "generator.json"}
+    assert not any(name.startswith("truth") for name in man["sha256"])  # truth is never a loadable table
+    again = generate.generate("utest", scale="standard", fixtures=(), write=False, multiplier=0.05)
+    assert again["combinedSha256"] == man["combinedSha256"]
 
 
 @pytest.mark.parametrize("bad", ["", "*", "demo42; MATCH (n)", "DEMO42", "x", "a" * 40])

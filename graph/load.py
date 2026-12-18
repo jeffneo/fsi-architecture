@@ -152,21 +152,29 @@ def file_tables_skip() -> frozenset[str]:
     return frozenset(t for f in feeds.values() for t in f["tables"])
 
 
-def load(run: str, phase: str = "all") -> dict:
+def load(run: str, phase: str = "all", include_feeds: bool = False, chunk: int | None = None) -> dict:
     """phase: all, nodes or relationships. Seeding runs nodes, then the feeds, then relationships, because file
-    relationships can end on feed nodes (Security ISSUED_BY Party) and feed relationships on file nodes (Chunk)."""
+    relationships can end on feed nodes (Security ISSUED_BY Party) and feed relationships on file nodes (Chunk).
+
+    include_feeds loads the feed-owned tables from the files too: scale-test history (scene D) is bulk-loaded this way
+    rather than replayed event by event through the sinks, which would take hours at standard scale. chunk commits
+    every `chunk` rows of a step in its own transaction (still checked against other runs per chunk); None keeps one
+    transaction for the whole load."""
     if phase not in ("all", "nodes", "relationships"):
         raise ValueError(f"phase {phase!r} must be all, nodes or relationships")
     assert_run_id(run)
     onto = Ontology.load().validate()
     man, tables = read_run(run)
-    skip = file_tables_skip()
+    skip = frozenset() if include_feeds else file_tables_skip()
     steps = plan(onto, run, tables, skip)
     if phase != "all":
         steps = [st for st in steps if st["kind"] == ("NODE" if phase == "nodes" else "RELATIONSHIP")]
     drv, db = driver(write=True)
 
     def work(tx):
+        return work_steps(tx, steps)
+
+    def work_steps(tx, steps):
         # refuse to merge into nodes owned by another run
         for s in steps:
             if s["kind"] != "NODE" or not s["rows"]:
@@ -184,10 +192,20 @@ def load(run: str, phase: str = "all") -> dict:
             results.append({"mapping": s["mapping"], "written": written, "skipped": s["skipped"]})
         return results
 
+    def chunked(session):
+        results = []
+        for s in steps:
+            written = 0
+            for i in range(0, len(s["rows"]), chunk):
+                part = {**s, "rows": s["rows"][i:i + chunk]}
+                written += session.execute_write(lambda tx, st=part: work_steps(tx, [st]))[0]["written"]
+            results.append({"mapping": s["mapping"], "written": written, "skipped": s["skipped"]})
+        return results
+
     with drv, drv.session(database=db) as session:
-        results = session.execute_write(work)
+        results = session.execute_write(work) if chunk is None else chunked(session)
     report = {"run": run, "phase": phase, "combinedSha256": man["combinedSha256"], "fixtures": man["fixtures"],
-              "feedTablesSkipped": sorted(skip),
+              "feedTablesSkipped": sorted(skip), "chunk": chunk,
               "ontologyVersion": onto.doc["version"], "mappings": results,
               "nodesWritten": sum(r["written"] for r, s in zip(results, steps) if s["kind"] == "NODE"),
               "relationshipsWritten": sum(r["written"] for r, s in zip(results, steps) if s["kind"] == "RELATIONSHIP")}

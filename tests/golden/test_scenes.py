@@ -5,7 +5,6 @@ test_scene_b.py (Phase 1), test_scene_c.py and test_lake.py (Phase 2)."""
 import pytest
 
 PENDING = {
-    "D": "Phase 3: features and models",
     "E": "Phase 4: GraphRAG with citations",
     "F": "Phase 5: pricing incident impact",
     "G": "Phase 6: ontology version diff",

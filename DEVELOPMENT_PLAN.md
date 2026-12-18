@@ -22,8 +22,9 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Generated local secrets (`deploy/.env`), loopback-only ports | Done via `make env` / `make up` |
 | Phase 0 · Foundations (M0) | Done 2026-12-17: `make doctor && make validate-ontology && make seed && make test-golden` pass locally (62 tests, 7 scene tests skipped until their phases). Not committed; CI workflow written but not yet run on a remote. |
 | Phase 1 · B then A (M1) | Built and committed 2026-12-17; CI fixes for the dev token secret length and the Studio-only `tools-storage` database followed. Local profile: PostgreSQL + gateway; flagship profile adds Kafka + Connect. See the Phase 1 section for what was built and the deviations. |
-| Phase 2 · C (M2) | Built 2026-12-17, not committed. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
-| Phases 3–8 | Unbuilt |
+| Phase 2 · C (M2) | Built and committed 2026-12-17. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
+| Phase 3 · D (M3) | Built 2026-12-17, not committed. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
+| Phases 4–8 | Unbuilt |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -105,7 +106,73 @@ Original task list:
 - `GET /portfolios/FUND1/exposure`; Parquet export of explainable rows. Tests: duplicate path, missing issuer, stale H1.
 - Databricks job is optional and stays `blocked` without a workspace.
 
-## Phase 3 · D (→ M3)
+## Phase 3 · D (→ M3) · built
+
+What exists:
+- **Standard history.** `seed/standard.py` generates 180 days of Northstar payment history (from 2025-12-01, ending before the June demo day) as its own run in tenant N. IDs carry the run (`STD42-A00001`), so several histories and demo42 can share the tenant. Standard is 10,000 accounts and about 104,000 payments; `MULTIPLIER` scales it, and large is ×10. The data covers:
+  - households sharing a home device;
+  - hub devices, half flagged as shared and half caught only by degree;
+  - 30 rings and 60 lone fraudsters;
+  - near-miss households that share a device with a ring member;
+  - corrections;
+  - delayed outcomes: 75% of fraud accounts are confirmed 2–34 days after their first fraud payment.
+
+  Identifiers are renumbered neutrally, so no ID encodes population or fraud. Injected truth (roles, rings, fraud flags) goes to `seed/out/<run>/truth/` with its own checksums. The loader never reads it, and labels come only from confirmed cases in the graph. `seed_history` bulk-loads the run through the same ontology mappings in chunked transactions (`graph/load.py include_feeds=True`), in about 2 minutes.
+- **Contract.** Ontology v0.4.0 (22 tools) adds nodes `ModelRun` and `ModelScore`, relationships `SCORES` and `PRODUCED_BY`, and Payment indexes on `[tenant, id]` and `[tenant, observedAt]`. New read tools:
+  - `payment_decisions`
+  - `payment_features`: point-in-time features, strictly before the decision; a hub is a device flagged shared or used by more than 25 distinct accounts before the decision.
+  - `device_components_as_of`: GDS WCC on a Cypher projection of links seen before the cutoff, dropped in the same query.
+  - `device_use_edges`
+  - `account_case_outcomes`
+  - `model_run_latest`
+
+  New write tools are `model_run_upsert` and `model_scores_upsert`. The access matrix allows the two new labels for fraud_analyst only.
+- **Features** (`jobs/d_lift/features.py`). Rows are keyed by tenant, paymentId and decisionAt.
+  - Baseline columns: amountMinor, accountAgeDays, priorHourCount, directPriorCases.
+  - Graph columns: distinctDevices30d, uniquePriorConfirmedNeighbors, filteredComponentSize.
+
+  Each feature's lookback and availability clock is recorded in the manifest. The component feature uses the day-start GDS projection, so it never sees the decision day. Labels are stored apart from features, as each payer's next case knownAt. edge_index is exported as int64 `[2, E]` arrays for the split cutoffs over an append-only ID map. At standard scale, features take about 70 s: 0.11 ms per payment, plus 0.29 s per daily GDS run.
+- **Models.** XGBoost runs on the baseline columns and on the graph columns with the same 12-configuration tuning budget, selected by validation AP. PyTorch runs as an MLP on the same graph features, and separately as a neighbourhood-aggregation experiment: one round of mean aggregation over the day-start edge_index. XGBoost and PyTorch run in separate processes, because each bundles its own OpenMP runtime on macOS.
+- **Evaluation** (`jobs/d_lift/evaluate.py`). Splits follow the README: days 1–80, 101–120 and 141–160, with matured labels as known at days 100, 140 and 180 and a 20-day horizon. Each day's top 1% (rounded up) is reviewed, with ties broken by payment ID. Measures are precision, recall, loss captured, Brier, ECE and latency, with paired day-level bootstrap intervals (1,000 draws). The unseen-network slice is reported separately.
+- **Record and API.** `jobs/d_lift/run.py` writes one ModelRun holding the report, plus 50,772 test-day ModelScores linked to their payments and run. `GET /models/compare[?modelRun=]` (fraud_analyst) serves the report unchanged. It includes P7's explanation: features from demo42 and SHAP contributions from both XGBoost models. Also: `make demo SCENE=D`, and `evidence/runs/<run>/d-models.json`.
+- **Tests** (`tests/golden/test_scene_d.py`, 12 tests; model tests need the models extra and build run dtest at ×0.1):
+  - the tiny proof: A1 has 1 prior confirmed neighbour and 0 direct cases, the June 10 case stays invisible, and the component uses the day-start projection;
+  - a point-in-time oracle that recomputes every feature from the files for 300 sampled payments;
+  - injected future links and outcomes leave features unchanged;
+  - labels are only outcomes known by each cutoff;
+  - truth never reaches the graph, and identifiers carry no generator metadata;
+  - model inputs are only declared features;
+  - edge_index is time-filtered and the ID map is immutable;
+  - ranking ties are deterministic and the budget is applied;
+  - the report and graph records are consistent;
+  - a rerun is deterministic.
+
+  Gateway tests cover `/models/compare`: personas, input validation and tenant.
+
+Result on std42 (seed 42), reported as measured. The test window has 12,693 payments, 532 confirmed, and 139 review slots.
+
+| Model | Precision | Recall | Loss captured | Brier |
+| --- | --- | --- | --- | --- |
+| xgb-baseline | 0.496 | 0.130 | 0.232 | 0.027 |
+| xgb-graph | 0.612 | 0.160 | 0.199 | 0.025 |
+| torch-mlp | 0.561 | 0.147 | 0.309 | 0.090 |
+| torch-neighbourhood | 0.482 | 0.126 | 0.229 | 0.070 |
+
+- **Graph XGBoost against baseline.** Precision is +0.115 (95% CI +0.007 to +0.229) and recall +0.030 (+0.002 to +0.061). Loss captured is −0.034 (−0.079 to +0.015), so the graph model finds more confirmed payments of lower value.
+- **Unseen networks.** 1,377 payments, 88 of them confirmed. The baseline reviews 11 of the 88; graph XGBoost reviews none. The graph columns move the budget toward known networks.
+- **PyTorch.** Both models are poorly calibrated, because the loss is class-weighted and nothing recalibrates it. Neighbourhood aggregation does not beat the hand-made counts.
+- **P7.** uniquePriorConfirmedNeighbors adds +0.36 log-odds in graph XGBoost, but the overall score is lower than the baseline's, because the amount carries less weight.
+
+Deviations and notes:
+- **The history is bulk-loaded and isn't replayed through scene A.** No alert worker, PostgreSQL or Kafka path runs for it: it is model data. The same ontology mappings write it, so its graph shape matches.
+- **Day-level clock for component features.** GDS projections are cut at 00:00 UTC of the decision day (180 projections, about 0.3 s each), not at each decision. Per-payment features are exact to the second.
+- **GDS through Cypher, not the GDS Python client.** The projection, WCC and drop are one canonical read tool. The ontology linter now ignores dotted procedure names, such as `gds.graph.drop`, when looking for write clauses.
+- **edge_index format.** It is saved as NumPy int64 `.npy`, which the PyTorch process loads with `torch.from_numpy`, rather than as pickled tensors.
+- **Scope of the standard generator.** It generates payments, devices and cases only. The README's 1,000 issuers and 500 documents arrive with the scenes that need them (E for documents).
+- **CI doesn't install the models extra.** PyTorch on Linux pulls several GB of CUDA wheels. CI runs the two tiny proofs; the other scene D tests skip there.
+- **Labels are account-level.** A payment is positive when its payer's next confirmed case became known within 20 days. Cases are not linked to individual payments.
+
+Original task list:
 
 - Standard-scale generator (10k accounts, 100k transfers, 180 days) with truth in a separate store.
 - Point-in-time feature table; GDS WCC on historical projections only; edge_index export with immutable ID map.

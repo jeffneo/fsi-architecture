@@ -19,13 +19,22 @@ spark = [
     "pyspark==4.1.4",
 ]
 
+# Scene D: point-in-time features, XGBoost and PyTorch models (CPU).
+models = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "xgboost",
+    "torch",
+]
+
 [dependency-groups]
 dev = ["pytest>=8.3", "ruff>=0.8", "pre-commit>=4.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-markers = ["neo4j: needs the local Neo4j from make up", "kafka: needs make up PROFILE=flagship and the kafka extra", "spark: needs the spark extra and a JVM"]
+markers = ["neo4j: needs the local Neo4j from make up", "kafka: needs make up PROFILE=flagship and the kafka extra", "spark: needs the spark extra and a JVM", "models: needs the models extra (XGBoost, PyTorch)"]
 
 [tool.ruff]
 line-length = 110

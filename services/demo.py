@@ -1,10 +1,12 @@
-"""`make demo SCENE=A|B`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
+"""`make demo SCENE=A|B|C|D`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
 through the same canonical tools the gateway uses. Read-only: run `make seed` first.
 
   A  payment P7 at decision time: direct prior-case lookup beside the two-hop device expansion
   B  who controls CO on 2026-06-01: recursive SQL over the system of record beside the bounded graph traversal
   C  FUND1's largest group exposure on 2026-06-01 and, with the B correction, on 2026-06-03: direct issuer
      aggregation and the one-level hierarchy join beside the graph's verified group assignment
+  D  the recorded model comparison (make history && make models): baseline columns beside graph features at the same
+     daily review budget, with paired day-level intervals and P7's explanation
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ import json
 import sys
 
 from graph.connection import driver
+from graph.tools import run_tool
 from services.alerts.evaluate import assess
 from services.ownership.control import control
 
@@ -69,13 +72,31 @@ def scene_c(s) -> dict:
                     "different measure. Apply the B correction (make demo SCENE=B shows it) to see June 3."}
 
 
+def scene_d(s) -> dict:
+    rows = run_tool(s, "model_run_latest", tenant="N", modelRunId="")
+    if not rows:
+        return {"question": "Do graph features improve decisions at the same review budget?",
+                "missing": "no model comparison recorded: run make history && make models"}
+    r = json.loads(rows[0]["report"])
+    pick = ("precision", "recall", "lossCaptured", "brier", "ci95")
+    return {"question": "At the same review budget (top 1% of each day's payments), do graph features find more "
+                        "confirmed fraud than the baseline columns?",
+            "modelRunId": r["modelRunId"], "dataRun": r["dataRun"], "splits": r["splits"], "test": r["test"],
+            "reviewBudget": r["reviewBudget"],
+            "baseline": {"xgb-baseline": {k: r["models"]["xgb-baseline"][k] for k in pick}},
+            "graph": {m: {k: v[k] for k in pick} for m, v in r["models"].items() if m != "xgb-baseline"},
+            "lift (paired day-level bootstrap, 95%)": r["lift"],
+            "unseenNetworks": {m: v["unseenNetworks"] for m, v in r["models"].items()},
+            "explanation": r["explanation"], "notes": r["notes"]}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scene", required=True, choices=["A", "B", "C"])
+    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D"])
     a = ap.parse_args(argv)
     drv, db = driver()
     with drv, drv.session(database=db) as s:
-        out = {"A": scene_a, "B": scene_b, "C": scene_c}[a.scene](s)
+        out = {"A": scene_a, "B": scene_b, "C": scene_c, "D": scene_d}[a.scene](s)
     print(json.dumps(out, indent=2, default=str))
     return 0
 

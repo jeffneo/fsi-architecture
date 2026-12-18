@@ -3,7 +3,12 @@
 Expands the fixture sources in seed/fixtures into full record envelopes and writes one CSV per
 ontology data source table to seed/out/<run>/, plus manifest.json with counts and SHA-256 checksums.
 
+Scale tiny builds the golden fixtures. Scale standard (seed/standard.py, scene D) builds 180 days of payment history
+in its own run; large is standard times 10, and --multiplier scales either. Standard and large write their injected
+truth to seed/out/<run>/truth/ with its own checksums in manifest.json under "truth": the loader never reads it.
+
 Usage: python -m seed.generate --run demo42 --seed 42 --scale tiny [--fixtures tiny,f-pricing,g-ontology]
+       python -m seed.generate --run std42 --seed 42 --scale standard [--multiplier 0.1]
 """
 
 from __future__ import annotations
@@ -310,17 +315,36 @@ def manifest(run: str, seed: int, scale: str, fixtures: tuple[str, ...], files: 
             "rows": rows, "sha256": sums, "combinedSha256": combined}
 
 
+SCALES = {"tiny": None, "standard": 1.0, "large": 10.0}
+
+
 def generate(run: str, seed: int = 42, scale: str = "tiny", fixtures: tuple[str, ...] = DEFAULT_FIXTURES,
-             write: bool = True) -> dict:
+             write: bool = True, multiplier: float = 1.0) -> dict:
     assert_run_id(run)
-    if scale != "tiny":
-        raise NotImplementedError(f"scale {scale!r} arrives in Phase 3; only 'tiny' exists")
-    unknown = set(fixtures) - set(ALL_FIXTURES)
-    if unknown:
-        raise ValueError(f"unknown fixtures {sorted(unknown)}; choose from {ALL_FIXTURES}")
-    fixtures = tuple(f for f in ALL_FIXTURES if f in fixtures)
-    files = render(build(run, fixtures))
+    if scale not in SCALES:
+        raise ValueError(f"scale {scale!r}: choose from {sorted(SCALES)}")
+    truth: dict[str, bytes] = {}
+    if scale == "tiny":
+        unknown = set(fixtures) - set(ALL_FIXTURES)
+        if unknown:
+            raise ValueError(f"unknown fixtures {sorted(unknown)}; choose from {ALL_FIXTURES}")
+        fixtures = tuple(f for f in ALL_FIXTURES if f in fixtures)
+        files = render(build(run, fixtures))
+    else:
+        from seed.standard import build_standard
+
+        t = Tables(Ontology.load().validate(), run)
+        truth = build_standard(t, seed, SCALES[scale] * multiplier)
+        for rows in t.rows.values():
+            rows.sort(key=lambda r: tuple(_cell(r[c]) for c in ("tenant", "source", "sourceId", "version")))
+        files, fixtures = render(t), ()
     man = manifest(run, seed, scale, fixtures, files)
+    if truth:
+        man["multiplier"] = multiplier
+        g = json.loads(truth["generator.json"])  # the public calendar only; the rest stays in the truth store
+        man["history"] = {k: g[k] for k in ("tenant", "start", "days", "labelHorizonDays")}
+        man["truth"] = {"store": "truth/", "note": "evaluation only: never loaded, never a model input",
+                        "sha256": {n: hashlib.sha256(d).hexdigest() for n, d in sorted(truth.items())}}
     if write:
         out = OUT / run
         out.mkdir(parents=True, exist_ok=True)
@@ -328,6 +352,14 @@ def generate(run: str, seed: int = 42, scale: str = "tiny", fixtures: tuple[str,
             old.unlink()
         for name, data in files.items():
             (out / name).write_bytes(data)
+        tdir = out / "truth"
+        if tdir.exists():
+            for old in tdir.iterdir():
+                old.unlink()
+        if truth:
+            tdir.mkdir(exist_ok=True)
+            for name, data in truth.items():
+                (tdir / name).write_bytes(data)
         (out / "manifest.json").write_text(json.dumps(man, indent=2) + "\n")
     return man
 
@@ -338,10 +370,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--scale", default="tiny")
     ap.add_argument("--fixtures", default=",".join(DEFAULT_FIXTURES))
+    ap.add_argument("--multiplier", type=float, default=1.0)
     a = ap.parse_args(argv)
     try:
-        man = generate(a.run, a.seed, a.scale, tuple(x for x in a.fixtures.split(",") if x))
-    except NotImplementedError as e:
+        man = generate(a.run, a.seed, a.scale, tuple(x for x in a.fixtures.split(",") if x), multiplier=a.multiplier)
+    except (NotImplementedError, ValueError) as e:
         print(f"generate: {e}", file=sys.stderr)
         return 2
     total = sum(man["rows"].values())

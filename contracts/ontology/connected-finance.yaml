@@ -2,7 +2,7 @@
 # Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
 # Validate: make validate-ontology
 schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
-version: 0.3.0
+version: 0.4.0
 id: connected-finance
 name: Connected Finance graph model
 description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
@@ -417,6 +417,16 @@ nodes:
           labels: [Payment]
           properties: [run]
           name: payment_run
+        payment_id:
+          type: RANGE
+          labels: [Payment]
+          properties: [tenant, id]
+          name: payment_id
+        payment_observed:
+          type: RANGE
+          labels: [Payment]
+          properties: [tenant, observedAt]
+          name: payment_observed
   ownership:
     labels:
       identifier: OwnershipAssertion
@@ -789,6 +799,102 @@ nodes:
           labels: [AlertCandidate]
           properties: [run]
           name: alert_run
+  model_run:
+    labels:
+      identifier: ModelRun
+    description: One scene D model comparison (features, splits, models, metrics and intervals). Model output, never an
+      adjudicated fact. Written only by the model_run_upsert tool.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        must_exist: true
+        description: Model run identifier.
+      dataRun:
+        type: STRING
+        must_exist: true
+        description: Run whose payments the models were trained and tested on.
+      featureVersion:
+        type: STRING
+        must_exist: true
+        description: Feature definitions version.
+      ontologyVersion:
+        type: STRING
+        must_exist: true
+        description: Ontology version the features were read under.
+      report:
+        type: STRING
+        must_exist: true
+        description: The comparison report (JSON) served by GET /models/compare.
+    constraints:
+      model_run_key:
+        type: KEY
+        properties: [tenant, id]
+        name: model_run_key
+    extensions:
+      indexes:
+        model_run_run:
+          type: RANGE
+          labels: [ModelRun]
+          properties: [run]
+          name: model_run_run
+  model_score:
+    labels:
+      identifier: ModelScore
+    description: One model's score for one payment in one model run, with its daily rank and whether it fell inside the
+      review budget. Kept apart from adjudicated facts (cases). Written only by the model_scores_upsert tool.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        must_exist: true
+        description: '<modelRunId>:<model>:<paymentId>.'
+      paymentId:
+        type: STRING
+        must_exist: true
+        description: Logical payment identifier.
+      model:
+        type: STRING
+        must_exist: true
+        description: Model name within the run.
+      score:
+        type: FLOAT
+        must_exist: true
+        description: Predicted probability.
+      dayRank:
+        type: INTEGER
+        must_exist: true
+        description: Rank within the decision day (1 = reviewed first; ties broken by payment ID).
+      selected:
+        type: BOOLEAN
+        must_exist: true
+        description: Inside the daily review budget.
+    constraints:
+      model_score_key:
+        type: KEY
+        properties: [tenant, id]
+        name: model_score_key
+    extensions:
+      indexes:
+        model_score_run:
+          type: RANGE
+          labels: [ModelScore]
+          properties: [run]
+          name: model_score_run
   source_watermark:
     labels:
       identifier: SourceWatermark
@@ -1552,6 +1658,44 @@ relationships:
         type: KEY
         properties: [tenant, source, sourceId, version]
         name: rel_about_key
+  model_score_scores:
+    type: SCORES
+    from: {node: model_score}
+    to: {node: payment}
+    description: The payment (first version, the decision) a model score is about.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      model_score_scores_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_scores_key
+  model_score_run:
+    type: PRODUCED_BY
+    from: {node: model_score}
+    to: {node: model_run}
+    description: The model run that produced a score.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      model_score_run_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_produced_by_key
   alert_cites:
     type: CITES
     from: {node: alert}
@@ -3520,6 +3664,266 @@ extensions:
         limit:
           type: INTEGER
           description: Maximum positions; the caller treats a full page as an error, never as a total.
+    payment_decisions:
+      type: CANONICAL_READ_QUERY
+      name: Payment decisions in a time window (scene D)
+      description: First versions of payments observed in [fromTs, toTs), the decision moments a feature row is keyed by.
+        Ordered by decision time, then payment ID.
+      query: |-
+        MATCH (p:Payment {tenant: $tenant})
+        WHERE p.observedAt >= datetime($fromTs) AND p.observedAt < datetime($toTs) AND p.run = $run AND p.version = 1
+        RETURN p.id AS paymentId, toString(p.observedAt) AS decisionAt
+        ORDER BY decisionAt, paymentId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Exact run ID of the dataset.
+        fromTs:
+          type: STRING
+          description: Inclusive ISO 8601 UTC start.
+        toTs:
+          type: STRING
+          description: Exclusive ISO 8601 UTC end.
+        limit:
+          type: INTEGER
+          description: Maximum payments; the caller treats a full page as an error.
+    payment_features:
+      type: CANONICAL_READ_QUERY
+      name: Point-in-time payment features (scene D)
+      description: For each payment, features computed only from what was known strictly before its decision time (the
+        first version's observedAt). Device links, device degrees and case outcomes after the decision are invisible.
+        A device is a hub, and is not followed, when it is flagged shared or more than maxDeviceDegree distinct accounts
+        had used it before the decision.
+      query: |-
+        UNWIND $paymentIds AS pid
+        MATCH (p:Payment {tenant: $tenant, id: pid, version: 1})<-[:SENT]-(a:Account {tenant: $tenant})
+        WITH p, a, p.observedAt AS t
+        CALL (a, t) {
+          OPTIONAL MATCH (a)-[:SENT]->(q:Payment {tenant: $tenant, version: 1})
+          WHERE q.observedAt >= t - duration('PT1H') AND q.observedAt < t
+          RETURN count(DISTINCT q) AS priorHourCount
+        }
+        CALL (a, t) {
+          OPTIONAL MATCH (a)-[u:USED]->(d:Device {tenant: $tenant})
+          WHERE u.seenAt >= t - duration('P30D') AND u.seenAt < t
+          RETURN count(DISTINCT d) AS distinctDevices30d
+        }
+        CALL (a, t) {
+          OPTIONAL MATCH (a)-[c:CONFIRMED]->(:Case {tenant: $tenant})
+          WHERE c.knownAt < t
+          RETURN count(c) AS directPriorCases
+        }
+        CALL (a, t) {
+          MATCH (a)-[u1:USED]->(d:Device {tenant: $tenant})
+          WHERE u1.seenAt < t
+          WITH DISTINCT d
+          WHERE NOT coalesce(d.shared, false)
+            AND COUNT { MATCH (d)<-[u:USED]-(x:Account {tenant: $tenant}) WHERE u.seenAt < t RETURN DISTINCT x }
+                <= $maxDeviceDegree
+          OPTIONAL MATCH (d)<-[u2:USED]-(o:Account {tenant: $tenant})-[c:CONFIRMED]->(:Case {tenant: $tenant})
+          WHERE o <> a AND u2.seenAt < t AND c.knownAt < t
+          RETURN count(DISTINCT o) AS uniquePriorConfirmedNeighbors
+        }
+        RETURN p.id AS paymentId, toString(t) AS decisionAt, a.id AS payerId, p.amountMinor AS amountMinor,
+               p.currency AS currency, toString(a.effectiveFrom) AS accountOpenedAt, priorHourCount,
+               distinctDevices30d, directPriorCases, uniquePriorConfirmedNeighbors
+        ORDER BY paymentId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        paymentIds:
+          type: LIST<STRING>
+          description: Logical payment IDs (a batch).
+        maxDeviceDegree:
+          type: INTEGER
+          description: Devices used by more distinct accounts than this before the decision are hubs and not followed.
+    device_components_as_of:
+      type: CANONICAL_READ_QUERY
+      name: Device-sharing components on a historical projection (scene D, GDS)
+      description: Projects accounts and the devices they used strictly before cutoff (hub devices, flagged shared or
+        used by more than maxDeviceDegree distinct accounts before cutoff, are left out), runs weakly connected
+        components and drops the projection. Returns each projected account with its component and the number of
+        accounts in it. Accounts with no device links before cutoff are not returned (a component of one).
+      query: |-
+        OPTIONAL CALL gds.graph.drop($graphName, false) YIELD graphName AS stale
+        CALL () {
+          MATCH (a:Account {tenant: $tenant, run: $run})-[u:USED]->(d:Device {tenant: $tenant})
+          WHERE u.seenAt < datetime($cutoff)
+          WITH d, collect(DISTINCT a) AS accounts
+          WHERE NOT coalesce(d.shared, false) AND size(accounts) <= $maxDeviceDegree
+          UNWIND accounts AS a
+          RETURN gds.graph.project($graphName, a, d, {}, {undirectedRelationshipTypes: ['*']}) AS g
+        }
+        CALL gds.wcc.stream($graphName) YIELD nodeId, componentId
+        WITH gds.util.asNode(nodeId) AS n, componentId
+        WHERE n:Account
+        WITH componentId, collect(n.id) AS members
+        WITH collect({componentId: componentId, members: members}) AS components
+        CALL gds.graph.drop($graphName, false) YIELD graphName
+        UNWIND components AS c
+        UNWIND c.members AS accountId
+        RETURN accountId, c.componentId AS componentId, size(c.members) AS componentSize
+        ORDER BY accountId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Exact run ID of the dataset.
+        cutoff:
+          type: STRING
+          description: ISO 8601 UTC; only device links seen strictly before it are projected.
+        maxDeviceDegree:
+          type: INTEGER
+          description: Devices used by more distinct accounts than this before cutoff are hubs and left out.
+        graphName:
+          type: STRING
+          description: Name of the temporary in-memory projection (dropped before and after).
+    device_use_edges:
+      type: CANONICAL_READ_QUERY
+      name: Account-device links before a cutoff (scene D, edge_index export)
+      description: Distinct account-device pairs first seen strictly before cutoff, with the first sighting, for a
+        time-filtered edge_index.
+      query: |-
+        MATCH (a:Account {tenant: $tenant, run: $run})-[u:USED]->(d:Device {tenant: $tenant})
+        WHERE u.seenAt < datetime($cutoff)
+        WITH a, d, min(u.seenAt) AS firstSeen
+        RETURN a.id AS accountId, d.id AS deviceId, toString(firstSeen) AS firstSeenAt, coalesce(d.shared, false) AS shared
+        ORDER BY accountId, deviceId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Exact run ID of the dataset.
+        cutoff:
+          type: STRING
+          description: ISO 8601 UTC; only links seen strictly before it.
+        limit:
+          type: INTEGER
+          description: Maximum pairs; the caller treats a full page as an error.
+    account_case_outcomes:
+      type: CANONICAL_READ_QUERY
+      name: Confirmed case outcomes with the time they became known (scene D labels)
+      description: Every confirmed case link of the run's accounts with knownAt, so a label can be built for a cutoff
+        from outcomes known by then and no later.
+      query: |-
+        MATCH (a:Account {tenant: $tenant, run: $run})-[c:CONFIRMED]->(k:Case {tenant: $tenant})
+        RETURN a.id AS accountId, k.id AS caseId, toString(c.knownAt) AS knownAt
+        ORDER BY knownAt, accountId, caseId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Exact run ID of the dataset.
+        limit:
+          type: INTEGER
+          description: Maximum outcomes; the caller treats a full page as an error.
+    model_run_upsert:
+      type: CANONICAL_WRITE_QUERY
+      name: Record a model comparison run (scene D)
+      description: Idempotent on modelRunId. The report is the full comparison served by GET /models/compare.
+      query: |-
+        MERGE (m:ModelRun {tenant: $tenant, id: $modelRunId})
+        SET m.source = 'models', m.sourceId = $modelRunId, m.version = 1, m.observedAt = datetime($createdAt),
+            m.effectiveFrom = datetime($createdAt), m.run = $run, m.dataRun = $dataRun,
+            m.featureVersion = $featureVersion, m.ontologyVersion = $ontologyVersion, m.report = $report
+        RETURN m.id AS modelRunId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Run the model run belongs to (reset with it).
+        modelRunId:
+          type: STRING
+          description: Model run identifier.
+        createdAt:
+          type: STRING
+          description: ISO 8601 UTC.
+        dataRun:
+          type: STRING
+          description: Run whose payments were used.
+        featureVersion:
+          type: STRING
+          description: Feature definitions version.
+        ontologyVersion:
+          type: STRING
+          description: Ontology version.
+        report:
+          type: STRING
+          description: Comparison report as JSON.
+    model_scores_upsert:
+      type: CANONICAL_WRITE_QUERY
+      name: Write model scores back with their run and version (scene D)
+      description: Idempotent per (run, model, payment). Parallel lists, one entry per score. Scores link to the payment's
+        first version and to the model run.
+      query: |-
+        MATCH (m:ModelRun {tenant: $tenant, id: $modelRunId})
+        UNWIND range(0, size($paymentIds) - 1) AS i
+        MATCH (p:Payment {tenant: $tenant, id: $paymentIds[i], version: 1})
+        WITH m, p, i, $modelRunId + ':' + $models[i] + ':' + $paymentIds[i] AS sid
+        MERGE (s:ModelScore {tenant: $tenant, id: sid})
+        SET s.source = 'models', s.sourceId = sid, s.version = 1, s.observedAt = m.observedAt,
+            s.effectiveFrom = m.observedAt, s.run = m.run, s.paymentId = $paymentIds[i], s.model = $models[i],
+            s.score = $scores[i], s.dayRank = $dayRanks[i], s.selected = $selected[i]
+        MERGE (s)-[r1:SCORES {tenant: $tenant, source: 'models', sourceId: sid, version: 1}]->(p)
+          ON CREATE SET r1.observedAt = m.observedAt, r1.effectiveFrom = m.observedAt, r1.run = m.run
+        MERGE (s)-[r2:PRODUCED_BY {tenant: $tenant, source: 'models', sourceId: sid, version: 1}]->(m)
+          ON CREATE SET r2.observedAt = m.observedAt, r2.effectiveFrom = m.observedAt, r2.run = m.run
+        RETURN count(s) AS written
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        modelRunId:
+          type: STRING
+          description: Model run identifier (written first by model_run_upsert).
+        paymentIds:
+          type: LIST<STRING>
+          description: Payment per score.
+        models:
+          type: LIST<STRING>
+          description: Model per score.
+        scores:
+          type: LIST<FLOAT>
+          description: Predicted probability per score.
+        dayRanks:
+          type: LIST<INTEGER>
+          description: Rank within the decision day per score.
+        selected:
+          type: LIST<BOOLEAN>
+          description: Inside the daily review budget, per score.
+    model_run_latest:
+      type: CANONICAL_READ_QUERY
+      name: Latest model comparison (GET /models/compare)
+      description: The most recent model run in the tenant, or the one named (modelRunId empty means latest).
+      query: |-
+        MATCH (m:ModelRun {tenant: $tenant})
+        WHERE $modelRunId = '' OR m.id = $modelRunId
+        RETURN m.id AS modelRunId, toString(m.observedAt) AS createdAt, m.dataRun AS dataRun,
+               m.featureVersion AS featureVersion, m.ontologyVersion AS ontologyVersion, m.report AS report
+        ORDER BY m.observedAt DESC, m.id DESC
+        LIMIT 1
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        modelRunId:
+          type: STRING
+          description: A model run, or empty for the latest.
     sink_issue_update:
       type: CANONICAL_WRITE_QUERY
       name: Record a retry attempt or close a parked sink event

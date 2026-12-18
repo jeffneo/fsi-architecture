@@ -252,8 +252,10 @@ class Ontology:
                 p.append(f"tool {tid}: labels not in the ontology: {sorted(labels - self.all_labels)}")
             if types - self.all_rel_types:
                 p.append(f"tool {tid}: relationship types not in the ontology: {sorted(types - self.all_rel_types)}")
+            # a dotted name is a procedure or function (gds.graph.drop), not a clause; read tools also run in read
+            # transactions, so the database refuses a write either way
             if tool["type"] == "CANONICAL_READ_QUERY" and re.search(
-                r"\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD\s+CSV|CALL\s*\{)\b", q, re.IGNORECASE
+                r"(?<!\.)\b(CREATE|MERGE|DELETE|DETACH|SET|REMOVE|DROP|LOAD\s+CSV|CALL\s*\{)\b", q, re.IGNORECASE
             ):
                 p.append(f"tool {tid}: a read query contains a write clause")
         return p
