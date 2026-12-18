@@ -22,11 +22,14 @@ import sys
 from adapters.T05_kafka import replay
 from adapters.T07_postgresql import sync
 from adapters.T24_iceberg import holdings as holdings_feed
+from adapters.T77_trino import federation
+from adapters.T80_openfga import fga
 from graph import load as loader
 from graph.connection import UnsafeTarget
-from graph.load import LoadError
+from graph.load import LoadError, read_run
 from graph.migrate import migrate
 from jobs.e_rag import index as rag_index
+from jobs.f_impact import valuation
 from seed import generate
 
 
@@ -72,8 +75,14 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
     else:
         hold = holdings_feed.apply(run)
         say(f"T24 holdings (local): {hold['accepted']} accepted, {hold['duplicate']} duplicate")
+    fed = federation.apply_local(run)
+    say(f"T77 federation feed (local): {fed['accepted']} accepted, {fed['duplicate']} duplicate"
+        " (make federate reads the same rows through Trino)")
     rels = loader.load(run, "relationships")
     say(f"load relationships: {rels['relationshipsWritten']}")
+    ents = fga.apply(run)
+    say("T80 OpenFGA: " + "; ".join(f"tenant {t}: {r['tuples']} tuples copied under model {r['model']}"
+                                    for t, r in ents.items()))
     replay.write_events(run)
     if stream == "kafka":
         rep = _via_kafka(run, say)
@@ -86,8 +95,22 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
             raise LoadError(f"replay left rejected/pending events: {rep['rejected'] or rep['pending']}")
     idx = rag_index.index(run)
     say(f"E index: {idx['embedded']} chunks embedded with {idx['embedder']} (offline unless CF_EMBEDDER says otherwise)")
-    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "holdings": hold, "relationships": rels, "replay": rep,
-            "index": idx}
+    incidents = {}
+    for tenant, price in corrected_prices(run):
+        v = valuation.run(run, tenant, price)
+        incidents[f"{tenant}:{price}"] = v
+        say(f"F valuation: {price} v{v['bad']['version']} -> v{v['good']['version']}, {v['currency']} "
+            f"{v['overstatementMinor']} minor units over {len(v['portfolios'])} portfolios and "
+            f"{len(v['clientAccounts'])} client accounts")
+    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "holdings": hold, "federation": fed,
+            "relationships": rels,
+            "entitlements": ents, "replay": rep, "index": idx, "incidents": incidents}
+
+
+def corrected_prices(run: str) -> list[tuple[str, str]]:
+    """(tenant, priceId) of every price in the run with a correcting version: each is a scene F incident."""
+    _, rows = read_run(run)
+    return sorted({(r["tenant"], r["id"]) for r in rows.get("prices", []) if r.get("prevVersion")})
 
 
 def _via_kafka(run: str, say) -> dict:

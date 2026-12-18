@@ -1869,7 +1869,7 @@ adapters:
   - https://trino.io/docs/current/
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '484'
   license: null
   supportedTargets: []
   dependencies: []
@@ -1879,8 +1879,8 @@ adapters:
   testCommand: make verify-adapter ID=T77
   evidenceArtifact: evidence/adapters/T77/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "Trino 484 (flagship profile): catalogs pg (PostgreSQL connector, read-only role) and lake (Iceberg, JDBC catalog in PostgreSQL, local file system). make federate publishes the run's pricing, CRM and holdings rows, reads only the selected rows back in queries pinned to the Iceberg snapshot ID, stamps each with sourceCatalog and reconciles lake, PostgreSQL and graph totals. The local profile applies the same rows from files; tests/golden/test_scene_f.py checks both build the same graph apart from sourceCatalog."
 - id: T78
   name: Denodo
   connectionType: Bridge
@@ -1922,7 +1922,7 @@ adapters:
   - https://github.com/datahub-project/datahub
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: 'v1.9.1'
   license: null
   supportedTargets: []
   dependencies: []
@@ -1932,8 +1932,8 @@ adapters:
   testCommand: make verify-adapter ID=T79
   evidenceArtifact: evidence/adapters/T79/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "DataHub v1.9.1 (GMS, MySQL, OpenSearch; make datahub-up, on the flagship Kafka). make catalog-sync publishes the run's catalog as metadata change proposals and imports it back through GraphQL as the same rows the file loader writes; soft-deleted entities and vanished lineage or ownership edges are retracted (effectiveTo), owner changes become the next version, and coverage gaps are reported (no column-level lineage in the fixture). tests/golden/test_scene_f.py, tests/unit/test_scene_f.py."
 - id: T80
   name: OpenFGA
   connectionType: Bridge
@@ -1949,7 +1949,7 @@ adapters:
   - https://openfga.dev/docs
   - https://neo4j.com/docs/python-manual/current/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: 'v1.23.1'
   license: null
   supportedTargets: []
   dependencies: []
@@ -1959,8 +1959,8 @@ adapters:
   testCommand: make verify-adapter ID=T80
   evidenceArtifact: evidence/adapters/T80/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "OpenFGA v1.23.1 (local profile, PostgreSQL store, preshared key). The seed writes contracts/authz/openfga-model.json and the fixture grants (in_window conditions keep revocation times checkable), reads them back and copies them into Neo4j with store and model IDs; deletions in the change log close the copy. The gateway confirms every candidate path with Check and never shows a denied one. tests/golden/test_scene_f.py."
 - id: T81
   name: Neo4j Ontology Graph Specification
   connectionType: Direct

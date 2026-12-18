@@ -11,5 +11,13 @@ add TOOLS_PASSWORD "$(openssl rand -hex 16)"
 add POSTGRES_PASSWORD "$(openssl rand -hex 16)"
 add GATEWAY_DEV_TOKEN_SECRET "$(openssl rand -hex 32)"
 add RETRIEVAL_SHARED_SECRET "$(openssl rand -hex 32)"
+add OPENFGA_PRESHARED_KEY "$(openssl rand -hex 32)"
+add OPENFGA_DB_PASSWORD "$(openssl rand -hex 16)"
+add TRINO_DB_PASSWORD "$(openssl rand -hex 16)"
+add DATAHUB_DB_PASSWORD "$(openssl rand -hex 16)"
+add DATAHUB_DB_ROOT_PASSWORD "$(openssl rand -hex 16)"
+add DATAHUB_SYSTEM_CLIENT_SECRET "$(openssl rand -hex 32)"
+add DATAHUB_TOKEN_SERVICE_SALT "$(openssl rand -hex 16)"
+add DATAHUB_TOKEN_SERVICE_SIGNING_KEY "$(openssl rand -hex 32)"
 add NEO4J_HEAP 2G
 add NEO4J_PAGECACHE 1G

@@ -41,8 +41,11 @@ def test_every_generated_constraint_exists(db, onto):
     assert not missing
 
 
-# Nodes no mapping writes: one alert candidate (P7, scene A) and one PostgreSQL feed watermark (scene B).
-WRITTEN_BY_TOOLS = {"AlertCandidate": 1, "SourceWatermark": 1}
+# Nodes no mapping writes: one alert candidate (P7, scene A), one PostgreSQL feed watermark (scene B) and the four
+# valuation deltas of the PX7 correction (scene F: FUND1, FUND2, CA1, CA2), each correcting the bad price and landing in
+# its portfolio or client account.
+WRITTEN_BY_TOOLS = {"AlertCandidate": 1, "SourceWatermark": 1, "ValuationDelta": 4}
+RELS_BY_TOOLS = {"ABOUT": 1, "CITES": 1, "CORRECTS": 4, "LANDS_IN": 4}
 
 
 def test_node_counts_equal_generated_rows(db, onto):
@@ -59,7 +62,7 @@ def test_node_counts_equal_generated_rows(db, onto):
 def test_relationship_counts_equal_applicable_rows(db, onto):
     """Every generated row whose endpoint columns are filled becomes exactly one relationship, whichever path wrote it."""
     _, tables = loader.read_run(RUN)
-    by_type = Counter({"ABOUT": 1, "CITES": 1})  # the P7 alert candidate and its cited case K1
+    by_type = Counter(RELS_BY_TOOLS)
     for m in onto.mappings():
         if m["type"] != "RELATIONSHIP":
             continue

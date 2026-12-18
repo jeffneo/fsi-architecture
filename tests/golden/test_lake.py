@@ -13,7 +13,7 @@ from graph.reset import reset
 from graph.tools import run_tool
 from seed.pipeline import seed_run
 from services.exposure.exposure import exposure
-from tests.golden.conftest import RUN, reseed
+from tests.golden.conftest import RUN, reseed, stable
 
 pytest.importorskip("pyspark", reason="needs the spark extra: uv run --extra spark pytest")
 if shutil.which("java") is None:
@@ -42,8 +42,9 @@ def graph_snapshot(db, run):
     rels = drv.execute_query("MATCH (a {run: $run})-[r]->(b) RETURN labels(a)[0] + ':' + a.id AS a, type(r) AS t, "
                              "labels(b)[0] + ':' + b.id AS b, properties(r) AS p", run=run, database_=name).records
     norm = lambda x: json.dumps(x, sort_keys=True, default=str)
-    return (sorted(norm([sorted(r["l"]), {k: v for k, v in r["p"].items() if k not in LAKE_ONLY}]) for r in nodes),
-            sorted(norm([r["a"], r["t"], r["b"], r["p"]]) for r in rels))
+    return (sorted(norm([sorted(r["l"]), {k: v for k, v in stable(r["p"]).items() if k not in LAKE_ONLY}])
+                   for r in nodes),
+            sorted(norm([r["a"], r["t"], r["b"], stable(r["p"])]) for r in rels))
 
 
 @pytest.fixture(scope="module")

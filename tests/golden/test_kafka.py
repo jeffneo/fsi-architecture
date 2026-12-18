@@ -10,7 +10,7 @@ import pytest
 from graph.reset import reset
 from graph.tools import run_tool
 from seed.pipeline import seed_run
-from tests.golden.conftest import RUN, reseed
+from tests.golden.conftest import RUN, reseed, stable
 
 kafka = pytest.importorskip("adapters.T05_kafka.kafka", reason="needs the kafka extra: uv run --extra kafka pytest")
 pytestmark = [pytest.mark.neo4j, pytest.mark.kafka]
@@ -45,8 +45,8 @@ def snapshot(db, run=RUN) -> tuple[list, list]:
 
     def norm(x):
         return json.dumps(x, sort_keys=True, default=str)
-    return (sorted(norm([sorted(r["l"]), r["p"]]) for r in nodes),
-            sorted(norm([r["a"], r["t"], r["b"], r["p"]]) for r in rels))
+    return (sorted(norm([sorted(r["l"]), stable(r["p"])]) for r in nodes),
+            sorted(norm([r["a"], r["t"], r["b"], stable(r["p"])]) for r in rels))
 
 
 def issues(session, status):

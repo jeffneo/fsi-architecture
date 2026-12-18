@@ -17,33 +17,34 @@ personas:
     scenes: [A, D]
     documentScopes: [fraud]
     allow: [Account, Device, Case, Payment, AlertCandidate, Party, Document, Chunk, ModelRun, ModelScore]
-    deny: [SourceWatermark, SinkIssue, Security, Portfolio, Position, Snapshot, OwnershipAssertion, Price, ClientAccount, Dataset, Pipeline,
+    deny: [ValuationDelta, SourceWatermark, SinkIssue, Security, Portfolio, Position, Snapshot, OwnershipAssertion, Price, ClientAccount, Dataset, Pipeline,
            Report, Team, Principal, OntologyVersion]
   credit_analyst:
     purpose: kyc
     scenes: [B]
     documentScopes: [research]
     allow: [Party, Account, OwnershipAssertion, Document, Chunk, OntologyVersion]
-    deny: [ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Device, Case, Payment, Security, Portfolio, Position, Snapshot, Price, ClientAccount, Dataset, Pipeline,
+    deny: [ValuationDelta, ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Device, Case, Payment, Security, Portfolio, Position, Snapshot, Price, ClientAccount, Dataset, Pipeline,
            Report, Team, Principal]
   portfolio_risk:
     purpose: risk
     scenes: [C, G]
     documentScopes: [research]
     allow: [Party, OwnershipAssertion, Security, Portfolio, Position, Snapshot, Document, Chunk, OntologyVersion]
-    deny: [ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Account, Device, Case, Payment, Price, ClientAccount, Dataset, Pipeline, Report, Team, Principal]
+    deny: [ValuationDelta, ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Account, Device, Case, Payment, Price, ClientAccount, Dataset, Pipeline, Report, Team, Principal]
   research:
     purpose: research
     scenes: [E]
     documentScopes: [research]
     allow: [Party, OwnershipAssertion, Security, Portfolio, Position, Snapshot, Document, Chunk, OntologyVersion]
-    deny: [ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Account, Device, Case, Payment, Price, ClientAccount, Dataset, Pipeline, Report, Team, Principal]
+    deny: [ValuationDelta, ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Account, Device, Case, Payment, Price, ClientAccount, Dataset, Pipeline, Report, Team, Principal]
     redact: ["Account IDs", "case counts", "documents with scope fraud (F3)"]
   data_platform:
     purpose: incident
     scenes: [F]
     documentScopes: []
-    allow: [Security, Portfolio, Position, Snapshot, Price, ClientAccount, Dataset, Pipeline, Report, Team, Principal]
+    allow: [Security, Portfolio, Position, Snapshot, Price, ClientAccount, Dataset, Pipeline, Report, Team, Principal,
+            ValuationDelta]
     deny: [ModelRun, ModelScore, AlertCandidate, SourceWatermark, SinkIssue, Account, Device, Case, Payment, Party, OwnershipAssertion, Document, Chunk,
            OntologyVersion]
     note: Adviser visibility is decided by OpenFGA Check, not by this matrix.

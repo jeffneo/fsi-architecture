@@ -24,8 +24,9 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Phase 1 · B then A (M1) | Built and committed 2026-12-17; CI fixes for the dev token secret length and the Studio-only `tools-storage` database followed. Local profile: PostgreSQL + gateway; flagship profile adds Kafka + Connect. See the Phase 1 section for what was built and the deviations. |
 | Phase 2 · C (M2) | Built and committed 2026-12-17. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
 | Phase 3 · D (M3) | Built and committed 2026-12-17. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
-| Phase 4 · E (M4) | Built 2026-12-17, not committed. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
-| Phases 5–8 | Unbuilt |
+| Phase 4 · E (M4) | Built and committed 2026-12-17. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
+| Phase 5 · F (M5) | Built 2026-12-18, not committed. `GET /incidents/PX7/impact`; OpenFGA in the local profile, Trino in flagship, DataHub on demand (`make datahub-up`); `make demo SCENE=F`, `make incident-baseline`. See the Phase 5 section. |
+| Phases 6–8 | Unbuilt |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -237,7 +238,64 @@ Original task list:
 - Filter before retrieval and before render; research persona cannot see F3, accounts or case counts.
 - 30-question suite (10 direct, 10 multi-hop, 5 unanswerable, 5 denied) and prompt-injection fixtures. `POST /research/ask`. Any disclosure fails the build.
 
-## Phase 5 · F (→ M5)
+## Phase 5 · F (→ M5) · built
+
+What was built:
+- **Ontology 0.6.0.**
+  - Price, Position and BACKS gain `sourceCatalog` (the Trino catalog and table a record was read through, with the Iceberg snapshot for positions). The FGA tuple copies gain `storeId`.
+  - New node ValuationDelta, with CORRECTS (to the bad Price) and LANDS_IN (to a Portfolio or ClientAccount).
+  - New tools: `price_versions`, `security_positions`, `valuation_deltas_upsert`, `valuation_deltas`, `lineage_downstream`, `reports_downstream`, `entitlement_candidates`, `fga_tuples_open`, `fga_tuples_close`, `catalog_state`, `catalog_retract`. Validation: 26 nodes, 38 relationships, 40 tools.
+  - Lineage tools honour both ends of an edge's validity, so a retracted edge stays in the history and a new one does not reach back.
+- **T80 OpenFGA** (`adapters/T80_openfga/fga.py`, v1.23.1, PostgreSQL store, preshared key).
+  - The model (`contracts/authz/openfga-model.json`): team members, portfolio adviser (a user or a team's members), delegate, and viewer = adviser or delegate. Every grant carries an `in_window(at, from, until)` condition, so a revoked grant can still be checked for a past instant.
+  - The seed writes the fixture's grants to a store per run and tenant and reads them back through the API. It copies them into Neo4j with store and model IDs. Deletions in OpenFGA's change log close the copy at the deletion time.
+- **Valuation job** (`jobs/f_impact/valuation.py`). It takes the price versions and the positions in the newest snapshot as of the bad price, and computes the delta in integer minor units: half-even rounding, any price scale, currency exponent table. Client shares are rounded half-even. It refuses mixed currencies and shares above 100%. It records the deltas as ValuationDelta nodes, replacing the incident's earlier ones. They are stamped with the time the correction was observed; `computedAt` records when the job ran. Cypher never does the arithmetic; the graph traces where each delta lands.
+- **T77 Trino** (`adapters/T77_trino/federation.py`, Trino 484, flagship).
+  - Catalogs: `pg` (PostgreSQL connector, read-only `trino` role, schema `f_sources`) and `lake` (Iceberg; JDBC catalog in PostgreSQL, local file system).
+  - `make federate` publishes the run's pricing, CRM and holdings rows. It reads back only the selected rows (positions in priced securities, their prices, the client accounts those portfolios back), pinned with `FOR VERSION AS OF` the Iceberg snapshot. It stamps `sourceCatalog` and reconciles lake, PostgreSQL and graph totals.
+  - The local profile applies the same rows from files, and the seed always uses that path.
+- **T79 DataHub** (`adapters/T79_datahub/catalog.py`, v1.9.1, `make datahub-up`).
+  - `make catalog-sync` publishes the catalog as metadata change proposals: owner groups, datasets with schema and ownership, one data job per pipeline with inputs and outputs, and dashboards with upstream datasets and coverage.
+  - It imports through GraphQL as the same rows and source IDs the file loader writes.
+  - Soft-deleted entities (status removed) and vanished lineage or ownership edges are retracted (`effectiveTo`), never deleted; an edge that comes back is reopened. An owner change becomes the entity's next version.
+  - Coverage gaps are reported, not assumed away: no column-level lineage, no schema, no owner, owners that are not teams, dashboards without upstreams or coverage, lineage leaving the catalog, and coverage naming records the graph lacks. The evidence goes to `evidence/runs/<run>/f-catalog.json`.
+- **Gateway** (`GET /incidents/{priceId}/impact?asOf=`, data_platform persona only).
+  - It returns the recorded deltas by portfolio and client account, with reconciliation, the lineage path with owners, and the reports each with the affected records it shows. It also returns advisers: OpenFGA Check on every candidate path the graph proposes, at asOf and at the first instant of the exposure window that path was in force.
+  - Authorized advisers are notified. Advisers who could see the figures only while the bad price was live are listed with a reason and not notified. A path OpenFGA denies is never shown; only the count appears in `exclusions`.
+  - OpenFGA down means a 503 `authorization_unavailable` (fail closed). A 404 `no_correction` means no correction was known by asOf.
+- **Baseline** (`jobs/f_impact/baseline.py`, `make incident-baseline`, `make demo SCENE=F`). Three separate steps: a Trino federated query (or the run's files), a DataHub search plus lineage plus owner lookups (or the files, one hop), and OpenFGA ListUsers at asOf. Each step is timed and compared, dependency by dependency, with the gateway's answer.
+
+Result on demo42 (asOf 2026-06-02T12:00Z, everything running):
+
+| | Calls | Time | Dependencies found |
+| --- | --- | --- | --- |
+| baseline (Trino + DataHub + OpenFGA) | 13 | ~280 ms | 15/20 |
+| graph (`GET /incidents/PX7/impact`) | 1 | ~40 ms | 20/20 |
+
+The baseline gets the money, the lineage, the reports and the owners right. It cannot say which affected records each report shows (4 links), and ListUsers at one instant misses U3, who could see FUND2 while the bad price was live (1 adviser). Machine time is not the point; the joining is left to a person.
+
+Tests:
+- `tests/golden/test_scene_f.py` covers:
+  - the answer key, reconciliation and path explanations;
+  - refusal for the other four personas; 404s before the correction and for unknown prices; the other tenant;
+  - a graph path OpenFGA denies (membership deleted, copy not yet synced) is not shown;
+  - revocation synced: the copy is closed and Check denies;
+  - a valuation rerun replaces the recorded deltas;
+  - with Trino: the federated graph equals the local one apart from `sourceCatalog`;
+  - with DataHub: the round trip reproduces the file-loaded catalog exactly; soft delete, lineage change and owner change are retracted as of the import while June 2 answers are unchanged; restore reopens.
+- `tests/unit/test_scene_f.py` covers the valuation arithmetic and refusals, OpenFGA tuple mapping, DataHub URN and row mapping with gaps, and the baseline comparison.
+- `IncidentAdvisersTest` covers the gateway's adviser split.
+
+Deviations and notes:
+- **OpenFGA runs in the local profile, not only flagship.** Scene F's gateway answer depends on it, it is small (~35 MB), and CI runs it for the golden job.
+- **Delegation is recorded, not modelled.** The `delegate` tuple is a direct grant in OpenFGA; who delegated it (`delegatedBy`) comes from the source and is kept on the graph copy for the explanation. OpenFGA decides only whether the grant holds.
+- **Historical checks use conditions.** OpenFGA keeps no history of deleted tuples, so a revocation the customer wants to audit is written as `until`, not deleted. A real delete makes OpenFGA deny the path at every instant, and the answer then excludes it.
+- **DataHub is trimmed** to GMS, MySQL, OpenSearch and system-update on the stack's Kafka, with the internal schema registry. There is no frontend and no actions container (~3 GB). The two schema-registry overrides apply to system-update only; on GMS they make the consumers drop every event. DataHub skips re-ingesting an unchanged aspect, so URNs live under a namespace per run and tenant, hard-deleted on `make reset`.
+- **The catalog does not date lineage or teams.** An edge or team the graph already holds keeps its recorded start; a new one starts at the import. A retracted edge that reappears restarts at that import (its earlier interval is not kept as a separate version).
+- **The seed loads the catalog from files**; DataHub is an on-demand path that must reproduce it. The same applies to Trino.
+- **Iceberg for Trino uses a JDBC catalog in PostgreSQL** (`iceberg_catalog` database). Spark's scene C lake keeps its Hadoop catalog. See open decision 4.
+
+Original task list:
 
 - Add Trino (catalogs: PostgreSQL, Iceberg/Parquet), DataHub (quickstart profile; heavy, run on demand) and OpenFGA (with Postgres store) to the `flagship` profile.
 - T77: federated holdings query → selected relationships in Neo4j with source catalog and effective dates; reconcile to sources.
@@ -275,7 +333,7 @@ Local profile (Neo4j, PostgreSQL, API, UI) should fit in ~6 GB. Flagship service
 1. Repo hosting and whether to `git init` now.
 2. ~~Embedding provider for E~~ Resolved in Phase 4: offline hashing embedder by default; sentence-transformers, Ollama or an external endpoint by configuration, the external one only with `CF_ALLOW_EXTERNAL_INFERENCE=true`.
 3. ~~Gateway shape~~ Resolved in Phase 4: Spring Boot gateway (authorization, render filter) plus an internal Python retrieval service.
-4. Iceberg catalog flavour (REST catalog container vs Hadoop catalog on disk).
+4. Iceberg catalog flavour (REST catalog container vs Hadoop catalog on disk). Partly addressed in Phase 5: Trino's lake uses a JDBC catalog in PostgreSQL; scene C's Spark lake still uses a Hadoop catalog. One shared catalog is still to decide.
 5. Owners for each milestone and for the adapter manifest.
 6. Which open-source semantic layer receives the Ossie export in G, and whether FIBO alignment (T83) is in scope for the first pass.
 7. Who owns the ontology document and approves definition changes (the G story assumes a named approver).

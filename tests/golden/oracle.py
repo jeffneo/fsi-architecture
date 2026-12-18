@@ -184,7 +184,8 @@ def pricing_incident() -> dict:
         """Intervals during which principal could view FUND2 (direct, or via team membership)."""
         out = []
         for t in tuples:
-            if t["objectType"] == "portfolio" and t["object"] == "FUND2" and t["relation"] == "viewer":
+            # contracts/authz/openfga-model.json: viewer = adviser or delegate
+            if t["objectType"] == "portfolio" and t["object"] == "FUND2" and t["relation"] in ("adviser", "delegate"):
                 start, end = ts(t["writtenAt"]), ts(t["deletedAt"]) if t.get("deletedAt") else None
                 if t["subject"] == principal and not t.get("subjectRelation"):
                     out.append((start, end))

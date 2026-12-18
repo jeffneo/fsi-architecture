@@ -44,11 +44,11 @@
   "fgaTuples": [
     {"tupleId": "t1", "subject": "U1", "relation": "member", "objectType": "principal", "object": "T1",
      "writtenAt": "2026-01-01T00:00:00Z"},
-    {"tupleId": "t2", "subject": "T1", "subjectRelation": "member", "relation": "viewer", "objectType": "portfolio",
+    {"tupleId": "t2", "subject": "T1", "subjectRelation": "member", "relation": "adviser", "objectType": "portfolio",
      "object": "FUND2", "writtenAt": "2026-01-01T00:00:00Z"},
-    {"tupleId": "t3", "subject": "U2", "relation": "viewer", "objectType": "portfolio", "object": "FUND2",
-     "delegatedBy": "U1", "writtenAt": "2026-03-01T00:00:00Z", "_note": "Delegated grant from U1 to U2. The OpenFGA model shape is settled in Phase 5."},
-    {"tupleId": "t4", "subject": "U3", "relation": "viewer", "objectType": "portfolio", "object": "FUND2",
+    {"tupleId": "t3", "subject": "U2", "relation": "delegate", "objectType": "portfolio", "object": "FUND2",
+     "delegatedBy": "U1", "writtenAt": "2026-03-01T00:00:00Z", "_note": "Delegated grant from U1 to U2 (contracts/authz/openfga-model.json: viewer = adviser or delegate)."},
+    {"tupleId": "t4", "subject": "U3", "relation": "adviser", "objectType": "portfolio", "object": "FUND2",
      "writtenAt": "2026-01-01T00:00:00Z", "deletedAt": "2026-06-01T08:00:00Z"}
   ]
 }

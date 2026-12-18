@@ -45,7 +45,7 @@
   },
   "sha256": {
     "accounts.csv": "a83727b95b0ea49087137f1421305f1d9ad9e5bba784799d893f3c02caf56e84",
-    "backs.csv": "20fc80f4205dab217909428c1cce644742819f8f1f115e13909c70c7b10f561a",
+    "backs.csv": "6db6c9526c3baec9fd5e76a8183d7fd6e65dda850906575006edd59dcdf27ce3",
     "cases.csv": "fa5ed4434e6359cde5e32491e66f7252b2fb95d3e9b7d0e7f9c4de7fdb9a3cb7",
     "chunk_mentions.csv": "32f47c3fa3a58462d92dcf12bcd38d04312a58f8fd509c7efae20a77b38b291f",
     "chunks.csv": "3cea1cb8c4b971f677afb24d5c1480e997a14078ace3c367889b72b53816aeeb",
@@ -55,8 +55,8 @@
     "device_use.csv": "9b0bba4acf2eea10710146e51fae74ca18bdffbb36af6a5c7050b65ea322ff3e",
     "devices.csv": "8db7523747e41183712da27b51480f365805d3b571e33a8f9a5337ec1eb79492",
     "documents.csv": "4f6bbabee76507988e3d1e60bb820d4813a09b9e944095c54a5c49018bd5c080",
-    "fga_tuples_portfolio.csv": "7c6f757fec16f00f453b386bf4e1371052a5a5731e5a1752cb2d271c9b1cd576",
-    "fga_tuples_principal.csv": "1bf29cf7de1fbb86787a7bebc8f9e2a18de9c5d025c8048b88a62792cce9e2cf",
+    "fga_tuples_portfolio.csv": "e9372b35110c1e3340a1650b7ad182da58677efcc5264cb607175873355f5434",
+    "fga_tuples_principal.csv": "69cfeb13c42de658325c6e56269309dc531d6e780377b74753ab1e4c46e7f43b",
     "holds.csv": "335fa987feb7ba04fd6d9a8a634eb9b51334b79c975c06093c0f7eed9801a22d",
     "ontology_versions.csv": "cc58b49e9a56672b396483a67efa73045f1e274bd0f07ab9a556ea308b66888b",
     "ownership.csv": "b4b2d7399bda2bc603a52c702a0669b3fc426be68427343d8f833e5b755f4e1f",
@@ -66,8 +66,8 @@
     "pipeline_outputs.csv": "3214bf1d1e6fe8d8a5eb4f2e150c9b11ea10550abea828096f08989603b3dd88",
     "pipelines.csv": "dc92a85fdf0b2d8c46b12f4e499b66e8da0c769ee5d3ade47cbe74a076424c3e",
     "portfolios.csv": "e838310726b649415e410495d8b1ac133e85385629264605d05febd36f7f4861",
-    "positions.csv": "db5950bd4fb8e9eebfb6551372cff35fd289b90525f0aac62867913c9f29b525",
-    "prices.csv": "1d026611c73eefae6fa9119c55d991cc2a8c83c5cb42cc4bfa1a53b23fc430bb",
+    "positions.csv": "5ad9d468a0d5f2d34ca9a4ffe770c6b147e7753385caae1eb1763da0f2daeb04",
+    "prices.csv": "b8ec06ec53df599b20beefea8f228792775f249e0a71ff69d6d116e081b2678a",
     "principals.csv": "c628772e224a6514d85dbae7037833e97e22ef3d177530155e5511a81deede94",
     "report_clients.csv": "40e428ddc8abbdcc8da51396a709b3ad0ba07bcf7016c9c82d4016215ef03ba9",
     "report_feeds.csv": "6c8a1ed5942d7d7634d3ef34a285f8c17dca23e746e9e06e5016352b812771bc",
@@ -77,5 +77,5 @@
     "snapshots.csv": "e7f31d2718df5da1e995c93ae1e083bfefff5c440d0cda5c53bec6734c41430a",
     "teams.csv": "556e5e81f44b09c3a0c8fff4ee07b484ebaaca210ca90de7e500703d21511889"
   },
-  "combinedSha256": "d10b81e1d0267f6c701c2c9bb61ca710f943464e7f9fcef77130503caac1098b"
+  "combinedSha256": "5b64765102a9e109188b40dcb88cd59daa2b1a975ff8bdc12a5dd6cad0f3b433"
 }

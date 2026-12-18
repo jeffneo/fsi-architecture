@@ -766,8 +766,8 @@
       "name": "Trino",
       "connectionType": "Bridge",
       "group": "Federation, metadata and authorization",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "484",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T77/"
     },
@@ -786,8 +786,8 @@
       "name": "DataHub",
       "connectionType": "Bridge",
       "group": "Federation, metadata and authorization",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "v1.9.1",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T79/"
     },
@@ -796,8 +796,8 @@
       "name": "OpenFGA",
       "connectionType": "Bridge",
       "group": "Federation, metadata and authorization",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "v1.23.1",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T80/"
     },

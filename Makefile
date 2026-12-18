@@ -1,5 +1,6 @@
 # Connected Finance: make targets (README "Modules and execution profiles").
-# Profiles: local (Neo4j, Studio, PostgreSQL, gateway) and flagship (adds Kafka + Connect for scene A).
+# Profiles: local (Neo4j, Studio, PostgreSQL, OpenFGA, gateway) and flagship (adds Kafka + Connect for scene A and
+# Trino for scene F). DataHub is heavy and runs on demand: make datahub-up.
 # Other targets from the README arrive with their phases.
 
 PROFILE ?= local
@@ -13,7 +14,7 @@ COMPOSE := docker compose --env-file deploy/.env -f deploy/docker-compose.yml
 PY      := uv run python
 
 .PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job history models \
-        rag-index research-suite \
+        rag-index research-suite federate datahub-up datahub-down catalog-sync catalog-import incident-baseline \
         test test-unit test-golden lint manifest-check inventory checksums verify-adapter
 
 # ---------- environment ----------
@@ -25,12 +26,13 @@ up: env contracts-check
 	@test -f nes.license || { echo "missing nes.license in repo root"; exit 1; }
 	@mkdir -p seed/out
 	$(COMPOSE) up -d --wait neo4j postgres
+	$(COMPOSE) up -d --wait openfga
 	$(COMPOSE) up -d --build --wait retrieval
 	$(COMPOSE) up -d --build --force-recreate --wait gateway
 	$(COMPOSE) up -d enterprise-studio
 ifeq ($(PROFILE),flagship)
 	@sh deploy/kafka/fetch-connector.sh
-	$(COMPOSE) --profile flagship up -d --wait kafka kafka-connect
+	$(COMPOSE) --profile flagship up -d --wait kafka kafka-connect trino
 	@uv run --extra kafka python -m adapters.T05_kafka.kafka setup
 endif
 
@@ -41,7 +43,7 @@ token:
 	@$(PY) -m services.devtoken --persona '$(PERSONA)' --tenant '$(TENANT)'
 
 down:
-	$(COMPOSE) --profile flagship down
+	$(COMPOSE) --profile flagship --profile datahub down
 
 status:
 	$(COMPOSE) ps -a
@@ -101,10 +103,34 @@ rag-index:
 research-suite:
 	@$(PY) -m jobs.e_rag.suite --run '$(RUN)'
 
+# Scene F. federate: publish the run's pricing, CRM and holdings rows to PostgreSQL and the Iceberg lake, read the
+# selected rows back through one Trino query pinned to the lake snapshot, reconcile (needs PROFILE=flagship).
+# datahub-up starts DataHub on the flagship Kafka (about 3 GB more memory); catalog-sync publishes the run's catalog to
+# it and imports it back through GraphQL, retracting what it no longer holds and reporting coverage gaps.
+# incident-baseline times the separate federated query, catalog search and entitlement checks against the gateway.
+PRICE ?= PX7
+federate:
+	@$(PY) -m adapters.T77_trino.federation federate --run '$(RUN)'
+
+datahub-up:
+	$(COMPOSE) --profile flagship --profile datahub up -d --wait kafka datahub-gms
+
+datahub-down:
+	$(COMPOSE) --profile datahub stop datahub-gms datahub-search datahub-mysql
+
+catalog-sync:
+	@$(PY) -m adapters.T79_datahub.catalog sync --run '$(RUN)'
+
+catalog-import:
+	@$(PY) -m adapters.T79_datahub.catalog import --run '$(RUN)'
+
+incident-baseline:
+	@$(PY) -m jobs.f_impact.baseline --run '$(RUN)' --price '$(PRICE)'
+
 # The scene's question, the baseline's answer and the graph's answer (read-only; make seed first).
 SCENE ?= A
 demo:
-	@$(PY) -m services.demo --scene '$(SCENE)'
+	@$(PY) -m services.demo --scene '$(SCENE)' --run '$(RUN)'
 
 contracts:
 	@$(PY) -m graph.contract --write
@@ -116,6 +142,9 @@ reset:
 	@test -n "$(RUN)" || { echo "RUN is required, e.g. make reset RUN=demo42"; exit 2; }
 	@$(PY) -m graph.reset --run '$(RUN)'
 	@$(PY) -m adapters.T07_postgresql.sync reset --run '$(RUN)' >/dev/null && echo "T07: source rows for $(RUN) deleted"
+	@$(PY) -m adapters.T80_openfga.fga reset --run '$(RUN)' >/dev/null && echo "T80: OpenFGA stores for $(RUN) deleted"
+	@$(PY) -m adapters.T79_datahub.catalog reset --run '$(RUN)' >/dev/null 2>&1 \
+	  && echo "T79: DataHub entities for $(RUN) deleted" || echo "T79: DataHub not running; nothing deleted"
 
 # Regenerate the committed seed checksums after a deliberate fixture or generator change.
 checksums:

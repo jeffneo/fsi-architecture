@@ -1,0 +1,41 @@
+{
+  "_comment": "Scene F authorization model (T80), OpenFGA schema 1.1. Every grant carries an in_window condition with the time it took effect and the time it was revoked (9999-12-31T23:59:59Z when open), so a Check at a past instant answers who could see a portfolio then. viewer = adviser (direct or through team membership) or delegate. adapters/T80_openfga writes this model and the fixture tuples, then copies the tuples into Neo4j as candidate paths; the gateway confirms each with a Check against the recorded model ID.",
+  "schema_version": "1.1",
+  "type_definitions": [
+    {"type": "user"},
+    {
+      "type": "team",
+      "relations": {"member": {"this": {}}},
+      "metadata": {"relations": {"member": {"directly_related_user_types": [{"type": "user", "condition": "in_window"}]}}}
+    },
+    {
+      "type": "portfolio",
+      "relations": {
+        "adviser": {"this": {}},
+        "delegate": {"this": {}},
+        "viewer": {"union": {"child": [
+          {"computedUserset": {"object": "", "relation": "adviser"}},
+          {"computedUserset": {"object": "", "relation": "delegate"}}
+        ]}}
+      },
+      "metadata": {"relations": {
+        "adviser": {"directly_related_user_types": [
+          {"type": "user", "condition": "in_window"},
+          {"type": "team", "relation": "member", "condition": "in_window"}
+        ]},
+        "delegate": {"directly_related_user_types": [{"type": "user", "condition": "in_window"}]}
+      }}
+    }
+  ],
+  "conditions": {
+    "in_window": {
+      "name": "in_window",
+      "expression": "at >= from && at < until",
+      "parameters": {
+        "at": {"type_name": "TYPE_NAME_TIMESTAMP"},
+        "from": {"type_name": "TYPE_NAME_TIMESTAMP"},
+        "until": {"type_name": "TYPE_NAME_TIMESTAMP"}
+      }
+    }
+  }
+}

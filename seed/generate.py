@@ -308,13 +308,22 @@ def _f_pricing(t: Tables) -> None:
     for pr in fx["principals"]:
         t.add("principals", tenant=n, source="openfga", sourceId=pr["principalId"], id=pr["principalId"],
               principalType=pr["principalType"])
+    ptype = {pr["principalId"]: pr["principalType"] for pr in fx["principals"]}
     for tu in fx["fgaTuples"]:
         table = "fga_tuples_portfolio" if tu["objectType"] == "portfolio" else "fga_tuples_principal"
-        t.add(table, tenant=n, source="openfga", sourceId=tu["tupleId"], observedAt=tu["writtenAt"],
+        t.add(table, tenant=n, source="openfga", sourceId=fga_key(tu, ptype), observedAt=tu["writtenAt"],
               effectiveFrom=tu["writtenAt"], effectiveTo=tu.get("deletedAt"), subjectId=tu["subject"],
               objectId=tu["object"], relation=tu["relation"], subjectRelation=tu.get("subjectRelation"),
               modelId=fx["fgaModelId"], writtenAt=tu["writtenAt"], deletedAt=tu.get("deletedAt"),
               delegatedBy=tu.get("delegatedBy"))
+
+
+def fga_key(tu: dict, ptype: dict[str, str]) -> str:
+    """The OpenFGA tuple key (user, relation, object) as one string: the source ID of a copied tuple, identical whether
+    the row comes from the fixture or from reading OpenFGA back (adapters/T80_openfga)."""
+    user = f"{ptype[tu['subject']]}:{tu['subject']}" + (f"#{tu['subjectRelation']}" if tu.get("subjectRelation") else "")
+    obj = f"portfolio:{tu['object']}" if tu["objectType"] == "portfolio" else f"{ptype[tu['object']]}:{tu['object']}"
+    return f"{user}|{tu['relation']}|{obj}"
 
 
 def _g_ontology(t: Tables) -> None:

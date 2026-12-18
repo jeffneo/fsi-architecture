@@ -2,7 +2,7 @@
 # Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
 # Validate: make validate-ontology
 schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
-version: 0.5.0
+version: 0.6.0
 id: connected-finance
 name: Connected Finance graph model
 description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
@@ -380,6 +380,9 @@ nodes:
       units:
         type: INTEGER
         description: Units held, when supplied by the source.
+      sourceCatalog:
+        type: STRING
+        description: Federated catalog and table the record was read through (T77 Trino), e.g. lake.holdings.positions@<snapshot>; null when loaded from fixture files.
       currency:
         type: STRING
         description: ISO 4217 currency code.
@@ -520,6 +523,9 @@ nodes:
         type: INTEGER
         description: Number of implied decimal places in priceMinor.
         must_exist: true
+      sourceCatalog:
+        type: STRING
+        description: Federated catalog and table the record was read through (T77 Trino), e.g. lake.holdings.positions@<snapshot>; null when loaded from fixture files.
       currency:
         type: STRING
         description: ISO 4217 currency code.
@@ -823,6 +829,63 @@ nodes:
           labels: [AlertCandidate]
           properties: [run]
           name: alert_run
+  valuation_delta:
+    labels:
+      identifier: ValuationDelta
+    description: The valuation difference a price correction makes to one portfolio or client account (scene F).
+      Computed by the deterministic job jobs/f_impact (integer minor units, explicit rounding), never in Cypher. Written
+      only by the valuation_deltas_upsert tool; the graph traces where it lands.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: <incidentId>:<targetType>:<targetId>.
+        must_exist: true
+      incidentId:
+        type: STRING
+        description: Incident identifier, <priceId>:v<bad>-v<good>.
+        must_exist: true
+      priceId: {type: STRING, must_exist: true}
+      badVersion: {type: INTEGER, description: The superseded (incorrect) price version., must_exist: true}
+      goodVersion: {type: INTEGER, description: The correcting price version., must_exist: true}
+      securityId: {type: STRING, must_exist: true}
+      snapshotId: {type: STRING, description: Holdings snapshot the units came from., must_exist: true}
+      targetType: {type: STRING, description: Portfolio or ClientAccount., must_exist: true}
+      targetId: {type: STRING, must_exist: true}
+      portfolioId: {type: STRING, description: Portfolio the delta comes from (itself for a portfolio row)., must_exist: true}
+      units: {type: INTEGER, description: Units held (portfolio rows).}
+      shareBps: {type: INTEGER, description: Share of the portfolio backing the client account (client rows).}
+      deltaMinor:
+        type: INTEGER
+        description: Overstatement in minor units (bad value minus corrected value); negative for an understatement.
+        must_exist: true
+      currency: {type: STRING, must_exist: true}
+      method: {type: STRING, description: Job and rounding rule that produced the figure., must_exist: true}
+      computedAt: {type: ZONED DATETIME, description: When the job ran. observedAt and effectiveFrom are when the correction was observed.}
+    constraints:
+      valuation_delta_key:
+        type: KEY
+        properties: [tenant, id]
+        name: valuation_delta_key
+    extensions:
+      indexes:
+        valuation_delta_run:
+          type: RANGE
+          labels: [ValuationDelta]
+          properties: [run]
+          name: valuation_delta_run
+        valuation_delta_incident:
+          type: RANGE
+          labels: [ValuationDelta]
+          properties: [tenant, incidentId]
+          name: valuation_delta_incident
   model_run:
     labels:
       identifier: ModelRun
@@ -1483,6 +1546,9 @@ relationships:
         type: INTEGER
         description: Share of the portfolio in basis points.
         must_exist: true
+      sourceCatalog:
+        type: STRING
+        description: Federated catalog and table the record was read through (T77 Trino), e.g. lake.holdings.positions@<snapshot>; null when loaded from fixture files.
     constraints:
       portfolio_backs_key:
         type: KEY
@@ -1561,6 +1627,9 @@ relationships:
       delegatedBy:
         type: STRING
         description: Principal that delegated this grant.
+      storeId:
+        type: STRING
+        description: OpenFGA store the tuple was read from (T80); Check requests go to this store.
     constraints:
       fga_principal_key:
         type: KEY
@@ -1601,6 +1670,9 @@ relationships:
       delegatedBy:
         type: STRING
         description: Principal that delegated this grant.
+      storeId:
+        type: STRING
+        description: OpenFGA store the tuple was read from (T80); Check requests go to this store.
     constraints:
       fga_portfolio_key:
         type: KEY
@@ -1758,6 +1830,63 @@ relationships:
         type: KEY
         properties: [tenant, source, sourceId, version]
         name: rel_cites_key
+  delta_corrects:
+    type: CORRECTS
+    from: {node: valuation_delta}
+    to: {node: price}
+    description: The incorrect price version a valuation delta corrects.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      delta_corrects_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_corrects_key
+  delta_lands_portfolio:
+    type: LANDS_IN
+    from: {node: valuation_delta}
+    to: {node: portfolio}
+    description: The portfolio a valuation delta lands in.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      delta_lands_portfolio_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_lands_in_key
+  delta_lands_client:
+    type: LANDS_IN
+    from: {node: valuation_delta}
+    to: {node: client_account}
+    description: The client account a valuation delta lands in, backed by an affected portfolio.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      delta_lands_client_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_lands_in_key
 extensions:
   data_source_tables:
     parties:
@@ -1948,6 +2077,7 @@ extensions:
       - {name: portfolioId, type: string, nullable: true}
       - {name: securityId, type: string, nullable: true}
       - {name: snapshotId, type: string, nullable: true}
+      - {name: sourceCatalog, type: string, nullable: true}
       custom:
         connected_finance:
           description: A holding of one security in one portfolio in one snapshot.
@@ -2014,6 +2144,7 @@ extensions:
       - {name: securityId, type: string, nullable: true}
       - {name: datasetId, type: string, nullable: true}
       - {name: prevVersion, type: string, nullable: true}
+      - {name: sourceCatalog, type: string, nullable: true}
       custom:
         connected_finance:
           description: A versioned price for a security.
@@ -2277,6 +2408,7 @@ extensions:
       - {name: portfolioId, type: string, nullable: true}
       - {name: clientAccountId, type: string, nullable: true}
       - {name: shareBps, type: string, nullable: true}
+      - {name: sourceCatalog, type: string, nullable: true}
       custom:
         connected_finance:
           description: A portfolio backs a client account.
@@ -2299,6 +2431,7 @@ extensions:
       - {name: writtenAt, type: string, nullable: true}
       - {name: deletedAt, type: string, nullable: true}
       - {name: delegatedBy, type: string, nullable: true}
+      - {name: storeId, type: string, nullable: true}
       custom:
         connected_finance:
           description: A copied OpenFGA tuple between principals. A candidate path, not a decision.
@@ -2321,6 +2454,7 @@ extensions:
       - {name: writtenAt, type: string, nullable: true}
       - {name: deletedAt, type: string, nullable: true}
       - {name: delegatedBy, type: string, nullable: true}
+      - {name: storeId, type: string, nullable: true}
       custom:
         connected_finance:
           description: A copied OpenFGA tuple on a portfolio. A candidate path, not a decision.
@@ -2506,6 +2640,7 @@ extensions:
         marketValueMinor: {column: marketValueMinor}
         units: {column: units}
         currency: {column: currency}
+        sourceCatalog: {column: sourceCatalog}
     - type: NODE
       id: map_payment
       node: payment
@@ -2565,6 +2700,7 @@ extensions:
         priceMinor: {column: priceMinor}
         priceScale: {column: priceScale}
         currency: {column: currency}
+        sourceCatalog: {column: sourceCatalog}
     - type: NODE
       id: map_client_account
       node: client_account
@@ -3240,6 +3376,7 @@ extensions:
         effectiveTo: {column: effectiveTo}
         run: {column: run}
         shareBps: {column: shareBps}
+        sourceCatalog: {column: sourceCatalog}
     - type: RELATIONSHIP
       id: map_dataset_owned_by
       relationship: dataset_owned_by
@@ -3309,6 +3446,7 @@ extensions:
         writtenAt: {column: writtenAt}
         deletedAt: {column: deletedAt}
         delegatedBy: {column: delegatedBy}
+        storeId: {column: storeId}
     - type: RELATIONSHIP
       id: map_fga_portfolio
       relationship: fga_portfolio
@@ -3336,6 +3474,7 @@ extensions:
         writtenAt: {column: writtenAt}
         deletedAt: {column: deletedAt}
         delegatedBy: {column: delegatedBy}
+        storeId: {column: storeId}
   tools:
     graph_inventory:
       type: CANONICAL_READ_QUERY
@@ -4203,3 +4342,360 @@ extensions:
         docIds:
           type: LIST<STRING>
           description: Cited documents.
+    price_versions:
+      type: CANONICAL_READ_QUERY
+      name: Versions of one price known by asOf (scene F)
+      description: Every version of a price observed by asOf, oldest first, with its security, dataset, the version it
+        supersedes and the catalog it was read through.
+      query: |-
+        MATCH (pr:Price {tenant: $tenant, id: $priceId})
+        WHERE pr.observedAt <= datetime($asOf)
+        OPTIONAL MATCH (pr)-[:FOR]->(sec:Security {tenant: $tenant})
+        OPTIONAL MATCH (pr)-[:IN_DATASET]->(ds:Dataset {tenant: $tenant})
+        OPTIONAL MATCH (pr)-[:SUPERSEDES]->(old:Price {tenant: $tenant})
+        RETURN pr.id AS priceId, pr.version AS version, pr.priceMinor AS priceMinor, pr.priceScale AS priceScale,
+               pr.currency AS currency, toString(pr.observedAt) AS observedAt,
+               toString(pr.effectiveFrom) AS effectiveFrom, sec.id AS securityId, ds.id AS datasetId,
+               old.version AS supersedesVersion, pr.sourceCatalog AS sourceCatalog
+        ORDER BY version
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        priceId:
+          type: STRING
+          description: Price identifier.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+    security_positions:
+      type: CANONICAL_READ_QUERY
+      name: Holdings of one security in the newest snapshot published by asOf (scene F)
+      description: Positions with units in the newest holdings snapshot that contains the security, with the client
+        accounts each portfolio backs and their shares. One row per position, ordered by portfolio.
+      query: |-
+        MATCH (:Security {tenant: $tenant, id: $securityId})<-[:IN]-(pos:Position)-[:IN_SNAPSHOT]->(s:Snapshot {tenant: $tenant})
+        WHERE s.publishedAt <= datetime($asOf) AND pos.units IS NOT NULL
+        WITH s, collect(pos) AS ps
+        ORDER BY s.publishedAt DESC, s.id DESC
+        WITH collect({snap: s, ps: ps})[0] AS latest
+        UNWIND latest.ps AS pos
+        MATCH (pf:Portfolio {tenant: $tenant})-[:HAS]->(pos)
+        OPTIONAL MATCH (pf)-[b:BACKS]->(ca:ClientAccount {tenant: $tenant})
+        WITH latest, pos, pf, collect(CASE WHEN ca IS NULL THEN null
+             ELSE {clientAccountId: ca.id, shareBps: b.shareBps, sourceCatalog: b.sourceCatalog} END) AS clients
+        RETURN pos.id AS positionId, pf.id AS portfolioId, pos.units AS units, pos.currency AS currency,
+               latest.snap.id AS snapshotId, toString(latest.snap.publishedAt) AS publishedAt,
+               pos.sourceCatalog AS sourceCatalog, clients
+        ORDER BY portfolioId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        securityId:
+          type: STRING
+          description: Security.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+    valuation_deltas_upsert:
+      type: CANONICAL_WRITE_QUERY
+      name: Record the valuation deltas of a price correction (scene F)
+      description: Replaces the incident's deltas. Parallel lists, one entry per target. The figures come from the
+        deterministic job (jobs/f_impact); this tool only records them and links each to the incorrect price version and
+        to where it lands. Units apply to portfolio rows and shareBps to client rows; the other is ignored.
+      query: |-
+        CALL () {
+          MATCH (old:ValuationDelta {tenant: $tenant, incidentId: $incidentId})
+          DETACH DELETE old
+        }
+        MATCH (bad:Price {tenant: $tenant, id: $priceId, version: $badVersion})
+        UNWIND range(0, size($targetIds) - 1) AS i
+        WITH bad, i, $incidentId + ':' + $targetTypes[i] + ':' + $targetIds[i] AS did
+        CREATE (d:ValuationDelta {tenant: $tenant, id: did})
+        SET d.source = 'valuation', d.sourceId = did, d.version = 1, d.observedAt = datetime($knownAt),
+            d.effectiveFrom = datetime($knownAt), d.computedAt = datetime($computedAt), d.run = $run, d.incidentId = $incidentId, d.priceId = $priceId,
+            d.badVersion = $badVersion, d.goodVersion = $goodVersion, d.securityId = $securityId,
+            d.snapshotId = $snapshotId, d.targetType = $targetTypes[i], d.targetId = $targetIds[i],
+            d.portfolioId = $portfolioIds[i],
+            d.units = CASE WHEN $targetTypes[i] = 'Portfolio' THEN $units[i] END,
+            d.shareBps = CASE WHEN $targetTypes[i] = 'ClientAccount' THEN $shareBps[i] END,
+            d.deltaMinor = $deltas[i], d.currency = $currency, d.method = $method
+        CREATE (d)-[:CORRECTS {tenant: $tenant, source: 'valuation', sourceId: did, version: 1,
+                               observedAt: d.observedAt, effectiveFrom: d.observedAt, run: $run}]->(bad)
+        WITH d, did
+        OPTIONAL MATCH (pf:Portfolio {tenant: $tenant, id: d.targetId})
+        WHERE d.targetType = 'Portfolio'
+        OPTIONAL MATCH (ca:ClientAccount {tenant: $tenant, id: d.targetId})
+        WHERE d.targetType = 'ClientAccount'
+        WITH d, did, [x IN [pf, ca] WHERE x IS NOT NULL] AS targets
+        FOREACH (t IN targets |
+          CREATE (d)-[:LANDS_IN {tenant: $tenant, source: 'valuation', sourceId: did, version: 1,
+                                 observedAt: d.observedAt, effectiveFrom: d.observedAt, run: $run}]->(t))
+        RETURN count(d) AS written, sum(size(targets)) AS landed
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Run the deltas belong to (reset with it).
+        incidentId:
+          type: STRING
+          description: <priceId>:v<bad>-v<good>.
+        priceId:
+          type: STRING
+          description: Price identifier.
+        badVersion:
+          type: INTEGER
+          description: The superseded price version.
+        goodVersion:
+          type: INTEGER
+          description: The correcting price version.
+        securityId:
+          type: STRING
+          description: Security priced.
+        snapshotId:
+          type: STRING
+          description: Holdings snapshot the units came from.
+        currency:
+          type: STRING
+          description: ISO 4217 currency of every delta.
+        computedAt:
+          type: STRING
+          description: ISO 8601 UTC time the job ran.
+        knownAt:
+          type: STRING
+          description: ISO 8601 UTC time the correcting version was observed; the deltas' observedAt and effectiveFrom.
+        method:
+          type: STRING
+          description: Job and rounding rule.
+        targetTypes:
+          type: LIST<STRING>
+          description: Portfolio or ClientAccount, per delta.
+        targetIds:
+          type: LIST<STRING>
+          description: Target identifier per delta.
+        portfolioIds:
+          type: LIST<STRING>
+          description: Source portfolio per delta.
+        units:
+          type: LIST<INTEGER>
+          description: Units per delta (portfolio rows; 0 elsewhere).
+        shareBps:
+          type: LIST<INTEGER>
+          description: Share per delta (client rows; 0 elsewhere).
+        deltas:
+          type: LIST<INTEGER>
+          description: Delta in minor units per target.
+    valuation_deltas:
+      type: CANONICAL_READ_QUERY
+      name: Recorded valuation deltas of an incident (scene F)
+      description: The deltas the deterministic job recorded, portfolios first, with whether each landed on a graph
+        node.
+      query: |-
+        MATCH (d:ValuationDelta {tenant: $tenant, incidentId: $incidentId})-[:CORRECTS]->(bad:Price {tenant: $tenant})
+        OPTIONAL MATCH (d)-[:LANDS_IN]->(pf:Portfolio {tenant: $tenant})
+        OPTIONAL MATCH (d)-[:LANDS_IN]->(ca:ClientAccount {tenant: $tenant})
+        RETURN d.id AS deltaId, d.targetType AS targetType, d.targetId AS targetId,
+               pf IS NOT NULL OR ca IS NOT NULL AS landed, d.portfolioId AS portfolioId, d.units AS units,
+               d.shareBps AS shareBps, d.deltaMinor AS deltaMinor, d.currency AS currency, d.priceId AS priceId,
+               d.badVersion AS badVersion, d.goodVersion AS goodVersion, d.securityId AS securityId,
+               d.snapshotId AS snapshotId, d.method AS method, toString(d.computedAt) AS computedAt
+        ORDER BY targetType DESC, targetId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        incidentId:
+          type: STRING
+          description: <priceId>:v<bad>-v<good>.
+    lineage_downstream:
+      type: CANONICAL_READ_QUERY
+      name: Datasets downstream of a dataset, with owners (scene F)
+      description: Datasets reachable through pipelines (INPUT_TO, PRODUCES; at most 6 hops) from the source dataset,
+        including it, as of asOf (retracted catalog entities and edges are skipped). Each row carries the shortest hop
+        count, every path as a list of IDs and the owning team.
+      query: |-
+        MATCH (src:Dataset {tenant: $tenant, id: $datasetId})
+        WHERE src.effectiveTo IS NULL OR src.effectiveTo > datetime($asOf)
+        MATCH p = (src)-[:INPUT_TO|PRODUCES*0..6]->(ds:Dataset)
+        WHERE all(x IN nodes(p) WHERE x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf))
+          AND all(r IN relationships(p) WHERE r.effectiveFrom <= datetime($asOf)
+                  AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf)))
+        WITH ds, min(length(p)) AS hops, collect([n IN nodes(p) | n.id]) AS paths
+        OPTIONAL MATCH (ds)-[o:OWNED_BY]->(tm:Team {tenant: $tenant})
+        WHERE o.effectiveFrom <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf))
+        RETURN ds.id AS datasetId, ds.name AS name, hops, tm.id AS ownerTeamId, tm.name AS ownerTeam, paths
+        ORDER BY hops, datasetId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        datasetId:
+          type: STRING
+          description: Source dataset.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+    reports_downstream:
+      type: CANONICAL_READ_QUERY
+      name: Reports fed by datasets, with owners and coverage (scene F)
+      description: Reports fed by any of the datasets as of asOf, with the owning team and the portfolios and client
+        accounts each report covers.
+      query: |-
+        MATCH (ds:Dataset {tenant: $tenant})-[f:FEEDS]->(r:Report {tenant: $tenant})
+        WHERE ds.id IN $datasetIds AND f.effectiveFrom <= datetime($asOf)
+          AND (f.effectiveTo IS NULL OR f.effectiveTo > datetime($asOf))
+          AND (r.effectiveTo IS NULL OR r.effectiveTo > datetime($asOf))
+        WITH r, collect(DISTINCT ds.id) AS fedBy
+        OPTIONAL MATCH (r)-[o:OWNED_BY]->(tm:Team {tenant: $tenant})
+        WHERE o.effectiveFrom <= datetime($asOf) AND (o.effectiveTo IS NULL OR o.effectiveTo > datetime($asOf))
+        OPTIONAL MATCH (r)-[c1:COVERS]->(pf:Portfolio {tenant: $tenant})
+        WHERE c1.effectiveFrom <= datetime($asOf) AND (c1.effectiveTo IS NULL OR c1.effectiveTo > datetime($asOf))
+        WITH r, fedBy, tm, collect(DISTINCT pf.id) AS portfolios
+        OPTIONAL MATCH (r)-[c2:COVERS]->(ca:ClientAccount {tenant: $tenant})
+        WHERE c2.effectiveFrom <= datetime($asOf) AND (c2.effectiveTo IS NULL OR c2.effectiveTo > datetime($asOf))
+        RETURN r.id AS reportId, r.name AS name, fedBy, tm.id AS ownerTeamId, tm.name AS ownerTeam, portfolios,
+               collect(DISTINCT ca.id) AS clientAccounts
+        ORDER BY reportId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        datasetIds:
+          type: LIST<STRING>
+          description: Datasets (from lineage_downstream).
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+    entitlement_candidates:
+      type: CANONICAL_READ_QUERY
+      name: Candidate entitlement paths to portfolios (scene F)
+      description: Users with a copied OpenFGA tuple path to any of the portfolios, directly or through one team
+        membership, with the tuples on the path, the window in which every tuple on it was in force, and the store and
+        model to confirm against. Candidates, never decisions; the gateway shows only what OpenFGA Check allows.
+      query: |-
+        MATCH (s:Principal {tenant: $tenant})-[t:FGA_TUPLE]->(pf:Portfolio {tenant: $tenant})
+        WHERE pf.id IN $portfolioIds
+        OPTIONAL MATCH (u:Principal {tenant: $tenant, principalType: 'user'})-[m:FGA_TUPLE {relation: 'member'}]->(s)
+        WHERE t.subjectRelation = 'member' AND s.principalType = 'team'
+        WITH pf, t, s, u, m
+        WHERE (s.principalType = 'user' AND t.subjectRelation IS NULL) OR u IS NOT NULL
+        WITH pf, t, s, u, m, [x IN [m, t] WHERE x IS NOT NULL] AS tuples
+        RETURN coalesce(u.id, s.id) AS principalId, pf.id AS portfolioId, t.relation AS relation,
+               CASE WHEN u IS NULL THEN null ELSE s.id END AS viaTeam, [x IN tuples | x.sourceId] AS tupleIds,
+               toString(reduce(a = null, x IN tuples |
+                 CASE WHEN a IS NULL OR x.writtenAt > a THEN x.writtenAt ELSE a END)) AS validFrom,
+               toString(reduce(a = null, x IN [y IN tuples WHERE y.deletedAt IS NOT NULL] |
+                 CASE WHEN a IS NULL OR x.deletedAt < a THEN x.deletedAt ELSE a END)) AS validUntil,
+               t.modelId AS modelId, t.storeId AS storeId, t.delegatedBy AS delegatedBy
+        ORDER BY principalId, portfolioId, relation, coalesce(viaTeam, '')
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        portfolioIds:
+          type: LIST<STRING>
+          description: Affected portfolios.
+    fga_tuples_open:
+      type: CANONICAL_READ_QUERY
+      name: Copied OpenFGA tuples still open for a store (T80 sync)
+      description: Source IDs of copied tuples from one store that have no deletion recorded, so a sync can close the
+        ones OpenFGA no longer holds.
+      query: |-
+        MATCH (:Principal {tenant: $tenant})-[t:FGA_TUPLE {tenant: $tenant}]->()
+        WHERE t.storeId = $storeId AND t.deletedAt IS NULL
+        RETURN t.sourceId AS sourceId
+        ORDER BY sourceId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        storeId:
+          type: STRING
+          description: OpenFGA store.
+    fga_tuples_close:
+      type: CANONICAL_WRITE_QUERY
+      name: Record the deletion of copied OpenFGA tuples (T80 sync)
+      description: Sets deletedAt and effectiveTo on open copied tuples, from the deletion time OpenFGA reports. The
+        tuple stays as history; candidate paths through it end at that time.
+      query: |-
+        MATCH (:Principal {tenant: $tenant})-[t:FGA_TUPLE {tenant: $tenant}]->()
+        WHERE t.sourceId IN $sourceIds AND t.deletedAt IS NULL
+        SET t.deletedAt = datetime($deletedAt), t.effectiveTo = datetime($deletedAt)
+        RETURN count(t) AS closed
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        sourceIds:
+          type: LIST<STRING>
+          description: Copied tuple source IDs.
+        deletedAt:
+          type: STRING
+          description: ISO 8601 UTC deletion time from OpenFGA's change log.
+    catalog_state:
+      type: CANONICAL_READ_QUERY
+      name: Catalog entities and lineage edges currently open (T79 import)
+      description: IDs of datasets, pipelines and reports, and source IDs of lineage and ownership edges, with no
+        retraction recorded, so an import can retract what the catalog no longer holds. Edge start times and team
+        versions let an import keep what the graph recorded where the catalog keeps no dates; owners carry the entity's version, so an owner change can be recorded
+        as the next version.
+      query: |-
+        OPTIONAL MATCH (d:Dataset {tenant: $tenant}) WHERE d.effectiveTo IS NULL
+        WITH collect(d.id) AS datasets
+        OPTIONAL MATCH (p:Pipeline {tenant: $tenant}) WHERE p.effectiveTo IS NULL
+        WITH datasets, collect(p.id) AS pipelines
+        OPTIONAL MATCH (r:Report {tenant: $tenant}) WHERE r.effectiveTo IS NULL
+        WITH datasets, pipelines, collect(r.id) AS reports
+        OPTIONAL MATCH ({tenant: $tenant})-[e:INPUT_TO|PRODUCES|FEEDS|COVERS|OWNED_BY]->()
+        WHERE e.tenant = $tenant AND e.effectiveTo IS NULL
+        WITH datasets, pipelines, reports, collect(e.sourceId) AS edges,
+             collect({sourceId: e.sourceId, effectiveFrom: e.effectiveFrom}) AS edgeStarts
+        OPTIONAL MATCH (t:Team {tenant: $tenant})
+        WITH datasets, pipelines, reports, edges, edgeStarts,
+             collect({id: t.id, version: t.version, observedAt: t.observedAt, effectiveFrom: t.effectiveFrom}) AS teams
+        OPTIONAL MATCH (x {tenant: $tenant})-[o:OWNED_BY]->(tm:Team {tenant: $tenant})
+        WHERE o.effectiveTo IS NULL AND (x:Dataset OR x:Report)
+        RETURN datasets, pipelines, reports, edges, edgeStarts, teams,
+               collect({id: x.id, version: x.version, observedAt: x.observedAt, effectiveFrom: x.effectiveFrom,
+                        ownerTeamId: tm.id}) AS owners
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+    catalog_retract:
+      type: CANONICAL_WRITE_QUERY
+      name: Retract catalog entities and edges the catalog no longer holds (T79 import)
+      description: Sets effectiveTo on datasets, pipelines and reports that were soft-deleted in the catalog, and on
+        lineage and ownership edges that disappeared between imports. Nothing is deleted; lineage tools skip retracted
+        records from that time on.
+      query: |-
+        OPTIONAL MATCH (d:Dataset {tenant: $tenant}) WHERE d.id IN $entityIds AND d.effectiveTo IS NULL
+        SET d.effectiveTo = datetime($retractedAt)
+        WITH count(d) AS ds
+        OPTIONAL MATCH (p:Pipeline {tenant: $tenant}) WHERE p.id IN $entityIds AND p.effectiveTo IS NULL
+        SET p.effectiveTo = datetime($retractedAt)
+        WITH ds, count(p) AS ps
+        OPTIONAL MATCH (r:Report {tenant: $tenant}) WHERE r.id IN $entityIds AND r.effectiveTo IS NULL
+        SET r.effectiveTo = datetime($retractedAt)
+        WITH ds, ps, count(r) AS rs
+        WITH ds + ps + rs AS entities
+        OPTIONAL MATCH ({tenant: $tenant})-[e:INPUT_TO|PRODUCES|FEEDS|COVERS|OWNED_BY]->()
+        WHERE e.tenant = $tenant AND e.sourceId IN $edgeSourceIds AND e.effectiveTo IS NULL
+        SET e.effectiveTo = datetime($retractedAt)
+        RETURN entities, count(e) AS edges
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        entityIds:
+          type: LIST<STRING>
+          description: Dataset, pipeline and report IDs to retract.
+        edgeSourceIds:
+          type: LIST<STRING>
+          description: Edge source IDs to retract.
+        retractedAt:
+          type: STRING
+          description: ISO 8601 UTC time of the import that found them gone.

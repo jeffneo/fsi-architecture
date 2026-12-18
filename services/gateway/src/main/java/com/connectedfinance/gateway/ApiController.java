@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * README endpoints built in Phases 1 to 4. Every response carries the stable fields: requestId, snapshotId, ontologyId,
+ * README endpoints built in Phases 1 to 5. Every response carries the stable fields: requestId, snapshotId, ontologyId,
  * ontologyVersion, asOf, sourceWatermarks, evidenceIds, exclusions, stale. No endpoint accepts Cypher.
  */
 @RestController
@@ -31,16 +31,18 @@ public class ApiController {
     private final Scenes scenes;
     private final Exposure exposure;
     private final Research research;
+    private final Incident incident;
     private final Replay replay;
     private final ToolRunner tools;
     private final Contract contract;
     private final CfProperties props;
 
-    public ApiController(Scenes scenes, Exposure exposure, Research research, Replay replay, ToolRunner tools,
-                         Contract contract, CfProperties props) {
+    public ApiController(Scenes scenes, Exposure exposure, Research research, Incident incident, Replay replay,
+                         ToolRunner tools, Contract contract, CfProperties props) {
         this.scenes = scenes;
         this.exposure = exposure;
         this.research = research;
+        this.incident = incident;
         this.replay = replay;
         this.tools = tools;
         this.contract = contract;
@@ -156,6 +158,24 @@ public class ApiController {
         Map<String, Object> body = research.ask(caller, question, asOf, (String) r);
         @SuppressWarnings("unchecked")
         Map<String, Object> excl = (Map<String, Object>) body.remove("renderExclusions");
+        return envelope(props.run(), asOf, body, excl);
+    }
+
+    /**
+     * Scene F: the business impact of a price correction, as of asOf. Valuation delta by portfolio and client account
+     * (recorded by the deterministic job), affected lineage, reports and owners, and advisers confirmed by OpenFGA
+     * Check. Persona data_platform.
+     */
+    @GetMapping("/incidents/{priceId}/impact")
+    public Map<String, Object> impact(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                      @PathVariable String priceId,
+                                      @RequestParam String asOf) {
+        id(priceId);
+        asOf(asOf);
+        tools.authorize(caller, Incident.TOOLS);
+        Map<String, Object> body = incident.impact(caller, priceId, asOf);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> excl = (Map<String, Object>) body.remove("exclusions");
         return envelope(props.run(), asOf, body, excl);
     }
 

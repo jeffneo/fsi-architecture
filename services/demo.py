@@ -1,4 +1,4 @@
-"""`make demo SCENE=A|B|C|D|E`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
+"""`make demo SCENE=A|B|C|D|E|F`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
 through the same canonical tools the gateway uses. Read-only: run `make seed` first.
 
   A  payment P7 at decision time: direct prior-case lookup beside the two-hop device expansion
@@ -10,6 +10,9 @@ through the same canonical tools the gateway uses. Read-only: run `make seed` fi
   E  "Why did Atlas exceed 40% on June 1?" for the research persona: vector-only text retrieval beside graph
      retrieval (cited assertions, the exposure calculation and the evidence path); the gateway's render filter and
      the 30-question suite are `make research-suite`
+  F  "What did the bad PX7 price touch, and who must hear about it?" for the data platform persona: the separate
+     federated query, catalog search and entitlement checks beside GET /incidents/PX7/impact, with the dependencies
+     the baseline missed. Needs make up (gateway, OpenFGA); uses Trino and DataHub when they run, else the run's files.
 """
 
 from __future__ import annotations
@@ -111,10 +114,33 @@ def scene_e(s, drv=None, db=None) -> dict:
                     "and redaction; make research-suite runs all 30 questions through it."}
 
 
+def scene_f(run: str = "demo42") -> dict:
+    from jobs.f_impact import baseline
+
+    out = baseline.run(run, write=False)
+    b, deps = out["baseline"], out["dependencyCoverage"]
+    return {"question": "What did the bad PX7 price touch, and who must hear about it?", "asOf": out["asOf"],
+            "persona": "data_platform",
+            "baseline": {"method": "separate federated query, catalog search and entitlement checks",
+                         "via": {k: b[k]["via"] for k in ("federatedQuery", "catalogSearch", "entitlementChecks")},
+                         "ms": b["ms"], "calls": b["calls"],
+                         "overstatementMinor": b["federatedQuery"]["overstatementMinor"],
+                         "reports": b["catalogSearch"]["reports"], "viewersNow": b["entitlementChecks"]["viewers"],
+                         "missed": {k: v["missed"] for k, v in deps.items() if k != "overall" and v["missed"]}},
+            "graph": {"method": "GET /incidents/PX7/impact: recorded valuation deltas, lineage, report coverage and "
+                                "OpenFGA-confirmed entitlement paths", "ms": out["graph"]["ms"],
+                      "calls": out["graph"]["calls"], "evidenceIds": out["graph"]["evidenceIds"]},
+            "dependencyCoverage": deps["overall"]}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D", "E"])
+    ap.add_argument("--scene", required=True, choices=["A", "B", "C", "D", "E", "F"])
+    ap.add_argument("--run", default="demo42")
     a = ap.parse_args(argv)
+    if a.scene == "F":
+        print(json.dumps(scene_f(a.run), indent=2, default=str))
+        return 0
     drv, db = driver()
     with drv, drv.session(database=db) as s:
         out = scene_e(s, drv, db) if a.scene == "E" else \

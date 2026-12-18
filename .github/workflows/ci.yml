@@ -26,7 +26,8 @@ jobs:
   golden:
     # Neo4j Enterprise without the GDS license: GDS checks are skipped here and covered by `make doctor` locally.
     # Scenes A and B run the local stream path; the Kafka tests (marker kafka) need the flagship profile and are
-    # skipped here because the kafka extra is not installed.
+    # skipped here because the kafka extra is not installed. Scene F runs against OpenFGA; its Trino and DataHub
+    # tests skip (flagship profile and make datahub-up).
     runs-on: ubuntu-latest
     needs: [unit, gateway-unit]
     services:
@@ -56,6 +57,7 @@ jobs:
       GATEWAY_DEV_TOKEN_SECRET: ci-only-dev-token-secret-not-for-real-use
       RETRIEVAL_SHARED_SECRET: ci-only-retrieval-secret-not-for-real-use
       CF_SKIP_GDS: "1"
+      OPENFGA_PRESHARED_KEY: ci-only-openfga-key-not-for-real-use
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
@@ -63,7 +65,20 @@ jobs:
       - name: PostgreSQL schema (scene B system of record)
         run: psql -v ON_ERROR_STOP=1 -f contracts/sql/b_postgres.sql
         env: {PGHOST: localhost, PGUSER: cf, PGDATABASE: connected_finance, PGPASSWORD: ci-only-password}
-      - name: Seed demo42 (files, T07 bootstrap, T05 local replay)
+      - name: OpenFGA (scene F entitlements, PostgreSQL store)
+        env: {PGHOST: localhost, PGUSER: cf, PGDATABASE: connected_finance, PGPASSWORD: ci-only-password}
+        run: |
+          psql -v ON_ERROR_STOP=1 -c "CREATE DATABASE openfga"
+          uri="postgres://cf:ci-only-password@127.0.0.1:5432/openfga?sslmode=disable"
+          docker run --rm --network host -e OPENFGA_DATASTORE_ENGINE=postgres -e OPENFGA_DATASTORE_URI="$uri" \
+            openfga/openfga:v1.23.1 migrate
+          docker run -d --name cf-openfga --network host -e OPENFGA_DATASTORE_ENGINE=postgres \
+            -e OPENFGA_DATASTORE_URI="$uri" -e OPENFGA_AUTHN_METHOD=preshared \
+            -e OPENFGA_AUTHN_PRESHARED_KEYS="$OPENFGA_PRESHARED_KEY" -e OPENFGA_PLAYGROUND_ENABLED=false \
+            -e OPENFGA_HTTP_ADDR=127.0.0.1:8095 -e OPENFGA_GRPC_ADDR=127.0.0.1:8096 \
+            openfga/openfga:v1.23.1 run
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8095/healthz && break; sleep 2; done
+      - name: Seed demo42 (files, T07 bootstrap, T05 local replay, T80 OpenFGA, F valuation)
         run: uv run python -m seed.pipeline --run demo42
       - name: Retrieval service (scene E, offline hashing embedder)
         run: |
@@ -81,9 +96,10 @@ jobs:
             -e CF_MODE=local -e CF_RUN=demo42 -e CF_CONTRACT_DIR=/contract -e CF_SEED_DIR=/seed-out \
             -e CF_FIXTURES_DIR=/fixtures -e NEO4J_URI=neo4j://localhost:7687 -e NEO4J_PASSWORD \
             -e GATEWAY_DEV_TOKEN_SECRET -e RETRIEVAL_SHARED_SECRET -e CF_RETRIEVAL_URL=http://127.0.0.1:8091 \
+            -e CF_OPENFGA_URL=http://127.0.0.1:8095 -e OPENFGA_PRESHARED_KEY \
             -v "$PWD/graph/generated:/contract:ro" -v "$PWD/seed/out:/seed-out:ro" -v "$PWD/seed/fixtures:/fixtures:ro" \
             connected-finance/gateway:ci
           for i in $(seq 60); do curl -sf http://127.0.0.1:8090/health && break; sleep 2; done
       - run: uv run pytest -q tests/golden -rs
       - if: failure()
-        run: docker logs cf-gateway; docker logs cf-retrieval || true
+        run: docker logs cf-gateway; docker logs cf-retrieval; docker logs cf-openfga || true

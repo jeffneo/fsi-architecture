@@ -23,3 +23,7 @@ cf:
     url: ${CF_RETRIEVAL_URL:http://127.0.0.1:8091}
     secret: ${RETRIEVAL_SHARED_SECRET:}
     timeout-ms: ${CF_RETRIEVAL_TIMEOUT_MS:15000}
+  openfga:
+    url: ${CF_OPENFGA_URL:http://127.0.0.1:8095}
+    key: ${OPENFGA_PRESHARED_KEY:}
+    timeout-ms: ${CF_OPENFGA_TIMEOUT_MS:3000}
