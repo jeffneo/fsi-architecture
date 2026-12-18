@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "ownerId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "ownedId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "stakeBps": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "verifiedControl": {
+      "type": "boolean"
+    },
+    "docId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "ownerId",
+    "ownedId",
+    "stakeBps",
+    "verifiedControl",
+    "docId"
+  ],
+  "additionalProperties": false,
+  "$id": "https://connected-finance.local/contracts/schemas/fixtures/ownership.schema.json"
+}

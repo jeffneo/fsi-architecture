@@ -1,0 +1,34 @@
+{
+  "_comment": "Scene B adverse cases (README: replay the correction, a duplicate company name, a cycle and a deleted link), in their own tenant T so no golden answer for tenant N moves. Load with run btest. Interpretations: all names, IDs, stakes and dates here are test inventions.",
+  "tenant": "T",
+  "parties": [
+    {"partyId": "CA", "name": "Cycle Alpha", "type": "Company"},
+    {"partyId": "CB", "name": "Cycle Beta", "type": "Company"},
+    {"partyId": "CC", "name": "Cycle Gamma", "type": "Company"},
+    {"partyId": "DN1", "name": "Coral Components", "type": "Company"},
+    {"partyId": "DN2", "name": "CORAL COMPONENTS LTD.", "type": "Company"},
+    {"partyId": "DL1", "name": "Delta Holdings", "type": "Company"},
+    {"partyId": "DL2", "name": "Delta Operating", "type": "Company"},
+    {"partyId": "L1", "name": "Ladder 1", "type": "Company"},
+    {"partyId": "L2", "name": "Ladder 2", "type": "Company"},
+    {"partyId": "L3", "name": "Ladder 3", "type": "Company"},
+    {"partyId": "L4", "name": "Ladder 4", "type": "Company"},
+    {"partyId": "L5", "name": "Ladder 5", "type": "Company"},
+    {"partyId": "L6", "name": "Ladder 6", "type": "Company"},
+    {"partyId": "L7", "name": "Ladder 7", "type": "Company"},
+    {"partyId": "L8", "name": "Ladder 8", "type": "Company"}
+  ],
+  "ownership": [
+    {"ownerId": "CA", "ownedId": "CB", "stakeBps": 5000, "verifiedControl": true},
+    {"ownerId": "CB", "ownedId": "CC", "stakeBps": 5000, "verifiedControl": true},
+    {"ownerId": "CC", "ownedId": "CA", "stakeBps": 5000, "verifiedControl": true},
+    {"ownerId": "DL1", "ownedId": "DL2", "stakeBps": 4000, "verifiedControl": true},
+    {"ownerId": "L1", "ownedId": "L2", "stakeBps": 9000, "verifiedControl": true},
+    {"ownerId": "L2", "ownedId": "L3", "stakeBps": 9000, "verifiedControl": true},
+    {"ownerId": "L3", "ownedId": "L4", "stakeBps": 9000, "verifiedControl": true},
+    {"ownerId": "L4", "ownedId": "L5", "stakeBps": 9000, "verifiedControl": true},
+    {"ownerId": "L5", "ownedId": "L6", "stakeBps": 9000, "verifiedControl": true},
+    {"ownerId": "L6", "ownedId": "L7", "stakeBps": 9000, "verifiedControl": true},
+    {"ownerId": "L7", "ownedId": "L8", "stakeBps": 9000, "verifiedControl": false}
+  ]
+}

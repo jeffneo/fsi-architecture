@@ -1,0 +1,204 @@
+name: connected-finance
+
+# Local profile foundation: Neo4j Enterprise (GDS Enterprise + APOC core) and
+# Neo4j Enterprise Studio. Ports bind to loopback only. Credentials come from
+# deploy/.env, which `make env` generates on first run (never committed).
+# Licenses are mounted from the repo root, never baked into an image.
+
+services:
+  # -------------------------------------------------------------------------
+  # Neo4j Enterprise, pinned. GDS and APOC ship inside the image
+  # (products/ and labs/), so NEO4J_PLUGINS copies them without a download.
+  # -------------------------------------------------------------------------
+  neo4j:
+    image: neo4j:2026.11.0-enterprise
+    container_name: cf-neo4j
+    ports:
+      - "127.0.0.1:${NEO4J_HTTP_PORT:-7474}:7474"   # HTTP API (Studio proxy mode, Browser)
+      - "127.0.0.1:${NEO4J_BOLT_PORT:-7687}:7687"   # Bolt
+    environment:
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
+      NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:?run make env first}"
+      NEO4J_PLUGINS: '["graph-data-science", "apoc"]'
+      NEO4J_gds_enterprise_license__file: "/licenses/gds.license"
+      NEO4J_dbms_security_procedures_unrestricted: "gds.*,apoc.*"
+      NEO4J_dbms_security_procedures_allowlist: "gds.*,apoc.*"
+      NEO4J_server_memory_heap_initial__size: "${NEO4J_HEAP:-2G}"
+      NEO4J_server_memory_heap_max__size: "${NEO4J_HEAP:-2G}"
+      NEO4J_server_memory_pagecache_size: "${NEO4J_PAGECACHE:-1G}"
+    volumes:
+      - neo4j-data:/data
+      - neo4j-logs:/logs
+      - ../gds.license:/licenses/gds.license:ro
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 40s
+
+  # -------------------------------------------------------------------------
+  # One-shot: Studio prerequisites on the system db (service account,
+  # `tools-storage` database, grants). Idempotent.
+  # -------------------------------------------------------------------------
+  neo4j-init:
+    image: neo4j:2026.11.0-enterprise
+    container_name: cf-neo4j-init
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    volumes:
+      - ./neo4j/setup.cypher:/setup.cypher:ro
+    entrypoint: ["cypher-shell", "-a", "neo4j://neo4j:7687", "-u", "neo4j",
+                 "-p", "${NEO4J_PASSWORD}", "-d", "system",
+                 "--param", "toolsPassword => '${TOOLS_PASSWORD:?run make env first}'",
+                 "-f", "/setup.cypher"]
+    restart: "no"
+
+  # -------------------------------------------------------------------------
+  # Neo4j Enterprise Studio (dashboards, saved queries, Perspectives).
+  # -------------------------------------------------------------------------
+  enterprise-studio:
+    image: neo4j/enterprise-studio:latest
+    container_name: cf-studio
+    depends_on:
+      neo4j-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:${NES_PORT:-8080}:8080"
+    volumes:
+      - ../nes.license:/licenses/nes.license:ro
+    environment:
+      NES_license_path: "/licenses/nes.license"
+      NES_server_port: "8080"
+      NES_assetStore_default_uri: "neo4j://neo4j:7687"
+      NES_assetStore_default_database: "tools-storage"
+      NES_assetStore_default_authentication_basic_username: "tools_service"
+      NES_assetStore_default_authentication_basic_password: "${TOOLS_PASSWORD}"
+      NES_neo4jDeployments_localneo4j_name: "Connected Finance Neo4j"
+      NES_neo4jDeployments_localneo4j_uri: "http://neo4j:7474"
+    healthcheck:
+      # Image ships no curl/wget: check port 8080 (hex 1F90) is listening.
+      test: ["CMD-SHELL", "grep -q ':1F90 ' /proc/net/tcp6 /proc/net/tcp 2>/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # -------------------------------------------------------------------------
+  # Scene B system of record. Schema from contracts/sql on first start.
+  # -------------------------------------------------------------------------
+  postgres:
+    image: postgres:18.7-alpine
+    container_name: cf-postgres
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    environment:
+      POSTGRES_DB: connected_finance
+      POSTGRES_USER: cf
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?run make env first}"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ../contracts/sql/b_postgres.sql:/docker-entrypoint-initdb.d/010_b_postgres.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cf -d connected_finance"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # -------------------------------------------------------------------------
+  # Case gateway (Spring Boot). Runs only the ontology's canonical tools.
+  # Auth is a signed dev token stub (docs/adr/004), labelled as such.
+  # -------------------------------------------------------------------------
+  gateway:
+    build: ../services/gateway
+    image: connected-finance/gateway:0.1.0
+    container_name: cf-gateway
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8090}:8090"
+    environment:
+      CF_MODE: local
+      CF_RUN: demo42
+      CF_CONTRACT_DIR: /contract
+      CF_SEED_DIR: /seed-out
+      CF_FIXTURES_DIR: /fixtures
+      NEO4J_URI: neo4j://neo4j:7687
+      NEO4J_PASSWORD: "${NEO4J_PASSWORD}"
+      GATEWAY_DEV_TOKEN_SECRET: "${GATEWAY_DEV_TOKEN_SECRET:?run make env first}"
+    volumes:
+      - ../graph/generated:/contract:ro
+      - ../seed/out:/seed-out:ro
+      - ../seed/fixtures:/fixtures:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8090/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
+  # -------------------------------------------------------------------------
+  # Flagship profile, scene A (T05): Kafka in KRaft mode and Kafka Connect with
+  # the Neo4j sink connector. Start with `make up PROFILE=flagship`.
+  # -------------------------------------------------------------------------
+  kafka:
+    image: apache/kafka:4.4.0
+    container_name: cf-kafka
+    profiles: ["flagship"]
+    ports:
+      - "127.0.0.1:${KAFKA_PORT:-9094}:9094"
+    environment:
+      CLUSTER_ID: "cf-local-kraft-cluster-01"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://127.0.0.1:${KAFKA_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx512m"
+    volumes:
+      - kafka-data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 20s
+      retries: 20
+      start_period: 15s
+
+  kafka-connect:
+    image: apache/kafka:4.4.0
+    container_name: cf-kafka-connect
+    profiles: ["flagship"]
+    depends_on:
+      kafka:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+    command: ["/opt/kafka/bin/connect-distributed.sh", "/etc/connect/connect-distributed.properties"]
+    ports:
+      - "127.0.0.1:${CONNECT_PORT:-8083}:8083"
+    environment:
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx768m"
+    volumes:
+      - ./kafka/connect-distributed.properties:/etc/connect/connect-distributed.properties:ro
+      - ./kafka/plugins:/plugins:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8083/connector-plugins >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  kafka-data:
+  postgres-data:
+  neo4j-data:
+  neo4j-logs:

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "accountId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "deviceId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "seenAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "shared": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "accountId",
+    "deviceId",
+    "seenAt",
+    "shared"
+  ],
+  "additionalProperties": false,
+  "$id": "https://connected-finance.local/contracts/schemas/fixtures/device_observation.schema.json"
+}

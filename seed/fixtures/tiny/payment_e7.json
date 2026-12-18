@@ -1,0 +1,14 @@
+{
+  "tenant": "N",
+  "source": "ledger",
+  "sourceId": "P7",
+  "eventId": "E7",
+  "version": 1,
+  "type": "payment.posted",
+  "payer": "A1",
+  "payee": "A9",
+  "amountMinor": 125000,
+  "currency": "USD",
+  "effectiveFrom": "2026-06-01T11:59:00Z",
+  "observedAt": "2026-06-01T11:59:02Z"
+}

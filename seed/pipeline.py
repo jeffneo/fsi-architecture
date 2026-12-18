@@ -1,0 +1,94 @@
+"""The full seed path for one run, in dependency order (used by `make seed` and the golden tests).
+
+1. generate the fixture tables            (seed.generate)
+2. migrate constraints from the ontology   (graph.migrate)
+3. file-fed nodes                          (graph.load, phase nodes)
+4. scene B system of record                (T07: write PostgreSQL, consistent snapshot + watermark -> sink)
+5. file-fed relationships                  (graph.load, phase relationships)
+6. scene A event streams                   (T05 local replay -> sink, alert candidates; events.jsonl)
+
+Usage: python -m seed.pipeline --run demo42 [--seed 42] [--scale tiny] [--fixtures tiny,f-pricing,g-ontology]
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from adapters.T05_kafka import replay
+from adapters.T07_postgresql import sync
+from graph import load as loader
+from graph.connection import UnsafeTarget
+from graph.load import LoadError
+from graph.migrate import migrate
+from seed import generate
+
+
+def seed_run(run: str, seed: int = 42, scale: str = "tiny",
+             fixtures: tuple[str, ...] = generate.DEFAULT_FIXTURES, quiet: bool = False, stream: str = "local") -> dict:
+    """stream: local (deterministic file replay) or kafka (publish to Kafka; the Neo4j sink connector writes)."""
+    if stream not in ("local", "kafka"):
+        raise ValueError(f"stream {stream!r} must be local or kafka")
+    say = (lambda *_: None) if quiet else print
+    man = generate.generate(run, seed, scale, fixtures)
+    say(f"generate: run {run} {sum(man['rows'].values())} rows, sha256 {man['combinedSha256'][:16]}")
+    migrate()
+    nodes = loader.load(run, "nodes")
+    say(f"load nodes: {nodes['nodesWritten']}")
+    sync.seed_source(run)
+    boot = sync.bootstrap(run)
+    say(f"T07 bootstrap: {boot['accepted']} accepted, {boot['duplicate']} duplicate, watermark {boot['watermark']}, "
+        f"matches fixture {boot['matchesFixture']}, review candidates {len(boot['reviewCandidates'])}")
+    rels = loader.load(run, "relationships")
+    say(f"load relationships: {rels['relationshipsWritten']}")
+    replay.write_events(run)
+    if stream == "kafka":
+        rep = _via_kafka(run, say)
+    else:
+        rep = replay.replay(run, replay.run_events(run))
+        p = rep["passes"][0]
+        say(f"T05 replay: {rep['events']} events, accepted {p['accepted']}, duplicate {p['duplicate']}, "
+            f"rejected {p['rejected']}, pending {p['pendingRetry']}; alerts opened {rep['alerts']['opened']}")
+        if rep["rejected"] or rep["pending"]:
+            raise LoadError(f"replay left rejected/pending events: {rep['rejected'] or rep['pending']}")
+    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "relationships": rels, "replay": rep}
+
+
+def _via_kafka(run: str, say) -> dict:
+    from adapters.T05_kafka import kafka  # optional dependency: uv sync --extra kafka
+
+    if kafka.status()["connector"] != "RUNNING":
+        kafka.setup()
+    n = kafka.publish(kafka.run_events(run))
+    lag = kafka.wait_for_sink()
+    issues = kafka.drain(run=run)
+    alerts = kafka.alerts(run=run)
+    say(f"T05 Kafka: published {n}, sink lag {lag}, re-published {issues['republished']} resolved "
+        f"{issues['resolved']} quarantined {issues['quarantined']}; alert decisions {alerts['decisions']}, "
+        f"opened {alerts['opened']}")
+    if issues["quarantined"]:
+        raise LoadError(f"Kafka path quarantined events: {issues}")
+    return {"published": n, "lag": lag, "sinkIssues": issues, "alerts": alerts}
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", default="demo42")
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--scale", default="tiny")
+    ap.add_argument("--fixtures", default=",".join(generate.DEFAULT_FIXTURES))
+    ap.add_argument("--stream", default="local", choices=["local", "kafka"])
+    a = ap.parse_args(argv)
+    try:
+        seed_run(a.run, a.seed, a.scale, tuple(x for x in a.fixtures.split(",") if x), stream=a.stream)
+    except NotImplementedError as e:
+        print(f"seed: {e}", file=sys.stderr)
+        return 2
+    except (LoadError, UnsafeTarget, ValueError) as e:
+        print(f"seed: FAILED: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,20 @@
+{
+  "type": "record",
+  "name": "PaymentEvent",
+  "namespace": "finance.connected.payments.v1",
+  "doc": "Placeholder for topic payments.v1. Scene A starts with JSON; Avro and compatibility tests arrive with T26.",
+  "fields": [
+    {"name": "tenant", "type": "string"},
+    {"name": "source", "type": "string"},
+    {"name": "sourceId", "type": "string"},
+    {"name": "eventId", "type": "string"},
+    {"name": "version", "type": "long"},
+    {"name": "type", "type": {"type": "enum", "name": "PaymentEventType", "symbols": ["payment_posted", "payment_reversed"]}},
+    {"name": "payer", "type": "string"},
+    {"name": "payee", "type": "string"},
+    {"name": "amountMinor", "type": "long"},
+    {"name": "currency", "type": "string"},
+    {"name": "effectiveFrom", "type": {"type": "long", "logicalType": "timestamp-millis"}},
+    {"name": "observedAt", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

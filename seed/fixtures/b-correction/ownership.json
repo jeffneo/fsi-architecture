@@ -1,0 +1,8 @@
+{
+  "_comment": "README: a new version for the BR to CO interest withdrawing verified control and superseding F2, observed June 2. stakeBps unchanged (6000) per the ontology fixture.",
+  "tenant": "N",
+  "records": [
+    {"ownerId": "BR", "ownedId": "CO", "version": 2, "stakeBps": 6000, "verifiedControl": false, "docId": null,
+     "supersedesDocId": "F2", "observedAt": "2026-06-02T00:00:00Z", "effectiveFrom": "2026-06-02T00:00:00Z"}
+  ]
+}

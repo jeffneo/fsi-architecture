@@ -1,0 +1,18 @@
+{
+  "measuredAt": "2026-12-17T23:40:32Z",
+  "n": 200,
+  "p50Ms": 72.2,
+  "p95Ms": 81.3,
+  "p99Ms": 196.1,
+  "maxMs": 955.5,
+  "conditions": {
+    "profile": "flagship, single laptop, Docker",
+    "kafka": "4.4.0 KRaft, 1 broker, 3 partitions",
+    "connector": "neo4j-kafka-connect 6.1.0, Cypher strategy, default batching, tasks 1",
+    "neo4j": "2026.11.0 enterprise",
+    "load": "one event in flight at a time (no backlog)",
+    "measure": "producer send to a committed read seeing the node, polled every 2 ms"
+  },
+  "run": "kafkalat",
+  "tenant": "L"
+}

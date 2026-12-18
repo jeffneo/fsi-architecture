@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "partyId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "Company",
+        "Person"
+      ]
+    }
+  },
+  "required": [
+    "partyId",
+    "name",
+    "type"
+  ],
+  "additionalProperties": false,
+  "$id": "https://connected-finance.local/contracts/schemas/fixtures/party.schema.json"
+}

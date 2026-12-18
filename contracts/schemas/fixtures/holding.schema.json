@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "portfolio": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "security": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "issuer": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "marketValueMinor": {
+      "type": "integer"
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "snapshot": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    }
+  },
+  "required": [
+    "portfolio",
+    "security",
+    "issuer",
+    "marketValueMinor",
+    "currency",
+    "snapshot"
+  ],
+  "additionalProperties": false,
+  "$id": "https://connected-finance.local/contracts/schemas/fixtures/holding.schema.json"
+}

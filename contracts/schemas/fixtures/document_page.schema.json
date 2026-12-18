@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "docId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope": {
+      "enum": [
+        "research",
+        "fraud"
+      ]
+    },
+    "published": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+  },
+  "required": [
+    "docId",
+    "page",
+    "text",
+    "scope",
+    "published"
+  ],
+  "additionalProperties": false,
+  "$id": "https://connected-finance.local/contracts/schemas/fixtures/document_page.schema.json"
+}

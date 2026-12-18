@@ -1,0 +1,1 @@
+{"table": "payments", "tenant": "N", "source": "ledger", "sourceId": "P7", "version": 2, "observedAt": "2026-06-01T14:00:00Z", "effectiveFrom": "2026-06-01T14:00:00Z", "effectiveTo": null, "id": "P7", "eventId": "E7R", "type": "payment.reversed", "amountMinor": 125000, "currency": "USD", "payerId": "A1", "payeeId": "A9", "prevVersion": 1}

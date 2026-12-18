@@ -1,0 +1,2046 @@
+# Adapter manifest: one record per README catalog ID. README-owned fields are refreshed by
+# `python -m adapters.tools.manifest sync`; owner, versions, status and evidence are edited here.
+# Status values: unbuilt, configured, fixture only, live verified, blocked, failed.
+manifestVersion: 1
+adapters:
+- id: T01
+  name: Linux
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: Host inventory JSON host,zone,disk,db.
+  implementation: Run on supported hosts with persistent storage. Relate host inventory to graph instances and services for
+    maintenance planning.
+  valueToTest: Prevent correlated outages.
+  discovery: Which replicas share a physical failure domain?
+  acceptanceCheck: Test disk latency and restore time on the real storage class.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/kubernetes/introduction/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T01
+  evidenceArtifact: evidence/adapters/T01/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T02
+  name: OpenJDK
+  connectionType: Direct
+  group: Application and infrastructure foundations
+  dataAndFormat: Bolt parameters accountId,asOf → path DTO.
+  implementation: Reuse the Java driver pool in an existing payments service. Pass typed IDs and retrieve bounded paths using
+    parameterized Cypher.
+  valueToTest: Accelerate case assembly.
+  discovery: How many downstream calls build one case?
+  acceptanceCheck: Pin a supported JDK and driver. Cap transaction time.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: '6.5.0'
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T02
+  evidenceArtifact: evidence/adapters/T02/
+  lastVerifiedCommit: null
+  status: fixture only
+  statusNote: "Neo4j Java driver 6.5.0 on Java 21 in the gateway (services/gateway): pooled, parameterized canonical tools with per-call transaction deadlines. Verified by tests/golden/test_gateway.py against the tiny fixture."
+- id: T03
+  name: Spring Boot / Spring Framework
+  connectionType: Direct
+  group: Application and infrastructure foundations
+  dataAndFormat: REST JSON caseId,paths[],evidenceIds[].
+  implementation: Use Spring Data Neo4j repositories for cases and explicit Cypher projections for evidence paths. Expose
+    a small REST endpoint.
+  valueToTest: Embed evidence in current review screens.
+  discovery: When do investigators leave the case tool?
+  acceptanceCheck: Avoid loading entire networks or assuming atomic SQL and graph commits.
+  references:
+  - https://graphacademy.neo4j.com/courses/app-spring-data/1-getting-started/2-sdn-blocks
+  owner: null
+  upstreamVersion: '4.2.1'
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T03
+  evidenceArtifact: evidence/adapters/T03/
+  lastVerifiedCommit: null
+  status: fixture only
+  statusNote: "Spring Boot 4.2.1 gateway (services/gateway): GET /cases/{id}/network, GET /parties/{id}/control, POST /demo/replay (local only); runs only ontology tools; tenant and purpose from a signed dev token stub (not an identity provider). tests/golden/test_gateway.py and mvn test pass."
+- id: T04
+  name: Kubernetes
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: Helm YAML pod,PVC,zone,service.
+  implementation: Deploy Neo4j via Helm with durable volumes and placement rules across failure domains.
+  valueToTest: Protect review availability during maintenance.
+  discovery: What did the last zone drill miss?
+  acceptanceCheck: Exercise member loss and restore. Pod replication alone does not configure clustering.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/kubernetes/helm-charts-setup/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T04
+  evidenceArtifact: evidence/adapters/T04/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T05
+  name: Apache Kafka
+  connectionType: Direct
+  group: Application and infrastructure foundations
+  dataAndFormat: JSON payment envelope keyed by tenant and account.
+  implementation: Send keyed domain events through the sink connector. Use source mode for selected graph changes to downstream
+    topics.
+  valueToTest: Spot connected mule payments earlier.
+  discovery: Which fraud links arrive too late for intervention?
+  acceptanceCheck: Deduplicate by immutable event ID, handle tombstones and isolate feedback loops. Check CDC entitlement.
+  references:
+  - https://neo4j.com/docs/kafka/current/
+  - https://neo4j.com/docs/cdc/current/
+  owner: null
+  upstreamVersion: '4.4.0'
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T05
+  evidenceArtifact: evidence/adapters/T05/
+  lastVerifiedCommit: null
+  status: fixture only
+  statusNote: "Kafka 4.4.0 KRaft + Kafka Connect with neo4j-kafka-connect 6.1.0 (make up PROFILE=flagship). Generated per-topic Cypher; data problems park as SinkIssue nodes (the 6.1.0 task fails on any Cypher error, so the DLQ only catches converter errors); drain re-publishes missing-endpoint events. Same graph as the local replay; tests/golden/test_kafka.py; latency in evidence/benchmarks/a-kafka-event-to-visible.json."
+- id: T06
+  name: Python / CPython
+  connectionType: Direct
+  group: Application and infrastructure foundations
+  dataAndFormat: Bolt rows → pandas account,cutoff,priorNeighbors.
+  implementation: Use the Python driver for parameterized reads and batched writes. Use the GDS client to compute snapshot
+    features for research.
+  valueToTest: Cut manual feature construction.
+  discovery: How often do analysts rebuild the same joins?
+  acceptanceCheck: Stamp each extract with cutoff and feature version. Budget projection memory.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  - https://neo4j.com/docs/graph-data-science-client/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T06
+  evidenceArtifact: evidence/adapters/T06/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T07
+  name: PostgreSQL
+  connectionType: Bridge
+  group: Application and infrastructure foundations
+  dataAndFormat: SQL party,ownership,outbox → keyed JSON.
+  implementation: Bootstrap a consistent snapshot via Spark JDBC. Tail a transactional outbox via Kafka into Neo4j keyed by
+    source ID.
+  valueToTest: Find indirect control during onboarding.
+  discovery: Which reviews stall on nested entities?
+  acceptanceCheck: Align the snapshot watermark with change offsets. Reconcile deletes and late corrections.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: '18.7'
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T07
+  evidenceArtifact: evidence/adapters/T07/
+  lastVerifiedCommit: null
+  status: fixture only
+  statusNote: "PostgreSQL 18.7 system of record for parties, accounts, holders and ownership (adapters/T07_postgresql): REPEATABLE READ snapshot + watermark bootstrap hash-compared with the fixture, then outbox changes after the watermark; recursive SQL baseline. tests/golden/test_scene_b.py. Kafka relay of the outbox not built (local poller)."
+- id: T08
+  name: Apache Spark
+  connectionType: Direct
+  group: Application and infrastructure foundations
+  dataAndFormat: DataFrame issuer,parent,weight,snapshot.
+  implementation: Write curated entity and relationship DataFrames via the connector. Read graph features back for portfolio
+    aggregation.
+  valueToTest: Reveal concentration hidden across funds.
+  discovery: Can you reproduce yesterday’s ultimate exposures?
+  acceptanceCheck: Load nodes first. Partition conflicting writes carefully and reconcile distinct keys.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  - https://neo4j.com/docs/spark/current/reading/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T08
+  evidenceArtifact: evidence/adapters/T08/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T09
+  name: Git
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: Commit JSON sha,repo,file,release.
+  implementation: Version Cypher, fixtures and schema changes. Parse manifests at each commit to connect code to deployments.
+  valueToTest: Locate changes behind report defects.
+  discovery: Can you trace a wrong metric to a commit?
+  acceptanceCheck: Record the deployed digest separately from branch head.
+  references:
+  - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T09
+  evidenceArtifact: evidence/adapters/T09/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T10
+  name: OpenSSL
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: X.509 PEM → JSON fingerprint,expiry,endpoint.
+  implementation: Issue or inspect certificate chains for encrypted Bolt and HTTPS endpoints using enterprise PKI tooling.
+  valueToTest: Avoid certificate-driven service outages.
+  discovery: Which payment APIs share an expiring trust chain?
+  acceptanceCheck: Test trust rotation and hostname matching with real drivers. Protect private keys.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/security/ssl-framework/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T10
+  evidenceArtifact: evidence/adapters/T10/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T11
+  name: Docker Engine / Moby
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: Compose YAML imageDigest,service,fixture.
+  implementation: Spin up a pinned Neo4j image with synthetic ring cases in CI to test application changes.
+  valueToTest: Reproduce incidents before releases.
+  discovery: Can engineering replay a disputed case locally?
+  acceptanceCheck: Match production plugins and edition features. Discard test credentials.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/docker/docker-compose-standalone/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T11
+  evidenceArtifact: evidence/adapters/T11/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T12
+  name: NGINX
+  connectionType: Bridge
+  group: Application and infrastructure foundations
+  dataAndFormat: HTTP request caseId,correlationId → JSON paths.
+  implementation: Route authenticated HTTP requests to a graph-backed investigation API. Apply request size and rate limits.
+  valueToTest: Protect investigator response time.
+  discovery: Which queries exhaust the shared portal?
+  acceptanceCheck: Keep Bolt private. An HTTP proxy does not implement driver routing.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T12
+  evidenceArtifact: evidence/adapters/T12/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T13
+  name: Jenkins
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: JUnit XML test,build,failedPath.
+  implementation: Run constraint migrations and golden-path regression queries against a disposable instance before promotion.
+  valueToTest: Catch silently broken fraud rules.
+  discovery: Which releases changed historical case outcomes?
+  acceptanceCheck: Fail on missing expected edges or query budget regressions.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/docker/docker-compose-standalone/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T13
+  evidenceArtifact: evidence/adapters/T13/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T14
+  name: Apache Tomcat
+  connectionType: Bridge
+  group: Application and infrastructure foundations
+  dataAndFormat: Servlet JSON customerId → relatedAccounts[].
+  implementation: Put a pooled Java driver behind an existing servlet to add related cases to a legacy operations screen.
+  valueToTest: Extend a legacy portal incrementally.
+  discovery: What workflow is blocked by a portal rewrite?
+  acceptanceCheck: Close sessions per request and release the pool on redeploy.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T14
+  evidenceArtifact: evidence/adapters/T14/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T15
+  name: Ansible
+  connectionType: Ops
+  group: Application and infrastructure foundations
+  dataAndFormat: Inventory YAML member,role,certRef.
+  implementation: Template host configuration, trust stores and monitoring settings. Roll changes one member at a time.
+  valueToTest: Reduce configuration drift.
+  discovery: Which manual failover steps cause delays?
+  acceptanceCheck: Check cluster readiness between steps and keep secrets outside inventory.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/security/ssl-framework/
+  - https://neo4j.com/docs/operations-manual/current/monitoring/metrics/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T15
+  evidenceArtifact: evidence/adapters/T15/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T16
+  name: Apache Airflow
+  connectionType: Ecosystem
+  group: Data movement and service operations
+  dataAndFormat: DAG run JSON dataset,runId,watermark,status.
+  implementation: Use the Apache Neo4j provider hook to sequence node loads, edge loads, reconciliation and publication.
+  valueToTest: Prevent incomplete daily reporting.
+  discovery: Can a partial batch reach risk reports?
+  acceptanceCheck: Partition by run ID and expose a snapshot only after all checks pass.
+  references:
+  - https://airflow.apache.org/docs/apache-airflow-providers-neo4j/stable/_api/airflow/providers/neo4j/hooks/neo4j/index.html
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T16
+  evidenceArtifact: evidence/adapters/T16/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T17
+  name: Apache Flink
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: Kafka JSON account,windowEnd,count,revision.
+  implementation: Compute rolling payment velocity upstream. Emit keyed summaries to Kafka and join them with graph proximity
+    in a scoring service.
+  valueToTest: Separate rapid movement from connected fraud.
+  discovery: Where do velocity rules miss coordinated activity?
+  acceptanceCheck: Use event time, explicit expiry and revisions for late events. Avoid remote lookups per tick.
+  references:
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T17
+  evidenceArtifact: evidence/adapters/T17/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T18
+  name: Apache Cassandra
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: CQL rows device,account,bucket,expiresAt.
+  implementation: Extract account-device observations by partition and time bucket via a Spark job. Send compact edges to
+    Neo4j.
+  valueToTest: Reuse prior activity without full scans.
+  discovery: Which device history is too expensive to query?
+  acceptanceCheck: Retain expiry semantics and monitor missing partitions.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T18
+  evidenceArtifact: evidence/adapters/T18/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T19
+  name: Redis / Valkey
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: Cache JSON entity,version,asOf,score,ttl.
+  implementation: Cache approved graph features by tenant, entity and model version. Invalidate from change events or short
+    TTLs.
+  valueToTest: Maintain low latency at authorization peaks.
+  discovery: How stale can a feature safely become?
+  acceptanceCheck: Track feature age and dependency fan-out. Bypass cache for revoked permissions.
+  references:
+  - https://neo4j.com/docs/cdc/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T19
+  evidenceArtifact: evidence/adapters/T19/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T20
+  name: Prometheus
+  connectionType: Ops
+  group: Data movement and service operations
+  dataAndFormat: Prometheus text series db,lag_seconds.
+  implementation: Scrape enabled database metrics alongside application latency and ingestion lag exporters.
+  valueToTest: Detect stale alerts.
+  discovery: Can a healthy database hide a stalled feed?
+  acceptanceCheck: Check edition and metric names. Keep customer identifiers out of labels.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/monitoring/metrics/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T20
+  evidenceArtifact: evidence/adapters/T20/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T21
+  name: Grafana
+  connectionType: Ops
+  group: Data movement and service operations
+  dataAndFormat: Dashboard JSON panel,query,threshold.
+  implementation: Build dashboards over Prometheus comparing query latency, freshness and investigation API failures.
+  valueToTest: Shorten diagnosis of service degradation.
+  discovery: Can operations distinguish slow reads from slow ingestion?
+  acceptanceCheck: Distinguish healthy infrastructure from stale business data.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/monitoring/metrics/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T21
+  evidenceArtifact: evidence/adapters/T21/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T22
+  name: OpenSearch
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: Search JSON docId,score,entityIds,acl.
+  implementation: Search claim notes or filings first. Resolve permitted document IDs to entities and return cited graph paths.
+  valueToTest: Expose links buried in claim notes.
+  discovery: How often do reviewers search aliases manually?
+  acceptanceCheck: Apply document permissions again on traversal and synchronize deletions.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T22
+  evidenceArtifact: evidence/adapters/T22/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T23
+  name: Apache Hadoop
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: HDFS Parquet obligor,facility,vintage.
+  implementation: Read historical HDFS partitions through Spark and project recurring obligor relationships.
+  valueToTest: Recover historical borrower relationships.
+  discovery: How much pre-migration exposure is invisible?
+  acceptanceCheck: Track coverage gaps when older identifiers change.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T23
+  evidenceArtifact: evidence/adapters/T23/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T24
+  name: Apache Iceberg
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: Iceberg snapshot ID plus fund,security,weight.
+  implementation: Pin an Iceberg snapshot in Spark, map holdings into dated graph edges and publish the snapshot ID with results.
+  valueToTest: Reproduce investment decisions.
+  discovery: Can you replay a holdings revision exactly?
+  acceptanceCheck: Distinguish publication date from portfolio date. Retain source snapshots for replay.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T24
+  evidenceArtifact: evidence/adapters/T24/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T25
+  name: Apache Parquet
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: Parquet tradeId,isin,amountMinor,currency.
+  implementation: Use Spark to read partitioned trade files and load compact position and instrument links.
+  valueToTest: Reduce manual exposure reconciliation.
+  discovery: Where do identifiers drift between files?
+  acceptanceCheck: Preserve currency, decimal scale and identifiers with leading zeros.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T25
+  evidenceArtifact: evidence/adapters/T25/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T26
+  name: Apache Avro
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: Avro record eventId,payer,payee,schemaVersion.
+  implementation: Decode registered event schemas with an appropriate Kafka Connect converter. Map the resulting fields to
+    edge keys.
+  valueToTest: Prevent silent loss of payment links.
+  discovery: How are schema changes detected before deployment?
+  acceptanceCheck: Contract-test optional fields and union types across versions.
+  references:
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T26
+  evidenceArtifact: evidence/adapters/T26/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T27
+  name: Apache Camel
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: ISO 20022 XML messageId,endToEndId → JSON.
+  implementation: Route validated legacy payment messages into canonical Kafka events. Preserve original message references
+    for investigation.
+  valueToTest: Trace repairs across payment rails.
+  discovery: Can you distinguish a retry from a reversal?
+  acceptanceCheck: Separate technical retries from economic reversals.
+  references:
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T27
+  evidenceArtifact: evidence/adapters/T27/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T28
+  name: RabbitMQ
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: AMQP JSON merchant,payoutToken,eventId.
+  implementation: Have a consumer commit a deduplicated graph update via the Java driver before acknowledging the delivery.
+  valueToTest: Expose repeat merchant fraud.
+  discovery: Can redeliveries create duplicate reviews?
+  acceptanceCheck: Simulate a crash after commit and before acknowledgment.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T28
+  evidenceArtifact: evidence/adapters/T28/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T29
+  name: HAProxy
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: HTTP health JSON replica,ready,snapshot.
+  implementation: Balance stateless graph API replicas and health-check readiness before directing case traffic.
+  valueToTest: Keep investigation queues available.
+  discovery: Do health checks detect outdated replicas?
+  acceptanceCheck: Use driver-aware routing for database members. Avoid retrying unsafe HTTP writes.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T29
+  evidenceArtifact: evidence/adapters/T29/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T30
+  name: OpenTelemetry
+  connectionType: Bridge
+  group: Data movement and service operations
+  dataAndFormat: OTLP spans service,peer,traceId,duration.
+  implementation: Instrument caller spans around driver operations. Aggregate service-call pairs into dated dependency edges.
+  valueToTest: Trace incident impact across applications.
+  discovery: Which downstream consumers are undocumented?
+  acceptanceCheck: Exclude raw query parameters and account IDs. Sampling can hide rare dependencies.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T30
+  evidenceArtifact: evidence/adapters/T30/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T31
+  name: pandas
+  connectionType: Direct
+  group: Analytics, modeling and user experience
+  dataAndFormat: DataFrame security,ultimateParent,weight.
+  implementation: Convert driver results to DataFrames and join exposure paths to desk positions on canonical IDs.
+  valueToTest: Prevent overstated concentration.
+  discovery: How are many-to-many joins reconciled?
+  acceptanceCheck: Validate join cardinality before summing amounts.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T31
+  evidenceArtifact: evidence/adapters/T31/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T32
+  name: NumPy
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: NPY vector plus issuer-index CSV.
+  implementation: Align projected graph features to a stable issuer index and build shock vectors for scenario runs.
+  valueToTest: Align portfolio shocks across desks.
+  discovery: Which scenarios fail because issuer keys differ?
+  acceptanceCheck: Assert index order and units before matrix operations.
+  references:
+  - https://neo4j.com/docs/graph-data-science-client/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T32
+  evidenceArtifact: evidence/adapters/T32/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T33
+  name: Jupyter
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: IPYNB plus cutoff and query hash JSON.
+  implementation: Use read-only Python notebooks to examine dated neighborhoods and annotate review samples.
+  valueToTest: Make investment research reproducible.
+  discovery: Can a reviewer reproduce the result next quarter?
+  acceptanceCheck: Clear sensitive outputs and pin the database snapshot for reproducibility.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T33
+  evidenceArtifact: evidence/adapters/T33/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T34
+  name: scikit-learn
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: Feature matrix X and label vector y.
+  implementation: Add graph-derived counts and distance features to an existing classifier pipeline.
+  valueToTest: Validate incremental detection power.
+  discovery: How well does the score work on new networks?
+  acceptanceCheck: Use out-of-time evaluation and report performance on previously unseen networks.
+  references:
+  - https://neo4j.com/docs/graph-data-science-client/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T34
+  evidenceArtifact: evidence/adapters/T34/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T35
+  name: XGBoost
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: DMatrix account-level features → score CSV.
+  implementation: Join prior confirmed-neighbor counts to claim features and train a challenger against the incumbent score.
+  valueToTest: Raise confirmed fraud yield.
+  discovery: Which losses survive your current model?
+  acceptanceCheck: Exclude future labels and compare at fixed investigation capacity.
+  references:
+  - https://neo4j.com/docs/graph-data-science-client/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T35
+  evidenceArtifact: evidence/adapters/T35/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T36
+  name: PyTorch
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: Tensor edge_index[2,E],x[N,F],labels.
+  implementation: Export indexed edge pairs and node features to tensors. Train externally and write model scores back with
+    versions.
+  valueToTest: Test learned network signals.
+  discovery: Do complex models beat simple neighbor counts?
+  acceptanceCheck: Benchmark against simple counts first. Test isolated entities separately.
+  references:
+  - https://neo4j.com/docs/graph-data-science-client/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T36
+  evidenceArtifact: evidence/adapters/T36/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T37
+  name: R
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: Parquet policy,site,exposure,group.
+  implementation: Read approved graph feature extracts into actuarial models via Parquet or a service endpoint.
+  valueToTest: Quantify shared catastrophe exposure.
+  discovery: Which shared providers escape geographic aggregation?
+  acceptanceCheck: Check missing IDs and factor encoding on round trip.
+  references:
+  - https://neo4j.com/docs/spark/current/reading/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T37
+  evidenceArtifact: evidence/adapters/T37/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T38
+  name: SciPy
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: CSR matrix borrower,guarantor,cap.
+  implementation: Turn validated guarantee or dependency edges into sparse matrices for scenario optimization.
+  valueToTest: Estimate effects of guarantor distress.
+  discovery: Which support assumptions drive losses?
+  acceptanceCheck: Enforce caps and validate solutions against independent small examples.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T38
+  evidenceArtifact: evidence/adapters/T38/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T39
+  name: React
+  connectionType: Direct
+  group: Analytics, modeling and user experience
+  dataAndFormat: NVL nodes and relationships JSON with evidence IDs.
+  implementation: Embed Neo4j Visualization Library React components for expandable evidence paths served by a permissioned
+    API.
+  valueToTest: Speed analyst validation.
+  discovery: Can reviewers explain an alert without another tool?
+  acceptanceCheck: Check NVL licensing. Limit each expansion and redact sensitive labels.
+  references:
+  - https://neo4j.com/docs/nvl/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T39
+  evidenceArtifact: evidence/adapters/T39/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T40
+  name: Angular
+  connectionType: Bridge
+  group: Analytics, modeling and user experience
+  dataAndFormat: TypeScript component input claimId,paths[].
+  implementation: Wrap the NVL JavaScript API in a component for a claims or lending portal.
+  valueToTest: Reduce adjuster handoffs.
+  discovery: Which links require a specialist today?
+  acceptanceCheck: Dispose listeners on navigation and scope expansions server-side.
+  references:
+  - https://neo4j.com/docs/nvl/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T40
+  evidenceArtifact: evidence/adapters/T40/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T41
+  name: Node.js
+  connectionType: Direct
+  group: Analytics, modeling and user experience
+  dataAndFormat: HTTP JSON party,scope → permitted paths.
+  implementation: Use the JavaScript driver in a backend service to return allowed paths for a selected customer.
+  valueToTest: Consolidate fragmented lookups.
+  discovery: How many services participate in a customer lookup?
+  acceptanceCheck: Keep credentials server-side and bound depth and result size.
+  references:
+  - https://neo4j.com/docs/javascript-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T41
+  evidenceArtifact: evidence/adapters/T41/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T42
+  name: TypeScript
+  connectionType: Direct
+  group: Analytics, modeling and user experience
+  dataAndFormat: Typed GraphQL selection issuer,parents,claims.
+  implementation: Define typed investigation responses with the JS driver or Neo4j GraphQL library. Expose narrow query shapes.
+  valueToTest: Limit frontend integration defects.
+  discovery: Which UI changes break evidence displays?
+  acceptanceCheck: Validate graph integers and enforce query complexity limits.
+  references:
+  - https://neo4j.com/docs/javascript-manual/current/
+  - https://neo4j.com/docs/graphql/current/types/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T42
+  evidenceArtifact: evidence/adapters/T42/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T43
+  name: Keycloak
+  connectionType: Protocol
+  group: Identity, release engineering and hosting
+  dataAndFormat: OIDC JWT sub,aud,groups,exp.
+  implementation: Use Keycloak as an OIDC issuer for supported Neo4j SSO deployments. Map approved group claims to roles.
+  valueToTest: Reduce cross-team data exposure.
+  discovery: How fast do revoked permissions take effect?
+  acceptanceCheck: Verify token audience, revocation behavior and least privilege with negative tests.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/authentication-authorization/sso-integration/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T43
+  evidenceArtifact: evidence/adapters/T43/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T44
+  name: Open Policy Agent
+  connectionType: Bridge
+  group: Identity, release engineering and hosting
+  dataAndFormat: Policy JSON subject,case,purpose → allowedIds.
+  implementation: Have the API ask OPA for permitted case scope and apply restrictions in each Cypher template.
+  valueToTest: Enforce information barriers.
+  discovery: Could an intermediary reveal a restricted mandate?
+  acceptanceCheck: Deny missing context and test indirect disclosure via counts and intermediary nodes.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T44
+  evidenceArtifact: evidence/adapters/T44/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T45
+  name: OpenSSH
+  connectionType: Ops
+  group: Identity, release engineering and hosting
+  dataAndFormat: SFTP CSV obligor,asset,lien plus signed manifest.
+  implementation: Transport signed counterparty files by SFTP to a staging service that validates and loads via Python.
+  valueToTest: Make external data auditable.
+  discovery: How are missing servicer files discovered?
+  acceptanceCheck: Verify host keys, manifest hashes and duplicate file handling.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T45
+  evidenceArtifact: evidence/adapters/T45/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T46
+  name: Argo CD
+  connectionType: Ops
+  group: Identity, release engineering and hosting
+  dataAndFormat: Application YAML revision,cluster,chart.
+  implementation: Reconcile reviewed Helm values for graph infrastructure from Git.
+  valueToTest: Trace deployments behind service disruption.
+  discovery: Who can prove which release was running?
+  acceptanceCheck: Gate destructive volume changes and test recovery separately from manifest rollback.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/kubernetes/helm-charts-setup/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T46
+  evidenceArtifact: evidence/adapters/T46/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T47
+  name: Istio
+  connectionType: Ops
+  group: Identity, release engineering and hosting
+  dataAndFormat: Mesh YAML serviceAccount,destination,policy.
+  implementation: Protect service-to-service calls to a graph-backed API with mesh policy and mutual TLS.
+  valueToTest: Reduce unauthorized service reachability.
+  discovery: Which applications can bypass the case API?
+  acceptanceCheck: Test sidecar timeouts and routing. Validate database TLS independently.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/security/ssl-framework/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T47
+  evidenceArtifact: evidence/adapters/T47/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T48
+  name: OpenTofu
+  connectionType: Ops
+  group: Identity, release engineering and hosting
+  dataAndFormat: HCL network,volume,zone → sanitized plan JSON.
+  implementation: Provision private networking, storage and Kubernetes resources for the approved graph deployment.
+  valueToTest: Expose recovery environment gaps.
+  discovery: Are primary and backup networks actually independent?
+  acceptanceCheck: Avoid secrets in state and protect persistent resources from deletion.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/kubernetes/helm-charts-setup/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T48
+  evidenceArtifact: evidence/adapters/T48/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T49
+  name: Apache Maven
+  connectionType: Ops
+  group: Identity, release engineering and hosting
+  dataAndFormat: POM XML plus CycloneDX JSON component,version.
+  implementation: Pin Java driver dependencies and run integration tests during the application build.
+  valueToTest: Shorten vulnerability remediation.
+  discovery: Which live workloads contain that dependency?
+  acceptanceCheck: Verify transitive dependencies and supported driver versions.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T49
+  evidenceArtifact: evidence/adapters/T49/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T50
+  name: OKD / OpenShift
+  connectionType: Ops
+  group: Identity, release engineering and hosting
+  dataAndFormat: Helm values YAML storageClass,uid,route.
+  implementation: Evaluate Helm resources under the platform security context, storage policies and service routes.
+  valueToTest: Reuse an existing bank platform.
+  discovery: Which cluster policies prevent stateful deployment?
+  acceptanceCheck: Confirm vendor support for the exact distribution and test non-root volume permissions.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/kubernetes/introduction/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T50
+  evidenceArtifact: evidence/adapters/T50/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T51
+  name: QuantLib
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: CSV trade,curve,quote,valuationDate → NPV.
+  implementation: Load trade-to-curve and instrument-to-issuer links from valuation inputs. Return impacted trade IDs to QuantLib
+    for repricing.
+  valueToTest: Reduce unnecessary recalculation.
+  discovery: How many unaffected books rerun after one quote fix?
+  acceptanceCheck: Revalue a full sample to detect missed dependencies.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T51
+  evidenceArtifact: evidence/adapters/T51/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T52
+  name: Open Source Risk Engine / ORE
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: ORE XML portfolios plus exposure CSV nettingSet,EPE.
+  implementation: Link ORE exposure runs to netting sets, counterparties, scenario assumptions and collateral agreements.
+  valueToTest: Identify correlated collateral risk.
+  discovery: Where is collateral issued by the borrower group?
+  acceptanceCheck: Preserve legally reviewed netting boundaries and run IDs.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T52
+  evidenceArtifact: evidence/adapters/T52/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T53
+  name: FINOS Legend
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Model metadata JSON class,property,sourceColumn.
+  implementation: Extract approved model mappings and field dependencies from versioned project artifacts into a lineage graph.
+  valueToTest: Trace disputed figures to source.
+  discovery: Can a risk owner trace semantic mappings across teams?
+  acceptanceCheck: Mark manual and inferred transformations separately.
+  references:
+  - https://neo4j.com/customer-stories/ubs/?trk=public_post_comment-text
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T53
+  evidenceArtifact: evidence/adapters/T53/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T54
+  name: FINOS Common Domain Model / CDM
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Versioned CDM JSON event,priorState,parties.
+  implementation: Map normalized trade states, parties and lifecycle events to graph objects linked by predecessor IDs.
+  valueToTest: Reconstruct split or novated trades.
+  discovery: Which lifecycle breaks survive ID matching?
+  acceptanceCheck: Preserve original events. Test novations, allocations and cancellations.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T54
+  evidenceArtifact: evidence/adapters/T54/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T55
+  name: FINOS FDC3
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: FDC3 instrument context JSON id.ISIN.
+  implementation: Receive instrument context in a desktop app and query a permissioned issuer and holdings API.
+  valueToTest: Surface issuer risk in a trader desktop.
+  discovery: How many screens must traders consult?
+  acceptanceCheck: Reauthorize per desktop action. A context message is not an entitlement.
+  references:
+  - https://neo4j.com/docs/javascript-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T55
+  evidenceArtifact: evidence/adapters/T55/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T56
+  name: QuickFIX
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: FIX tag-value 11,17,37,39,55,150.
+  implementation: Copy approved FIX drop-copy execution reports to Kafka and reconstruct order chains asynchronously.
+  valueToTest: Rebuild execution history across venues.
+  discovery: What delays reconstruction after an exchange incident?
+  acceptanceCheck: Keep the graph outside the matching path. Deduplicate replayed messages.
+  references:
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T56
+  evidenceArtifact: evidence/adapters/T56/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T57
+  name: QuickFIX/J
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: FIX tags 11,41,17,32 → Java event DTO.
+  implementation: Translate execution reports in a Java adapter into linked order and fill events.
+  valueToTest: Resolve partial fills and amendments.
+  discovery: How are replacement orders tied to original fills?
+  acceptanceCheck: Scope IDs by session and date. Resolve cancel and replace chains.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T57
+  evidenceArtifact: evidence/adapters/T57/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T58
+  name: Aeron
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Binary replay stream session,position,orderId.
+  implementation: Use an independent subscriber or archive replay to summarize venue and order links into Kafka.
+  valueToTest: Investigate ordering gaps without delaying execution.
+  discovery: What is the capture latency budget?
+  acceptanceCheck: Measure subscriber lag and sequence gaps without blocking publishers.
+  references:
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T58
+  evidenceArtifact: evidence/adapters/T58/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T59
+  name: OpenGamma Strata
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Java trade,curve,marketDataId → sensitivity CSV.
+  implementation: Capture calibration inputs and trade dependencies in Java, then request targeted sensitivity runs.
+  valueToTest: Prioritize affected valuation reruns.
+  discovery: Which trades depend on a corrected fixing?
+  acceptanceCheck: Version conventions and compare with complete recalculation.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T59
+  evidenceArtifact: evidence/adapters/T59/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T60
+  name: Eclipse Collections
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Java multimap orderKey → fill records.
+  implementation: Group execution records by scoped order key in Java and submit bounded parameter batches.
+  valueToTest: Preserve partial-fill evidence at high volumes.
+  discovery: Which aggregations discard execution detail?
+  acceptanceCheck: Limit memory use and retain multiple partial fills.
+  references:
+  - https://neo4j.com/docs/java-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T60
+  evidenceArtifact: evidence/adapters/T60/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T61
+  name: Deephaven Core
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Tick table symbol,time,issuer → flagged row delta.
+  implementation: Export changed table rows at an interval through a Python adapter. Return issuer flags to live tables.
+  valueToTest: Spot real-time portfolio events.
+  discovery: How soon do analysts see indirect exposures?
+  acceptanceCheck: Handle removed rows, consistent snapshots and delayed updates.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T61
+  evidenceArtifact: evidence/adapters/T61/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T62
+  name: Apache Fineract
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: REST JSON client,loan,guarantor,group.
+  implementation: Project authorized loan, client, guarantor and group data from API extracts into a related-borrower view.
+  valueToTest: Expose connected facilities.
+  discovery: Are guarantors visible across branches?
+  acceptanceCheck: Isolate tenants and avoid treating group membership as default evidence.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T62
+  evidenceArtifact: evidence/adapters/T62/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T63
+  name: Mifos
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Portal JSON clientId,verifiedHousehold,consent.
+  implementation: Display verified household obligations in a loan officer workflow via a backend service.
+  valueToTest: Prevent duplicate obligations and mistaken merges.
+  discovery: How are shared family devices handled?
+  acceptanceCheck: Require consent and a correction path for shared phones.
+  references:
+  - https://neo4j.com/docs/javascript-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T63
+  evidenceArtifact: evidence/adapters/T63/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T64
+  name: FINOS CALM
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: CALM JSON nodes,relationships,unique-id.
+  implementation: Parse architecture definitions into declared service dependencies and compare with observed traces.
+  valueToTest: Detect undocumented critical dependencies.
+  discovery: Where does declared architecture differ from traffic?
+  acceptanceCheck: Normalize service identities. Separate undocumented traffic from confirmed violations.
+  references:
+  - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T64
+  evidenceArtifact: evidence/adapters/T64/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T65
+  name: FINOS Cloud Service Certification
+  connectionType: Bridge
+  group: Financial platforms and standards
+  dataAndFormat: Control CSV controlId,service,evidenceId,owner.
+  implementation: Map applicable control records to cloud services, evidence artifacts and owners using versioned imports.
+  valueToTest: Reduce repeated evidence collection.
+  discovery: Which controls depend on expired evidence?
+  acceptanceCheck: Require assessor sign-off. A linked document alone cannot demonstrate effectiveness.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T65
+  evidenceArtifact: evidence/adapters/T65/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T66
+  name: containerd
+  connectionType: Ops
+  group: Runtime and graph capabilities
+  dataAndFormat: Runtime JSON digest,pod,node,time.
+  implementation: Resolve runtime image digests to workloads and software bills of materials through an inventory collector.
+  valueToTest: Locate deployed vulnerable images.
+  discovery: Which running workloads differ from deployment manifests?
+  acceptanceCheck: Reconcile short-lived workloads and image aliases.
+  references:
+  - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T66
+  evidenceArtifact: evidence/adapters/T66/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T67
+  name: KVM
+  connectionType: Ops
+  group: Runtime and graph capabilities
+  dataAndFormat: Inventory JSON vm,host,zone,observedAt.
+  implementation: Map virtual instances to physical hosts and failure domains from approved virtualization inventory.
+  valueToTest: Detect co-located recovery replicas.
+  discovery: When was placement last verified?
+  acceptanceCheck: Refresh after live migration and verify placement independently.
+  references:
+  - https://neo4j.com/docs/operations-manual/current/kubernetes/introduction/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T67
+  evidenceArtifact: evidence/adapters/T67/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T68
+  name: GCC / LLVM
+  connectionType: Bridge
+  group: Runtime and graph capabilities
+  dataAndFormat: Compile commands JSON plus ELF library inventory.
+  implementation: Parse build metadata and linked libraries into dependencies for trading binaries.
+  valueToTest: Find vulnerable trading binaries.
+  discovery: Which releases still embed an obsolete library?
+  acceptanceCheck: Static linking and runtime loading require separate inventories.
+  references:
+  - https://go.neo4j.com/rs/710-RRC-335/images/Neo4j-case-study-Vanguard-EN-A4.pdf#page=1
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T68
+  evidenceArtifact: evidence/adapters/T68/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T69
+  name: Neo4j GraphRAG for Python
+  connectionType: Direct
+  group: Runtime and graph capabilities
+  dataAndFormat: JSON question,chunkId,sourceSpan,pathIds.
+  implementation: Retrieve authorized passages plus dated issuer or instrument paths for a research assistant.
+  valueToTest: Ground issuer research in evidence.
+  discovery: Which answers require joining filings to private holdings?
+  acceptanceCheck: Demand source spans, abstention tests and document-level authorization.
+  references:
+  - https://neo4j.com/docs/neo4j-graphrag-python/current/index.html
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T69
+  evidenceArtifact: evidence/adapters/T69/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T70
+  name: Neo4j CDC
+  connectionType: Direct
+  group: Runtime and graph capabilities
+  dataAndFormat: Change stream cursor,operation,entityKey,version.
+  implementation: Stream selected committed graph changes to downstream consumers through the Kafka source connector.
+  valueToTest: Refresh case queues after a graph correction.
+  discovery: What happens when a downstream consumer misses a delete?
+  acceptanceCheck: Check edition and retention, checkpoint offsets and plan a full resync.
+  references:
+  - https://neo4j.com/docs/cdc/current/
+  - https://neo4j.com/docs/kafka/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T70
+  evidenceArtifact: evidence/adapters/T70/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T71
+  name: Neo4j Graph Data Science
+  connectionType: Direct
+  group: Runtime and graph capabilities
+  dataAndFormat: Projection node IDs and typed edge pairs → componentId.
+  implementation: Run weakly connected components on a filtered snapshot to propose investigation groups. Return component
+    IDs to case tooling.
+  valueToTest: Group related alerts for review.
+  discovery: How many separate alerts describe one network?
+  acceptanceCheck: Exclude shared hubs and do not assume stable component IDs between runs.
+  references:
+  - https://neo4j.com/docs/getting-started/gds/
+  - https://neo4j.com/docs/graph-data-science-client/current/
+  owner: null
+  upstreamVersion: 2026.11.0
+  license: Neo4j GDS Enterprise (gds.license)
+  supportedTargets:
+  - local
+  dependencies: []
+  configKeys:
+  - NEO4J_gds_enterprise_license__file
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T71
+  evidenceArtifact: evidence/adapters/T71/
+  lastVerifiedCommit: null
+  status: configured
+  statusNote: Plugin installed and licensed in deploy/docker-compose.yml (gds.isLicensed() = true). No D job yet.
+- id: T72
+  name: Oracle Database
+  connectionType: Bridge
+  group: Enterprise data systems
+  dataAndFormat: Oracle NUMBER and VARCHAR2 facility rows → JDBC snapshot.
+  implementation: Extract a read-consistent loan snapshot via vendor JDBC into B. Map NUMBER scale explicitly.
+  valueToTest: Unify lending exposure across divisions.
+  discovery: Which borrower groups span separate loan books?
+  acceptanceCheck: Test equivalent totals across source SCNs.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T72
+  evidenceArtifact: evidence/adapters/T72/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T73
+  name: IBM Db2
+  connectionType: Bridge
+  group: Enterprise data systems
+  dataAndFormat: Db2 DECIMAL balances and CHAR account IDs → JDBC extract.
+  implementation: Stage an approved account extract via IBM JDBC. Preserve original keys during normalization.
+  valueToTest: Include mainframe relationships in investigations.
+  discovery: Are padded legacy keys causing missed joins?
+  acceptanceCheck: Check code page and padding collisions before merging.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T73
+  evidenceArtifact: evidence/adapters/T73/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T74
+  name: Databricks
+  connectionType: Bridge
+  group: Enterprise data systems
+  dataAndFormat: Databricks Spark DataFrame runId,positionId,issuer.
+  implementation: Run C with a compatible Spark connector on a job cluster. Record governed table versions.
+  valueToTest: Reuse governed feature pipelines.
+  discovery: Can model owners retrieve graph features in existing jobs?
+  acceptanceCheck: Verify runtime compatibility and private connectivity.
+  references:
+  - https://neo4j.com/docs/spark/current/reading/
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T74
+  evidenceArtifact: evidence/adapters/T74/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T75
+  name: Snowflake
+  connectionType: Bridge
+  group: Enterprise data systems
+  dataAndFormat: Snowflake view portfolio,issuer,weight → staged Parquet.
+  implementation: Unload a scoped holdings view into staged files for the C pipeline.
+  valueToTest: Expose hidden ownership concentration.
+  discovery: Which hierarchy changes cause warehouse query rewrites?
+  acceptanceCheck: Check masking and staged file expiry.
+  references:
+  - https://neo4j.com/docs/spark/current/writing/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T75
+  evidenceArtifact: evidence/adapters/T75/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T76
+  name: Elasticsearch
+  connectionType: Bridge
+  group: Enterprise data systems
+  dataAndFormat: Elasticsearch JSON hits \_id,partyId,offset,acl.
+  implementation: Use a scoped search API in E. Resolve document hits to permitted assertions with the Python driver.
+  valueToTest: Find related cases across narrative records.
+  discovery: Can reviewers move directly from a hit to its evidence?
+  acceptanceCheck: Propagate ACL revisions and deleted document IDs.
+  references:
+  - https://neo4j.com/docs/python-manual/current/
+  - https://neo4j.com/docs/neo4j-graphrag-python/current/index.html
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T76
+  evidenceArtifact: evidence/adapters/T76/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T77
+  name: Trino
+  connectionType: Bridge
+  group: Federation, metadata and authorization
+  dataAndFormat: Trino SQL result rows securityId,portfolioId,units,priceMinor,sourceCatalog → Bolt batch.
+  implementation: Federate PostgreSQL and Parquet holdings through Trino catalogs in F. Materialize only selected relationships
+    in Neo4j with source catalog, source ID and effective dates.
+  valueToTest: Connect distributed holdings without copying every table.
+  discovery: Which questions need a join across systems that no single warehouse holds?
+  acceptanceCheck: Pin the query snapshot per catalog. Reconcile row counts and totals against each source.
+  references:
+  - https://trino.io/docs/current/
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T77
+  evidenceArtifact: evidence/adapters/T77/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T78
+  name: Denodo
+  connectionType: Bridge
+  group: Federation, metadata and authorization
+  dataAndFormat: Denodo virtual view over JDBC, or Neo4j exposed to Denodo as a JDBC source.
+  implementation: Offer Denodo as the enterprise alternative to T77 with the same contract. Optionally expose graph results
+    back to Denodo through the Neo4j JDBC driver.
+  valueToTest: Reuse an existing virtualization layer and its governance.
+  discovery: Which views do business users already trust?
+  acceptanceCheck: Requires a licensed Denodo instance. Without one, status stays _blocked_. Check that cached views are not
+    stale.
+  references:
+  - https://neo4j.com/docs/jdbc-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T78
+  evidenceArtifact: evidence/adapters/T78/
+  lastVerifiedCommit: null
+  status: blocked
+  statusNote: Needs a licensed Denodo instance (README T78).
+- id: T79
+  name: DataHub
+  connectionType: Bridge
+  group: Federation, metadata and authorization
+  dataAndFormat: 'DataHub GraphQL or metadata change events: dataset,field,dataJob,dashboard,owner,upstreams.'
+  implementation: Import datasets, fields, pipelines, reports and ownership into Neo4j. Link them to portfolios, client accounts
+    and investment decisions for F.
+  valueToTest: Find every report and owner downstream of a bad value.
+  discovery: How complete is column-level lineage in the current catalog?
+  acceptanceCheck: Handle soft-deleted entities and lineage edges that change between imports. Report coverage gaps instead
+    of assuming completeness.
+  references:
+  - https://github.com/datahub-project/datahub
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T79
+  evidenceArtifact: evidence/adapters/T79/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T80
+  name: OpenFGA
+  connectionType: Bridge
+  group: Federation, metadata and authorization
+  dataAndFormat: OpenFGA tuples user,relation,object plus authorization model ID → graph edges. Check request → allowed.
+  implementation: Read tuples and model versions through the OpenFGA API. Traverse candidate entitlement paths in Neo4j, then
+    confirm each with a Check request.
+  valueToTest: Answer who could see an affected record, with an auditable reason.
+  discovery: How long does an entitlement review for one incident take today?
+  acceptanceCheck: Test delegated access, team membership and revocation. Any graph path that OpenFGA denies must not be shown
+    as access.
+  references:
+  - https://openfga.dev/docs
+  - https://neo4j.com/docs/python-manual/current/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T80
+  evidenceArtifact: evidence/adapters/T80/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T81
+  name: Neo4j Ontology Graph Specification
+  connectionType: Direct
+  group: Ontology and semantic interchange
+  dataAndFormat: YAML or JSON model document with nodes, relationships, properties, constraints, data source mappings and
+    tools.
+  implementation: Keep the graph model as one versioned document in contracts/. Generate constraints and import mappings from
+    it. Serve its canonical read queries as the gateway's allowed queries.
+  valueToTest: Stop schema drift between ingestion, queries and AI tools.
+  discovery: Where is the graph model written down today, and who approves changes?
+  acceptanceCheck: Validate against the pinned JSON Schema and the format rules. Fail CI when a query uses a label or relationship
+    type the document does not define.
+  references:
+  - https://neo4j.com/docs/ontology-graph-spec/
+  owner: null
+  upstreamVersion: 3.0.0
+  license: Neo4j Ontology Graph Specification (see spec site)
+  supportedTargets:
+  - local
+  dependencies: []
+  configKeys: []
+  inputSchema: contracts/ontology/schema/ogs-3.0.0.schema.json
+  outputSchema: null
+  testCommand: make verify-adapter ID=T81
+  evidenceArtifact: evidence/adapters/T81/
+  lastVerifiedCommit: null
+  status: configured
+  statusNote: contracts/ontology/connected-finance.yaml validates against the pinned 3.0.0 schema and drives constraints and
+    seed imports. The spec's own libraries are not used yet.
+- id: T82
+  name: Apache Ossie
+  connectionType: Bridge
+  group: Ontology and semantic interchange
+  dataAndFormat: Ossie ontology (concepts, relationships, requires, derived_by), mapping document and semantic model (datasets,
+    fields, relationships, metrics) as YAML.
+  implementation: Convert Ossie concepts and mappings into the T81 document. Export metrics to a semantic layer through an
+    Ossie converter. Keep both documents in step with a round-trip test.
+  valueToTest: Give BI, the graph and AI assistants one definition of each business metric.
+  discovery: Which metric definitions disagree between BI tools today?
+  acceptanceCheck: Pin the spec version, because it is incubating and may change. Report lossy conversions. The core relationship
+    model has no many-to-many cardinality, so map those links explicitly.
+  references:
+  - https://ossie.apache.org/
+  - https://neo4j.com/docs/ontology-graph-spec/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T82
+  evidenceArtifact: evidence/adapters/T82/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null
+- id: T83
+  name: FIBO
+  connectionType: Bridge
+  group: Ontology and semantic interchange
+  dataAndFormat: FIBO OWL modules → LinkML → Ossie concepts carrying FIBO IRIs.
+  implementation: Import only the Business Entities ownership and control concepts that B and G need. Record the FIBO IRI
+    on each matching concept.
+  valueToTest: Reuse an industry vocabulary instead of inventing one.
+  discovery: Which internal definitions differ from the industry standard, and why?
+  acceptanceCheck: OWL conversion through LinkML can drop axioms. List what was dropped. Never treat a FIBO class match as
+    a legal determination.
+  references:
+  - https://spec.edmcouncil.org/fibo/
+  owner: null
+  upstreamVersion: null
+  license: null
+  supportedTargets: []
+  dependencies: []
+  configKeys: []
+  inputSchema: null
+  outputSchema: null
+  testCommand: make verify-adapter ID=T83
+  evidenceArtifact: evidence/adapters/T83/
+  lastVerifiedCommit: null
+  status: unbuilt
+  statusNote: null

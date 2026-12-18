@@ -1,0 +1,9 @@
+{
+  "_comment": "Deleted link, delivered through the PostgreSQL outbox: DL1 to DL2 ends on 2026-03-01 (version 2 with effectiveTo). Before then the link applies; after, it does not, and version 1 stays as evidence.",
+  "tenant": "T",
+  "records": [
+    {"ownerId": "DL1", "ownedId": "DL2", "version": 2, "stakeBps": 4000, "verifiedControl": true, "docId": null,
+     "supersedesDocId": null, "observedAt": "2026-03-01T00:00:00Z", "effectiveFrom": "2026-01-01T00:00:00Z",
+     "effectiveTo": "2026-03-01T00:00:00Z"}
+  ]
+}

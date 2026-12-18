@@ -1,0 +1,31 @@
+[project]
+name = "connected-finance"
+version = "0.1.0"
+description = "Connected Finance: a Neo4j integration demo (synthetic data only)"
+requires-python = ">=3.12"
+dependencies = [
+  "neo4j>=6.0",
+  "pyyaml>=6.0",
+  "jsonschema>=4.23",
+  "psycopg[binary]>=3.2",
+]
+
+[project.optional-dependencies]
+kafka = [
+    "confluent-kafka>=2.6",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8", "pre-commit>=4.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["neo4j: needs the local Neo4j from make up", "kafka: needs make up PROFILE=flagship and the kafka extra"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.uv]
+package = false

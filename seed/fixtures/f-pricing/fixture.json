@@ -1,0 +1,54 @@
+{
+  "_comment": "README 'Pricing incident fixture'. Loaded on top of the original snapshot; changes no other scene's answers.",
+  "tenant": "N",
+  "security": {"securityId": "S7", "issuerId": "ZZ", "_note": "Issuer is an interpretation; S7 is not in snapshot H1."},
+  "portfolios": ["FUND2"],
+  "snapshot": {"snapshotId": "H7", "publishedAt": "2026-05-31T00:00:00Z", "_note": "Separate holdings snapshot so H1 totals are unchanged."},
+  "positions": [
+    {"portfolio": "FUND1", "units": 600000},
+    {"portfolio": "FUND2", "units": 400000}
+  ],
+  "clientAccounts": [
+    {"clientAccountId": "CA1", "portfolio": "FUND2", "shareBps": 5000},
+    {"clientAccountId": "CA2", "portfolio": "FUND2", "shareBps": 5000}
+  ],
+  "prices": [
+    {"priceId": "PX7", "version": 1, "priceMinor": 1250000, "priceScale": 4, "currency": "USD",
+     "effectiveFrom": "2026-06-01T00:00:00Z", "observedAt": "2026-06-01T06:00:00Z"},
+    {"priceId": "PX7", "version": 2, "priceMinor": 1000000, "priceScale": 4, "currency": "USD",
+     "effectiveFrom": "2026-06-01T00:00:00Z", "observedAt": "2026-06-02T09:00:00Z"}
+  ],
+  "teams": [
+    {"teamId": "TM-PRICING", "name": "Pricing data"},
+    {"teamId": "TM-VALUATION", "name": "Valuation engineering"},
+    {"teamId": "TM-FUNDOPS", "name": "Fund operations"},
+    {"teamId": "TM-CLIENT", "name": "Client reporting"}
+  ],
+  "datasets": [
+    {"datasetId": "prices_eod", "ownerTeamId": "TM-PRICING"},
+    {"datasetId": "positions_valued", "ownerTeamId": "TM-VALUATION"}
+  ],
+  "pipelines": [{"pipelineId": "valuation_daily", "inputs": ["prices_eod"], "outputs": ["positions_valued"]}],
+  "reports": [
+    {"reportId": "R1", "name": "FUND1 and FUND2 NAV", "ownerTeamId": "TM-FUNDOPS", "feeds": ["positions_valued"],
+     "coversPortfolios": ["FUND1", "FUND2"], "coversClientAccounts": []},
+    {"reportId": "R2", "name": "Client statements", "ownerTeamId": "TM-CLIENT", "feeds": ["positions_valued"],
+     "coversPortfolios": [], "coversClientAccounts": ["CA1", "CA2"]}
+  ],
+  "principals": [
+    {"principalId": "U1", "principalType": "user"}, {"principalId": "U2", "principalType": "user"},
+    {"principalId": "U3", "principalType": "user"}, {"principalId": "U4", "principalType": "user"},
+    {"principalId": "T1", "principalType": "team"}
+  ],
+  "fgaModelId": "fga-model-1",
+  "fgaTuples": [
+    {"tupleId": "t1", "subject": "U1", "relation": "member", "objectType": "principal", "object": "T1",
+     "writtenAt": "2026-01-01T00:00:00Z"},
+    {"tupleId": "t2", "subject": "T1", "subjectRelation": "member", "relation": "viewer", "objectType": "portfolio",
+     "object": "FUND2", "writtenAt": "2026-01-01T00:00:00Z"},
+    {"tupleId": "t3", "subject": "U2", "relation": "viewer", "objectType": "portfolio", "object": "FUND2",
+     "delegatedBy": "U1", "writtenAt": "2026-03-01T00:00:00Z", "_note": "Delegated grant from U1 to U2. The OpenFGA model shape is settled in Phase 5."},
+    {"tupleId": "t4", "subject": "U3", "relation": "viewer", "objectType": "portfolio", "object": "FUND2",
+     "writtenAt": "2026-01-01T00:00:00Z", "deletedAt": "2026-06-01T08:00:00Z"}
+  ]
+}

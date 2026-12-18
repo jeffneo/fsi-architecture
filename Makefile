@@ -1,0 +1,114 @@
+# Connected Finance: make targets (README "Modules and execution profiles").
+# Profiles: local (Neo4j, Studio, PostgreSQL, gateway) and flagship (adds Kafka + Connect for scene A).
+# Other targets from the README arrive with their phases.
+
+PROFILE ?= local
+RUN     ?= demo42
+SEED    ?= 42
+SCALE   ?= tiny
+STREAM  ?= $(if $(filter flagship,$(PROFILE)),kafka,local)
+FIXTURES ?= tiny,f-pricing,g-ontology
+COMPOSE := docker compose --env-file deploy/.env -f deploy/docker-compose.yml
+PY      := uv run python
+
+.PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo \
+        test test-unit test-golden lint manifest-check inventory checksums verify-adapter
+
+# ---------- environment ----------
+env:
+	@sh deploy/gen-env.sh
+
+up: env contracts-check
+	@test -f gds.license || { echo "missing gds.license in repo root"; exit 1; }
+	@test -f nes.license || { echo "missing nes.license in repo root"; exit 1; }
+	@mkdir -p seed/out
+	$(COMPOSE) up -d --wait neo4j postgres
+	$(COMPOSE) up -d --build --wait gateway
+	$(COMPOSE) up -d enterprise-studio
+ifeq ($(PROFILE),flagship)
+	@sh deploy/kafka/fetch-connector.sh
+	$(COMPOSE) --profile flagship up -d --wait kafka kafka-connect
+	@uv run --extra kafka python -m adapters.T05_kafka.kafka setup
+endif
+
+# Dev token stub for the gateway (not an identity provider). PERSONA from contracts/access/matrix.yaml.
+PERSONA ?= fraud_analyst
+TENANT  ?= N
+token:
+	@$(PY) -m services.devtoken --persona '$(PERSONA)' --tenant '$(TENANT)'
+
+down:
+	$(COMPOSE) --profile flagship down
+
+status:
+	$(COMPOSE) ps -a
+
+logs:
+	$(COMPOSE) logs -f --tail=100
+
+cypher:
+	$(COMPOSE) exec neo4j sh -c 'cypher-shell -u neo4j -p "$${NEO4J_AUTH#neo4j/}"'
+
+# Destroys the graph and Studio assets. Asks first.
+clean-volumes:
+	@read -p "Delete all Neo4j data volumes? [y/N] " a && [ "$$a" = y ]
+	$(COMPOSE) down -v
+
+doctor:
+	@$(PY) -m graph.doctor PROFILE=$(PROFILE)
+
+# ---------- contracts and data ----------
+validate-ontology:
+	@$(PY) -m graph.ontology
+
+migrate:
+	@$(PY) -m graph.migrate
+
+# File nodes, then the PostgreSQL system of record (scene B), then file relationships, then the event replay (scene A).
+seed: contracts-check
+	@uv run $(if $(filter kafka,$(STREAM)),--extra kafka) python -m seed.pipeline --run '$(RUN)' --seed '$(SEED)' \
+	  --scale '$(SCALE)' --fixtures '$(FIXTURES)' --stream '$(STREAM)'
+
+# The scene's question, the baseline's answer and the graph's answer (read-only; make seed first).
+SCENE ?= A
+demo:
+	@$(PY) -m services.demo --scene '$(SCENE)'
+
+contracts:
+	@$(PY) -m graph.contract --write
+
+contracts-check:
+	@$(PY) -m graph.contract --check
+
+reset:
+	@test -n "$(RUN)" || { echo "RUN is required, e.g. make reset RUN=demo42"; exit 2; }
+	@$(PY) -m graph.reset --run '$(RUN)'
+	@$(PY) -m adapters.T07_postgresql.sync reset --run '$(RUN)' >/dev/null && echo "T07: source rows for $(RUN) deleted"
+
+# Regenerate the committed seed checksums after a deliberate fixture or generator change.
+checksums:
+	@$(PY) -c "import json; from seed import generate; \
+	  open('seed/checksums/tiny-demo42.json','w').write(json.dumps(generate.generate('demo42', write=False), indent=2)+'\n')"
+	@echo "Updated seed/checksums/tiny-demo42.json; review the diff before committing."
+
+manifest-check:
+	@$(PY) -m adapters.tools.manifest check
+
+inventory:
+	@$(PY) -m adapters.tools.manifest inventory
+
+verify-adapter:
+	@echo "verify-adapter ID=$(ID): no adapter is built yet (Phase 1+). Status: see adapters/manifest.yaml"; exit 1
+
+# ---------- quality ----------
+lint:
+	@uv run ruff check .
+
+test-unit:
+	@uv run pytest -q -m "not neo4j"
+
+test-golden:
+	@uv run pytest -q tests/golden -rs
+
+test: lint
+	@uv run pytest -q

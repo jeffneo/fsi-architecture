@@ -1,0 +1,12 @@
+{
+  "_comment": "README 'Ontology fixture'. Business definitions of control. Ossie documents for these are authored in Phase 6.",
+  "tenant": "N",
+  "ontologyId": "cf-control",
+  "versions": [
+    {"ontologyVersion": "1", "controlRule": "verified_control_each_hop", "thresholdBps": null,
+     "effectiveFrom": "2026-01-01T00:00:00Z", "observedAt": "2026-01-01T00:00:00Z"},
+    {"ontologyVersion": "2", "controlRule": "stake_above_threshold_each_hop", "thresholdBps": 5000,
+     "effectiveFrom": "2026-01-01T00:00:00Z", "observedAt": "2026-01-01T00:00:00Z",
+     "_note": "A policy choice for the demo, not evidence of legal control."}
+  ]
+}

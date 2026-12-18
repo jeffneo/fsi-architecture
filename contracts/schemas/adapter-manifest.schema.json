@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://connected-finance.local/contracts/schemas/adapter-manifest.schema.json",
+  "title": "Adapter manifest",
+  "type": "object",
+  "required": ["manifestVersion", "adapters"],
+  "additionalProperties": false,
+  "properties": {
+    "manifestVersion": {"const": 1},
+    "adapters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "connectionType", "group", "dataAndFormat", "implementation", "valueToTest",
+                     "discovery", "acceptanceCheck", "references", "owner", "upstreamVersion", "license",
+                     "supportedTargets", "dependencies", "configKeys", "inputSchema", "outputSchema", "testCommand",
+                     "evidenceArtifact", "lastVerifiedCommit", "status", "statusNote"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^T\\d{2}$"},
+          "name": {"type": "string", "minLength": 1},
+          "connectionType": {"enum": ["Direct", "Ecosystem", "Protocol", "Bridge", "Ops"]},
+          "group": {"type": "string"},
+          "dataAndFormat": {"type": "string"},
+          "implementation": {"type": "string"},
+          "valueToTest": {"type": "string"},
+          "discovery": {"type": "string"},
+          "acceptanceCheck": {"type": "string"},
+          "references": {"type": "array", "items": {"type": "string", "format": "uri"}},
+          "owner": {"type": ["string", "null"]},
+          "upstreamVersion": {"type": ["string", "null"]},
+          "license": {"type": ["string", "null"]},
+          "supportedTargets": {"type": "array", "items": {"type": "string"}},
+          "dependencies": {"type": "array", "items": {"type": "string", "pattern": "^T\\d{2}$"}},
+          "configKeys": {"type": "array", "items": {"type": "string"}},
+          "inputSchema": {"type": ["string", "null"]},
+          "outputSchema": {"type": ["string", "null"]},
+          "testCommand": {"type": "string"},
+          "evidenceArtifact": {"type": "string"},
+          "lastVerifiedCommit": {"type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$"},
+          "status": {"enum": ["unbuilt", "configured", "fixture only", "live verified", "blocked", "failed"]},
+          "statusNote": {"type": ["string", "null"]}
+        },
+        "allOf": [
+          {"if": {"properties": {"status": {"const": "live verified"}}},
+           "then": {"properties": {"upstreamVersion": {"type": "string"}, "lastVerifiedCommit": {"type": "string"}}}},
+          {"if": {"properties": {"status": {"enum": ["blocked", "failed"]}}},
+           "then": {"properties": {"statusNote": {"type": "string", "minLength": 1}}}}
+        ]
+      }
+    }
+  }
+}

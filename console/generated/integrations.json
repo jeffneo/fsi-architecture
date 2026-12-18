@@ -1,0 +1,835 @@
+{
+  "generatedFrom": "adapters/manifest.yaml",
+  "integrations": [
+    {
+      "id": "T01",
+      "name": "Linux",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T01/"
+    },
+    {
+      "id": "T02",
+      "name": "OpenJDK",
+      "connectionType": "Direct",
+      "group": "Application and infrastructure foundations",
+      "status": "fixture only",
+      "upstreamVersion": "6.5.0",
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T02/"
+    },
+    {
+      "id": "T03",
+      "name": "Spring Boot / Spring Framework",
+      "connectionType": "Direct",
+      "group": "Application and infrastructure foundations",
+      "status": "fixture only",
+      "upstreamVersion": "4.2.1",
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T03/"
+    },
+    {
+      "id": "T04",
+      "name": "Kubernetes",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T04/"
+    },
+    {
+      "id": "T05",
+      "name": "Apache Kafka",
+      "connectionType": "Direct",
+      "group": "Application and infrastructure foundations",
+      "status": "fixture only",
+      "upstreamVersion": "4.4.0",
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T05/"
+    },
+    {
+      "id": "T06",
+      "name": "Python / CPython",
+      "connectionType": "Direct",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T06/"
+    },
+    {
+      "id": "T07",
+      "name": "PostgreSQL",
+      "connectionType": "Bridge",
+      "group": "Application and infrastructure foundations",
+      "status": "fixture only",
+      "upstreamVersion": "18.7",
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T07/"
+    },
+    {
+      "id": "T08",
+      "name": "Apache Spark",
+      "connectionType": "Direct",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T08/"
+    },
+    {
+      "id": "T09",
+      "name": "Git",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T09/"
+    },
+    {
+      "id": "T10",
+      "name": "OpenSSL",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T10/"
+    },
+    {
+      "id": "T11",
+      "name": "Docker Engine / Moby",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T11/"
+    },
+    {
+      "id": "T12",
+      "name": "NGINX",
+      "connectionType": "Bridge",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T12/"
+    },
+    {
+      "id": "T13",
+      "name": "Jenkins",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T13/"
+    },
+    {
+      "id": "T14",
+      "name": "Apache Tomcat",
+      "connectionType": "Bridge",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T14/"
+    },
+    {
+      "id": "T15",
+      "name": "Ansible",
+      "connectionType": "Ops",
+      "group": "Application and infrastructure foundations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T15/"
+    },
+    {
+      "id": "T16",
+      "name": "Apache Airflow",
+      "connectionType": "Ecosystem",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T16/"
+    },
+    {
+      "id": "T17",
+      "name": "Apache Flink",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T17/"
+    },
+    {
+      "id": "T18",
+      "name": "Apache Cassandra",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T18/"
+    },
+    {
+      "id": "T19",
+      "name": "Redis / Valkey",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T19/"
+    },
+    {
+      "id": "T20",
+      "name": "Prometheus",
+      "connectionType": "Ops",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T20/"
+    },
+    {
+      "id": "T21",
+      "name": "Grafana",
+      "connectionType": "Ops",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T21/"
+    },
+    {
+      "id": "T22",
+      "name": "OpenSearch",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T22/"
+    },
+    {
+      "id": "T23",
+      "name": "Apache Hadoop",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T23/"
+    },
+    {
+      "id": "T24",
+      "name": "Apache Iceberg",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T24/"
+    },
+    {
+      "id": "T25",
+      "name": "Apache Parquet",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T25/"
+    },
+    {
+      "id": "T26",
+      "name": "Apache Avro",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T26/"
+    },
+    {
+      "id": "T27",
+      "name": "Apache Camel",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T27/"
+    },
+    {
+      "id": "T28",
+      "name": "RabbitMQ",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T28/"
+    },
+    {
+      "id": "T29",
+      "name": "HAProxy",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T29/"
+    },
+    {
+      "id": "T30",
+      "name": "OpenTelemetry",
+      "connectionType": "Bridge",
+      "group": "Data movement and service operations",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T30/"
+    },
+    {
+      "id": "T31",
+      "name": "pandas",
+      "connectionType": "Direct",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T31/"
+    },
+    {
+      "id": "T32",
+      "name": "NumPy",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T32/"
+    },
+    {
+      "id": "T33",
+      "name": "Jupyter",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T33/"
+    },
+    {
+      "id": "T34",
+      "name": "scikit-learn",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T34/"
+    },
+    {
+      "id": "T35",
+      "name": "XGBoost",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T35/"
+    },
+    {
+      "id": "T36",
+      "name": "PyTorch",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T36/"
+    },
+    {
+      "id": "T37",
+      "name": "R",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T37/"
+    },
+    {
+      "id": "T38",
+      "name": "SciPy",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T38/"
+    },
+    {
+      "id": "T39",
+      "name": "React",
+      "connectionType": "Direct",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T39/"
+    },
+    {
+      "id": "T40",
+      "name": "Angular",
+      "connectionType": "Bridge",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T40/"
+    },
+    {
+      "id": "T41",
+      "name": "Node.js",
+      "connectionType": "Direct",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T41/"
+    },
+    {
+      "id": "T42",
+      "name": "TypeScript",
+      "connectionType": "Direct",
+      "group": "Analytics, modeling and user experience",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T42/"
+    },
+    {
+      "id": "T43",
+      "name": "Keycloak",
+      "connectionType": "Protocol",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T43/"
+    },
+    {
+      "id": "T44",
+      "name": "Open Policy Agent",
+      "connectionType": "Bridge",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T44/"
+    },
+    {
+      "id": "T45",
+      "name": "OpenSSH",
+      "connectionType": "Ops",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T45/"
+    },
+    {
+      "id": "T46",
+      "name": "Argo CD",
+      "connectionType": "Ops",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T46/"
+    },
+    {
+      "id": "T47",
+      "name": "Istio",
+      "connectionType": "Ops",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T47/"
+    },
+    {
+      "id": "T48",
+      "name": "OpenTofu",
+      "connectionType": "Ops",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T48/"
+    },
+    {
+      "id": "T49",
+      "name": "Apache Maven",
+      "connectionType": "Ops",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T49/"
+    },
+    {
+      "id": "T50",
+      "name": "OKD / OpenShift",
+      "connectionType": "Ops",
+      "group": "Identity, release engineering and hosting",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T50/"
+    },
+    {
+      "id": "T51",
+      "name": "QuantLib",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T51/"
+    },
+    {
+      "id": "T52",
+      "name": "Open Source Risk Engine / ORE",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T52/"
+    },
+    {
+      "id": "T53",
+      "name": "FINOS Legend",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T53/"
+    },
+    {
+      "id": "T54",
+      "name": "FINOS Common Domain Model / CDM",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T54/"
+    },
+    {
+      "id": "T55",
+      "name": "FINOS FDC3",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T55/"
+    },
+    {
+      "id": "T56",
+      "name": "QuickFIX",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T56/"
+    },
+    {
+      "id": "T57",
+      "name": "QuickFIX/J",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T57/"
+    },
+    {
+      "id": "T58",
+      "name": "Aeron",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T58/"
+    },
+    {
+      "id": "T59",
+      "name": "OpenGamma Strata",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T59/"
+    },
+    {
+      "id": "T60",
+      "name": "Eclipse Collections",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T60/"
+    },
+    {
+      "id": "T61",
+      "name": "Deephaven Core",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T61/"
+    },
+    {
+      "id": "T62",
+      "name": "Apache Fineract",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T62/"
+    },
+    {
+      "id": "T63",
+      "name": "Mifos",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T63/"
+    },
+    {
+      "id": "T64",
+      "name": "FINOS CALM",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T64/"
+    },
+    {
+      "id": "T65",
+      "name": "FINOS Cloud Service Certification",
+      "connectionType": "Bridge",
+      "group": "Financial platforms and standards",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T65/"
+    },
+    {
+      "id": "T66",
+      "name": "containerd",
+      "connectionType": "Ops",
+      "group": "Runtime and graph capabilities",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T66/"
+    },
+    {
+      "id": "T67",
+      "name": "KVM",
+      "connectionType": "Ops",
+      "group": "Runtime and graph capabilities",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T67/"
+    },
+    {
+      "id": "T68",
+      "name": "GCC / LLVM",
+      "connectionType": "Bridge",
+      "group": "Runtime and graph capabilities",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T68/"
+    },
+    {
+      "id": "T69",
+      "name": "Neo4j GraphRAG for Python",
+      "connectionType": "Direct",
+      "group": "Runtime and graph capabilities",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T69/"
+    },
+    {
+      "id": "T70",
+      "name": "Neo4j CDC",
+      "connectionType": "Direct",
+      "group": "Runtime and graph capabilities",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T70/"
+    },
+    {
+      "id": "T71",
+      "name": "Neo4j Graph Data Science",
+      "connectionType": "Direct",
+      "group": "Runtime and graph capabilities",
+      "status": "configured",
+      "upstreamVersion": "2026.11.0",
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T71/"
+    },
+    {
+      "id": "T72",
+      "name": "Oracle Database",
+      "connectionType": "Bridge",
+      "group": "Enterprise data systems",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T72/"
+    },
+    {
+      "id": "T73",
+      "name": "IBM Db2",
+      "connectionType": "Bridge",
+      "group": "Enterprise data systems",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T73/"
+    },
+    {
+      "id": "T74",
+      "name": "Databricks",
+      "connectionType": "Bridge",
+      "group": "Enterprise data systems",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T74/"
+    },
+    {
+      "id": "T75",
+      "name": "Snowflake",
+      "connectionType": "Bridge",
+      "group": "Enterprise data systems",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T75/"
+    },
+    {
+      "id": "T76",
+      "name": "Elasticsearch",
+      "connectionType": "Bridge",
+      "group": "Enterprise data systems",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T76/"
+    },
+    {
+      "id": "T77",
+      "name": "Trino",
+      "connectionType": "Bridge",
+      "group": "Federation, metadata and authorization",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T77/"
+    },
+    {
+      "id": "T78",
+      "name": "Denodo",
+      "connectionType": "Bridge",
+      "group": "Federation, metadata and authorization",
+      "status": "blocked",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T78/"
+    },
+    {
+      "id": "T79",
+      "name": "DataHub",
+      "connectionType": "Bridge",
+      "group": "Federation, metadata and authorization",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T79/"
+    },
+    {
+      "id": "T80",
+      "name": "OpenFGA",
+      "connectionType": "Bridge",
+      "group": "Federation, metadata and authorization",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T80/"
+    },
+    {
+      "id": "T81",
+      "name": "Neo4j Ontology Graph Specification",
+      "connectionType": "Direct",
+      "group": "Ontology and semantic interchange",
+      "status": "configured",
+      "upstreamVersion": "3.0.0",
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T81/"
+    },
+    {
+      "id": "T82",
+      "name": "Apache Ossie",
+      "connectionType": "Bridge",
+      "group": "Ontology and semantic interchange",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T82/"
+    },
+    {
+      "id": "T83",
+      "name": "FIBO",
+      "connectionType": "Bridge",
+      "group": "Ontology and semantic interchange",
+      "status": "unbuilt",
+      "upstreamVersion": null,
+      "lastVerifiedCommit": null,
+      "evidenceArtifact": "evidence/adapters/T83/"
+    }
+  ]
+}

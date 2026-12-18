@@ -1,0 +1,11 @@
+deploy/.env
+*.license
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+seed/out/
+evidence/runs/
+services/gateway/target/
+deploy/kafka/plugins/

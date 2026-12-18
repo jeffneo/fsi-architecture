@@ -1,0 +1,89 @@
+{
+  "_comment": "Hand-written answer keys from the README. tests/golden checks them against an independent oracle over the fixture files, and later phases check the graph and API against them. Money in minor units; shares in basis points.",
+  "tenant": "N",
+  "run": "demo42",
+  "cutoff": "2026-06-01T12:00:00Z",
+  "A": {
+    "payment": "P7",
+    "payer": "A1",
+    "directPriorCases": [],
+    "devicePaths": [
+      {"account": "A1", "device": "D9", "linkedAccount": "A2", "case": "K1"}
+    ],
+    "excluded": {
+      "sharedDevices": ["PUBLIC"],
+      "futureCases": ["K2"],
+      "otherTenants": ["X"]
+    },
+    "alertCandidates": 1
+  },
+  "B": {
+    "indirectInterest": [
+      {"path": ["AT", "BR", "CO"], "stakeBps": 4800}
+    ],
+    "asOf_2026-06-01": {
+      "verifiedControlPaths": [["AT", "BR", "CO"]],
+      "disputedLinks": []
+    },
+    "asOf_2026-06-03_withCorrection": {
+      "verifiedControlPaths": [["AT", "BR"]],
+      "disputedLinks": [["BR", "CO"]]
+    }
+  },
+  "C": {
+    "snapshot": "H1",
+    "portfolio": "FUND1",
+    "totalMinor": 10000000,
+    "currency": "USD",
+    "limitBps": 4000,
+    "asOf_2026-06-01": {
+      "directAtlasMinor": 2000000,
+      "directAtlasBps": 2000,
+      "groupIssuers": ["AT", "BR", "CO"],
+      "groupAtlasMinor": 5000000,
+      "groupAtlasBps": 5000,
+      "limitBreached": true
+    },
+    "asOf_2026-06-03_withCorrection": {
+      "verifiedGroupAtlasMinor": 2000000,
+      "verifiedGroupAtlasBps": 2000,
+      "disputedMinor": 3000000,
+      "disputedBps": 3000,
+      "limitBreachedOnVerified": false
+    }
+  },
+  "D": {
+    "tinyProof": {"payment": "P7", "uniquePriorConfirmedNeighbors": 1, "directCases": 0}
+  },
+  "E": {
+    "question": "Why did Atlas exceed 40% on June 1?",
+    "asOf": "2026-06-01T12:00:00Z",
+    "expect": {
+      "directBps": 2000,
+      "controlledBps": 3000,
+      "holdingRows": ["H1:FUND1:S1", "H1:FUND1:S2"],
+      "citations": [{"docId": "F1", "page": 1}, {"docId": "F2", "page": 2}]
+    },
+    "researchPersonaDenied": ["F3", "account IDs", "case counts"]
+  },
+  "F": {
+    "price": "PX7",
+    "security": "S7",
+    "overstatementMinor": 2500000000,
+    "currency": "USD",
+    "byPortfolioMinor": {"FUND1": 1500000000, "FUND2": 1000000000},
+    "byClientAccountMinor": {"CA1": 500000000, "CA2": 500000000},
+    "lineage": ["prices_eod", "valuation_daily", "positions_valued"],
+    "reports": ["R1", "R2"],
+    "owners": {"prices_eod": "TM-PRICING", "positions_valued": "TM-VALUATION", "R1": "TM-FUNDOPS", "R2": "TM-CLIENT"},
+    "advisersCurrent": ["U1", "U2"],
+    "advisersExposureWindowOnly": ["U3"],
+    "advisersNever": ["U4"]
+  },
+  "G": {
+    "asOf_2026-06-03_withCorrection": {"v1GroupAtlasBps": 2000, "v1DisputedBps": 3000, "v2GroupAtlasBps": 5000},
+    "asOf_2026-06-01": {"v1GroupAtlasBps": 5000, "v2GroupAtlasBps": 5000},
+    "scenesThatMove": ["B", "C", "E"],
+    "scenesThatMustNotMove": ["A", "D", "F"]
+  }
+}

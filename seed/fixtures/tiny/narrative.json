@@ -1,0 +1,22 @@
+{
+  "_comment": "Facts the README states in prose next to the tiny fixture. Interpretations are marked.",
+  "tenant": "N",
+  "run": "demo42",
+  "cutoff": "2026-06-01T12:00:00Z",
+  "defaults": {"version": 1, "effectiveFrom": "2026-01-01T00:00:00Z", "observedAt": "2026-01-01T00:00:00Z"},
+  "cases": [
+    {"caseId": "K1", "accountId": "A2", "confirmedAt": "2026-05-30T10:00:00Z", "_note": "A2 links to case K1 confirmed May 30 at 10:00 UTC."},
+    {"caseId": "K2", "accountId": "A1", "confirmedAt": "2026-06-10T00:00:00Z", "_note": "Future case for A1 confirmed June 10. Time of day is an interpretation."}
+  ],
+  "holders": [
+    {"partyId": "CO", "accountId": "A9", "_note": "CO owns receiving account A9."}
+  ],
+  "snapshots": [
+    {"snapshotId": "H1", "publishedAt": "2026-05-31T00:00:00Z", "_note": "H1 is published May 31. Time of day is an interpretation."}
+  ],
+  "decoy": {
+    "tenant": "X", "accountId": "XA1", "deviceId": "D9", "seenAt": "2026-05-31T09:00:00Z",
+    "_note": "An unrelated account in tenant X reusing the string D9. Account ID and time are interpretations."
+  },
+  "documentObservedAtPublished": true
+}

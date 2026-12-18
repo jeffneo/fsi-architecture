@@ -1,0 +1,21 @@
+# Settings come from the environment (deploy/docker-compose.yml). No secrets here.
+server:
+  port: 8090
+  error:
+    include-message: always
+spring:
+  main:
+    banner-mode: "off"
+cf:
+  mode: ${CF_MODE:local}
+  run: ${CF_RUN:demo42}
+  contract-dir: ${CF_CONTRACT_DIR:../../graph/generated}
+  seed-dir: ${CF_SEED_DIR:../../seed/out}
+  fixtures-dir: ${CF_FIXTURES_DIR:../../seed/fixtures}
+  token-secret: ${GATEWAY_DEV_TOKEN_SECRET:}
+  query-timeout-ms: ${CF_QUERY_TIMEOUT_MS:5000}
+  neo4j:
+    uri: ${NEO4J_URI:neo4j://127.0.0.1:7687}
+    user: ${NEO4J_USER:neo4j}
+    password: ${NEO4J_PASSWORD:}
+    database: ${NEO4J_DATABASE:neo4j}

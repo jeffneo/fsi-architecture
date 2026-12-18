@@ -1,0 +1,41 @@
+# Which source feeds which ontology table. Tables not listed here are loaded from files by graph/load.py.
+# Feed tables are written by the shared sink statements (graph/sink.py), generated from the same ontology mappings
+# the file loader uses, so the local outbox poller, the local event replay and the Kafka connector all run identical Cypher.
+# Order matters: tables are applied in the order listed (nodes before the relationships that need them).
+feedsVersion: 1
+outgoing:
+  alerts: {topic: alerts.v1, key: [tenant, paymentId], description: Alert candidates for the review workflow.}
+feeds:
+  postgres-b:
+    description: Scene B system of record (PostgreSQL). Consistent snapshot plus watermark, then outbox rows by source version.
+    transport: outbox
+    catalogId: T07
+    topic: registry.v1
+    tables:
+      parties: {key: [tenant, id]}
+      accounts: {key: [tenant, id]}
+      holds: {key: [tenant, partyId]}
+      ownership: {key: [tenant, ownedId]}
+  payments:
+    description: Scene A payment events, keyed by tenant and payer account.
+    transport: stream
+    catalogId: T05
+    topic: payments.v1
+    tables:
+      payments: {key: [tenant, payerId]}
+  devices:
+    description: Scene A device observations, keyed by tenant and account.
+    transport: stream
+    catalogId: T05
+    topic: devices.v1
+    tables:
+      devices: {key: [tenant, id]}
+      device_use: {key: [tenant, accountId]}
+  adjudications:
+    description: Scene A case outcomes, keyed by tenant and account.
+    transport: stream
+    catalogId: T05
+    topic: adjudications.v1
+    tables:
+      cases: {key: [tenant, id]}
+      confirmations: {key: [tenant, accountId]}

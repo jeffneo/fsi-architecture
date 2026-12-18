@@ -1,0 +1,110 @@
+package com.connectedfinance.gateway;
+
+import java.io.IOException;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.regex.Pattern;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * README endpoints built in Phase 1. Every response carries the stable fields: requestId, snapshotId, ontologyId,
+ * ontologyVersion, asOf, sourceWatermarks, evidenceIds, exclusions, stale. No endpoint accepts Cypher.
+ */
+@RestController
+public class ApiController {
+    static final Pattern AS_OF = Pattern.compile("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$");
+    static final Pattern ID = Pattern.compile("^[A-Za-z0-9_-]{1,64}$");
+
+    private final Scenes scenes;
+    private final Replay replay;
+    private final ToolRunner tools;
+    private final Contract contract;
+    private final CfProperties props;
+
+    public ApiController(Scenes scenes, Replay replay, ToolRunner tools, Contract contract, CfProperties props) {
+        this.scenes = scenes;
+        this.replay = replay;
+        this.tools = tools;
+        this.contract = contract;
+        this.props = props;
+    }
+
+    @GetMapping("/cases/{paymentId}/network")
+    public Map<String, Object> network(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                       @PathVariable String paymentId,
+                                       @RequestParam(required = false) String asOf) {
+        id(paymentId);
+        if (asOf != null) {
+            asOf(asOf);
+        }
+        tools.authorize(caller, Scenes.NETWORK_TOOLS);
+        Map<String, Object> body = scenes.network(caller, paymentId, asOf);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> exclusions = (Map<String, Object>) body.remove("exclusions");
+        return envelope((String) body.remove("run"), (String) body.get("asOf"), body, exclusions);
+    }
+
+    @GetMapping("/parties/{partyId}/control")
+    public Map<String, Object> control(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                       @PathVariable String partyId,
+                                       @RequestParam String asOf) {
+        id(partyId);
+        asOf(asOf);
+        tools.authorize(caller, Scenes.CONTROL_TOOLS);
+        Map<String, Object> body = scenes.control(caller, partyId, asOf);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> flags = (Map<String, Object>) body.get("flags");
+        return envelope(props.run(), asOf, body, Map.of("circularPaths", flags.get("circular"),
+                "truncatedPaths", flags.get("truncated")));
+    }
+
+    @PostMapping("/demo/replay")
+    public Map<String, Object> replay(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                      @RequestBody Map<String, String> req) throws IOException {
+        Map<String, Object> body = replay.replay(req.get("fixture"), req.get("run"));
+        return envelope(req.get("run"), null, body, Map.of());
+    }
+
+    @GetMapping("/health")
+    public Map<String, Object> health() {
+        return Map.of("status", "ok", "ontologyVersion", contract.ontologyVersion(), "mode", props.mode());
+    }
+
+    Map<String, Object> envelope(String run, String asOf, Map<String, Object> body, Map<String, Object> exclusions) {
+        List<Map<String, Object>> watermarks = tools.run(null, "source_watermarks", Map.of("run", run));
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("requestId", UUID.randomUUID().toString());
+        out.put("snapshotId", run);
+        out.put("ontologyId", contract.ontologyId());
+        out.put("ontologyVersion", contract.ontologyVersion());
+        out.put("asOf", asOf);
+        out.put("sourceWatermarks", watermarks);
+        out.put("stale", watermarks.isEmpty());
+        out.put("evidenceIds", body.getOrDefault("evidenceIds", List.of()));
+        out.put("exclusions", exclusions);
+        body.remove("evidenceIds");
+        out.putAll(body);
+        return out;
+    }
+
+    static void asOf(String v) {
+        if (!AS_OF.matcher(v).matches()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_as_of", "asOf must be UTC like 2026-06-01T12:00:00Z");
+        }
+    }
+
+    static void id(String v) {
+        if (!ID.matcher(v).matches()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "bad_id", "identifier must match " + ID.pattern());
+        }
+    }
+}

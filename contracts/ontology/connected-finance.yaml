@@ -1,0 +1,3411 @@
+# Connected Finance graph model, in the Neo4j Ontology Graph Specification format (schema 3.0.0).
+# Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
+# Validate: make validate-ontology
+schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
+version: 0.2.0
+id: connected-finance
+name: Connected Finance graph model
+description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
+  Synthetic data only. Every node and relationship carries the record envelope (docs/adr/002): tenant, source, sourceId, version,
+  observedAt, effectiveFrom, optional effectiveTo (exclusive) and run (synthetic namespace). Entities are keyed by (tenant,
+  id); versioned facts and relationships by (tenant, source, sourceId, version).'
+nodes:
+  party:
+    labels:
+      identifier: Party
+    description: A legal entity or person.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Party identifier, unique per tenant.
+        must_exist: true
+      name:
+        type: STRING
+        description: Legal or display name.
+        must_exist: true
+      partyType:
+        type: STRING
+        description: Kind of party.
+        must_exist: true
+        one_of: [Company, Person]
+    constraints:
+      party_key:
+        type: KEY
+        properties: [tenant, id]
+        name: party_key
+    extensions:
+      indexes:
+        party_run:
+          type: RANGE
+          labels: [Party]
+          properties: [run]
+          name: party_run
+    reference: https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegalEntity
+  account:
+    labels:
+      identifier: Account
+    description: A payment account.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Account identifier, unique per tenant.
+        must_exist: true
+    constraints:
+      account_key:
+        type: KEY
+        properties: [tenant, id]
+        name: account_key
+    extensions:
+      indexes:
+        account_run:
+          type: RANGE
+          labels: [Account]
+          properties: [run]
+          name: account_run
+  device:
+    labels:
+      identifier: Device
+    description: A device observed using an account.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Device identifier, unique per tenant.
+        must_exist: true
+      shared:
+        type: BOOLEAN
+        description: True for known shared hubs (public terminals). Shared devices are excluded before expansion.
+        must_exist: true
+    constraints:
+      device_key:
+        type: KEY
+        properties: [tenant, id]
+        name: device_key
+    extensions:
+      indexes:
+        device_run:
+          type: RANGE
+          labels: [Device]
+          properties: [run]
+          name: device_run
+  case:
+    labels:
+      identifier: Case
+    description: An adjudicated fraud case.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Case identifier, unique per tenant.
+        must_exist: true
+      confirmedAt:
+        type: ZONED DATETIME
+        description: When the case outcome was confirmed.
+        must_exist: true
+    constraints:
+      case_key:
+        type: KEY
+        properties: [tenant, id]
+        name: case_key
+    extensions:
+      indexes:
+        case_run:
+          type: RANGE
+          labels: [Case]
+          properties: [run]
+          name: case_run
+  document:
+    labels:
+      identifier: Document
+    description: A filing or note.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Document identifier, unique per tenant.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Access scope.
+        must_exist: true
+        one_of: [research, fraud]
+      published:
+        type: DATE
+        description: Publication date.
+        must_exist: true
+    constraints:
+      document_key:
+        type: KEY
+        properties: [tenant, id]
+        name: document_key
+    extensions:
+      indexes:
+        document_run:
+          type: RANGE
+          labels: [Document]
+          properties: [run]
+          name: document_run
+  chunk:
+    labels:
+      identifier: Chunk
+    description: A page or paragraph of a document, with exact offsets.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Chunk identifier, unique per tenant.
+        must_exist: true
+      page:
+        type: INTEGER
+        description: Page number in the document.
+        must_exist: true
+      text:
+        type: STRING
+        description: Exact source text.
+        must_exist: true
+      offsetStart:
+        type: INTEGER
+        description: Start offset in the page text.
+        must_exist: true
+      offsetEnd:
+        type: INTEGER
+        description: Exclusive end offset.
+        must_exist: true
+      contentHash:
+        type: STRING
+        description: SHA-256 of text.
+        must_exist: true
+      scope:
+        type: STRING
+        description: Access scope, copied from the document.
+        must_exist: true
+        one_of: [research, fraud]
+    constraints:
+      chunk_key:
+        type: KEY
+        properties: [tenant, id]
+        name: chunk_key
+    extensions:
+      indexes:
+        chunk_run:
+          type: RANGE
+          labels: [Chunk]
+          properties: [run]
+          name: chunk_run
+  security:
+    labels:
+      identifier: Security
+    description: A tradable instrument.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Security identifier, unique per tenant.
+        must_exist: true
+    constraints:
+      security_key:
+        type: KEY
+        properties: [tenant, id]
+        name: security_key
+    extensions:
+      indexes:
+        security_run:
+          type: RANGE
+          labels: [Security]
+          properties: [run]
+          name: security_run
+  portfolio:
+    labels:
+      identifier: Portfolio
+    description: A fund or managed portfolio.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Portfolio identifier, unique per tenant.
+        must_exist: true
+    constraints:
+      portfolio_key:
+        type: KEY
+        properties: [tenant, id]
+        name: portfolio_key
+    extensions:
+      indexes:
+        portfolio_run:
+          type: RANGE
+          labels: [Portfolio]
+          properties: [run]
+          name: portfolio_run
+  snapshot:
+    labels:
+      identifier: Snapshot
+    description: An approved point-in-time snapshot (holdings or graph).
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Snapshot identifier, unique per tenant.
+        must_exist: true
+      publishedAt:
+        type: ZONED DATETIME
+        description: When the snapshot was published.
+        must_exist: true
+    constraints:
+      snapshot_key:
+        type: KEY
+        properties: [tenant, id]
+        name: snapshot_key
+    extensions:
+      indexes:
+        snapshot_run:
+          type: RANGE
+          labels: [Snapshot]
+          properties: [run]
+          name: snapshot_run
+  position:
+    labels:
+      identifier: Position
+    description: A holding of one security in one portfolio in one snapshot.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Snapshot-scoped position identifier, e.g. H1:FUND1:S1.
+        must_exist: true
+      marketValueMinor:
+        type: INTEGER
+        description: Market value in minor units, when supplied by the source.
+      units:
+        type: INTEGER
+        description: Units held, when supplied by the source.
+      currency:
+        type: STRING
+        description: ISO 4217 currency code.
+        must_exist: true
+    constraints:
+      position_key:
+        type: KEY
+        properties: [tenant, id]
+        name: position_key
+    extensions:
+      indexes:
+        position_run:
+          type: RANGE
+          labels: [Position]
+          properties: [run]
+          name: position_run
+  payment:
+    labels:
+      identifier: Payment
+    description: A versioned payment event.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        must_exist: true
+        description: Logical payment identifier.
+      eventId:
+        type: STRING
+        description: Event identifier.
+        must_exist: true
+      type:
+        type: STRING
+        description: Event type, e.g. payment.posted, payment.reversed.
+        must_exist: true
+      amountMinor:
+        type: INTEGER
+        description: Amount in minor units.
+        must_exist: true
+      currency:
+        type: STRING
+        description: ISO 4217 currency code.
+        must_exist: true
+    constraints:
+      payment_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: payment_key
+    extensions:
+      indexes:
+        payment_run:
+          type: RANGE
+          labels: [Payment]
+          properties: [run]
+          name: payment_run
+  ownership:
+    labels:
+      identifier: OwnershipAssertion
+      implied: [Assertion]
+    description: A versioned assertion that one party holds an interest in another.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Logical ownership link, e.g. AT-BR.
+        must_exist: true
+      stakeBps:
+        type: INTEGER
+        description: Economic interest in basis points.
+        must_exist: true
+      verifiedControl:
+        type: BOOLEAN
+        description: True only when a source document asserts control. Never inferred from stakes.
+        must_exist: true
+      docId:
+        type: STRING
+        description: Supporting document, when one exists.
+      supersedesDocId:
+        type: STRING
+        description: Document this version supersedes, for corrections.
+    constraints:
+      ownership_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: ownership_key
+    extensions:
+      indexes:
+        ownership_run:
+          type: RANGE
+          labels: [OwnershipAssertion]
+          properties: [run]
+          name: ownership_run
+  price:
+    labels:
+      identifier: Price
+    description: A versioned price for a security.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Price identifier, unique per tenant.
+        must_exist: true
+      priceMinor:
+        type: INTEGER
+        description: Price as an integer at priceScale.
+        must_exist: true
+      priceScale:
+        type: INTEGER
+        description: Number of implied decimal places in priceMinor.
+        must_exist: true
+      currency:
+        type: STRING
+        description: ISO 4217 currency code.
+        must_exist: true
+    constraints:
+      price_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: price_key
+    extensions:
+      indexes:
+        price_run:
+          type: RANGE
+          labels: [Price]
+          properties: [run]
+          name: price_run
+  client_account:
+    labels:
+      identifier: ClientAccount
+    description: A client account backed by a portfolio.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: ClientAccount identifier, unique per tenant.
+        must_exist: true
+    constraints:
+      client_account_key:
+        type: KEY
+        properties: [tenant, id]
+        name: client_account_key
+    extensions:
+      indexes:
+        client_account_run:
+          type: RANGE
+          labels: [ClientAccount]
+          properties: [run]
+          name: client_account_run
+  dataset:
+    labels:
+      identifier: Dataset
+    description: A catalog dataset.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Dataset identifier, unique per tenant.
+        must_exist: true
+      name:
+        type: STRING
+        description: Dataset name in the catalog.
+        must_exist: true
+    constraints:
+      dataset_key:
+        type: KEY
+        properties: [tenant, id]
+        name: dataset_key
+    extensions:
+      indexes:
+        dataset_run:
+          type: RANGE
+          labels: [Dataset]
+          properties: [run]
+          name: dataset_run
+  pipeline:
+    labels:
+      identifier: Pipeline
+    description: A data pipeline or job.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Pipeline identifier, unique per tenant.
+        must_exist: true
+      name:
+        type: STRING
+        description: Pipeline name in the catalog.
+        must_exist: true
+    constraints:
+      pipeline_key:
+        type: KEY
+        properties: [tenant, id]
+        name: pipeline_key
+    extensions:
+      indexes:
+        pipeline_run:
+          type: RANGE
+          labels: [Pipeline]
+          properties: [run]
+          name: pipeline_run
+  report:
+    labels:
+      identifier: Report
+    description: A published report.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Report identifier, unique per tenant.
+        must_exist: true
+      name:
+        type: STRING
+        description: Report name.
+        must_exist: true
+    constraints:
+      report_key:
+        type: KEY
+        properties: [tenant, id]
+        name: report_key
+    extensions:
+      indexes:
+        report_run:
+          type: RANGE
+          labels: [Report]
+          properties: [run]
+          name: report_run
+  team:
+    labels:
+      identifier: Team
+    description: A team that owns data or reports.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Team identifier, unique per tenant.
+        must_exist: true
+      name:
+        type: STRING
+        description: Team name.
+        must_exist: true
+    constraints:
+      team_key:
+        type: KEY
+        properties: [tenant, id]
+        name: team_key
+    extensions:
+      indexes:
+        team_run:
+          type: RANGE
+          labels: [Team]
+          properties: [run]
+          name: team_run
+  principal:
+    labels:
+      identifier: Principal
+    description: A user or group known to the authorization system (OpenFGA).
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: Principal identifier, unique per tenant.
+        must_exist: true
+      principalType:
+        type: STRING
+        description: 'One of: user, team.'
+        must_exist: true
+        one_of: [user, team]
+    constraints:
+      principal_key:
+        type: KEY
+        properties: [tenant, id]
+        name: principal_key
+    extensions:
+      indexes:
+        principal_run:
+          type: RANGE
+          labels: [Principal]
+          properties: [run]
+          name: principal_run
+  ontology_version:
+    labels:
+      identifier: OntologyVersion
+    description: A version of a business definition used to compute results (scene G).
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        description: OntologyVersion identifier, unique per tenant.
+        must_exist: true
+      ontologyId:
+        type: STRING
+        description: Business ontology identifier.
+        must_exist: true
+      ontologyVersion:
+        type: STRING
+        description: Version of the business ontology.
+        must_exist: true
+      controlRule:
+        type: STRING
+        description: Definition of control in this version.
+        must_exist: true
+        one_of: [verified_control_each_hop, stake_above_threshold_each_hop]
+      thresholdBps:
+        type: INTEGER
+        description: Stake threshold for stake-based rules.
+    constraints:
+      ontology_version_key:
+        type: KEY
+        properties: [tenant, id]
+        name: ontology_version_key
+    extensions:
+      indexes:
+        ontology_version_run:
+          type: RANGE
+          labels: [OntologyVersion]
+          properties: [run]
+          name: ontology_version_run
+  alert:
+    labels:
+      identifier: AlertCandidate
+    description: A review candidate raised for a payment by one detection rule. One per (tenant, payment, rule), so replays
+      never create duplicate reviews. Written only by the alert_candidate_upsert tool.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        must_exist: true
+        description: '<paymentId>:<rule>.'
+      paymentId:
+        type: STRING
+        must_exist: true
+        description: Logical payment identifier.
+      rule:
+        type: STRING
+        must_exist: true
+        description: Detection rule.
+        one_of: [device-2hop]
+      status:
+        type: STRING
+        must_exist: true
+        description: Review status.
+        one_of: [open, closed]
+      caseIds:
+        type: LIST<STRING>
+        description: Prior confirmed cases that justified the candidate.
+    constraints:
+      alert_key:
+        type: KEY
+        properties: [tenant, id]
+        name: alert_key
+    extensions:
+      indexes:
+        alert_run:
+          type: RANGE
+          labels: [AlertCandidate]
+          properties: [run]
+          name: alert_run
+  source_watermark:
+    labels:
+      identifier: SourceWatermark
+    description: How far the graph has applied one source feed for one run, written in the same transaction as the changes
+      it covers. Tenant is '_platform' because one feed can carry several tenants.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        must_exist: true
+        description: '<feed>:<run>.'
+      feed:
+        type: STRING
+        must_exist: true
+        description: Feed identifier from contracts/feeds.yaml.
+      position:
+        type: INTEGER
+        must_exist: true
+        description: Last applied source position (outbox ID for PostgreSQL).
+      snapshotAt:
+        type: ZONED DATETIME
+        description: Source time of the consistent bootstrap snapshot.
+    constraints:
+      source_watermark_key:
+        type: KEY
+        properties: [tenant, id]
+        name: source_watermark_key
+    extensions:
+      indexes:
+        source_watermark_run:
+          type: RANGE
+          labels: [SourceWatermark]
+          properties: [run]
+          name: source_watermark_run
+  sink_issue:
+    labels:
+      identifier: SinkIssue
+    description: An event the Kafka sink could not apply, parked instead of failing the connector task. Missing endpoints
+      are retried by re-publishing the payload; anything else is quarantined for a person. Tenant is '_platform'.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      id:
+        type: STRING
+        must_exist: true
+        description: '<topic>|<table>|<tenant>|<sourceId>|v<version>.'
+      topic:
+        type: STRING
+        must_exist: true
+        description: Topic the event arrived on.
+      table:
+        type: STRING
+        must_exist: true
+        description: Feed table named by the event.
+      code:
+        type: STRING
+        must_exist: true
+        description: First problem code.
+        one_of: [CF_INVALID, CF_RUN_CLASH, CF_MISSING_ENDPOINT]
+      problems:
+        type: LIST<STRING>
+        description: Every problem found.
+      payload:
+        type: STRING
+        must_exist: true
+        description: The event as JSON, for re-publishing.
+      attempts:
+        type: INTEGER
+        must_exist: true
+        description: Re-publish attempts so far.
+      status:
+        type: STRING
+        must_exist: true
+        description: retry, quarantined or resolved.
+        one_of: [retry, quarantined, resolved]
+    constraints:
+      sink_issue_key:
+        type: KEY
+        properties: [tenant, id]
+        name: sink_issue_key
+    extensions:
+      indexes:
+        sink_issue_run:
+          type: RANGE
+          labels: [SinkIssue]
+          properties: [run]
+          name: sink_issue_run
+relationships:
+  holds:
+    type: HOLDS
+    from: {node: party}
+    to: {node: account}
+    description: A party holds an account.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      holds_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_holds_key
+  sent:
+    type: SENT
+    from: {node: account}
+    to: {node: payment}
+    description: The payer account sent the payment.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      sent_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_sent_key
+  payment_to:
+    type: TO
+    from: {node: payment}
+    to: {node: account}
+    description: The payment was sent to the payee account.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      payment_to_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_to_key
+  used:
+    type: USED
+    from: {node: account}
+    to: {node: device}
+    description: An account was seen on a device.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      seenAt:
+        type: ZONED DATETIME
+        description: When the device was seen.
+        must_exist: true
+    constraints:
+      used_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_used_key
+  confirmed:
+    type: CONFIRMED
+    from: {node: account}
+    to: {node: case}
+    description: An account is linked to a confirmed case.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      knownAt:
+        type: ZONED DATETIME
+        description: When the outcome became known.
+        must_exist: true
+    constraints:
+      confirmed_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_confirmed_key
+  ownership_owner:
+    type: OWNER
+    from: {node: ownership}
+    to: {node: party}
+    description: The owning party of an ownership assertion.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      ownership_owner_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_owner_key
+  ownership_owned:
+    type: OWNED
+    from: {node: ownership}
+    to: {node: party}
+    description: The owned party of an ownership assertion.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      ownership_owned_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_owned_key
+  ownership_supported_by:
+    type: SUPPORTED_BY
+    from: {node: ownership}
+    to: {node: chunk}
+    description: Source text supporting an assertion.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      ownership_supported_by_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_supported_by_key
+  ownership_supersedes:
+    type: SUPERSEDES
+    from: {node: ownership}
+    to: {node: ownership}
+    description: A later version supersedes an earlier one.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      ownership_supersedes_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_supersedes_key
+  chunk_part_of:
+    type: PART_OF
+    from: {node: chunk}
+    to: {node: document}
+    description: A chunk is part of a document.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      chunk_part_of_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_part_of_key
+  security_issued_by:
+    type: ISSUED_BY
+    from: {node: security}
+    to: {node: party}
+    description: The issuer of a security.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      security_issued_by_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_issued_by_key
+  portfolio_has:
+    type: HAS
+    from: {node: portfolio}
+    to: {node: position}
+    description: A portfolio has a position.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      portfolio_has_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_has_key
+  position_in:
+    type: IN
+    from: {node: position}
+    to: {node: security}
+    description: The security a position is in.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      position_in_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_in_key
+  position_in_snapshot:
+    type: IN_SNAPSHOT
+    from: {node: position}
+    to: {node: snapshot}
+    description: The snapshot a position belongs to.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      position_in_snapshot_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_in_snapshot_key
+  price_for:
+    type: FOR
+    from: {node: price}
+    to: {node: security}
+    description: The security a price is for.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      price_for_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_for_key
+  price_in_dataset:
+    type: IN_DATASET
+    from: {node: price}
+    to: {node: dataset}
+    description: The dataset a price was published in.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      price_in_dataset_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_in_dataset_key
+  price_supersedes:
+    type: SUPERSEDES
+    from: {node: price}
+    to: {node: price}
+    description: A corrected price supersedes an earlier version.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      price_supersedes_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_supersedes_key
+  dataset_input_to:
+    type: INPUT_TO
+    from: {node: dataset}
+    to: {node: pipeline}
+    description: A dataset is an input to a pipeline.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      dataset_input_to_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_input_to_key
+  pipeline_produces:
+    type: PRODUCES
+    from: {node: pipeline}
+    to: {node: dataset}
+    description: A pipeline produces a dataset.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      pipeline_produces_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_produces_key
+  dataset_feeds:
+    type: FEEDS
+    from: {node: dataset}
+    to: {node: report}
+    description: A dataset feeds a report.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      dataset_feeds_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_feeds_key
+  report_covers_portfolio:
+    type: COVERS
+    from: {node: report}
+    to: {node: portfolio}
+    description: A report covers a portfolio.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      report_covers_portfolio_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_covers_key
+  report_covers_client:
+    type: COVERS
+    from: {node: report}
+    to: {node: client_account}
+    description: A report covers a client account.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      report_covers_client_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_covers_key
+  portfolio_backs:
+    type: BACKS
+    from: {node: portfolio}
+    to: {node: client_account}
+    description: A portfolio backs a client account.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      shareBps:
+        type: INTEGER
+        description: Share of the portfolio in basis points.
+        must_exist: true
+    constraints:
+      portfolio_backs_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_backs_key
+  dataset_owned_by:
+    type: OWNED_BY
+    from: {node: dataset}
+    to: {node: team}
+    description: The team that owns a dataset.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      dataset_owned_by_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_owned_by_key
+  report_owned_by:
+    type: OWNED_BY
+    from: {node: report}
+    to: {node: team}
+    description: The team that owns a report.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      report_owned_by_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_owned_by_key
+  fga_principal:
+    type: FGA_TUPLE
+    from: {node: principal}
+    to: {node: principal}
+    description: A copied OpenFGA tuple between principals. A candidate path, not a decision.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      relation:
+        type: STRING
+        description: OpenFGA relation, e.g. member, viewer.
+        must_exist: true
+      subjectRelation:
+        type: STRING
+        description: Userset relation on the subject, e.g. member for team:T1#member.
+      modelId:
+        type: STRING
+        description: OpenFGA authorization model ID the tuple was read under.
+        must_exist: true
+      writtenAt:
+        type: ZONED DATETIME
+        description: When the tuple was written.
+        must_exist: true
+      deletedAt:
+        type: ZONED DATETIME
+        description: When the tuple was deleted (revocation).
+      delegatedBy:
+        type: STRING
+        description: Principal that delegated this grant.
+    constraints:
+      fga_principal_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_fga_tuple_key
+  fga_portfolio:
+    type: FGA_TUPLE
+    from: {node: principal}
+    to: {node: portfolio}
+    description: A copied OpenFGA tuple on a portfolio. A candidate path, not a decision.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      relation:
+        type: STRING
+        description: OpenFGA relation, e.g. member, viewer.
+        must_exist: true
+      subjectRelation:
+        type: STRING
+        description: Userset relation on the subject, e.g. member for team:T1#member.
+      modelId:
+        type: STRING
+        description: OpenFGA authorization model ID the tuple was read under.
+        must_exist: true
+      writtenAt:
+        type: ZONED DATETIME
+        description: When the tuple was written.
+        must_exist: true
+      deletedAt:
+        type: ZONED DATETIME
+        description: When the tuple was deleted (revocation).
+      delegatedBy:
+        type: STRING
+        description: Principal that delegated this grant.
+    constraints:
+      fga_portfolio_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_fga_tuple_key
+  owns:
+    type: OWNS
+    from: {node: party}
+    to: {node: party}
+    description: 'Projection: as-of ownership derived from OwnershipAssertion. Built by B (Phase 1).'
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+      stakeBps:
+        type: INTEGER
+        description: Stake in basis points.
+        must_exist: true
+      verifiedControl:
+        type: BOOLEAN
+        description: Verified control at the cutoff.
+        must_exist: true
+      docId:
+        type: STRING
+        description: Supporting document.
+      asOf:
+        type: ZONED DATETIME
+        description: Cutoff the projection was built for.
+        must_exist: true
+      snapshotId:
+        type: STRING
+        description: Graph snapshot the projection belongs to.
+        must_exist: true
+    constraints:
+      owns_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_owns_key
+  conforms_to:
+    type: CONFORMS_TO
+    from: {node: snapshot}
+    to: {node: ontology_version}
+    description: 'Projection: the business ontology version a computed snapshot used (scene G).'
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      conforms_to_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_conforms_to_key
+  payment_supersedes:
+    type: SUPERSEDES
+    from: {node: payment}
+    to: {node: payment}
+    description: A later payment version (for example a reversal) supersedes an earlier one.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      payment_supersedes_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_supersedes_key
+  alert_about:
+    type: ABOUT
+    from: {node: alert}
+    to: {node: payment}
+    description: The payment version an alert candidate was raised on.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      alert_about_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_about_key
+  alert_cites:
+    type: CITES
+    from: {node: alert}
+    to: {node: case}
+    description: A prior confirmed case behind an alert candidate.
+    properties:
+      tenant: {type: STRING, must_exist: true}
+      source: {type: STRING, must_exist: true}
+      sourceId: {type: STRING, must_exist: true}
+      version: {type: INTEGER, must_exist: true}
+      observedAt: {type: ZONED DATETIME, must_exist: true}
+      effectiveFrom: {type: ZONED DATETIME, must_exist: true}
+      effectiveTo: {type: ZONED DATETIME}
+      run: {type: STRING, must_exist: true}
+    constraints:
+      alert_cites_key:
+        type: KEY
+        properties: [tenant, source, sourceId, version]
+        name: rel_cites_key
+extensions:
+  data_source_tables:
+    parties:
+      source: seed/out/{run}/parties.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: name, type: string, nullable: true}
+      - {name: partyType, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A legal entity or person.
+    accounts:
+      source: seed/out/{run}/accounts.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A payment account.
+    devices:
+      source: seed/out/{run}/devices.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: shared, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A device observed using an account.
+    cases:
+      source: seed/out/{run}/cases.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: confirmedAt, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: An adjudicated fraud case.
+    documents:
+      source: seed/out/{run}/documents.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: scope, type: string, nullable: true}
+      - {name: published, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A filing or note.
+    chunks:
+      source: seed/out/{run}/chunks.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: page, type: string, nullable: true}
+      - {name: text, type: string, nullable: true}
+      - {name: offsetStart, type: string, nullable: true}
+      - {name: offsetEnd, type: string, nullable: true}
+      - {name: contentHash, type: string, nullable: true}
+      - {name: scope, type: string, nullable: true}
+      - {name: documentId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A page or paragraph of a document, with exact offsets.
+    securities:
+      source: seed/out/{run}/securities.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: issuerId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A tradable instrument.
+    portfolios:
+      source: seed/out/{run}/portfolios.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A fund or managed portfolio.
+    snapshots:
+      source: seed/out/{run}/snapshots.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: publishedAt, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: An approved point-in-time snapshot (holdings or graph).
+    positions:
+      source: seed/out/{run}/positions.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: marketValueMinor, type: string, nullable: true}
+      - {name: units, type: string, nullable: true}
+      - {name: currency, type: string, nullable: true}
+      - {name: portfolioId, type: string, nullable: true}
+      - {name: securityId, type: string, nullable: true}
+      - {name: snapshotId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A holding of one security in one portfolio in one snapshot.
+    payments:
+      source: seed/out/{run}/payments.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: eventId, type: string, nullable: true}
+      - {name: type, type: string, nullable: true}
+      - {name: amountMinor, type: string, nullable: true}
+      - {name: currency, type: string, nullable: true}
+      - {name: payerId, type: string, nullable: true}
+      - {name: payeeId, type: string, nullable: true}
+      - {name: prevVersion, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A versioned payment event.
+    ownership:
+      source: seed/out/{run}/ownership.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: stakeBps, type: string, nullable: true}
+      - {name: verifiedControl, type: string, nullable: true}
+      - {name: docId, type: string, nullable: true}
+      - {name: supersedesDocId, type: string, nullable: true}
+      - {name: ownerId, type: string, nullable: true}
+      - {name: ownedId, type: string, nullable: true}
+      - {name: chunkId, type: string, nullable: true}
+      - {name: prevVersion, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A versioned assertion that one party holds an interest in another.
+    prices:
+      source: seed/out/{run}/prices.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: priceMinor, type: string, nullable: true}
+      - {name: priceScale, type: string, nullable: true}
+      - {name: currency, type: string, nullable: true}
+      - {name: securityId, type: string, nullable: true}
+      - {name: datasetId, type: string, nullable: true}
+      - {name: prevVersion, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A versioned price for a security.
+    client_accounts:
+      source: seed/out/{run}/client_accounts.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A client account backed by a portfolio.
+    datasets:
+      source: seed/out/{run}/datasets.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: name, type: string, nullable: true}
+      - {name: ownerTeamId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A catalog dataset.
+    pipelines:
+      source: seed/out/{run}/pipelines.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: name, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A data pipeline or job.
+    reports:
+      source: seed/out/{run}/reports.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: name, type: string, nullable: true}
+      - {name: ownerTeamId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A published report.
+    teams:
+      source: seed/out/{run}/teams.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: name, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A team that owns data or reports.
+    principals:
+      source: seed/out/{run}/principals.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: principalType, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A user or group known to the authorization system (OpenFGA).
+    ontology_versions:
+      source: seed/out/{run}/ontology_versions.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: id, type: string, nullable: true}
+      - {name: ontologyId, type: string, nullable: true}
+      - {name: ontologyVersion, type: string, nullable: true}
+      - {name: controlRule, type: string, nullable: true}
+      - {name: thresholdBps, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A version of a business definition used to compute results (scene G).
+    holds:
+      source: seed/out/{run}/holds.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: partyId, type: string, nullable: true}
+      - {name: accountId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A party holds an account.
+    device_use:
+      source: seed/out/{run}/device_use.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: accountId, type: string, nullable: true}
+      - {name: deviceId, type: string, nullable: true}
+      - {name: seenAt, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: An account was seen on a device.
+    confirmations:
+      source: seed/out/{run}/confirmations.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: accountId, type: string, nullable: true}
+      - {name: caseId, type: string, nullable: true}
+      - {name: knownAt, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: An account is linked to a confirmed case.
+    pipeline_inputs:
+      source: seed/out/{run}/pipeline_inputs.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: datasetId, type: string, nullable: true}
+      - {name: pipelineId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A dataset is an input to a pipeline.
+    pipeline_outputs:
+      source: seed/out/{run}/pipeline_outputs.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: pipelineId, type: string, nullable: true}
+      - {name: datasetId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A pipeline produces a dataset.
+    report_feeds:
+      source: seed/out/{run}/report_feeds.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: datasetId, type: string, nullable: true}
+      - {name: reportId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A dataset feeds a report.
+    report_portfolios:
+      source: seed/out/{run}/report_portfolios.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: reportId, type: string, nullable: true}
+      - {name: portfolioId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A report covers a portfolio.
+    report_clients:
+      source: seed/out/{run}/report_clients.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: reportId, type: string, nullable: true}
+      - {name: clientAccountId, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A report covers a client account.
+    backs:
+      source: seed/out/{run}/backs.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: portfolioId, type: string, nullable: true}
+      - {name: clientAccountId, type: string, nullable: true}
+      - {name: shareBps, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A portfolio backs a client account.
+    fga_tuples_principal:
+      source: seed/out/{run}/fga_tuples_principal.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: subjectId, type: string, nullable: true}
+      - {name: objectId, type: string, nullable: true}
+      - {name: relation, type: string, nullable: true}
+      - {name: subjectRelation, type: string, nullable: true}
+      - {name: modelId, type: string, nullable: true}
+      - {name: writtenAt, type: string, nullable: true}
+      - {name: deletedAt, type: string, nullable: true}
+      - {name: delegatedBy, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A copied OpenFGA tuple between principals. A candidate path, not a decision.
+    fga_tuples_portfolio:
+      source: seed/out/{run}/fga_tuples_portfolio.csv
+      columns:
+      - {name: tenant, type: string, nullable: false}
+      - {name: source, type: string, nullable: true}
+      - {name: sourceId, type: string, nullable: true}
+      - {name: version, type: string, nullable: true}
+      - {name: observedAt, type: string, nullable: true}
+      - {name: effectiveFrom, type: string, nullable: true}
+      - {name: effectiveTo, type: string, nullable: true}
+      - {name: run, type: string, nullable: false}
+      - {name: subjectId, type: string, nullable: true}
+      - {name: objectId, type: string, nullable: true}
+      - {name: relation, type: string, nullable: true}
+      - {name: subjectRelation, type: string, nullable: true}
+      - {name: modelId, type: string, nullable: true}
+      - {name: writtenAt, type: string, nullable: true}
+      - {name: deletedAt, type: string, nullable: true}
+      - {name: delegatedBy, type: string, nullable: true}
+      custom:
+        connected_finance:
+          description: A copied OpenFGA tuple on a portfolio. A candidate path, not a decision.
+  data_source_mappings:
+    seed:
+    - type: NODE
+      id: map_party
+      node: party
+      table: parties
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        name: {column: name}
+        partyType: {column: partyType}
+    - type: NODE
+      id: map_account
+      node: account
+      table: accounts
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+    - type: NODE
+      id: map_device
+      node: device
+      table: devices
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        shared: {column: shared}
+    - type: NODE
+      id: map_case
+      node: case
+      table: cases
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        confirmedAt: {column: confirmedAt}
+    - type: NODE
+      id: map_document
+      node: document
+      table: documents
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        scope: {column: scope}
+        published: {column: published}
+    - type: NODE
+      id: map_chunk
+      node: chunk
+      table: chunks
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        page: {column: page}
+        text: {column: text}
+        offsetStart: {column: offsetStart}
+        offsetEnd: {column: offsetEnd}
+        contentHash: {column: contentHash}
+        scope: {column: scope}
+    - type: NODE
+      id: map_security
+      node: security
+      table: securities
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+    - type: NODE
+      id: map_portfolio
+      node: portfolio
+      table: portfolios
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+    - type: NODE
+      id: map_snapshot
+      node: snapshot
+      table: snapshots
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        publishedAt: {column: publishedAt}
+    - type: NODE
+      id: map_position
+      node: position
+      table: positions
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        marketValueMinor: {column: marketValueMinor}
+        units: {column: units}
+        currency: {column: currency}
+    - type: NODE
+      id: map_payment
+      node: payment
+      table: payments
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        eventId: {column: eventId}
+        type: {column: type}
+        amountMinor: {column: amountMinor}
+        currency: {column: currency}
+    - type: NODE
+      id: map_ownership
+      node: ownership
+      table: ownership
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        stakeBps: {column: stakeBps}
+        verifiedControl: {column: verifiedControl}
+        docId: {column: docId}
+        supersedesDocId: {column: supersedesDocId}
+    - type: NODE
+      id: map_price
+      node: price
+      table: prices
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        priceMinor: {column: priceMinor}
+        priceScale: {column: priceScale}
+        currency: {column: currency}
+    - type: NODE
+      id: map_client_account
+      node: client_account
+      table: client_accounts
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+    - type: NODE
+      id: map_dataset
+      node: dataset
+      table: datasets
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        name: {column: name}
+    - type: NODE
+      id: map_pipeline
+      node: pipeline
+      table: pipelines
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        name: {column: name}
+    - type: NODE
+      id: map_report
+      node: report
+      table: reports
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        name: {column: name}
+    - type: NODE
+      id: map_team
+      node: team
+      table: teams
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        name: {column: name}
+    - type: NODE
+      id: map_principal
+      node: principal
+      table: principals
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        principalType: {column: principalType}
+    - type: NODE
+      id: map_ontology_version
+      node: ontology_version
+      table: ontology_versions
+      mode: MERGE
+      identifying_properties: [tenant, id]
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        id: {column: id}
+        ontologyId: {column: ontologyId}
+        ontologyVersion: {column: ontologyVersion}
+        controlRule: {column: controlRule}
+        thresholdBps: {column: thresholdBps}
+    - type: RELATIONSHIP
+      id: map_holds
+      relationship: holds
+      table: holds
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: partyId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: accountId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_sent
+      relationship: sent
+      table: payments
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: payerId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_payment_to
+      relationship: payment_to
+      table: payments
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: payeeId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_payment_supersedes
+      relationship: payment_supersedes
+      table: payments
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: prevVersion}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_used
+      relationship: used
+      table: device_use
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: accountId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: deviceId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        seenAt: {column: seenAt}
+    - type: RELATIONSHIP
+      id: map_confirmed
+      relationship: confirmed
+      table: confirmations
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: accountId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: caseId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        knownAt: {column: knownAt}
+    - type: RELATIONSHIP
+      id: map_ownership_owner
+      relationship: ownership_owner
+      table: ownership
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: ownerId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_ownership_owned
+      relationship: ownership_owned
+      table: ownership
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: ownedId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_ownership_supported_by
+      relationship: ownership_supported_by
+      table: ownership
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: chunkId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_ownership_supersedes
+      relationship: ownership_supersedes
+      table: ownership
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: prevVersion}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_chunk_part_of
+      relationship: chunk_part_of
+      table: chunks
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: documentId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_security_issued_by
+      relationship: security_issued_by
+      table: securities
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: issuerId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_portfolio_has
+      relationship: portfolio_has
+      table: positions
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: portfolioId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_position_in
+      relationship: position_in
+      table: positions
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: securityId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_position_in_snapshot
+      relationship: position_in_snapshot
+      table: positions
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: snapshotId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_price_for
+      relationship: price_for
+      table: prices
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: securityId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_price_in_dataset
+      relationship: price_in_dataset
+      table: prices
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: datasetId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_price_supersedes
+      relationship: price_supersedes
+      table: prices
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: version}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: source, relationship_column: source}
+      - {node_property: sourceId, relationship_column: sourceId}
+      - {node_property: version, relationship_column: prevVersion}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_dataset_input_to
+      relationship: dataset_input_to
+      table: pipeline_inputs
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: datasetId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: pipelineId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_pipeline_produces
+      relationship: pipeline_produces
+      table: pipeline_outputs
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: pipelineId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: datasetId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_dataset_feeds
+      relationship: dataset_feeds
+      table: report_feeds
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: datasetId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: reportId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_report_covers_portfolio
+      relationship: report_covers_portfolio
+      table: report_portfolios
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: reportId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: portfolioId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_report_covers_client
+      relationship: report_covers_client
+      table: report_clients
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: reportId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: clientAccountId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_portfolio_backs
+      relationship: portfolio_backs
+      table: backs
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: portfolioId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: clientAccountId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        shareBps: {column: shareBps}
+    - type: RELATIONSHIP
+      id: map_dataset_owned_by
+      relationship: dataset_owned_by
+      table: datasets
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: ownerTeamId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_report_owned_by
+      relationship: report_owned_by
+      table: reports
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: id}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: ownerTeamId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+    - type: RELATIONSHIP
+      id: map_fga_principal
+      relationship: fga_principal
+      table: fga_tuples_principal
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: subjectId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: objectId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        relation: {column: relation}
+        subjectRelation: {column: subjectRelation}
+        modelId: {column: modelId}
+        writtenAt: {column: writtenAt}
+        deletedAt: {column: deletedAt}
+        delegatedBy: {column: delegatedBy}
+    - type: RELATIONSHIP
+      id: map_fga_portfolio
+      relationship: fga_portfolio
+      table: fga_tuples_portfolio
+      mode: MERGE
+      identifying_properties: [tenant, source, sourceId, version]
+      from_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: subjectId}
+      to_node_identifier:
+      - {node_property: tenant, relationship_column: tenant}
+      - {node_property: id, relationship_column: objectId}
+      properties:
+        tenant: {column: tenant}
+        source: {column: source}
+        sourceId: {column: sourceId}
+        version: {column: version}
+        observedAt: {column: observedAt}
+        effectiveFrom: {column: effectiveFrom}
+        effectiveTo: {column: effectiveTo}
+        run: {column: run}
+        relation: {column: relation}
+        subjectRelation: {column: subjectRelation}
+        modelId: {column: modelId}
+        writtenAt: {column: writtenAt}
+        deletedAt: {column: deletedAt}
+        delegatedBy: {column: delegatedBy}
+  tools:
+    graph_inventory:
+      type: CANONICAL_READ_QUERY
+      name: Graph inventory for a run
+      description: Counts nodes by identifying label for one tenant and run. Used by health checks and golden tests.
+      query: MATCH (n) WHERE n.tenant = $tenant AND n.run = $run RETURN labels(n)[0] AS label, count(*) AS nodes ORDER BY
+        label
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        run:
+          type: STRING
+          description: Exact run ID.
+    party_by_id:
+      type: CANONICAL_READ_QUERY
+      name: Party by ID
+      description: Returns one party in the caller's tenant.
+      query: 'MATCH (p:Party {tenant: $tenant, id: $partyId}) RETURN p.id AS partyId, p.name AS name, p.partyType AS partyType'
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        partyId:
+          type: STRING
+          description: Party identifier.
+    ownership_paths:
+      type: CANONICAL_READ_QUERY
+      name: Ownership paths into a party, as of a time (scene B)
+      description: Walks current ownership assertions upward from one party, at most 6 hops. An assertion is current at asOf
+        when it was observed and effective by then and no superseding version was observed by then. A path stops at the
+        first repeated party and is flagged circular; a 6-hop path whose top still has an owner is flagged truncated.
+        Cumulative stake is rounded half up to whole basis points at each hop. verifiedPrefix is the chain from the top
+        down to the first hop without verified control. Control is never inferred from stakes.
+      query: |-
+        MATCH (t:Party {tenant: $tenant, id: $partyId})
+        MATCH (t) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
+          WHERE a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+            AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
+            AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){1,6} (top:Party)
+        WITH top, reverse([t] + y) AS chain, reverse(a) AS hops
+        WITH top, chain, hops, chain[1..] AS below
+        WHERE size(below) = size(reduce(s = [], p IN below | CASE WHEN p IN s THEN s ELSE s + [p] END))
+        WITH top, chain, hops, top IN below AS circular,
+             [i IN range(0, size(hops) - 1) WHERE NOT hops[i].verifiedControl] AS unverified
+        WITH top, chain, hops, circular, CASE WHEN size(unverified) = 0 THEN size(hops) ELSE unverified[0] END AS verifiedHops
+        WITH top, chain, hops, circular, verifiedHops, [p IN chain | p.id] AS ids
+        RETURN ids AS chain,
+               [h IN hops | {assertionId: h.id, version: h.version, stakeBps: h.stakeBps,
+                             verifiedControl: h.verifiedControl, docId: h.docId, supersedesDocId: h.supersedesDocId,
+                             observedAt: toString(h.observedAt)}] AS hops,
+               reduce(s = 10000, h IN hops | (s * h.stakeBps + 5000) / 10000) AS cumulativeStakeBps,
+               CASE WHEN verifiedHops = 0 THEN [] ELSE ids[0..verifiedHops + 1] END AS verifiedPrefix,
+               circular,
+               size(hops) = 6 AND NOT circular AND EXISTS {
+                 MATCH (top)<-[:OWNED]-(up:OwnershipAssertion)
+                 WHERE up.observedAt <= datetime($asOf) AND up.effectiveFrom <= datetime($asOf)
+                   AND (up.effectiveTo IS NULL OR up.effectiveTo > datetime($asOf))
+                   AND NOT EXISTS { (m:OwnershipAssertion)-[:SUPERSEDES]->(up) WHERE m.observedAt <= datetime($asOf) }
+               } AS truncated
+        ORDER BY size(chain), chain
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        partyId:
+          type: STRING
+          description: Party whose owners are traced.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+        limit:
+          type: INTEGER
+          description: Maximum paths returned (display cap, not traversal cost).
+    payment_as_of:
+      type: CANONICAL_READ_QUERY
+      name: Payment status as of a time (scene A)
+      description: Latest version of a payment known by asOf, its endpoints and the version history. Active only when the
+        latest known version is payment.posted; a reversal keeps the earlier version as evidence.
+      query: |-
+        MATCH (p:Payment {tenant: $tenant, id: $paymentId})
+        WHERE p.observedAt <= datetime($asOf)
+        WITH p ORDER BY p.version DESC
+        WITH collect(p) AS versions
+        WHERE size(versions) > 0
+        WITH versions[0] AS cur, versions
+        OPTIONAL MATCH (payer:Account {tenant: $tenant})-[:SENT]->(cur)
+        OPTIONAL MATCH (cur)-[:TO]->(payee:Account {tenant: $tenant})
+        RETURN cur.id AS paymentId, cur.version AS version, cur.type AS type, cur.type = 'payment.posted' AS active,
+               cur.amountMinor AS amountMinor, cur.currency AS currency, payer.id AS payerId, payee.id AS payeeId,
+               toString(cur.observedAt) AS observedAt, cur.run AS run,
+               [v IN versions | {version: v.version, eventId: v.eventId, type: v.type,
+                                 observedAt: toString(v.observedAt)}] AS history
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        paymentId:
+          type: STRING
+          description: Logical payment identifier.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+    account_prior_cases:
+      type: CANONICAL_READ_QUERY
+      name: Direct prior-case lookup (scene A baseline)
+      description: The incumbent check. Cases confirmed directly on the account; known is false for outcomes confirmed after
+        asOf, which are reported as exclusions and never used.
+      query: |-
+        MATCH (a:Account {tenant: $tenant, id: $accountId})-[c:CONFIRMED]->(k:Case {tenant: $tenant})
+        RETURN k.id AS caseId, toString(c.knownAt) AS knownAt, c.knownAt <= datetime($asOf) AS known
+        ORDER BY caseId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        accountId:
+          type: STRING
+          description: Account checked.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff.
+        limit:
+          type: INTEGER
+          description: Maximum rows.
+    account_device_network:
+      type: CANONICAL_READ_QUERY
+      name: Two-hop device expansion (scene A)
+      description: Devices the account used by asOf, then other accounts on those devices with confirmed cases. Shared devices
+        and devices used by more than maxDeviceDegree accounts are hubs and are not expanded. One row per device with no
+        link, or per (device, linked account, case); known is false for cases confirmed after asOf.
+      query: |-
+        MATCH (a:Account {tenant: $tenant, id: $accountId})-[u1:USED]->(d:Device {tenant: $tenant})
+        WHERE u1.seenAt <= datetime($asOf)
+        WITH a, d, min(u1.seenAt) AS seen
+        WITH a, d, seen, COUNT { (d)<-[u:USED]-(:Account {tenant: $tenant}) WHERE u.seenAt <= datetime($asOf) } AS degree
+        WITH a, d, seen, degree, d.shared OR degree > $maxDeviceDegree AS hub
+        OPTIONAL CALL (a, d, hub) {
+          WITH a, d, hub WHERE NOT hub
+          MATCH (d)<-[u2:USED]-(o:Account {tenant: $tenant})-[c:CONFIRMED]->(k:Case {tenant: $tenant})
+          WHERE o <> a AND u2.seenAt <= datetime($asOf)
+          WITH o, k, min(u2.seenAt) AS linkedSeen, min(c.knownAt) AS knownAt
+          RETURN o, k, linkedSeen, knownAt
+          ORDER BY o.id, k.id
+          LIMIT $limit
+        }
+        RETURN d.id AS deviceId, d.shared AS shared, degree, hub, toString(seen) AS seenAt,
+               o.id AS linkedAccountId, toString(linkedSeen) AS linkedSeenAt, k.id AS caseId,
+               toString(knownAt) AS caseKnownAt, knownAt <= datetime($asOf) AS known
+        ORDER BY deviceId, linkedAccountId, caseId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        accountId:
+          type: STRING
+          description: Account expanded, normally the payer.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff, normally the payment's observedAt.
+        maxDeviceDegree:
+          type: INTEGER
+          description: Devices used by more accounts than this are hubs.
+        limit:
+          type: INTEGER
+          description: Maximum rows.
+    alert_candidate_upsert:
+      type: CANONICAL_WRITE_QUERY
+      name: Raise one alert candidate per payment and rule (scene A)
+      description: Idempotent. Returns created false when the candidate already existed, so a replayed event never opens a
+        second review.
+      query: |-
+        MATCH (p:Payment {tenant: $tenant, source: $paymentSource, sourceId: $paymentId, version: $paymentVersion})
+        OPTIONAL MATCH (existing:AlertCandidate {tenant: $tenant, id: $paymentId + ':' + $rule})
+        WITH p, existing IS NULL AS created
+        MERGE (c:AlertCandidate {tenant: $tenant, id: $paymentId + ':' + $rule})
+          ON CREATE SET c.source = 'alerts', c.sourceId = $paymentId + ':' + $rule, c.version = 1,
+                        c.observedAt = datetime($observedAt), c.effectiveFrom = datetime($observedAt), c.run = $run,
+                        c.paymentId = $paymentId, c.rule = $rule, c.status = 'open', c.caseIds = $caseIds
+        MERGE (c)-[ab:ABOUT {tenant: $tenant, source: 'alerts', sourceId: c.id, version: 1}]->(p)
+          ON CREATE SET ab.observedAt = c.observedAt, ab.effectiveFrom = c.observedAt, ab.run = $run
+        WITH c, created
+        CALL (c) {
+          UNWIND c.caseIds AS caseId
+          MATCH (k:Case {tenant: $tenant, id: caseId})
+          MERGE (c)-[ci:CITES {tenant: $tenant, source: 'alerts', sourceId: c.id + '>' + caseId, version: 1}]->(k)
+            ON CREATE SET ci.observedAt = c.observedAt, ci.effectiveFrom = c.observedAt, ci.run = $run
+        }
+        RETURN c.id AS alertId, created, c.status AS status, c.caseIds AS caseIds
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant of the payment.
+        run:
+          type: STRING
+          description: Run of the payment.
+        paymentSource:
+          type: STRING
+          description: Payment source system.
+        paymentId:
+          type: STRING
+          description: Logical payment identifier.
+        paymentVersion:
+          type: INTEGER
+          description: Payment version evaluated.
+        rule:
+          type: STRING
+          description: Detection rule.
+        caseIds:
+          type: LIST<STRING>
+          description: Prior confirmed cases behind the candidate.
+        observedAt:
+          type: STRING
+          description: When the candidate was raised (ISO 8601 UTC).
+    source_watermarks:
+      type: CANONICAL_READ_QUERY
+      name: Source watermarks for a run
+      description: Feed positions applied to the graph, for sourceWatermarks in API responses.
+      query: |-
+        MATCH (w:SourceWatermark {tenant: '_platform'})
+        WHERE w.run = $run
+        RETURN w.feed AS feed, w.position AS position, toString(w.snapshotAt) AS snapshotAt,
+               toString(w.observedAt) AS appliedAt
+        ORDER BY feed
+      parameters:
+        run:
+          type: STRING
+          description: Exact run ID.
+    alert_candidates:
+      type: CANONICAL_READ_QUERY
+      name: Alert candidates for a payment
+      description: Candidates raised on a payment, with cited cases.
+      query: |-
+        MATCH (c:AlertCandidate {tenant: $tenant, paymentId: $paymentId})
+        RETURN c.id AS alertId, c.rule AS rule, c.status AS status, c.caseIds AS caseIds,
+               toString(c.observedAt) AS raisedAt
+        ORDER BY alertId
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        paymentId:
+          type: STRING
+          description: Logical payment identifier.
+    source_watermark_set:
+      type: CANONICAL_WRITE_QUERY
+      name: Record a feed watermark for a run
+      description: Moves a feed's applied position forward. Never moves it back, so a stale poller cannot rewind.
+      query: |-
+        MERGE (w:SourceWatermark {tenant: '_platform', id: $feed + ':' + $run})
+          ON CREATE SET w.source = 'sync', w.sourceId = $feed + ':' + $run, w.version = 1, w.run = $run, w.feed = $feed,
+                        w.position = $position, w.effectiveFrom = datetime($appliedAt)
+        SET w.position = CASE WHEN $position > w.position THEN $position ELSE w.position END,
+            w.observedAt = datetime($appliedAt),
+            w.snapshotAt = coalesce(w.snapshotAt, datetime($snapshotAt))
+        RETURN w.feed AS feed, w.position AS position
+      parameters:
+        feed:
+          type: STRING
+          description: Feed identifier.
+        run:
+          type: STRING
+          description: Exact run ID.
+        position:
+          type: INTEGER
+          description: Last applied source position.
+        appliedAt:
+          type: STRING
+          description: When the position was applied (ISO 8601 UTC).
+        snapshotAt:
+          type: STRING
+          description: Source time of the bootstrap snapshot (ISO 8601 UTC); kept from the first write.
+    sink_issues:
+      type: CANONICAL_READ_QUERY
+      name: Parked sink events by status
+      description: Events the Kafka sink parked, oldest first, for the retry worker and operators.
+      query: |-
+        MATCH (i:SinkIssue {tenant: '_platform'})
+        WHERE i.status = $status
+        RETURN i.id AS issueId, i.topic AS topic, i.table AS table, i.code AS code, i.problems AS problems,
+               i.payload AS payload, i.attempts AS attempts, i.run AS run
+        ORDER BY i.observedAt, issueId
+        LIMIT $limit
+      parameters:
+        status:
+          type: STRING
+          description: retry, quarantined or resolved.
+        limit:
+          type: INTEGER
+          description: Maximum rows.
+    sink_issue_update:
+      type: CANONICAL_WRITE_QUERY
+      name: Record a retry attempt or close a parked sink event
+      description: Sets status and counts the attempt. A later delivery of the same event re-parks it if it still fails.
+      query: |-
+        MATCH (i:SinkIssue {tenant: '_platform', id: $issueId})
+        SET i.status = $status, i.attempts = i.attempts + $attempted
+        RETURN i.id AS issueId, i.status AS status, i.attempts AS attempts
+      parameters:
+        issueId:
+          type: STRING
+          description: Issue identifier.
+        status:
+          type: STRING
+          description: New status.
+        attempted:
+          type: INTEGER
+          description: 1 when this update records a re-publish, else 0.
