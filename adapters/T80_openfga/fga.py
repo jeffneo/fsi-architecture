@@ -19,6 +19,7 @@ Usage: python -m adapters.T80_openfga.fga sync --run demo42
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -72,8 +73,8 @@ class Fga:
                 raw = r.read()
         except urllib.error.HTTPError as e:
             raise FgaError(f"{method} {path}: HTTP {e.code} {e.read()[:300].decode(errors='replace')}") from e
-        except urllib.error.URLError as e:
-            raise FgaError(f"{method} {path}: OpenFGA unreachable at {self.url} ({e.reason}); run make up") from e
+        except (OSError, http.client.HTTPException) as e:  # refused, reset, timed out, or not an HTTP server
+            raise FgaError(f"{method} {path}: OpenFGA unreachable at {self.url} ({getattr(e, 'reason', e)}); run make up") from e
         return json.loads(raw) if raw else {}
 
     # stores and models -------------------------------------------------------------------------------------------

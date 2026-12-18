@@ -21,6 +21,7 @@ Usage: python -m adapters.T77_trino.federation federate --run demo42
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -80,7 +81,7 @@ def query(sql: str, timeout: float = 120.0) -> tuple[list[str], list[list]]:
                 raise FederationError(f"Trino query exceeded {timeout}s")
             with urllib.request.urlopen(urllib.request.Request(nxt, headers=headers), timeout=30) as r:
                 res = json.loads(r.read())
-    except urllib.error.URLError as e:
+    except (OSError, http.client.HTTPException) as e:  # refused, reset, timed out, or not an HTTP server
         raise FederationError(f"Trino unreachable at {trino_url()} ({e}); run make up PROFILE=flagship") from e
 
 

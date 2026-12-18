@@ -25,6 +25,7 @@ Usage: python -m adapters.T79_datahub.catalog publish --run demo42
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -124,7 +125,7 @@ class DataHub:
                 raw = r.read()
         except urllib.error.HTTPError as e:
             raise CatalogError(f"POST {path}: HTTP {e.code} {e.read()[:400].decode(errors='replace')}") from e
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (OSError, http.client.HTTPException) as e:  # refused, reset, timed out, or not an HTTP server
             raise CatalogError(f"POST {path}: DataHub unreachable at {self.url} ({e}); run make datahub-up") from e
         return json.loads(raw) if raw else {}
 

@@ -19,6 +19,7 @@ Usage: python -m jobs.f_impact.baseline --run demo42 [--price PX7] [--as-of 2026
 from __future__ import annotations
 
 import argparse
+import http.client
 import json
 import os
 import sys
@@ -177,8 +178,8 @@ def graph_answer(price: str, as_of: str, tenant: str) -> dict:
             body = json.loads(r.read())
     except urllib.error.HTTPError as e:
         raise BaselineError(f"gateway: HTTP {e.code} {e.read()[:300].decode(errors='replace')}") from e
-    except urllib.error.URLError as e:
-        raise BaselineError(f"gateway unreachable at {base} ({e.reason}); run make up") from e
+    except (OSError, http.client.HTTPException) as e:  # refused, reset, timed out, or not an HTTP server
+        raise BaselineError(f"gateway unreachable at {base} ({getattr(e, 'reason', e)}); run make up") from e
     return {"ms": _ms(t0), "calls": 1, "body": body}
 
 
