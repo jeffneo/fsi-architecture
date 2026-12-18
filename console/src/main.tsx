@@ -1,10 +1,21 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
-import { App } from './App'
-import './styles.css'
+import { currentUi } from './v2/ui'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Each console brings its own stylesheet, so only the chosen one is loaded.
+async function start() {
+  let Root: ComponentType
+  if (currentUi() === 1) {
+    await import('./styles.css')
+    Root = (await import('./App')).App
+  } else {
+    Root = (await import('./v2/App2')).App2
+  }
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <Root />
+    </StrictMode>,
+  )
+}
+
+void start()

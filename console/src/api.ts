@@ -18,6 +18,8 @@ export interface ViewDef {
   asOf: string | null
   retrieval?: string
   definition?: string | null
+  /** True for a call that changes state (the A replay); false or absent for a read. */
+  mutates?: boolean
 }
 
 export interface SceneDef {

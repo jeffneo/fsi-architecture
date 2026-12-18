@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ComponentType } from 'react'
 import { LiveBackend, listRecordings, loadRecording, type Backend, type Catalog, type J, type RecordingInfo } from './api'
 import { SourceDrawer } from './components'
+import { setUi } from './v2/ui'
 import { when } from './format'
 import { AppContext, type Ctx, type Drawer } from './state'
 import { ControlButton } from './scenes/controls'
@@ -107,6 +108,7 @@ export function App() {
         <header className="top">
           <div className="brand">Connected Finance <span>· Northstar Bank · run {catalog.run}</span></div>
           <StateBar status={status} />
+          <button className="link new-ui" onClick={() => setUi(2)}>New console ✦</button>
           <label className="mode">
             Backend{' '}
             <select value={backend.mode === 'live' ? 'live' : backend.recording!.id} onChange={(e) => pick(e.target.value)}>

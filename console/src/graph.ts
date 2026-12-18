@@ -113,9 +113,9 @@ export function exposure(body: J, groupId?: string | null): Graph {
     b.rel(pf, pos, 'HOLDS')
     b.node(`party:${p.issuerId}`, partyCaption(p.issuerId), COLORS.party)
     b.rel(pos, `party:${p.issuerId}`, 'ISSUED_BY')
-    const chains: string[][] = p.groupPaths?.length ? p.groupPaths : []
+    // The gateway lists each path issuer first (CO, BR, AT); orient it group → … → issuer so CONTROLS points the right way.
+    const chains: string[][] = (p.groupPaths ?? []).map((c: string[]) => (c.length > 1 && c[0] === p.issuerId ? [...c].reverse() : c))
     for (const chain of chains) {
-      // chain runs group → … → issuer
       for (let i = 0; i < chain.length - 1; i++) {
         b.node(`party:${chain[i]}`, partyCaption(chain[i]), COLORS.party)
         b.node(`party:${chain[i + 1]}`, partyCaption(chain[i + 1]), COLORS.party)

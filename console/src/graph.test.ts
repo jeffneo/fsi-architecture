@@ -59,6 +59,15 @@ describe('path viewer graphs', () => {
     expect(g.rels.filter((r) => r.type === 'CONTROLS')).toHaveLength(2)
   })
 
+  it('architecture C: control points from the group to the issuer whichever way the path is listed', () => {
+    const position = { positionId: 'p2', securityId: 'S2', issuerId: 'CO', groupId: 'AT', valueMinor: 1 }
+    const body = (groupPaths: string[][]) => ({ portfolioId: 'FUND1', breaches: [], disputed: [], groups: [], positions: [{ ...position, groupPaths }] })
+    const controls = (g: ReturnType<typeof exposure>) => g.rels.filter((r) => r.type === 'CONTROLS').map((r) => `${r.from}>${r.to}`)
+    const want = ['party:AT>party:BR', 'party:BR>party:CO']
+    expect(controls(exposure(body([['CO', 'BR', 'AT']])))).toEqual(want) // as the gateway sends it
+    expect(controls(exposure(body([['AT', 'BR', 'CO']])))).toEqual(want)
+  })
+
   it('architecture F: lineage, reports, coverage and advisers in one graph', () => {
     const g = incident({
       priceId: 'PX7', securityId: 'S7', currency: 'USD',

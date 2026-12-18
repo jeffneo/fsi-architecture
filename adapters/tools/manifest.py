@@ -160,8 +160,9 @@ def from_contracts() -> dict[str, str]:
 
 def inventory() -> int:
     man = load_manifest()
-    rows = [{k: r[k] for k in ("id", "name", "connectionType", "group", "status", "upstreamVersion",
-                               "lastVerifiedCommit", "evidenceArtifact")} for r in man["adapters"]]
+    rows = [{k: r.get(k) for k in ("id", "name", "connectionType", "group", "status", "upstreamVersion",
+                                   "lastVerifiedCommit", "evidenceArtifact", "dataAndFormat", "valueToTest",
+                                   "discovery")} for r in man["adapters"]]
     INVENTORY.parent.mkdir(parents=True, exist_ok=True)
     INVENTORY.write_text(json.dumps({"generatedFrom": "adapters/manifest.yaml", "integrations": rows}, indent=2) + "\n")
     return len(rows)

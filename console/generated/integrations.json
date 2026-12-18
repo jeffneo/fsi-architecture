@@ -9,7 +9,10 @@
       "status": "live verified",
       "upstreamVersion": "13.8",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T01/"
+      "evidenceArtifact": "evidence/adapters/T01/",
+      "dataAndFormat": "Host inventory JSON host,zone,disk,db.",
+      "valueToTest": "Prevent correlated outages.",
+      "discovery": "Which replicas share a physical failure domain?"
     },
     {
       "id": "T02",
@@ -19,7 +22,10 @@
       "status": "fixture only",
       "upstreamVersion": "6.5.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T02/"
+      "evidenceArtifact": "evidence/adapters/T02/",
+      "dataAndFormat": "Bolt parameters accountId,asOf \u2192 path DTO.",
+      "valueToTest": "Accelerate case assembly.",
+      "discovery": "How many downstream calls build one case?"
     },
     {
       "id": "T03",
@@ -29,7 +35,10 @@
       "status": "fixture only",
       "upstreamVersion": "4.2.1",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T03/"
+      "evidenceArtifact": "evidence/adapters/T03/",
+      "dataAndFormat": "REST JSON caseId,paths[],evidenceIds[].",
+      "valueToTest": "Embed evidence in current review screens.",
+      "discovery": "When do investigators leave the case tool?"
     },
     {
       "id": "T04",
@@ -39,7 +48,10 @@
       "status": "live verified",
       "upstreamVersion": "v1.35.12+k3s1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T04/"
+      "evidenceArtifact": "evidence/adapters/T04/",
+      "dataAndFormat": "Helm YAML pod,PVC,zone,service.",
+      "valueToTest": "Protect review availability during maintenance.",
+      "discovery": "What did the last zone drill miss?"
     },
     {
       "id": "T05",
@@ -49,7 +61,10 @@
       "status": "fixture only",
       "upstreamVersion": "4.4.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T05/"
+      "evidenceArtifact": "evidence/adapters/T05/",
+      "dataAndFormat": "JSON payment envelope keyed by tenant and account.",
+      "valueToTest": "Spot connected mule payments earlier.",
+      "discovery": "Which fraud links arrive too late for intervention?"
     },
     {
       "id": "T06",
@@ -59,7 +74,10 @@
       "status": "fixture only",
       "upstreamVersion": "3.14.7",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T06/"
+      "evidenceArtifact": "evidence/adapters/T06/",
+      "dataAndFormat": "Bolt rows \u2192 pandas account,cutoff,priorNeighbors.",
+      "valueToTest": "Cut manual feature construction.",
+      "discovery": "How often do analysts rebuild the same joins?"
     },
     {
       "id": "T07",
@@ -69,7 +87,10 @@
       "status": "fixture only",
       "upstreamVersion": "18.7",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T07/"
+      "evidenceArtifact": "evidence/adapters/T07/",
+      "dataAndFormat": "SQL party,ownership,outbox \u2192 keyed JSON.",
+      "valueToTest": "Find indirect control during onboarding.",
+      "discovery": "Which reviews stall on nested entities?"
     },
     {
       "id": "T08",
@@ -79,7 +100,10 @@
       "status": "fixture only",
       "upstreamVersion": "4.1.4",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T08/"
+      "evidenceArtifact": "evidence/adapters/T08/",
+      "dataAndFormat": "DataFrame issuer,parent,weight,snapshot.",
+      "valueToTest": "Reveal concentration hidden across funds.",
+      "discovery": "Can you reproduce yesterday\u2019s ultimate exposures?"
     },
     {
       "id": "T09",
@@ -89,7 +113,10 @@
       "status": "live verified",
       "upstreamVersion": "2.50.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T09/"
+      "evidenceArtifact": "evidence/adapters/T09/",
+      "dataAndFormat": "Commit JSON sha,repo,file,release.",
+      "valueToTest": "Locate changes behind report defects.",
+      "discovery": "Can you trace a wrong metric to a commit?"
     },
     {
       "id": "T10",
@@ -99,7 +126,10 @@
       "status": "live verified",
       "upstreamVersion": "3.6.4",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T10/"
+      "evidenceArtifact": "evidence/adapters/T10/",
+      "dataAndFormat": "X.509 PEM \u2192 JSON fingerprint,expiry,endpoint.",
+      "valueToTest": "Avoid certificate-driven service outages.",
+      "discovery": "Which payment APIs share an expiring trust chain?"
     },
     {
       "id": "T11",
@@ -109,7 +139,10 @@
       "status": "live verified",
       "upstreamVersion": "28.3.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T11/"
+      "evidenceArtifact": "evidence/adapters/T11/",
+      "dataAndFormat": "Compose YAML imageDigest,service,fixture.",
+      "valueToTest": "Reproduce incidents before releases.",
+      "discovery": "Can engineering replay a disputed case locally?"
     },
     {
       "id": "T12",
@@ -119,7 +152,10 @@
       "status": "live verified",
       "upstreamVersion": "1.30.9",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T12/"
+      "evidenceArtifact": "evidence/adapters/T12/",
+      "dataAndFormat": "HTTP request caseId,correlationId \u2192 JSON paths.",
+      "valueToTest": "Protect investigator response time.",
+      "discovery": "Which queries exhaust the shared portal?"
     },
     {
       "id": "T13",
@@ -129,7 +165,10 @@
       "status": "live verified",
       "upstreamVersion": "2.580.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T13/"
+      "evidenceArtifact": "evidence/adapters/T13/",
+      "dataAndFormat": "JUnit XML test,build,failedPath.",
+      "valueToTest": "Catch silently broken fraud rules.",
+      "discovery": "Which releases changed historical case outcomes?"
     },
     {
       "id": "T14",
@@ -139,7 +178,10 @@
       "status": "live verified",
       "upstreamVersion": "11.0.30",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T14/"
+      "evidenceArtifact": "evidence/adapters/T14/",
+      "dataAndFormat": "Servlet JSON customerId \u2192 relatedAccounts[].",
+      "valueToTest": "Extend a legacy portal incrementally.",
+      "discovery": "What workflow is blocked by a portal rewrite?"
     },
     {
       "id": "T15",
@@ -149,7 +191,10 @@
       "status": "live verified",
       "upstreamVersion": "2.22.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T15/"
+      "evidenceArtifact": "evidence/adapters/T15/",
+      "dataAndFormat": "Inventory YAML member,role,certRef.",
+      "valueToTest": "Reduce configuration drift.",
+      "discovery": "Which manual failover steps cause delays?"
     },
     {
       "id": "T16",
@@ -159,7 +204,10 @@
       "status": "live verified",
       "upstreamVersion": "3.4.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T16/"
+      "evidenceArtifact": "evidence/adapters/T16/",
+      "dataAndFormat": "DAG run JSON dataset,runId,watermark,status.",
+      "valueToTest": "Prevent incomplete daily reporting.",
+      "discovery": "Can a partial batch reach risk reports?"
     },
     {
       "id": "T17",
@@ -169,7 +217,10 @@
       "status": "live verified",
       "upstreamVersion": "1.20.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T17/"
+      "evidenceArtifact": "evidence/adapters/T17/",
+      "dataAndFormat": "Kafka JSON account,windowEnd,count,revision.",
+      "valueToTest": "Separate rapid movement from connected fraud.",
+      "discovery": "Where do velocity rules miss coordinated activity?"
     },
     {
       "id": "T18",
@@ -179,7 +230,10 @@
       "status": "live verified",
       "upstreamVersion": "5.0.5",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T18/"
+      "evidenceArtifact": "evidence/adapters/T18/",
+      "dataAndFormat": "CQL rows device,account,bucket,expiresAt.",
+      "valueToTest": "Reuse prior activity without full scans.",
+      "discovery": "Which device history is too expensive to query?"
     },
     {
       "id": "T19",
@@ -189,7 +243,10 @@
       "status": "live verified",
       "upstreamVersion": "8.1.4",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T19/"
+      "evidenceArtifact": "evidence/adapters/T19/",
+      "dataAndFormat": "Cache JSON entity,version,asOf,score,ttl.",
+      "valueToTest": "Maintain low latency at authorization peaks.",
+      "discovery": "How stale can a feature safely become?"
     },
     {
       "id": "T20",
@@ -199,7 +256,10 @@
       "status": "live verified",
       "upstreamVersion": "3.17.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T20/"
+      "evidenceArtifact": "evidence/adapters/T20/",
+      "dataAndFormat": "Prometheus text series db,lag_seconds.",
+      "valueToTest": "Detect stale alerts.",
+      "discovery": "Can a healthy database hide a stalled feed?"
     },
     {
       "id": "T21",
@@ -209,7 +269,10 @@
       "status": "live verified",
       "upstreamVersion": "13.4.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T21/"
+      "evidenceArtifact": "evidence/adapters/T21/",
+      "dataAndFormat": "Dashboard JSON panel,query,threshold.",
+      "valueToTest": "Shorten diagnosis of service degradation.",
+      "discovery": "Can operations distinguish slow reads from slow ingestion?"
     },
     {
       "id": "T22",
@@ -219,7 +282,10 @@
       "status": "live verified",
       "upstreamVersion": "3.10.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T22/"
+      "evidenceArtifact": "evidence/adapters/T22/",
+      "dataAndFormat": "Search JSON docId,score,entityIds,acl.",
+      "valueToTest": "Expose links buried in claim notes.",
+      "discovery": "How often do reviewers search aliases manually?"
     },
     {
       "id": "T23",
@@ -229,7 +295,10 @@
       "status": "live verified",
       "upstreamVersion": "3.4.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T23/"
+      "evidenceArtifact": "evidence/adapters/T23/",
+      "dataAndFormat": "HDFS Parquet obligor,facility,vintage.",
+      "valueToTest": "Recover historical borrower relationships.",
+      "discovery": "How much pre-migration exposure is invisible?"
     },
     {
       "id": "T24",
@@ -239,7 +308,10 @@
       "status": "fixture only",
       "upstreamVersion": "1.12.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T24/"
+      "evidenceArtifact": "evidence/adapters/T24/",
+      "dataAndFormat": "Iceberg snapshot ID plus fund,security,weight.",
+      "valueToTest": "Reproduce investment decisions.",
+      "discovery": "Can you replay a holdings revision exactly?"
     },
     {
       "id": "T25",
@@ -249,7 +321,10 @@
       "status": "fixture only",
       "upstreamVersion": null,
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T25/"
+      "evidenceArtifact": "evidence/adapters/T25/",
+      "dataAndFormat": "Parquet tradeId,isin,amountMinor,currency.",
+      "valueToTest": "Reduce manual exposure reconciliation.",
+      "discovery": "Where do identifiers drift between files?"
     },
     {
       "id": "T26",
@@ -259,7 +334,10 @@
       "status": "live verified",
       "upstreamVersion": "1.14.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T26/"
+      "evidenceArtifact": "evidence/adapters/T26/",
+      "dataAndFormat": "Avro record eventId,payer,payee,schemaVersion.",
+      "valueToTest": "Prevent silent loss of payment links.",
+      "discovery": "How are schema changes detected before deployment?"
     },
     {
       "id": "T27",
@@ -269,7 +347,10 @@
       "status": "live verified",
       "upstreamVersion": "4.24.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T27/"
+      "evidenceArtifact": "evidence/adapters/T27/",
+      "dataAndFormat": "ISO 20022 XML messageId,endToEndId \u2192 JSON.",
+      "valueToTest": "Trace repairs across payment rails.",
+      "discovery": "Can you distinguish a retry from a reversal?"
     },
     {
       "id": "T28",
@@ -279,7 +360,10 @@
       "status": "live verified",
       "upstreamVersion": "4.1.4",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T28/"
+      "evidenceArtifact": "evidence/adapters/T28/",
+      "dataAndFormat": "AMQP JSON merchant,payoutToken,eventId.",
+      "valueToTest": "Expose repeat merchant fraud.",
+      "discovery": "Can redeliveries create duplicate reviews?"
     },
     {
       "id": "T29",
@@ -289,7 +373,10 @@
       "status": "live verified",
       "upstreamVersion": "3.2.29",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T29/"
+      "evidenceArtifact": "evidence/adapters/T29/",
+      "dataAndFormat": "HTTP health JSON replica,ready,snapshot.",
+      "valueToTest": "Keep investigation queues available.",
+      "discovery": "Do health checks detect outdated replicas?"
     },
     {
       "id": "T30",
@@ -299,7 +386,10 @@
       "status": "live verified",
       "upstreamVersion": "0.167.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T30/"
+      "evidenceArtifact": "evidence/adapters/T30/",
+      "dataAndFormat": "OTLP spans service,peer,traceId,duration.",
+      "valueToTest": "Trace incident impact across applications.",
+      "discovery": "Which downstream consumers are undocumented?"
     },
     {
       "id": "T31",
@@ -309,7 +399,10 @@
       "status": "fixture only",
       "upstreamVersion": "3.1.2",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T31/"
+      "evidenceArtifact": "evidence/adapters/T31/",
+      "dataAndFormat": "DataFrame security,ultimateParent,weight.",
+      "valueToTest": "Prevent overstated concentration.",
+      "discovery": "How are many-to-many joins reconciled?"
     },
     {
       "id": "T32",
@@ -319,7 +412,10 @@
       "status": "fixture only",
       "upstreamVersion": "2.5.5",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T32/"
+      "evidenceArtifact": "evidence/adapters/T32/",
+      "dataAndFormat": "NPY vector plus issuer-index CSV.",
+      "valueToTest": "Align portfolio shocks across desks.",
+      "discovery": "Which scenarios fail because issuer keys differ?"
     },
     {
       "id": "T33",
@@ -329,7 +425,10 @@
       "status": "live verified",
       "upstreamVersion": "0.11.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T33/"
+      "evidenceArtifact": "evidence/adapters/T33/",
+      "dataAndFormat": "IPYNB plus cutoff and query hash JSON.",
+      "valueToTest": "Make investment research reproducible.",
+      "discovery": "Can a reviewer reproduce the result next quarter?"
     },
     {
       "id": "T34",
@@ -339,7 +438,10 @@
       "status": "live verified",
       "upstreamVersion": "1.10.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T34/"
+      "evidenceArtifact": "evidence/adapters/T34/",
+      "dataAndFormat": "Feature matrix X and label vector y.",
+      "valueToTest": "Validate incremental detection power.",
+      "discovery": "How well does the score work on new networks?"
     },
     {
       "id": "T35",
@@ -349,7 +451,10 @@
       "status": "fixture only",
       "upstreamVersion": "3.4.1",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T35/"
+      "evidenceArtifact": "evidence/adapters/T35/",
+      "dataAndFormat": "DMatrix account-level features \u2192 score CSV.",
+      "valueToTest": "Raise confirmed fraud yield.",
+      "discovery": "Which losses survive your current model?"
     },
     {
       "id": "T36",
@@ -359,7 +464,10 @@
       "status": "fixture only",
       "upstreamVersion": "2.16.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T36/"
+      "evidenceArtifact": "evidence/adapters/T36/",
+      "dataAndFormat": "Tensor edge_index[2,E],x[N,F],labels.",
+      "valueToTest": "Test learned network signals.",
+      "discovery": "Do complex models beat simple neighbor counts?"
     },
     {
       "id": "T37",
@@ -369,7 +477,10 @@
       "status": "live verified",
       "upstreamVersion": "4.6.2",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T37/"
+      "evidenceArtifact": "evidence/adapters/T37/",
+      "dataAndFormat": "Parquet policy,site,exposure,group.",
+      "valueToTest": "Quantify shared catastrophe exposure.",
+      "discovery": "Which shared providers escape geographic aggregation?"
     },
     {
       "id": "T38",
@@ -379,7 +490,10 @@
       "status": "live verified",
       "upstreamVersion": "1.18.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T38/"
+      "evidenceArtifact": "evidence/adapters/T38/",
+      "dataAndFormat": "CSR matrix borrower,guarantor,cap.",
+      "valueToTest": "Estimate effects of guarantor distress.",
+      "discovery": "Which support assumptions drive losses?"
     },
     {
       "id": "T39",
@@ -389,7 +503,10 @@
       "status": "fixture only",
       "upstreamVersion": "@neo4j-nvl/react, base and interaction-handlers 2.1.2; React 19.3.1",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T39/"
+      "evidenceArtifact": "evidence/adapters/T39/",
+      "dataAndFormat": "NVL nodes and relationships JSON with evidence IDs.",
+      "valueToTest": "Speed analyst validation.",
+      "discovery": "Can reviewers explain an alert without another tool?"
     },
     {
       "id": "T40",
@@ -399,7 +516,10 @@
       "status": "fixture only",
       "upstreamVersion": "Angular 21 component input/output conventions; Neo4j Visualization Library (NVL) node/relationship shape",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T40/"
+      "evidenceArtifact": "evidence/adapters/T40/",
+      "dataAndFormat": "TypeScript component input claimId,paths[].",
+      "valueToTest": "Reduce adjuster handoffs.",
+      "discovery": "Which links require a specialist today?"
     },
     {
       "id": "T41",
@@ -409,7 +529,10 @@
       "status": "live verified",
       "upstreamVersion": "25.6.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T41/"
+      "evidenceArtifact": "evidence/adapters/T41/",
+      "dataAndFormat": "HTTP JSON party,scope \u2192 permitted paths.",
+      "valueToTest": "Consolidate fragmented lookups.",
+      "discovery": "How many services participate in a customer lookup?"
     },
     {
       "id": "T42",
@@ -419,7 +542,10 @@
       "status": "live verified",
       "upstreamVersion": "7.1.2",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T42/"
+      "evidenceArtifact": "evidence/adapters/T42/",
+      "dataAndFormat": "Typed GraphQL selection issuer,parents,claims.",
+      "valueToTest": "Limit frontend integration defects.",
+      "discovery": "Which UI changes break evidence displays?"
     },
     {
       "id": "T43",
@@ -429,7 +555,10 @@
       "status": "live verified",
       "upstreamVersion": "26.8.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T43/"
+      "evidenceArtifact": "evidence/adapters/T43/",
+      "dataAndFormat": "OIDC JWT sub,aud,groups,exp.",
+      "valueToTest": "Reduce cross-team data exposure.",
+      "discovery": "How fast do revoked permissions take effect?"
     },
     {
       "id": "T44",
@@ -439,7 +568,10 @@
       "status": "live verified",
       "upstreamVersion": "1.23.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T44/"
+      "evidenceArtifact": "evidence/adapters/T44/",
+      "dataAndFormat": "Policy JSON subject,case,purpose \u2192 allowedIds.",
+      "valueToTest": "Enforce information barriers.",
+      "discovery": "Could an intermediary reveal a restricted mandate?"
     },
     {
       "id": "T45",
@@ -449,7 +581,10 @@
       "status": "live verified",
       "upstreamVersion": "10.5p1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T45/"
+      "evidenceArtifact": "evidence/adapters/T45/",
+      "dataAndFormat": "SFTP CSV obligor,asset,lien plus signed manifest.",
+      "valueToTest": "Make external data auditable.",
+      "discovery": "How are missing servicer files discovered?"
     },
     {
       "id": "T46",
@@ -459,7 +594,10 @@
       "status": "fixture only",
       "upstreamVersion": "Argo CD 3.x Application CRD (argoproj.io/v1alpha1)",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T46/"
+      "evidenceArtifact": "evidence/adapters/T46/",
+      "dataAndFormat": "Application YAML revision,cluster,chart.",
+      "valueToTest": "Trace deployments behind service disruption.",
+      "discovery": "Who can prove which release was running?"
     },
     {
       "id": "T47",
@@ -469,7 +607,10 @@
       "status": "live verified",
       "upstreamVersion": "1.32.2",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T47/"
+      "evidenceArtifact": "evidence/adapters/T47/",
+      "dataAndFormat": "Mesh YAML serviceAccount,destination,policy.",
+      "valueToTest": "Reduce unauthorized service reachability.",
+      "discovery": "Which applications can bypass the case API?"
     },
     {
       "id": "T48",
@@ -479,7 +620,10 @@
       "status": "live verified",
       "upstreamVersion": "1.10.7",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T48/"
+      "evidenceArtifact": "evidence/adapters/T48/",
+      "dataAndFormat": "HCL network,volume,zone \u2192 sanitized plan JSON.",
+      "valueToTest": "Expose recovery environment gaps.",
+      "discovery": "Are primary and backup networks actually independent?"
     },
     {
       "id": "T49",
@@ -489,7 +633,10 @@
       "status": "live verified",
       "upstreamVersion": "3.8.4",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T49/"
+      "evidenceArtifact": "evidence/adapters/T49/",
+      "dataAndFormat": "POM XML plus CycloneDX JSON component,version.",
+      "valueToTest": "Shorten vulnerability remediation.",
+      "discovery": "Which live workloads contain that dependency?"
     },
     {
       "id": "T50",
@@ -499,7 +646,10 @@
       "status": "fixture only",
       "upstreamVersion": "OKD 4.20 (4.20.0-okd-scos.11); Neo4j Helm chart values (neo4j/neo4j)",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T50/"
+      "evidenceArtifact": "evidence/adapters/T50/",
+      "dataAndFormat": "Helm values YAML storageClass,uid,route.",
+      "valueToTest": "Reuse an existing bank platform.",
+      "discovery": "Which cluster policies prevent stateful deployment?"
     },
     {
       "id": "T51",
@@ -509,7 +659,10 @@
       "status": "live verified",
       "upstreamVersion": "1.44.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T51/"
+      "evidenceArtifact": "evidence/adapters/T51/",
+      "dataAndFormat": "CSV trade,curve,quote,valuationDate \u2192 NPV.",
+      "valueToTest": "Reduce unnecessary recalculation.",
+      "discovery": "How many unaffected books rerun after one quote fix?"
     },
     {
       "id": "T52",
@@ -519,7 +672,10 @@
       "status": "live verified",
       "upstreamVersion": "1.8.18.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T52/"
+      "evidenceArtifact": "evidence/adapters/T52/",
+      "dataAndFormat": "ORE XML portfolios plus exposure CSV nettingSet,EPE.",
+      "valueToTest": "Identify correlated collateral risk.",
+      "discovery": "Where is collateral issued by the borrower group?"
     },
     {
       "id": "T53",
@@ -529,7 +685,10 @@
       "status": "live verified",
       "upstreamVersion": "5.6.2",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T53/"
+      "evidenceArtifact": "evidence/adapters/T53/",
+      "dataAndFormat": "Model metadata JSON class,property,sourceColumn.",
+      "valueToTest": "Trace disputed figures to source.",
+      "discovery": "Can a risk owner trace semantic mappings across teams?"
     },
     {
       "id": "T54",
@@ -539,7 +698,10 @@
       "status": "live verified",
       "upstreamVersion": "7.13.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T54/"
+      "evidenceArtifact": "evidence/adapters/T54/",
+      "dataAndFormat": "Versioned CDM JSON event,priorState,parties.",
+      "valueToTest": "Reconstruct split or novated trades.",
+      "discovery": "Which lifecycle breaks survive ID matching?"
     },
     {
       "id": "T55",
@@ -549,7 +711,10 @@
       "status": "live verified",
       "upstreamVersion": "2.2.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T55/"
+      "evidenceArtifact": "evidence/adapters/T55/",
+      "dataAndFormat": "FDC3 instrument context JSON id.ISIN.",
+      "valueToTest": "Surface issuer risk in a trader desktop.",
+      "discovery": "How many screens must traders consult?"
     },
     {
       "id": "T56",
@@ -559,7 +724,10 @@
       "status": "live verified",
       "upstreamVersion": "1.15.1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T56/"
+      "evidenceArtifact": "evidence/adapters/T56/",
+      "dataAndFormat": "FIX tag-value 11,17,37,39,55,150.",
+      "valueToTest": "Rebuild execution history across venues.",
+      "discovery": "What delays reconstruction after an exchange incident?"
     },
     {
       "id": "T57",
@@ -569,7 +737,10 @@
       "status": "live verified",
       "upstreamVersion": "3.0.2",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T57/"
+      "evidenceArtifact": "evidence/adapters/T57/",
+      "dataAndFormat": "FIX tags 11,41,17,32 \u2192 Java event DTO.",
+      "valueToTest": "Resolve partial fills and amendments.",
+      "discovery": "How are replacement orders tied to original fills?"
     },
     {
       "id": "T58",
@@ -579,7 +750,10 @@
       "status": "live verified",
       "upstreamVersion": "1.54.4",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T58/"
+      "evidenceArtifact": "evidence/adapters/T58/",
+      "dataAndFormat": "Binary replay stream session,position,orderId.",
+      "valueToTest": "Investigate ordering gaps without delaying execution.",
+      "discovery": "What is the capture latency budget?"
     },
     {
       "id": "T59",
@@ -589,7 +763,10 @@
       "status": "live verified",
       "upstreamVersion": "2.12.78",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T59/"
+      "evidenceArtifact": "evidence/adapters/T59/",
+      "dataAndFormat": "Java trade,curve,marketDataId \u2192 sensitivity CSV.",
+      "valueToTest": "Prioritize affected valuation reruns.",
+      "discovery": "Which trades depend on a corrected fixing?"
     },
     {
       "id": "T60",
@@ -599,7 +776,10 @@
       "status": "live verified",
       "upstreamVersion": "13.0.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T60/"
+      "evidenceArtifact": "evidence/adapters/T60/",
+      "dataAndFormat": "Java multimap orderKey \u2192 fill records.",
+      "valueToTest": "Preserve partial-fill evidence at high volumes.",
+      "discovery": "Which aggregations discard execution detail?"
     },
     {
       "id": "T61",
@@ -609,7 +789,10 @@
       "status": "live verified",
       "upstreamVersion": "43.3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T61/"
+      "evidenceArtifact": "evidence/adapters/T61/",
+      "dataAndFormat": "Tick table symbol,time,issuer \u2192 flagged row delta.",
+      "valueToTest": "Spot real-time portfolio events.",
+      "discovery": "How soon do analysts see indirect exposures?"
     },
     {
       "id": "T62",
@@ -619,7 +802,10 @@
       "status": "live verified",
       "upstreamVersion": "1.15.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T62/"
+      "evidenceArtifact": "evidence/adapters/T62/",
+      "dataAndFormat": "REST JSON client,loan,guarantor,group.",
+      "valueToTest": "Expose connected facilities.",
+      "discovery": "Are guarantors visible across branches?"
     },
     {
       "id": "T63",
@@ -629,7 +815,10 @@
       "status": "fixture only",
       "upstreamVersion": "Mifos X web-app over Apache Fineract 1.15.0 REST API v1 (clients, datatables)",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T63/"
+      "evidenceArtifact": "evidence/adapters/T63/",
+      "dataAndFormat": "Portal JSON clientId,verifiedHousehold,consent.",
+      "valueToTest": "Prevent duplicate obligations and mistaken merges.",
+      "discovery": "How are shared family devices handled?"
     },
     {
       "id": "T64",
@@ -639,7 +828,10 @@
       "status": "live verified",
       "upstreamVersion": "1.76.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T64/"
+      "evidenceArtifact": "evidence/adapters/T64/",
+      "dataAndFormat": "CALM JSON nodes,relationships,unique-id.",
+      "valueToTest": "Detect undocumented critical dependencies.",
+      "discovery": "Where does declared architecture differ from traffic?"
     },
     {
       "id": "T65",
@@ -649,7 +841,10 @@
       "status": "fixture only",
       "upstreamVersion": "FINOS Common Cloud Controls catalog layout (2025 releases)",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T65/"
+      "evidenceArtifact": "evidence/adapters/T65/",
+      "dataAndFormat": "Control CSV controlId,service,evidenceId,owner.",
+      "valueToTest": "Reduce repeated evidence collection.",
+      "discovery": "Which controls depend on expired evidence?"
     },
     {
       "id": "T66",
@@ -659,7 +854,10 @@
       "status": "live verified",
       "upstreamVersion": "v2.2.10-k3s1",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T66/"
+      "evidenceArtifact": "evidence/adapters/T66/",
+      "dataAndFormat": "Runtime JSON digest,pod,node,time.",
+      "valueToTest": "Locate deployed vulnerable images.",
+      "discovery": "Which running workloads differ from deployment manifests?"
     },
     {
       "id": "T67",
@@ -669,7 +867,10 @@
       "status": "fixture only",
       "upstreamVersion": "libvirt 11.9 domain XML; KVM/QEMU 9.2",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T67/"
+      "evidenceArtifact": "evidence/adapters/T67/",
+      "dataAndFormat": "Inventory JSON vm,host,zone,observedAt.",
+      "valueToTest": "Detect co-located recovery replicas.",
+      "discovery": "When was placement last verified?"
     },
     {
       "id": "T68",
@@ -679,7 +880,10 @@
       "status": "live verified",
       "upstreamVersion": "21.0.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T68/"
+      "evidenceArtifact": "evidence/adapters/T68/",
+      "dataAndFormat": "Compile commands JSON plus ELF library inventory.",
+      "valueToTest": "Find vulnerable trading binaries.",
+      "discovery": "Which releases still embed an obsolete library?"
     },
     {
       "id": "T69",
@@ -689,7 +893,10 @@
       "status": "fixture only",
       "upstreamVersion": "1.24.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T69/"
+      "evidenceArtifact": "evidence/adapters/T69/",
+      "dataAndFormat": "JSON question,chunkId,sourceSpan,pathIds.",
+      "valueToTest": "Ground issuer research in evidence.",
+      "discovery": "Which answers require joining filings to private holdings?"
     },
     {
       "id": "T70",
@@ -699,7 +906,10 @@
       "status": "live verified",
       "upstreamVersion": "2026.11.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T70/"
+      "evidenceArtifact": "evidence/adapters/T70/",
+      "dataAndFormat": "Change stream cursor,operation,entityKey,version.",
+      "valueToTest": "Refresh case queues after a graph correction.",
+      "discovery": "What happens when a downstream consumer misses a delete?"
     },
     {
       "id": "T71",
@@ -709,7 +919,10 @@
       "status": "configured",
       "upstreamVersion": "2026.11.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T71/"
+      "evidenceArtifact": "evidence/adapters/T71/",
+      "dataAndFormat": "Projection node IDs and typed edge pairs \u2192 componentId.",
+      "valueToTest": "Group related alerts for review.",
+      "discovery": "How many separate alerts describe one network?"
     },
     {
       "id": "T72",
@@ -719,7 +932,10 @@
       "status": "live verified",
       "upstreamVersion": "23.26.4.0.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T72/"
+      "evidenceArtifact": "evidence/adapters/T72/",
+      "dataAndFormat": "Oracle NUMBER and VARCHAR2 facility rows \u2192 JDBC snapshot.",
+      "valueToTest": "Unify lending exposure across divisions.",
+      "discovery": "Which borrower groups span separate loan books?"
     },
     {
       "id": "T73",
@@ -729,7 +945,10 @@
       "status": "fixture only",
       "upstreamVersion": "Db2 12.1 (LUW) JDBC metadata conventions; EBCDIC CCSID 37/500",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T73/"
+      "evidenceArtifact": "evidence/adapters/T73/",
+      "dataAndFormat": "Db2 DECIMAL balances and CHAR account IDs \u2192 JDBC extract.",
+      "valueToTest": "Include mainframe relationships in investigations.",
+      "discovery": "Are padded legacy keys causing missed joins?"
     },
     {
       "id": "T74",
@@ -739,7 +958,10 @@
       "status": "blocked",
       "upstreamVersion": null,
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T74/"
+      "evidenceArtifact": "evidence/adapters/T74/",
+      "dataAndFormat": "Databricks Spark DataFrame runId,positionId,issuer.",
+      "valueToTest": "Reuse governed feature pipelines.",
+      "discovery": "Can model owners retrieve graph features in existing jobs?"
     },
     {
       "id": "T75",
@@ -749,7 +971,10 @@
       "status": "fixture only",
       "upstreamVersion": "Snowflake unload to internal stage, Parquet (as documented in 2026); no product version was available to check",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T75/"
+      "evidenceArtifact": "evidence/adapters/T75/",
+      "dataAndFormat": "Snowflake view portfolio,issuer,weight \u2192 staged Parquet.",
+      "valueToTest": "Expose hidden ownership concentration.",
+      "discovery": "Which hierarchy changes cause warehouse query rewrites?"
     },
     {
       "id": "T76",
@@ -759,7 +984,10 @@
       "status": "live verified",
       "upstreamVersion": "9.6.0",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T76/"
+      "evidenceArtifact": "evidence/adapters/T76/",
+      "dataAndFormat": "Elasticsearch JSON hits \\_id,partyId,offset,acl.",
+      "valueToTest": "Find related cases across narrative records.",
+      "discovery": "Can reviewers move directly from a hit to its evidence?"
     },
     {
       "id": "T77",
@@ -769,7 +997,10 @@
       "status": "fixture only",
       "upstreamVersion": "484",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T77/"
+      "evidenceArtifact": "evidence/adapters/T77/",
+      "dataAndFormat": "Trino SQL result rows securityId,portfolioId,units,priceMinor,sourceCatalog \u2192 Bolt batch.",
+      "valueToTest": "Connect distributed holdings without copying every table.",
+      "discovery": "Which questions need a join across systems that no single warehouse holds?"
     },
     {
       "id": "T78",
@@ -779,7 +1010,10 @@
       "status": "blocked",
       "upstreamVersion": null,
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T78/"
+      "evidenceArtifact": "evidence/adapters/T78/",
+      "dataAndFormat": "Denodo virtual view over JDBC, or Neo4j exposed to Denodo as a JDBC source.",
+      "valueToTest": "Reuse an existing virtualization layer and its governance.",
+      "discovery": "Which views do business users already trust?"
     },
     {
       "id": "T79",
@@ -789,7 +1023,10 @@
       "status": "fixture only",
       "upstreamVersion": "v1.9.1",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T79/"
+      "evidenceArtifact": "evidence/adapters/T79/",
+      "dataAndFormat": "DataHub GraphQL or metadata change events: dataset,field,dataJob,dashboard,owner,upstreams.",
+      "valueToTest": "Find every report and owner downstream of a bad value.",
+      "discovery": "How complete is column-level lineage in the current catalog?"
     },
     {
       "id": "T80",
@@ -799,7 +1036,10 @@
       "status": "fixture only",
       "upstreamVersion": "v1.23.1",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T80/"
+      "evidenceArtifact": "evidence/adapters/T80/",
+      "dataAndFormat": "OpenFGA tuples user,relation,object plus authorization model ID \u2192 graph edges. Check request \u2192 allowed.",
+      "valueToTest": "Answer who could see an affected record, with an auditable reason.",
+      "discovery": "How long does an entitlement review for one incident take today?"
     },
     {
       "id": "T81",
@@ -809,7 +1049,10 @@
       "status": "configured",
       "upstreamVersion": "3.0.0",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T81/"
+      "evidenceArtifact": "evidence/adapters/T81/",
+      "dataAndFormat": "YAML or JSON model document with nodes, relationships, properties, constraints, data source mappings and tools.",
+      "valueToTest": "Stop schema drift between ingestion, queries and AI tools.",
+      "discovery": "Where is the graph model written down today, and who approves changes?"
     },
     {
       "id": "T82",
@@ -819,7 +1062,10 @@
       "status": "fixture only",
       "upstreamVersion": "spec 0.3.0.dev0 (apache/ossie@42f87ad); converters apache/ossie-converters@a94596d",
       "lastVerifiedCommit": null,
-      "evidenceArtifact": "evidence/adapters/T82/"
+      "evidenceArtifact": "evidence/adapters/T82/",
+      "dataAndFormat": "Ossie ontology (concepts, relationships, requires, derived_by), mapping document and semantic model (datasets, fields, relationships, metrics) as YAML.",
+      "valueToTest": "Give BI, the graph and AI assistants one definition of each business metric.",
+      "discovery": "Which metric definitions disagree between BI tools today?"
     },
     {
       "id": "T83",
@@ -829,7 +1075,10 @@
       "status": "live verified",
       "upstreamVersion": "master_2026Q3",
       "lastVerifiedCommit": "9e579f5777b5",
-      "evidenceArtifact": "evidence/adapters/T83/"
+      "evidenceArtifact": "evidence/adapters/T83/",
+      "dataAndFormat": "FIBO OWL modules \u2192 LinkML \u2192 Ossie concepts carrying FIBO IRIs.",
+      "valueToTest": "Reuse an industry vocabulary instead of inventing one.",
+      "discovery": "Which internal definitions differ from the industry standard, and why?"
     }
   ]
 }
