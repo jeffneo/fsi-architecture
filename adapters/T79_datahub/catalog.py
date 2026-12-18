@@ -1,4 +1,4 @@
-"""Scene F catalog through DataHub (T79): metadata change proposals in, GraphQL out.
+"""Architecture F catalog through DataHub (T79): metadata change proposals in, GraphQL out.
 
 DataHub owns the catalog. This adapter:
 1. publishes the run's catalog (the f-pricing fixture, standing in for what a customer's DataHub already holds) as

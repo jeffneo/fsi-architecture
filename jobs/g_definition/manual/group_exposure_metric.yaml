@@ -1,4 +1,4 @@
-# Hand-maintained BI metric definition (scene G manual baseline), in the shape a semantic-layer or BI tool keeps it:
+# Hand-maintained BI metric definition (architecture G manual baseline), in the shape a semantic-layer or BI tool keeps it:
 # a measure, a dimension and the hierarchy the dimension rolls up through, with its own copy of the control rule.
 # jobs/g_definition/baseline.py renders it to SQL, standing in for the BI tool. Edited by hand by the BI team.
 metric: group_exposure_minor

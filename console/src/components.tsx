@@ -76,7 +76,7 @@ export function Toggle({ options, value, onChange }: { options: { id: string; la
   )
 }
 
-// ---------- scene frame ----------
+// ---------- architecture frame ----------
 export function Frame({
   scene,
   persona,
@@ -99,7 +99,7 @@ export function Frame({
     <section className="scene">
       <header className="scene-head">
         <div>
-          <div className="scene-id">Scene {scene} · {s.team}</div>
+          <div className="scene-id">Architecture {scene} · {s.team}</div>
           <h1>{s.title}</h1>
           <div className="decision">Decision: {s.decision}</div>
         </div>
@@ -111,7 +111,7 @@ export function Frame({
               <input type="checkbox" checked={showBaseline} onChange={(e) => setShowBaseline(e.target.checked)} /> Baseline beside graph
             </label>
             {r && (
-              <button className="link" onClick={() => setDrawer({ title: `Scene ${scene}: sources and envelope`, result: r })}>
+              <button className="link" onClick={() => setDrawer({ title: `Architecture ${scene}: sources and envelope`, result: r })}>
                 Sources ▸
               </button>
             )}
@@ -265,7 +265,7 @@ export function SourceDrawer() {
   if (!drawer) return null
   const b = drawer.result.body
   const env: [string, ReactNode][] = [
-    ['Backend', drawer.result.backend === 'recorded' ? 'recorded fallback' : 'live gateway'],
+    ['Backend', drawer.result.backend === 'recorded' ? 'recorded run' : 'live gateway'],
     ['requestId', b.requestId],
     ['snapshotId', b.snapshotId],
     ['ontology', `${b.ontologyId} ${b.ontologyVersion}`],

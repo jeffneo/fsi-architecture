@@ -11,15 +11,15 @@ import java.util.TreeSet;
 import org.springframework.stereotype.Component;
 
 /**
- * Scene G: GET /ontology/diff. Two business definitions of control, compared as of one date.
+ * Architecture G: GET /ontology/diff. Two business definitions of control, compared as of one date.
  *
  * <ul>
  *   <li>changes: the concepts, constraints, canonical queries and Ossie metrics that differ, each with both values,
  *       from the definitions' Ossie documents as the T82 bridge describes them (graph/generated/definitions.json);</li>
- *   <li>dependents: the canonical tools that read the definition (they take a definitionId parameter) and, per scene,
- *       whether any tool the scene runs is one of them;</li>
- *   <li>results: every scene that reads the definition answers its probe question (definitions.json probes) under
- *       both definitions, recomputed now from the graph, with both values and whether it moved. A scene that reads no
+ *   <li>dependents: the canonical tools that read the definition (they take a definitionId parameter) and, per architecture,
+ *       whether any tool the architecture runs is one of them;</li>
+ *   <li>results: every architecture that reads the definition answers its probe question (definitions.json probes) under
+ *       both definitions, recomputed now from the graph, with both values and whether it moved. An architecture that reads no
  *       definition is reported as such, not recomputed: no input it has can change;</li>
  *   <li>exclusions: every lossy conversion the bridge reported for either definition.</li>
  * </ul>
@@ -116,7 +116,7 @@ public class OntologyDiff {
                     "toolsReadingDefinition", uses);
             if (uses.isEmpty()) {
                 r.put("moved", false);
-                r.put("note", "no tool this scene runs takes a definition, so no definition change can move it");
+                r.put("note", "no tool this architecture runs takes a definition, so no definition change can move it");
                 unmoved.add(scene);
             } else {
                 Map<String, Object> probe = (Map<String, Object>) probes.get(scene);
@@ -158,7 +158,7 @@ public class OntologyDiff {
     }
 
     /**
-     * One scene's probe answer under one definition: result holds the values the scene's answer depends on (compared
+     * One architecture's probe answer under one definition: result holds the values the architecture's answer depends on (compared
      * for moved); stated holds what the answer says about itself (definition, answer text), shown but not compared.
      */
     @SuppressWarnings("unchecked")
@@ -200,7 +200,7 @@ public class OntologyDiff {
                             "calculation", calc, "paths", paths),
                             "stated", Scenes.ordered("definitionId", definitionId(e), "answer", e.get("answer")));
                 }
-                default -> throw new IllegalStateException("no probe for scene " + scene);
+                default -> throw new IllegalStateException("no probe for architecture " + scene);
             }
         } catch (ApiException ex) {
             return Scenes.ordered("result", Scenes.ordered("error", ex.code()), "stated",

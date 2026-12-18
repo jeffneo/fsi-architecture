@@ -112,7 +112,7 @@ public class ApiController {
     }
 
     /**
-     * Scene D: the recorded model comparison (jobs/d_lift/run.py). Split dates, review budget, measured metrics with
+     * Architecture D: the recorded model comparison (jobs/d_lift/run.py). Split dates, review budget, measured metrics with
      * paired day-level intervals, model versions and P7's explanation, exactly as the run recorded them; the gateway
      * computes nothing here. modelRun names a run; empty means the latest in the caller's tenant.
      */
@@ -140,9 +140,9 @@ public class ApiController {
     }
 
     /**
-     * Scene E: answer a research question with evidence. Body: question, asOf, and retrieval (graph, the default:
+     * Architecture E: answer a research question with evidence. Body: question, asOf, and retrieval (graph, the default:
      * passages plus authorized ownership paths plus the deterministic C calculation; or text: passages alone, the
-     * baseline), and optionally definition (scene G: a loaded business definition such as cf-control@2; unasked, the
+     * baseline), and optionally definition (architecture G: a loaded business definition such as cf-control@2; unasked, the
      * approved one; the answer states which one it used). Tenant, persona and document scopes come from the token;
      * the body cannot widen them.
      */
@@ -183,7 +183,7 @@ public class ApiController {
     }
 
     /**
-     * Scene F: the business impact of a price correction, as of asOf. Valuation delta by portfolio and client account
+     * Architecture F: the business impact of a price correction, as of asOf. Valuation delta by portfolio and client account
      * (recorded by the deterministic job), affected lineage, reports and owners, and advisers confirmed by OpenFGA
      * Check. Persona data_platform.
      */
@@ -201,9 +201,9 @@ public class ApiController {
     }
 
     /**
-     * Scene G: what changes between two business definitions of control, and which scene answers move as of asOf.
+     * Architecture G: what changes between two business definitions of control, and which architectures' answers move as of asOf.
      * Concepts, constraints, canonical queries and Ossie metrics come from the definitions' Ossie documents (through
-     * the T82 bridge); results are recomputed under both definitions for every scene whose tools read the definition.
+     * the T82 bridge); results are recomputed under both definitions for every architecture whose tools read the definition.
      * Persona portfolio_risk.
      */
     @GetMapping("/ontology/diff")

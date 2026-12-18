@@ -1,4 +1,4 @@
--- Scene B system of record (PostgreSQL 18). Applied by the cf-postgres container on first start
+-- Architecture B system of record (PostgreSQL 18). Applied by the cf-postgres container on first start
 -- (deploy/docker-compose.yml mounts this file into /docker-entrypoint-initdb.d).
 -- Every table carries the record envelope (docs/adr/002). Corrections and deletions insert a new version; rows are never
 -- updated in place. `run` marks the synthetic namespace so `make reset RUN=…` can remove exactly one run.

@@ -6,7 +6,7 @@ Sources in seed/fixtures/bundles/supervision/:
   register.json         parties with their identifiers (LEI, national register number, BIC), restricted scopes,
                         trading names with dated licensee periods, appointed representatives, the firm's customers
                         and open review cases
-  ownership.json        dated control evidence: versioned ownership assertions (core OwnershipAssertion, scene B)
+  ownership.json        dated control evidence: versioned ownership assertions (core OwnershipAssertion, architecture B)
   filings/*.json        versioned supervisory filings, one file per revision (predecessor = the revision corrected)
   lifecycle.cdm.jsonl   FINOS CDM BusinessEvents from the trade repository, read by the T54 adapter's own parser
   trade_reports.json    trade reports as each counterparty submitted them

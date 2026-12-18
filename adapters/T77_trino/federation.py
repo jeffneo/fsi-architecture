@@ -1,4 +1,4 @@
-"""Scene F federation (T77): holdings in the lake and pricing and CRM records in PostgreSQL, joined through Trino.
+"""Architecture F federation (T77): holdings in the lake and pricing and CRM records in PostgreSQL, joined through Trino.
 
 Flagship (`federate`):
 1. publishes the run's sources: pricing and CRM tables in PostgreSQL schema f_sources (read by Trino through a

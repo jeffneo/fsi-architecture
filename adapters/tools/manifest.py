@@ -26,13 +26,13 @@ MANIFEST = ROOT / "adapters/manifest.yaml"
 SCHEMA = ROOT / "contracts/schemas/adapter-manifest.schema.json"
 INVENTORY = ROOT / "console/generated/integrations.json"
 README_FIELDS = {"Data and format": "dataAndFormat", "Implementation": "implementation", "Value to test": "valueToTest",
-                 "Discovery": "discovery", "Acceptance check": "acceptanceCheck"}
+                 "Design question": "discovery", "Acceptance check": "acceptanceCheck"}
 STATUSES = ["unbuilt", "configured", "fixture only", "live verified", "blocked", "failed"]
 
 
 def parse_readme(text: str | None = None) -> list[dict]:
     text = text or README.read_text()
-    catalog = text[text.index("## Integration catalog"):text.index("## Scenario backlog by buyer")]
+    catalog = text[text.index("## Integration catalog"):text.index("## Scenario catalog")]
     entries, group = [], None
     for block in re.split(r"\n(?=### |#### )", catalog):
         head = block.splitlines()[0]

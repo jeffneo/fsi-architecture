@@ -33,7 +33,7 @@
       "controlRule": "verified_control_each_hop",
       "thresholdBps": null,
       "controlExpression": "EXISTS ( OwnershipAssertion.owner(Party) AND OwnershipAssertion.owned(controlled) AND OwnershipAssertion.verified_control )",
-      "contentHash": "sha256:7434c6537335a221eb0de99c46a878caff98602de1aa91920bc0ecfb23eea7bc",
+      "contentHash": "sha256:0f9697501d3c4f5df9cb268ca1bb8ce62faba2ad39cf7d9080dcd4f2eb98e51d",
       "documents": {
         "ontology": "contracts/ossie/cf-control.v1.ontology.yaml",
         "semantic_model": "contracts/ossie/cf-holdings.v1.semantic_model.yaml",
@@ -851,7 +851,7 @@
       "controlRule": "stake_above_threshold_each_hop",
       "thresholdBps": 5000,
       "controlExpression": "EXISTS ( OwnershipAssertion.owner(Party) AND OwnershipAssertion.owned(controlled) AND OwnershipAssertion.stake > 5000 )",
-      "contentHash": "sha256:1d22b16c9b19baf83d765d15588a79e458e26a6312f4b63fb8745a43a6f8ed89",
+      "contentHash": "sha256:e04f0f0c5c4b74d75f80cd8a4877b8d81807cb9ee71f7fb2e082791e8d4842ad",
       "documents": {
         "ontology": "contracts/ossie/cf-control.v2.ontology.yaml",
         "semantic_model": "contracts/ossie/cf-holdings.v2.semantic_model.yaml",

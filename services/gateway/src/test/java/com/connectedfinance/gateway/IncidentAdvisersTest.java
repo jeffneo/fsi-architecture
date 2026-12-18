@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/** Scene F adviser classification against a stub OpenFGA that applies the fixture's grant windows. */
+/** Architecture F adviser classification against a stub OpenFGA that applies the fixture's grant windows. */
 class IncidentAdvisersTest {
     static final String STORE = "01MA3H5452PRKY03HPHWVFPC5C";
     static final String MODEL = "01MA3H5457RPF33B3AH960D8KF";

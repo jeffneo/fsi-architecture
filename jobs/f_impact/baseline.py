@@ -1,4 +1,4 @@
-"""Scene F baseline: answering "what did the bad PX7 price touch?" the way a team can today, without the graph.
+"""Architecture F baseline: answering "what did the bad PX7 price touch?" the way a team can today, without the graph.
 
 Three separate lookups, each timed, whose outputs someone then has to put side by side:
 1. federated query: positions in the priced security joined with the price versions and the client accounts the

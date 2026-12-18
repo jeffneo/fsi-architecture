@@ -1,4 +1,4 @@
-"""Scene E pieces that need no database: chunking, the neo4j-graphrag splitter, the embedder, entity linking, the
+"""Architecture E pieces that need no database: chunking, the neo4j-graphrag splitter, the embedder, entity linking, the
 planner's label refusal and the guard on the optional generative explanation."""
 
 import asyncio

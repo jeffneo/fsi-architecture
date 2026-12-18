@@ -1,4 +1,4 @@
--- Scene C incumbent method: the customer's best hierarchy join, one level deep.
+-- Architecture C incumbent method: the customer's best hierarchy join, one level deep.
 -- A data warehouse typically carries one parent column per issuer: the current majority owner. For each owned party in
 -- :tenant, the current version of each ownership link as of :as_of (latest version observed by then, effective then)
 -- with the largest stake above 5000 bps is the parent; ties take the smaller owner ID. Issuers without such a link are

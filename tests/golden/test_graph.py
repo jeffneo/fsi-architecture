@@ -41,8 +41,8 @@ def test_every_generated_constraint_exists(db, onto):
     assert not missing
 
 
-# Nodes no mapping writes: one alert candidate (P7, scene A), one PostgreSQL feed watermark (scene B) and the four
-# valuation deltas of the PX7 correction (scene F: FUND1, FUND2, CA1, CA2), each correcting the bad price and landing in
+# Nodes no mapping writes: one alert candidate (P7, architecture A), one PostgreSQL feed watermark (architecture B) and the four
+# valuation deltas of the PX7 correction (architecture F: FUND1, FUND2, CA1, CA2), each correcting the bad price and landing in
 # its portfolio or client account.
 WRITTEN_BY_TOOLS = {"AlertCandidate": 1, "SourceWatermark": 1, "ValuationDelta": 4}
 RELS_BY_TOOLS = {"ABOUT": 1, "CITES": 1, "CORRECTS": 4, "LANDS_IN": 4}
@@ -102,7 +102,7 @@ def test_corrections_append_versions(db):
 def test_canonical_tools_run(db, onto):
     tools = onto.all_tools()
     inv = q(db, tools["graph_inventory"]["query"], tenant="X", run=RUN)
-    # tenant X: its own decoys, plus the business definitions every tenant in a run gets (scene G)
+    # tenant X: its own decoys, plus the business definitions every tenant in a run gets (architecture G)
     assert inv == [{"label": "Account", "nodes": 1}, {"label": "Chunk", "nodes": 1}, {"label": "Device", "nodes": 1},
                    {"label": "Document", "nodes": 1}, {"label": "OntologyVersion", "nodes": 2}]
     party = q(db, tools["party_by_id"]["query"], tenant="N", partyId="AT")

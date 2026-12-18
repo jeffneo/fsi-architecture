@@ -1,14 +1,14 @@
-"""Presenter controls (README runbook and M7): the demo state, read from the systems themselves, and the operations
-that move it. Every operation is scoped to one exact synthetic run ID and to local write targets.
+"""Run controls (README "Guided walkthrough" and M7): the run's state, read from the systems themselves, and the
+operations that move it. Every operation is scoped to one exact synthetic run ID and to local write targets.
 
-States, derived (never remembered by the presenter service, so `make seed` or a test run cannot leave it wrong):
+States, derived (never remembered by the console service, so `make seed` or a test run cannot leave it wrong):
   original        the seeded run: no correction written to the PostgreSQL source
-  corrected       the B correction is written to the source and applied to the graph (README: before presenting G)
+  corrected       the B correction is written to the source and applied to the graph (README: before walking through G)
   paused          the T07 feed is paused; anything written to the source waits, and every response reports stale
   filing-removed  filing F2 (Bridge Group -> Coral Components, 60% with verified control) is gone from the document
                   store, so the assistant must abstain on the ownership chain it supported
 
-Faults (README runbook 20-21): pause ingestion, remove a filing. Recovery is reset to the known snapshot: delete the
+Failure injection (the last step of the README "Guided walkthrough"): pause ingestion, remove a filing. Recovery is reset to the known snapshot: delete the
 run everywhere (Neo4j, PostgreSQL, OpenFGA) and seed it again.
 """
 
@@ -22,7 +22,7 @@ from graph.connection import assert_run_id, driver
 from graph.tools import run_tool
 
 CORRECTION = "b-correction"
-FILING = ("N", "F2")  # tenant, document: the filing behind hop BR-CO, cited by the scene E answer
+FILING = ("N", "F2")  # tenant, document: the filing behind hop BR-CO, cited by the architecture E answer
 STATES = ("original", "corrected", "paused", "filing-removed")
 
 _lock = threading.Lock()  # one control operation at a time; reads (status) do not take it
@@ -127,7 +127,7 @@ def remove_filing(run: str) -> dict:
 
 
 def enter(run: str, state: str) -> list[dict]:
-    """Reach one of STATES from a fresh reset (rehearsal and recording use this; the console moves step by step)."""
+    """Reach one of STATES from a fresh reset (end-to-end verification and recording use this; the console moves step by step)."""
     if state not in STATES:
         raise ControlError(f"state must be one of {STATES}")
     ops = [reset(run)]

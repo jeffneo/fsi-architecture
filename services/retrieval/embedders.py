@@ -1,4 +1,4 @@
-"""Configurable embedders for scene E, all behind the neo4j-graphrag Embedder interface.
+"""Configurable embedders for architecture E, all behind the neo4j-graphrag Embedder interface.
 
 CF_EMBEDDER selects the provider (default hashing):
   hashing               offline, deterministic feature hashing (no model download, no network). The default.

@@ -1,4 +1,4 @@
-"""Scene A against the live stack: events through the shared sink, the direct-lookup baseline beside the two-hop device
+"""Architecture A against the live stack: events through the shared sink, the direct-lookup baseline beside the two-hop device
 expansion, idempotent replay, reversal, quarantine and retry of missing endpoints."""
 
 import pytest

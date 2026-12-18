@@ -1,5 +1,5 @@
 """Private equity and research bundle (README fixture bundle: CSV deal, director, mandate, invoice, vendor, facility plus
-scoped PDFs; demonstration: "Shared supplier under different names with a restricted counsel-only path."). Run
+scoped PDFs; approach: "Shared supplier under different names with a restricted counsel-only path."). Run
 s-research; ontology contracts/ontology/bundles/research.yaml.
 
 Sources in seed/fixtures/bundles/research/ (CSV; every record has source, observedAt, effectiveFrom, effectiveTo and,

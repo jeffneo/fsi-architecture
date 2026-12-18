@@ -1,4 +1,4 @@
-"""Scene B against the live stack: PostgreSQL system of record -> sink -> Neo4j, graph result beside the recursive SQL
+"""Architecture B against the live stack: PostgreSQL system of record -> sink -> Neo4j, graph result beside the recursive SQL
 baseline, the correction through the outbox, and the adverse cases (cycle, truncation, duplicate name, deleted link)."""
 
 import json

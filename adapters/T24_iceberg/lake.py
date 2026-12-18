@@ -1,4 +1,4 @@
-"""Scene C flagship path (T24 Iceberg, T25 Parquet, T08 Spark): holdings into the lake, then into the graph.
+"""Architecture C flagship path (T24 Iceberg, T25 Parquet, T08 Spark): holdings into the lake, then into the graph.
 
 1. publish: the run's holdings tables are written as Parquet files, then registered as Iceberg tables in a local
    Hadoop catalog (`lake`, warehouse under seed/out/lake). Each table's actual Iceberg snapshot ID is recorded.

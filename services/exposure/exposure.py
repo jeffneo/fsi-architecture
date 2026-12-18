@@ -1,9 +1,9 @@
-"""Scene C answer shaping over the ontology tools exposure_snapshot and position_group_assignments.
+"""Architecture C answer shaping over the ontology tools exposure_snapshot and position_group_assignments.
 
 The gateway mirrors this in Java (Exposure.java) and the Spark job (jobs/c_exposure) computes the same numbers with
 Spark decimals; golden tests hold all three to the same answer.
 
-Rules (README scene C):
+Rules (README architecture C):
 - One approved group per position. Alternate control paths to the same group count the position once.
 - Conflicting groups go to review. Unresolved positions (conflict, circular, truncated, missing issuer) keep their value
   in the denominator and are reported as unknown weight: missing evidence is never zero risk.

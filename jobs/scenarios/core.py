@@ -1,7 +1,7 @@
 """Core walkthrough bundle: S01, S02, S04 and S05 on the tiny A–G dataset (run demo42), read only.
 
 No bundle YAML and no new data: the README says scenarios add fixtures "unless the A–G walkthrough already supplies
-them", and these four questions are scenes A, B, F and C asked the scenario's way. The harness reads demo42's source
+them", and these four questions are architectures A, B, F and C asked the scenario's way. The harness reads demo42's source
 tables (graph.load.read_run) for the baselines; the graph side calls the core's canonical tools
 (graph/generated/tools.json) through a persona gate that does what the gateway does: a tool that reads a label the
 persona may not read (contracts/access/matrix.yaml) is refused before it runs, and the tenant comes from the caller.
@@ -20,7 +20,7 @@ from pathlib import Path
 from jobs.scenarios.harness import Bundle, Comparator
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFINITION = "cf-control@1"          # the approved definition of control (scene G)
+DEFINITION = "cf-control@1"          # the approved definition of control (architecture G)
 MAX_DEVICE_DEGREE = 25               # services/alerts/evaluate.py: hubs above this degree are not expanded
 LIMIT = 50
 
@@ -245,7 +245,7 @@ BUNDLE = Bundle("core")
 COMPARATORS = {
     "S01": Comparator(
         "S01", graph=s01_graph, baseline=s01_baseline, compare=_captured, required=[],
-        note="Scene A's tiny data (demo42, read only): P7's payer A1 reaches confirmed case K1 through device D9 and "
+        note="Architecture A's tiny data (demo42, read only): P7's payer A1 reaches confirmed case K1 through device D9 and "
              "A2, known before the transfer; the public terminal is excluded before expansion. Velocity (Flink), the "
              "shadow alert queue and alert volume at scale are not in the tiny data; one alert per case on both sides.",
         method={"graph": "account_prior_cases + account_device_network: two-hop device links to cases known at asOf, "
@@ -253,7 +253,7 @@ COMPARATORS = {
                 "baseline": "current rules: the payer's own confirmed cases known at asOf (no velocity data)"}),
     "S02": Comparator(
         "S02", graph=s02_graph, baseline=s02_baseline, compare=s02_compare, required=[],
-        note="Scene B's tiny data (demo42, read only): CO's ultimate owner AT (48% through BR, verified control on "
+        note="Architecture B's tiny data (demo42, read only): CO's ultimate owner AT (48% through BR, verified control on "
              "both hops, documents F1 and F2) is missed by a one-level register lookup. The tiny data has no cycles "
              "and no overlapping stakes; minutes per file and the jurisdiction rules are not measured.",
         method={"graph": "ownership_paths: dated, bounded (6 hops) assertion paths with path-level stakes, cycles and "
@@ -261,14 +261,14 @@ COMPARATORS = {
                 "baseline": "signed KYC file: direct holders from the shareholder register at asOf, one level"}),
     "S04": Comparator(
         "S04", graph=s04_graph, baseline=s04_baseline, compare=s04_compare, required=[],
-        note="Scene F's lineage (demo42, read only): a change to prices_eod reaches reports R1 and R2 through "
+        note="Architecture F's lineage (demo42, read only): a change to prices_eod reaches reports R1 and R2 through "
              "valuation_daily and positions_valued; the catalog's direct feeds list none. Code versions (Git, "
              "Jenkins), Airflow runs and hours to a signed impact assessment are not in the tiny data.",
         method={"graph": "lineage_downstream + reports_downstream: dated multi-hop lineage to reports and owners",
                 "baseline": "catalog search: reports the dataset feeds directly, current lineage only"}),
     "S05": Comparator(
         "S05", graph=s05_graph, baseline=s05_baseline, compare=s05_compare, required=[],
-        note="Scene C's tiny data (demo42, read only): FUND1 looks within a 40% issuer limit for Atlas (20% direct) "
+        note="Architecture C's tiny data (demo42, read only): FUND1 looks within a 40% issuer limit for Atlas (20% direct) "
              "until Coral Components (30%) is rolled up to Atlas through verified control: 50%. The tiny data has "
              "no ETFs or SPVs and no duplicated direct positions; look-through stops at issuer parents.",
         method={"graph": "exposure_snapshot + group_exposure: pinned snapshot, one verified ultimate group per "

@@ -13,7 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 /**
- * Scene F: the business impact of a price correction. The valuation delta comes from the deterministic job
+ * Architecture F: the business impact of a price correction. The valuation delta comes from the deterministic job
  * (jobs/f_impact/valuation.py), recorded in the graph; nothing is recomputed here. The graph traces where it lands
  * (portfolios, client accounts), the lineage downstream of the price's dataset (pipelines, datasets, reports, owners)
  * and candidate entitlement paths to the affected portfolios. Every candidate is confirmed with an OpenFGA Check:

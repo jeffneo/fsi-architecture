@@ -1017,7 +1017,7 @@ relationships:
       node: mortgage_application
     to:
       node: party
-    description: The buyer applying for the mortgage.
+    description: The applicant for the mortgage.
     properties:
       tenant:
         type: STRING

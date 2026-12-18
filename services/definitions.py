@@ -1,4 +1,4 @@
-"""Which business definition a computation uses (scene G). The gateway mirrors this in Java (Definitions.java).
+"""Which business definition a computation uses (architecture G). The gateway mirrors this in Java (Definitions.java).
 
 A caller may name a loaded definition (e.g. cf-control@2). Unasked, the one approved definition known at asOf
 applies. Never switch silently: every answer that depends on the definition states which one it used, a requested

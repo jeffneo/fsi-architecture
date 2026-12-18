@@ -1,4 +1,4 @@
-# Business definitions as Apache Ossie documents (scene G, T82)
+# Business definitions as Apache Ossie documents (reference architecture G, T82)
 
 Two versions of one business definition, `cf-control`: what *control* means when ownership chains decide group
 exposure. Each version is three Ossie documents.
@@ -29,7 +29,7 @@ To move the pin:
 
 1. Re-vendor the schemas.
 2. Update `PIN` in `adapters/T82_ossie/documents.py` and the `[tool.uv.sources]` revision in `pyproject.toml`.
-3. Run `make ossie-validate`, `make contracts` and the scene G tests.
+3. Run `make ossie-validate`, `make contracts` and the architecture G tests.
 
 ## What reads these documents
 

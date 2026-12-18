@@ -253,7 +253,7 @@ def run_bundle(name: str, only: str | None = None, say=print) -> list[dict]:
         say(f"{name}: run {bundle.run}: {loaded['nodes']} nodes, {loaded['relationships']} relationships loaded "
             f"({loaded['constraints']['created']} constraints created) in {time.perf_counter() - t0:.1f}s")
     out = []
-    # The core bundle reads demo42 in the demo database; every other bundle lives in the scenario database.
+    # The core bundle reads demo42 in the reference run's database; every other bundle lives in the scenario database.
     drv, db = driver(database=None if bundle.prepare is None else SCENARIO_DATABASE)
     with drv, drv.session(database=db) as s:
         ctx = GraphCtx(s, name, bundle.run)

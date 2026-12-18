@@ -58,7 +58,7 @@
     "fga_tuples_portfolio.csv": "e9372b35110c1e3340a1650b7ad182da58677efcc5264cb607175873355f5434",
     "fga_tuples_principal.csv": "69cfeb13c42de658325c6e56269309dc531d6e780377b74753ab1e4c46e7f43b",
     "holds.csv": "335fa987feb7ba04fd6d9a8a634eb9b51334b79c975c06093c0f7eed9801a22d",
-    "ontology_versions.csv": "7c5cd332d6e671e83f439c9f9abfdc47deb7e660ed92e2ffbe014a832aca8a42",
+    "ontology_versions.csv": "1c02ea889f1cb4a34072734cf0d79578aedbde71f6e07b6c6cab6b9ff38b7cd7",
     "ownership.csv": "b4b2d7399bda2bc603a52c702a0669b3fc426be68427343d8f833e5b755f4e1f",
     "parties.csv": "10bb110ccf938313837784958989a114be97610a31fce842a2074dcec07950cc",
     "payments.csv": "a0ab5e22555ad7aac07527e44e5be9733a737486383957540de4c40d6312f46e",
@@ -77,5 +77,5 @@
     "snapshots.csv": "e7f31d2718df5da1e995c93ae1e083bfefff5c440d0cda5c53bec6734c41430a",
     "teams.csv": "556e5e81f44b09c3a0c8fff4ee07b484ebaaca210ca90de7e500703d21511889"
   },
-  "combinedSha256": "6e46038beb020aeb966e48844d2300c20c2260c00aa3d983e30a01af4396973e"
+  "combinedSha256": "466048e1a1482737e287e73cb556874b0669f94df59c431c323c255bbd85aaca"
 }

@@ -1,7 +1,7 @@
 # Scenario catalog: one record per README scenario. README-owned fields are refreshed by
 # `python -m jobs.scenarios.catalog sync`; bundle, adapter roles, status and notes are edited here.
-# owner is the buyer role the README names; fieldOwner is the field-team owner (README M8), not yet
-# assigned. Status: unbuilt, fixture only (comparator passes on the bundle fixture in Neo4j), blocked.
+# owner is the stakeholder role the README names; fieldOwner is the assigned owner (README M8), not
+# yet assigned. Status: unbuilt, fixture only (comparator passes on the bundle fixture in Neo4j), blocked.
 catalogVersion: 1
 bundles:
   core: Core walkthrough (tiny A–G dataset)
@@ -20,7 +20,8 @@ scenarios:
   owner: Head of fraud
   question: Which confirmed losses involved new accounts using infrastructure tied to earlier cases?
   dataPath: Account → device → account → payee. Filter public devices, then rank two-hop links known before the transfer.
-  demo: Kafka feeds observations. Flink supplies velocity. Spring adds evidence to the existing alert queue in shadow mode.
+  approach: Kafka feeds observations. Flink supplies velocity. Spring adds evidence to the existing alert queue in shadow
+    mode.
   compare: Current rules plus velocity vs same rules plus paths. Compare confirmed loss captured at equal alert volume and
     p99 latency.
   stack:
@@ -44,16 +45,16 @@ scenarios:
   - T71
   fieldOwner: null
   status: fixture only
-  statusNote: 'Scene A''s tiny data (demo42, read only): P7''s payer A1 reaches confirmed case K1 through device D9 and A2,
-    known before the transfer; the public terminal is excluded before expansion. Velocity (Flink), the shadow alert queue
-    and alert volume at scale are not in the tiny data; one alert per case on both sides.'
+  statusNote: 'Architecture A''s tiny data (demo42, read only): P7''s payer A1 reaches confirmed case K1 through device D9
+    and A2, known before the transfer; the public terminal is excluded before expansion. Velocity (Flink), the shadow alert
+    queue and alert volume at scale are not in the tiny data; one alert per case on both sides.'
 - id: S02
   sector: Banking
   title: Beneficial ownership
   owner: Head of financial crime
   question: How many reviews stall while analysts reconstruct indirect control?
   dataPath: Company → shareholder → entity → person. Expand dated ownership paths, identify cycles and retain source documents.
-  demo: Project registry and KYC snapshots. Show path-level stakes and disputed identities for analyst review. Apply jurisdiction
+  approach: Project registry and KYC snapshots. Show path-level stakes and disputed identities for analyst review. Apply jurisdiction
     rules separately.
   compare: Blind comparison with signed files. Track minutes per file and missed verified owners. Avoid double counting overlapping
     stakes.
@@ -78,16 +79,16 @@ scenarios:
   - T83
   fieldOwner: null
   status: fixture only
-  statusNote: 'Scene B''s tiny data (demo42, read only): CO''s ultimate owner AT (48% through BR, verified control on both
-    hops, documents F1 and F2) is missed by a one-level register lookup. The tiny data has no cycles and no overlapping stakes;
-    minutes per file and the jurisdiction rules are not measured.'
+  statusNote: 'Architecture B''s tiny data (demo42, read only): CO''s ultimate owner AT (48% through BR, verified control
+    on both hops, documents F1 and F2) is missed by a one-level register lookup. The tiny data has no cycles and no overlapping
+    stakes; minutes per file and the jurisdiction rules are not measured.'
 - id: S03
   sector: Insurance
   title: Organized claims fraud
   owner: Special investigations director
   question: Do apparently independent claims share providers, payout accounts and vehicles?
   dataPath: Claim → participant → repairer → other claim. Rank repeated combinations relative to local provider volume.
-  demo: Ingest claims in daily batches. Join document search results and graph evidence in the adjuster portal.
+  approach: Ingest claims in daily batches. Join document search results and graph evidence in the adjuster portal.
   compare: Compare confirmed rings per 100 referrals and legitimate claims delayed against existing claim scores.
   stack:
   - T08
@@ -116,7 +117,7 @@ scenarios:
   owner: Chief data officer
   question: If a field changes tonight, which submissions and signatories are affected?
   dataPath: Column → transform → metric → report → owner. Traverse downstream across platforms and preserve code versions.
-  demo: Combine model mappings, workflow runs and repository changes. Generate an impact list before release.
+  approach: Combine model mappings, workflow runs and repository changes. Generate an impact list before release.
   compare: Replay known incidents against the catalog. Count missed reports and hours to signed impact assessment.
   stack:
   - T53
@@ -141,7 +142,7 @@ scenarios:
   - T82
   fieldOwner: null
   status: fixture only
-  statusNote: 'Scene F''s lineage (demo42, read only): a change to prices_eod reaches reports R1 and R2 through valuation_daily
+  statusNote: 'Architecture F''s lineage (demo42, read only): a change to prices_eod reaches reports R1 and R2 through valuation_daily
     and positions_valued; the catalog''s direct feeds list none. Code versions (Git, Jenkins), Airflow runs and hours to a
     signed impact assessment are not in the tiny data.'
 - id: S05
@@ -150,7 +151,7 @@ scenarios:
   owner: Portfolio risk head
   question: Which funds appear diversified until you expand ETFs, SPVs and issuer parents?
   dataPath: Portfolio → fund → security → issuer → parent. Return weighted paths with as-of dates and explicit unknown coverage.
-  demo: Pin holdings in Iceberg. Expand component links in Neo4j. Aggregate validated weights in Spark by ultimate issuer.
+  approach: Pin holdings in Iceberg. Expand component links in Neo4j. Aggregate validated weights in Spark by ultimate issuer.
   compare: Compare hidden limit breaches and exposure reconciliation against the holdings engine. Exclude duplicated direct
     positions.
   stack:
@@ -170,9 +171,9 @@ scenarios:
   - T61
   fieldOwner: null
   status: fixture only
-  statusNote: 'Scene C''s tiny data (demo42, read only): FUND1 looks within a 40% issuer limit for Atlas (20% direct) until
-    Coral Components (30%) is rolled up to Atlas through verified control: 50%. The tiny data has no ETFs or SPVs and no duplicated
-    direct positions; look-through stops at issuer parents.'
+  statusNote: 'Architecture C''s tiny data (demo42, read only): FUND1 looks within a 40% issuer limit for Atlas (20% direct)
+    until Coral Components (30%) is rolled up to Atlas through verified control: 50%. The tiny data has no ETFs or SPVs and
+    no duplicated direct positions; look-through stops at issuer parents.'
 - id: S06
   sector: Private equity
   title: Portfolio supplier overlap
@@ -180,7 +181,8 @@ scenarios:
   question: Could one supplier interruption affect several portfolio companies under different vendor names?
   dataPath: Portfolio company → supplier → ultimate parent → site. Resolve aliases and identify shared sites without sharing
     invoice details.
-  demo: Load approved procurement extracts into a restricted graph. Give deal teams masked overlap counts and owners for follow-up.
+  approach: Load approved procurement extracts into a restricted graph. Give deal teams masked overlap counts and owners for
+    follow-up.
   compare: Test on known outages. Measure spend newly attributed to common parents, validated precision and time to contact
     owners.
   stack:
@@ -210,7 +212,7 @@ scenarios:
   owner: Head of credit research
   question: When a guarantor weakens, how quickly can you identify every potentially affected issue?
   dataPath: Issue → guarantee → obligor → parent. Separate contractual support from inferred group relationships.
-  demo: Link instrument terms to cited filing passages. Route a dated review list to analysts upon a credit event.
+  approach: Link instrument terms to cited filing passages. Route a dated review list to analysts upon a credit event.
   compare: Replay downgrades against manual watchlists. Measure affected issue recall and irrelevant referrals. Keep rating
     decisions with committees.
   stack:
@@ -238,7 +240,7 @@ scenarios:
   owner: Supervisory analytics director
   question: How long does a team take to assemble a consistent picture of a stressed group across filings?
   dataPath: Reporter → exposure → counterparty → legal group. Traverse common obligors and funding links by reporting vintage.
-  demo: Normalize identifiers and revisions, then export scoped networks for stress analysts. Suppress restricted counterparties.
+  approach: Normalize identifiers and revisions, then export scoped networks for stress analysts. Suppress restricted counterparties.
   compare: Compare group coverage, duplicate submissions and response hours with a known supervisory exercise. Simulations
     need independent validation.
   stack:
@@ -271,7 +273,7 @@ scenarios:
   owner: Head of research
   question: Which holdings depend on a company in the news through customers or suppliers?
   dataPath: Holding → issuer → supplier → facility. Filter to links published before the event and surface cited evidence.
-  demo: Link licensed documents to entities. Deliver impacted securities to a notebook or live table for analyst review.
+  approach: Link licensed documents to entities. Deliver impacted securities to a notebook or live table for analyst review.
   compare: Blind-rank historical events against ticker search. Measure relevant names in top 20 and lead time. Exclude hindsight
     data.
   stack:
@@ -300,7 +302,7 @@ scenarios:
   owner: AML operations lead
   question: How often do investigators reopen the same network in separate alerts?
   dataPath: Alert → account → transfer → account → case. Group temporally feasible paths and prior reviewed links.
-  demo: Summarize historical payments by window. Expand to individual transactions only inside an authorized case.
+  approach: Summarize historical payments by window. Expand to individual transactions only inside an authorized case.
   compare: Compare minutes per resolved case, duplicate cases and missed links against current tooling. Association alone
     cannot establish wrongdoing.
   stack:
@@ -326,14 +328,14 @@ scenarios:
   statusNote: Transfers as Avro events through T26 plus alert and case extracts. The graph groups an alert with other alerts
     and reviewed cases reachable through transfers in the 30 days before it, summarised per account; the current one-alert-one-case
     tooling sees only the subject account. Investigator minutes per case and the authorised expansion to individual transactions
-    (README demo) are not measured.
+    (README approach) are not measured.
 - id: S11
   sector: Payments
   title: Merchant collusion
   owner: Acquiring risk director
   question: Which terminated merchants reappear with new storefronts and shared settlement details?
   dataPath: Merchant → settlement token → merchant → beneficial owner. Require corroboration beyond shared processors.
-  demo: Feed merchant changes to a graph projection and post high-confidence candidates to onboarding review.
+  approach: Feed merchant changes to a graph projection and post high-confidence candidates to onboarding review.
   compare: Compare confirmed repeat entities per review and onboarding delays with exact merchant-ID matching.
   stack:
   - T28
@@ -360,7 +362,7 @@ scenarios:
   owner: Payments recovery lead
   question: Can investigators find onward transfers while recall is still possible?
   dataPath: Transfer → receiving account → later transfer. Enforce ascending timestamps, currency controls and hop limits.
-  demo: Stream settled events and corrections, then send candidate paths and receiving institutions to the recovery desk.
+  approach: Stream settled events and corrections, then send candidate paths and receiving institutions to the recovery desk.
   compare: Replay historical scams. Track time to first actionable lead and actual incremental recovery. Pooled funds limit
     attribution.
   stack:
@@ -391,7 +393,7 @@ scenarios:
   owner: Chief credit officer
   question: Where can borrowers accumulate separate limits despite common control or guarantees?
   dataPath: Facility → borrower → controller or guarantor → borrower. Distinguish ownership, control and economic dependence.
-  demo: Link loan extracts to KYC entities and send proposed groups to credit officers for confirmation before aggregation.
+  approach: Link loan extracts to KYC entities and send proposed groups to credit officers for confirmation before aggregation.
   compare: Compare verified exceptions found and analyst effort against the existing group hierarchy. Treat guarantees separately
     from drawn amounts.
   stack:
@@ -415,14 +417,14 @@ scenarios:
     verified majority ownership, verified control and guarantees (not Fineract group membership, not unverified claims), lists
     economic dependants separately and reports guaranteed limits apart from drawn amounts. The hierarchy misses a controlled
     and a guaranteed borrower and includes an acquisition that completes after the as-of date. Credit-officer confirmation
-    before aggregation (README demo) is not simulated.
+    before aggregation (README approach) is not simulated.
 - id: S14
   sector: Banking
   title: Mortgage misrepresentation
   owner: Mortgage fraud head
   question: Do appraisers, brokers and buyers recur in unusual combinations across lenders or branches?
   dataPath: Application → appraiser → property → buyer. Compare repeated patterns within local markets.
-  demo: Combine application IDs, property records and approved document attributes. Feed ranked clusters to quality control.
+  approach: Combine application IDs, property records and approved document attributes. Feed ranked clusters to quality control.
   compare: Compare confirmed defects per sample at fixed review budget against file-level checks. Test regional bias.
   stack:
   - T08
@@ -449,7 +451,7 @@ scenarios:
   owner: Advisor platform lead
   question: Where do separate client records cause duplicated outreach or missed service obligations?
   dataPath: Person → authorized relationship → trust → account → advisor. Preserve purpose and expiry of each permission.
-  demo: Serve permitted household paths through the advisor desktop. Suggest coordinated reviews only for eligible clients.
+  approach: Serve permitted household paths through the advisor desktop. Suggest coordinated reviews only for eligible clients.
   compare: Compare duplicate contacts, completed reviews and opt-outs with CRM grouping. Never infer consent from an address.
   stack:
   - T55
@@ -478,7 +480,7 @@ scenarios:
   owner: Head of securities operations
   question: Which fails share a broken instruction, custodian or earlier allocation?
   dataPath: Trade → allocation → instruction → custodian → fail. Group unresolved breaks by shared upstream dependency.
-  demo: Join order reports, post-trade messages and lifecycle changes. Route the common cause to one owner.
+  approach: Join order reports, post-trade messages and lifecycle changes. Route the common cause to one owner.
   compare: Compare aged fails, resolution time and actual fees with ticket-by-ticket handling. Reconcile amended instructions.
   stack:
   - T54
@@ -508,7 +510,7 @@ scenarios:
   owner: Surveillance director
   question: Which synchronized orders involve connected accounts across brokers or venues?
   dataPath: Account → order → fill ← order ← account. Add independently verified control links and narrow time windows.
-  demo: Process drop copies asynchronously. Use venue and strategy context to prioritize existing alerts.
+  approach: Process drop copies asynchronously. Use venue and strategy context to prioritize existing alerts.
   compare: Replay adjudicated cases against pairwise rules. Compare precision and case recall. Distinguish market making from
     collusion.
   stack:
@@ -538,7 +540,7 @@ scenarios:
   owner: Market operations head
   question: How long does it take to reconstruct an order through retries, venue hops and cancels?
   dataPath: Session → order → replacement → execution. Retain sequence numbers and parent-child links.
-  demo: Consume an independent replay stream, reconcile gaps and return an ordered timeline to operations.
+  approach: Consume an independent replay stream, reconcile gaps and return an ordered timeline to operations.
   compare: Compare time to complete reconstruction and missing fills against log search. Require no measurable effect on matching
     latency.
   stack:
@@ -567,7 +569,7 @@ scenarios:
   owner: Head of valuation technology
   question: Which books must be rerun when a curve input is corrected?
   dataPath: Quote → curve → model → trade → book. Follow dependency paths from changed quotes.
-  demo: Derive a candidate trade list, call the existing pricing library, then compare results with a full run.
+  approach: Derive a candidate trade list, call the existing pricing library, then compare results with a full run.
   compare: Track compute hours and missed changed valuations against full repricing. Fall back when dependency coverage is
     incomplete.
   stack:
@@ -598,7 +600,7 @@ scenarios:
   owner: Counterparty risk director
   question: Which collateral weakens alongside the counterparty it protects against?
   dataPath: Trade → netting set → collateral → issuer → counterparty group. Flag common control and correlated sectors separately.
-  demo: Connect ORE results to issuer hierarchies and agreements. Send flagged scenarios back for exposure calculation.
+  approach: Connect ORE results to issuer hierarchies and agreements. Send flagged scenarios back for exposure calculation.
   compare: Measure verified concentrations, scenario turnaround and reconciliation to approved exposure totals. Never infer
     legal netting.
   stack:
@@ -625,7 +627,7 @@ scenarios:
   owner: General counsel
   question: Which co-investors, advisers or directors overlap with restricted mandates?
   dataPath: Deal → director → company → mandate. Search verified identities across deal rooms under information barriers.
-  demo: Run a segregated conflicts service returning a review token to deal teams and evidence only to counsel.
+  approach: Run a segregated conflicts service returning a review token to deal teams and evidence only to counsel.
   compare: Compare missed known conflicts and clearance hours with list screening. Negative-test disclosure to unauthorized
     teams.
   stack:
@@ -653,7 +655,7 @@ scenarios:
   owner: Portfolio monitoring lead
   question: Are multiple borrowers pledging related assets or relying on the same sponsor support?
   dataPath: Loan → pledge → asset ← pledge ← loan. Preserve lien priority, effective dates and documentation.
-  demo: Match asset identifiers across servicing extracts. Route uncertain matches and source clauses to counsel.
+  approach: Match asset identifiers across servicing extracts. Route uncertain matches and source clauses to counsel.
   compare: Measure verified duplicate pledges, false matches and review time versus spreadsheet reconciliation. Confirm enforceability
     independently.
   stack:
@@ -681,7 +683,7 @@ scenarios:
   owner: Chief underwriting officer
   question: How many insured sites depend on a single port or infrastructure provider?
   dataPath: Policy → site → utility or port → region. Include contingent interruption dependencies with evidence grades.
-  demo: Join geospatial hazard outputs to insured networks. Feed matched policies into the existing catastrophe model.
+  approach: Join geospatial hazard outputs to insured networks. Feed matched policies into the existing catastrophe model.
   compare: Compare validated affected sites and rerun time with geographic aggregation. Do not sum overlapping policy limits.
   stack:
   - T08
@@ -708,7 +710,7 @@ scenarios:
   owner: Head of ceded risk
   question: Where do treaty chains return exposure to the same group or leave gaps?
   dataPath: Policy → layer → treaty → reinsurer → parent. Preserve attachment points and expiry.
-  demo: Trace common reinsurers and hand layer paths to the treaty engine for scenario-specific calculations.
+  approach: Trace common reinsurers and hand layer paths to the treaty engine for scenario-specific calculations.
   compare: Compare verified gaps and time to reconcile net exposure with treaty spreadsheets. Respect waterfall order.
   stack:
   - T07
@@ -735,7 +737,7 @@ scenarios:
   owner: Head of intermediary sales
   question: Which eligible advisers use related strategies elsewhere on an approved platform?
   dataPath: Advisor → firm → platform → approved product. Traverse gaps only within mandate and distribution permissions.
-  demo: Join CRM activity to approved lists. Offer relationship managers an explanation for each proposed contact.
+  approach: Join CRM activity to approved lists. Offer relationship managers an explanation for each proposed contact.
   compare: Randomize eligible teams against CRM targeting. Track qualified meetings and incremental net flows after fees and
     cannibalization.
   stack:
@@ -762,7 +764,7 @@ scenarios:
   owner: Structured credit lead
   question: Which securitizations share servicers or underlying collateral after a disruption?
   dataPath: Tranche → pool → asset → servicer. Follow cross-deal asset IDs and reporting dates.
-  demo: Load trustee snapshots, resolve servicer aliases and send affected pools to existing cash-flow models.
+  approach: Load trustee snapshots, resolve servicer aliases and send affected pools to existing cash-flow models.
   compare: Compare missed deals and analyst time with deal-by-deal search. Evaluate vintage gaps separately.
   stack:
   - T24
@@ -788,7 +790,7 @@ scenarios:
   owner: Market oversight lead
   question: Which unmatched trade reports are explained by novations or inconsistent identifiers?
   dataPath: Submission → transaction → predecessor → party. Pair counterparties and flag impossible state transitions.
-  demo: Map lifecycle events into canonical records and queue unresolved chains with source evidence.
+  approach: Map lifecycle events into canonical records and queue unresolved chains with source evidence.
   compare: Compare unexplained breaks per million reports and time to correction with exact transaction-ID pairing.
   stack:
   - T54
@@ -815,8 +817,8 @@ scenarios:
   owner: Head of technology risk
   question: If a provider region fails, which critical services lose both primary and backup paths?
   dataPath: Business service → application → host → zone → vendor. Compare primary and recovery dependencies.
-  demo: Combine declared architecture, trace aggregates, runtime inventory and cloud evidence. Test common dependencies in
-    an exercise.
+  approach: Combine declared architecture, trace aggregates, runtime inventory and cloud evidence. Test common dependencies
+    in an exercise.
   compare: Compare missed impacted services and time to notify owners with the CMDB. Validate inferred links in a drill.
   stack:
   - T64
@@ -850,7 +852,7 @@ scenarios:
   owner: Application security lead
   question: Which vulnerable library versions actually reach critical deployed trading services?
   dataPath: Library → build → image → workload → service. Trace deployed versions and assign remediation owners.
-  demo: Link build records and runtime digests. Open scoped work items with evidence for the responsible teams.
+  approach: Link build records and runtime digests. Open scoped work items with evidence for the responsible teams.
   compare: Compare time to identify owners and verified affected deployments against repository search. Presence alone cannot
     establish exploitability.
   stack:
@@ -884,7 +886,7 @@ scenarios:
   owner: Identity governance lead
   question: Can a user reach a sensitive dataset through several nested groups or inherited roles?
   dataPath: User → group → role → resource → dataset. Attach grant source and effective dates.
-  demo: Import grants into a separate analytical graph. Ask the policy engine to validate candidate access paths.
+  approach: Import grants into a separate analytical graph. Ask the policy engine to validate candidate access paths.
   compare: Compare verified excess grants and review time with flat access exports. Include deny rules and temporary exceptions.
   stack:
   - T43
@@ -914,7 +916,7 @@ scenarios:
   owner: Application portfolio head
   question: What breaks when a team extracts a service from a shared application?
   dataPath: Module → procedure → table ← other module. Identify cycles and consumers across release boundaries.
-  demo: Combine static dependencies with runtime traces. Create migration groups and regression scopes before cutover.
+  approach: Combine static dependencies with runtime traces. Create migration groups and regression scopes before cutover.
   compare: Compare missed consumers and post-release defects with existing dependency maps. Exercise rare month-end flows.
   stack:
   - T09
@@ -944,7 +946,7 @@ scenarios:
   owner: Platform engineering head
   question: How will investigators know if the network view is healthy but yesterday’s data is showing?
   dataPath: Source → batch → graph snapshot → API → queue. Track the last reconciled source watermark for each workflow.
-  demo: Publish lag beside query metrics. Test restore, stale-data banners and traffic failover with approved infrastructure
+  approach: Publish lag beside query metrics. Test restore, stale-data banners and traffic failover with approved infrastructure
     tools.
   compare: Compare simulated incident detection and recovery with host-only monitoring. Count decisions made on stale data.
   stack:
@@ -984,7 +986,7 @@ scenarios:
   question: Which thin-file applicants reuse identity fragments associated with earlier bust-outs?
   dataPath: Applicant → phone token → prior applicant → default event. Exclude known recycling windows and shared business
     contacts.
-  demo: Compare simple graph counts, boosted trees and an external neural model on the same dated network extracts.
+  approach: Compare simple graph counts, boosted trees and an external neural model on the same dated network extracts.
   compare: Measure attributable fraud loss per booked cohort at equal approvals. Test for leakage and disparate errors before
     any decision use.
   stack:
@@ -1012,7 +1014,7 @@ scenarios:
   owner: Fund treasurer
   question: Do different financing arrangements depend on a single clearing group?
   dataPath: Position → financing agreement → broker → clearing member → parent. Identify shared dependencies across funds.
-  demo: Join daily financing files and collateral obligations to the legal entity hierarchy and send scenarios to treasury.
+  approach: Join daily financing files and collateral obligations to the legal entity hierarchy and send scenarios to treasury.
   compare: Compare time to estimate replacement funding and uncovered dependencies against broker totals. Validate segregation
     terms.
   stack:
@@ -1039,7 +1041,7 @@ scenarios:
   owner: Origination partner
   question: Which target executives have a credible introduction through prior portfolio relationships?
   dataPath: Partner → prior board → director → target. Restrict paths to verified overlaps in time and authorized contacts.
-  demo: Add consented relationship paths to CRM opportunities and ask the relationship owner to confirm introductions.
+  approach: Add consented relationship paths to CRM opportunities and ask the relationship owner to confirm introductions.
   compare: Compare meetings per eligible target with cold outreach using matched cohorts. Track stale links and declines.
   stack:
   - T07
@@ -1065,7 +1067,7 @@ scenarios:
   owner: Claims recovery lead
   question: Which paid claims share a potentially liable contractor or defective part?
   dataPath: Claim → incident → installed part → contractor. Identify repeated combinations supported by invoices.
-  demo: Extract proposed links from adjuster notes, verify them against documents and send grouped leads to recovery counsel.
+  approach: Extract proposed links from adjuster notes, verify them against documents and send grouped leads to recovery counsel.
   compare: Compare net recoveries after legal expense and referral precision with manual sampling. Confirm liability independently.
   stack:
   - T22
@@ -1091,7 +1093,7 @@ scenarios:
   owner: Sanctions operations lead
   question: After a list update, which customers need a fresh review because a controlling owner changed?
   dataPath: Listed entity → intermediate owner → customer → pending case. Preserve match confidence and dated control evidence.
-  demo: Use a verified screening feed to seed bounded expansion, then send cases to the existing policy and review system.
+  approach: Use a verified screening feed to seed bounded expansion, then send cases to the existing policy and review system.
   compare: Replay list changes. Compare time to identify confirmed impacted parties and reviewer burden versus full rescreening.
     Keep required checks active.
   stack:
@@ -1119,7 +1121,7 @@ scenarios:
   owner: Investment compliance officer
   question: Which indirect holdings require a review when an exclusion list changes?
   dataPath: Mandate → portfolio → pooled vehicle → issuer → restricted activity. Attach rule versions and exceptions.
-  demo: Send paths and weights to the existing mandate engine. Flag stale fund disclosures for follow-up.
+  approach: Send paths and weights to the existing mandate engine. Flag stale fund disclosures for follow-up.
   compare: Compare confirmed exceptions and unexplained alerts with direct holdings screening. Validate thresholds by mandate.
   stack:
   - T24
@@ -1145,7 +1147,7 @@ scenarios:
   owner: Consumer protection director
   question: Which complaints concern the same operator using different brands and intermediaries?
   dataPath: Complaint → brand → broker → licensee. Resolve dated aliases and expose only redacted evidence.
-  demo: Combine licensed firm registers and complaint search with graph clusters for triage by supervisors.
+  approach: Combine licensed firm registers and complaint search with graph clusters for triage by supervisors.
   compare: Compare validated recurring operators and time to escalation with keyword search. Normalize for firm size and reporting
     bias.
   stack:
@@ -1173,7 +1175,7 @@ scenarios:
   owner: Head of model validation
   question: Which decisions need reassessment after a training dataset or feature is corrected?
   dataPath: Field → feature → model version → endpoint → decision process. Track deployed versions and validation status.
-  demo: Join workflow metadata, registry exports and release records. Notify validators of affected production models.
+  approach: Join workflow metadata, registry exports and release records. Notify validators of affected production models.
   compare: Replay corrected feeds and compare missed dependencies and inventory hours with model register lookups. Verify
     manual overrides.
   stack:

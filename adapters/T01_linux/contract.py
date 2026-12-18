@@ -6,7 +6,7 @@ the host (zone, database and member name) and its collection time.
 Normalized: one record per host: hostname, zone, region, db, member, OS, kernel, data device, filesystem, size, usage,
 whether the data path is persistent and whether its disk is rotational.
 Effect (operations bundle): Host, Zone and Application (the database) nodes; IN_ZONE and RUNS_ON.
-Outcome: the README discovery "which replicas share a physical failure domain?": members of one database in the same
+Outcome: the README design question "which replicas share a physical failure domain?": members of one database in the same
 zone, databases that lose their majority if one zone fails, data paths on non-persistent storage, and hosts rejected
 because they carry no zone.
 
@@ -165,7 +165,7 @@ CONTRACT = Contract(
     cases=[Case("happy", "fixtures/happy.inventory.json",
                 "Five hosts: graph-prod's three primaries sit in three zones (it survives a zone loss); "
                 "graph-analytics' two secondaries share eu-west-1a, the replicas sharing a failure domain that the "
-                "README's discovery question asks for, and that database loses every member if that zone fails."),
+                "README's design question asks for, and that database loses every member if that zone fails."),
            Case("edge", "fixtures/edge.inventory.json",
                 "README acceptance (disk and restore on the real storage class), the part a fixture shows: T01-H6's "
                 "/data is tmpfs (not persistent), T01-H8's data disk is rotational on bare metal, T01-H7 has no zone "

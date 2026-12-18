@@ -1,6 +1,6 @@
-// Two backends behind one interface. Live: the presenter service (make console) mints development tokens and proxies
-// /api to the gateway, which authorizes every call. Recorded: a recording made by `make record` or `make rehearse`,
-// chosen explicitly by the presenter and labelled with its date and build on every screen. Never a silent substitute.
+// Two backends behind one interface. Live: the console service (make console) mints development tokens and proxies
+// /api to the gateway, which authorizes every call. Recorded: a recorded run made by `make record` or `make rehearse`,
+// chosen explicitly by the operator and labelled with its date and build on every screen. Never a silent substitute.
 
 // Response bodies are open JSON documents; each screen reads the fields it shows.
 export type J = Record<string, any>

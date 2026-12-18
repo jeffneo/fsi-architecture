@@ -1,6 +1,7 @@
-"""The presenter rehearsal against the live stack (make up): every runbook step in its state, the faults (pause
-ingestion, remove a filing), recovery (resume, reset) and every scene's baseline. The recording is left out here
-(make rehearse writes one). The rehearsal ends with a reset, so the run is back to its seeded state afterwards."""
+"""The end-to-end verification against the live stack (make up): every walkthrough step in its state, failure
+injection (pause ingestion, remove a filing), recovery (resume, reset) and every architecture's baseline. The recorded
+run is left out here (make rehearse writes one). The verification ends with a reset, so the run is back to its seeded
+state afterwards."""
 
 import os
 

@@ -8,7 +8,7 @@ Normalized: one record per presented certificate: endpoint, depth, subject and i
 validity, DNS SANs.
 Effect (operations bundle): an Endpoint per endpoint, a Certificate per distinct certificate, PRESENTS from each
 endpoint to its leaf. Outcome: per-endpoint verdicts (hostname, chain to a trust anchor, expiry at asOf) and the
-discovery question "which payment APIs share an expiring trust chain?": issuing CAs that expire within 30 days of asOf,
+README design question "which payment APIs share an expiring trust chain?": issuing CAs that expire within 30 days of asOf,
 with the endpoints that chain through them.
 Private keys are never parsed or echoed: a PRIVATE KEY block in a collected bundle is counted and rejected.
 

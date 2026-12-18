@@ -1,4 +1,4 @@
-"""Scene D: incremental lift from graph features at a fixed review budget (README scene D).
+"""Architecture D: incremental lift from graph features at a fixed review budget (README architecture D).
 
 The tiny proof runs against demo42 with the base install. Everything else builds a small standard history (run dtest,
 multiplier 0.1) and needs the models extra: uv run --extra models pytest tests/golden/test_scene_d.py

@@ -55,7 +55,7 @@ class Builder {
 
 const partyCaption = (id: string) => (NAMES[id] ? `${NAMES[id]}\n${id}` : id)
 
-/** Scene A: payer and payee, the device the payer used, the account linked through it and that account's case. */
+/** Architecture A: payer and payee, the device the payer used, the account linked through it and that account's case. */
 export function paymentNetwork(body: J): Graph {
   const b = new Builder()
   const p = body.payment ?? {}
@@ -75,7 +75,7 @@ export function paymentNetwork(body: J): Graph {
     b.rel(l, c, 'HAS_CASE')
   }
   for (const f of body.exclusions?.futureCases ?? []) {
-    // known only after the decision: shown greyed so the audience sees what the as-of cut excluded
+    // known only after the decision: shown greyed so the analyst sees what the as-of cut excluded
     const c = b.node(`case:${f.caseId}`, `${f.caseId}\nknown ${String(f.knownAt).slice(5, 10)}`, COLORS.muted, { disabled: true })
     if (f.via === 'direct' && p.payerId) b.rel(`acct:${p.payerId}`, c, 'HAS_CASE', 'later', COLORS.muted)
   }
@@ -85,7 +85,7 @@ export function paymentNetwork(body: J): Graph {
   return b.build(Math.max(0, paths.length - MAX_PATHS))
 }
 
-/** Ownership hops (scene B paths): owner → owned, stake and whether control is verified on that hop. */
+/** Ownership hops (architecture B paths): owner → owned, stake and whether control is verified on that hop. */
 export function ownership(paths: J[]): Graph {
   const b = new Builder()
   for (const path of paths.slice(0, MAX_PATHS)) {
@@ -101,7 +101,7 @@ export function ownership(paths: J[]): Graph {
   return b.build(Math.max(0, paths.length - MAX_PATHS))
 }
 
-/** Scene C: portfolio → positions → issuer → ultimate group, for all groups or one selected group. */
+/** Architecture C: portfolio → positions → issuer → ultimate group, for all groups or one selected group. */
 export function exposure(body: J, groupId?: string | null): Graph {
   const b = new Builder()
   const pf = b.node(`pf:${body.portfolioId}`, body.portfolioId ?? 'portfolio', COLORS.portfolio, { size: 54 })
@@ -137,7 +137,7 @@ export function exposure(body: J, groupId?: string | null): Graph {
   return b.build(Math.max(0, positions.length - MAX_PATHS))
 }
 
-/** Scene E: the evidence path behind the answer (position → issuer, control chain with hop IDs). */
+/** Architecture E: the evidence path behind the answer (position → issuer, control chain with hop IDs). */
 export function evidencePaths(paths: J[]): Graph {
   const b = new Builder()
   for (const p of paths.slice(0, MAX_PATHS)) {
@@ -153,7 +153,7 @@ export function evidencePaths(paths: J[]): Graph {
   return b.build(Math.max(0, paths.length - MAX_PATHS))
 }
 
-/** Scene F: the bad price through lineage to reports, the portfolios and client accounts they cover, and advisers. */
+/** Architecture F: the bad price through lineage to reports, the portfolios and client accounts they cover, and advisers. */
 export function incident(body: J): Graph {
   const b = new Builder()
   const price = b.node(`price:${body.priceId}`, `${body.priceId}\n${body.securityId}`, COLORS.price, { size: 54 })

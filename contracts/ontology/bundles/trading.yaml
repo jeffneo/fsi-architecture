@@ -5,7 +5,7 @@ version: 0.1.0
 id: trading
 name: 'Connected Finance bundle: trading'
 description: 'Trading and exchanges bundle (README fixture bundle ''Trading and exchanges'': FIX drop copy with session, trade
-  date, order, replacement, fill and sequence; demonstration: replay partial fills and a cancel, only distinct executions
+  date, order, replacement, fill and sequence; approach: replay partial fills and a cancel, only distinct executions
   count). Adds FIX sessions, orders, executions, venue trades and sequence gaps (T56, T57, T58, T60), settlement allocations,
   instructions and fails (S16), curve and pricing dependencies (T51, T59; S19) and netting sets with exposure runs (T52; S20).
   Counterparties, issuers, custodians and brokers are core Party nodes; instruments and collateral are core Security; accounts

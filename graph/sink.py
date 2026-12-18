@@ -2,8 +2,8 @@
 
 One Cypher statement per feed table is generated from the ontology's data_source_mappings, the same mappings the file
 loader executes. Every runner binds one event to `__value` and runs that statement:
-- the local outbox poller (scene B, adapters/T07_postgresql),
-- the local deterministic event replay (scene A, adapters/T05_kafka/replay.py),
+- the local outbox poller (architecture B, adapters/T07_postgresql),
+- the local deterministic event replay (architecture A, adapters/T05_kafka/replay.py),
 - the Neo4j Kafka sink connector, whose per-topic statement dispatches on `__value.table` (flagship profile).
 
 An event is one envelope row: {"table": <table>, <column>: <value>, ...}. A statement first collects problems and

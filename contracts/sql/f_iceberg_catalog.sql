@@ -1,4 +1,4 @@
--- Scene F (T77): metadata tables of the Iceberg JDBC catalog that Trino's lake catalog uses (Iceberg JDBC catalog
+-- Architecture F (T77): metadata tables of the Iceberg JDBC catalog that Trino's lake catalog uses (Iceberg JDBC catalog
 -- schema V1). Trino does not create them. Run by pg-setup as role trino against database iceberg_catalog; idempotent.
 CREATE TABLE IF NOT EXISTS iceberg_tables (
     catalog_name               VARCHAR(255)  NOT NULL,

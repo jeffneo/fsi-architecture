@@ -5,7 +5,7 @@ Source: what a collector reads at one moment: HAProxy's statistics as typed JSON
 JSON (`GET /ready` → replica, ready, snapshot, txId) with its HTTP status.
 Normalized: one record per backend server: backend, server, address, mode, HAProxy status and check result, and the
 replica's own readiness, snapshot time and lag behind the newest replica snapshot.
-Effect: operational only. Outcome: the README discovery "do health checks detect outdated replicas?": replicas
+Effect: operational only. Outcome: the README design question "do health checks detect outdated replicas?": replicas
 HAProxy keeps UP although their snapshot lags (outdated but routed), not-ready replicas it took out, replicas whose
 readiness could not be read; and the acceptance check: database members (Bolt, mode tcp) balanced by HAProxy instead
 of driver-aware routing, and write backends (named *_write) with retries or redispatches (unsafe HTTP writes retried).

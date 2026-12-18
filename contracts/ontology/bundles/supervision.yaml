@@ -5,8 +5,8 @@ version: 0.1.0
 id: supervision
 name: 'Connected Finance bundle: supervision'
 description: 'Supervision bundle (README fixture bundle ''Supervision'': versioned JSON filings with reporter, counterparty,
-  predecessor, reportDate and revision; demonstration: a corrected filing supersedes the old record without losing history).
-  Bundle code SV. Reuses the core Party and the core OwnershipAssertion control model (scene B) by loading them from bundle
+  predecessor, reportDate and revision; approach: a corrected filing supersedes the old record without losing history).
+  Bundle code SV. Reuses the core Party and the core OwnershipAssertion control model (architecture B) by loading them from bundle
   tables; never redefines them. Hosts the T53 (FINOS Legend lineage) and T54 (FINOS CDM lifecycle) adapter effects and the
   S08, S27, S37 and S39 comparators.'
 nodes:

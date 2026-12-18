@@ -129,7 +129,7 @@ def apply(effect: dict, onto_name: str, run: str) -> dict:
 
     assert_run_id(run)
     onto = ontology(onto_name)
-    bundles.migrate(onto_name)  # the scenario database, never the demo database
+    bundles.migrate(onto_name)  # the scenario database, never the database that holds the reference run
     by_label = {onto.label(nid): nid for nid in onto.nodes}
 
     def typed(label_or_rel: dict, values: dict) -> dict:

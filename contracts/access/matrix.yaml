@@ -2,7 +2,7 @@
 # Document scopes and field redactions are enforced by the gateway; graph labels alone are not enough.
 # Tests: tests/unit/test_contracts.py; the gateway (services/gateway) refuses a tool whose labels the persona may not
 # read. SourceWatermark, SinkIssue is platform metadata: responses carry it as sourceWatermarks, never as graph data.
-# Render-time redaction (scene E, applied by the gateway before an answer is rendered): text that names an object of a
+# Render-time redaction (architecture E, applied by the gateway before an answer is rendered): text that names an object of a
 # denied label is replaced with [redacted] for any persona that may not read that label, wherever it appears (answer,
 # claims, quoted source spans). This is the second filter; the first is the scope, tenant and cutoff filter inside the
 # vector index lookup, plus the planner's refusal of questions that need a denied label. Patterns are Java/Python regex.

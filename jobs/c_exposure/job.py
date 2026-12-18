@@ -1,7 +1,7 @@
-"""Scene C batch job: group exposure for one portfolio, computed in Spark with decimal arithmetic.
+"""Architecture C batch job: group exposure for one portfolio, computed in Spark with decimal arithmetic.
 
 Inputs
-- The business definition of control (scene G: the approved one as of the date, or the one named with
+- The business definition of control (architecture G: the approved one as of the date, or the one named with
   --definition), the holdings snapshot and one approved group assignment per position, read by Spark through the
   Neo4j connector with the ontology's canonical tools (ontology_versions, exposure_snapshot,
   position_group_assignments): the tool queries run unchanged

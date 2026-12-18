@@ -1,4 +1,4 @@
-"""Scene C holdings feed (contracts/feeds.yaml transport: lake), local profile.
+"""Architecture C holdings feed (contracts/feeds.yaml transport: lake), local profile.
 
 The flagship path (adapters/T24_iceberg/lake.py) publishes the holdings tables to the lake as Parquet, registers them
 as Iceberg tables, reads them back pinned to the recorded Iceberg snapshot IDs and writes them with Spark through the

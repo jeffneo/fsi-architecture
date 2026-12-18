@@ -7,7 +7,7 @@ Normalized: one record per container: node, namespace, pod, workload, container,
 its repo digest, every tag containerd holds for that image (aliases), and the creation time.
 Effect (operations bundle): Host (the node), an Image per digest, a Workload per declared or running workload,
 RUNS_IMAGE and SCHEDULED_ON.
-Outcome: the README discovery "which running workloads differ from deployment manifests?" (a declared tag that none
+Outcome: the README design question "which running workloads differ from deployment manifests?" (a declared tag that none
 of the running image's tags matches), declared workloads not running, and the acceptance check: short-lived
 containers (exited) are reconciled, not dropped, and image aliases (several tags, one digest) resolve to one image.
 

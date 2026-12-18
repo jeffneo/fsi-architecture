@@ -128,7 +128,7 @@ def test_replay_through_the_gateway_matches_python(gateway):
     assert call("/demo/replay", mint("fraud_analyst"), {"fixture": "stream", "run": "*"})[0] == 400
 
 
-# ---------- scene C ----------
+# ---------- architecture C ----------
 def _exposure_body(body):
     return {k: body[k] for k in ("portfolioId", "snapshot", "currency", "totalMinor", "limitBps", "direct", "groups",
                                  "disputed", "unknown", "review", "breaches", "positions", "reconciliation",

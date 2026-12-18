@@ -1,4 +1,4 @@
-// Hand-maintained Cypher (scene G manual baseline): group exposure of one portfolio snapshot, control as verified
+// Hand-maintained Cypher (architecture G manual baseline): group exposure of one portfolio snapshot, control as verified
 // control on every hop. Kept by the graph team outside the ontology; edited by hand when the definition changes.
 MATCH (:Snapshot {tenant: $tenant, id: $snapshotId})<-[:IN_SNAPSHOT]-(pos:Position)<-[:HAS]-(:Portfolio {tenant: $tenant, id: $portfolioId})
 WHERE pos.marketValueMinor IS NOT NULL

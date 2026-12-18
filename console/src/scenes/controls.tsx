@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { ControlOp } from '../api'
 import { useApp } from '../state'
 
-/** One demo control. Live: changes the systems through the presenter service. Recorded: switches recorded state. */
+/** One run control. Live: changes the systems through the console service. Recorded: switches recorded state. */
 export function ControlButton({ op, label, danger }: { op: ControlOp; label: string; danger?: boolean }) {
   const { backend, refresh } = useApp()
   const [busy, setBusy] = useState(false)

@@ -1,4 +1,4 @@
-"""Scene F: pricing incident impact (README scene F, adapters T77, T79, T80).
+"""Architecture F: pricing incident impact (README architecture F, adapters T77, T79, T80).
 
 Through the gateway (make up: gateway + OpenFGA): GET /incidents/PX7/impact returns the answer key; other personas
 are refused; a price with no correction known yet is a 404. OpenFGA decides access: a candidate path the graph holds

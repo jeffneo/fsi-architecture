@@ -7,7 +7,7 @@ Normalized: one record per grant an ALLOW policy makes: namespace, policy, desti
 source service account (SPIFFE principal; "*" when a rule has no source), ports, methods, paths.
 Effect: operational only: a grant is "may call", not an observed call, and mesh YAML carries no observation time
 (a CALLS edge with evidence "declared" would fit once the collector stamps one).
-Outcome: the README discovery "which applications can bypass the case API?" (identities allowed straight onto the
+Outcome: the README design question "which applications can bypass the case API?" (identities allowed straight onto the
 database, and plaintext reachability where the database namespace's mTLS is not STRICT), ALLOW rules open to any
 source, and the acceptance check: routes without a timeout, write routes retried on 5xx/reset, and the database's TLS
 as the mesh sees it (mesh mTLS is not Neo4j's own TLS, which must be validated independently, e.g. with T10).

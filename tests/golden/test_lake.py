@@ -1,4 +1,4 @@
-"""Scene C through the flagship path: holdings as Parquet, registered as Iceberg tables, read pinned to the recorded
+"""Architecture C through the flagship path: holdings as Parquet, registered as Iceberg tables, read pinned to the recorded
 Iceberg snapshot IDs and written by Spark through the Neo4j connector; then the Spark exposure job with decimal
 arithmetic, its hierarchy-join baseline over JDBC and its explainable Parquet export. Skipped unless the spark extra
 is installed (uv run --extra spark pytest) and a JVM is on PATH; the first run downloads the jars from Maven Central."""

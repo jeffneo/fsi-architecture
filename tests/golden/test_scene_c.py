@@ -1,4 +1,4 @@
-"""Scene C against the live stack (local holdings path): one verified group per position beside direct issuer
+"""Architecture C against the live stack (local holdings path): one verified group per position beside direct issuer
 aggregation and the one-level hierarchy join, the B correction moving the verified view, and the adverse cases
 (duplicate path, conflict, missing issuer, cycle, stale snapshot). The Spark path is tested in test_lake.py."""
 

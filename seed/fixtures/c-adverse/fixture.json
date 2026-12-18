@@ -1,5 +1,5 @@
 {
-  "_comment": "Scene C adverse cases (README: test a duplicate path, missing issuer and stale H1; route conflicting groups to review; keep unresolved amounts in the denominator), in tenant T so no golden answer for tenant N moves. Load with run ctest. All names, IDs, stakes, values and dates here are test inventions.",
+  "_comment": "Architecture C adverse cases (README: test a duplicate path, missing issuer and stale H1; route conflicting groups to review; keep unresolved amounts in the denominator), in tenant T so no golden answer for tenant N moves. Load with run ctest. All names, IDs, stakes, values and dates here are test inventions.",
   "tenant": "T",
   "parties": [
     {"partyId": "GP", "name": "Granite Partners", "type": "Company"},

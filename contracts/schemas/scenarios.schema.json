@@ -14,7 +14,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "sector", "title", "owner", "question", "dataPath", "demo", "compare", "stack", "bundle",
+        "required": ["id", "sector", "title", "owner", "question", "dataPath", "approach", "compare", "stack", "bundle",
                      "run", "requiredAdapters", "optionalAdapters", "fieldOwner", "status", "statusNote"],
         "properties": {
           "id": {"type": "string", "pattern": "^S\\d{2}$"},
@@ -23,7 +23,7 @@
           "owner": {"type": "string", "minLength": 1},
           "question": {"type": "string"},
           "dataPath": {"type": "string"},
-          "demo": {"type": "string"},
+          "approach": {"type": "string"},
           "compare": {"type": "string"},
           "stack": {"type": "array", "items": {"type": "string", "pattern": "^T\\d{2}$"}},
           "bundle": {"enum": ["core", "payments", "lending", "insurance", "supervision", "trading", "funds",

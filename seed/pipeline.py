@@ -3,15 +3,15 @@
 1. generate the fixture tables            (seed.generate)
 2. migrate constraints from the ontology   (graph.migrate)
 3. file-fed nodes                          (graph.load, phase nodes)
-4. scene B system of record                (T07: write PostgreSQL, consistent snapshot + watermark -> sink)
-5. scene C holdings                        (T24: local apply, or Parquet + Iceberg + Spark connector -> sink)
+4. architecture B system of record                (T07: write PostgreSQL, consistent snapshot + watermark -> sink)
+5. architecture C holdings                        (T24: local apply, or Parquet + Iceberg + Spark connector -> sink)
 6. file-fed relationships                  (graph.load, phase relationships)
-7. scene A event streams                   (T05 local replay -> sink, alert candidates; events.jsonl)
-8. scene E index                           (T69: embed chunks with the configured embedder, offline by default)
+7. architecture A event streams                   (T05 local replay -> sink, alert candidates; events.jsonl)
+8. architecture E index                           (T69: embed chunks with the configured embedder, offline by default)
 
 Usage: python -m seed.pipeline --run demo42 [--seed 42] [--scale tiny] [--fixtures tiny,e-research,f-pricing,g-ontology]
                                [--stream local|kafka] [--holdings local|spark]
-       python -m seed.pipeline --run std42 --scale standard [--multiplier 0.1]   (scene D history: seed_history)
+       python -m seed.pipeline --run std42 --scale standard [--multiplier 0.1]   (architecture D history: seed_history)
 """
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from seed import generate
 
 
 def seed_history(run: str, seed: int, scale: str, multiplier: float, say) -> dict:
-    """Standard or large history for scene D: generated, then bulk-loaded through the same ontology mappings in
+    """Standard or large history for architecture D: generated, then bulk-loaded through the same ontology mappings in
     chunked transactions (no PostgreSQL bootstrap, event replay or alert worker: this run is model data)."""
     man = generate.generate(run, seed, scale, (), multiplier=multiplier)
     say(f"generate: run {run} scale {scale} x{multiplier}: {sum(man['rows'].values())} rows, "
@@ -108,7 +108,7 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
 
 
 def corrected_prices(run: str) -> list[tuple[str, str]]:
-    """(tenant, priceId) of every price in the run with a correcting version: each is a scene F incident."""
+    """(tenant, priceId) of every price in the run with a correcting version: each is a architecture F incident."""
     _, rows = read_run(run)
     return sorted({(r["tenant"], r["id"]) for r in rows.get("prices", []) if r.get("prevVersion")})
 

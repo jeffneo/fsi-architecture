@@ -1,5 +1,5 @@
-"""Scene E answers: text retrieval alone (the baseline) and retrieval plus authorized graph paths plus the deterministic
-scene C calculation (the graph mode).
+"""Architecture E answers: text retrieval alone (the baseline) and retrieval plus authorized graph paths plus the deterministic
+architecture C calculation (the graph mode).
 
 Offline extractive mode (the default, labelled answerMode "extractive-offline"): every sentence of an answer is either
 a verbatim quote of an authorized source span or a fixed template filled with values from a canonical tool or the C
@@ -12,7 +12,7 @@ Authorization happens three times: the planner refuses a question that needs a l
 anything is retrieved; the vector index lookup itself filters tenant, document scope and cutoff; and the gateway
 re-checks every cited document and redacts denied identifiers before rendering.
 
-Definitions (scene G): control and group answers depend on the business definition of control. The caller may name a
+Definitions (architecture G): control and group answers depend on the business definition of control. The caller may name a
 loaded definition; otherwise the one approved as of asOf applies. The response's definition field and the answer text
 both say which one was used, and templates describe the rule that definition applies, never a different one.
 
@@ -276,7 +276,7 @@ def explain_group(ctx, session, e, gid, g, d, names, as_of, a: Answer) -> None:
             "directBps": (2 * direct * 10000 + total) // (2 * total), "controlledMinor": controlled,
             "controlledBps": (2 * controlled * 10000 + total) // (2 * total), "limitBps": limit,
             "breached": breached, "disputedMinor": 0, "disputedBps": 0,
-            "method": "scene C deterministic job (services/exposure), explained here, not recomputed"}
+            "method": "architecture C deterministic job (services/exposure), explained here, not recomputed"}
     if d:
         hd = [hops[h] for h in d["hopIds"]]
         a.claim(f"A further {money(d['valueMinor'], cur)} ({pct(d['bps'])}, {', '.join(d['positionIds'])}) is "

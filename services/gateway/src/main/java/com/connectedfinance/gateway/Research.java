@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Scene E: POST /research/ask. The gateway builds the caller context from the token and the access matrix (tenant,
+ * Architecture E: POST /research/ask. The gateway builds the caller context from the token and the access matrix (tenant,
  * persona, document scopes, readable labels), hands the question to the Python retrieval service (which filters inside
  * the vector index lookup and runs only canonical tools), then filters again before rendering:
  *

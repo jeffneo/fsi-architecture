@@ -37,7 +37,7 @@ class Context:
 
     @classmethod
     def for_persona(cls, persona: str, tenant: str = "N") -> Context:
-        """The context the gateway would build for this persona (tests and the offline demo)."""
+        """The context the gateway would build for this persona (tests and offline runs)."""
         p = contract()["personas"][persona]
         return cls(tenant, persona, tuple(p["documentScopes"]), frozenset(p["allow"]))
 

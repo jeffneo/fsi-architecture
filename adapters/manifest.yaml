@@ -1255,7 +1255,7 @@ adapters:
   evidenceArtifact: evidence/adapters/T39/
   lastVerifiedCommit: null
   status: fixture only
-  statusNote: Presenter console (console/) on the tiny fixture. Path viewers for scenes A, C, E and F, capped at 25 paths
+  statusNote: Analyst console (console/) on the tiny fixture. Path viewers for architectures A, C, E and F, capped at 25 paths
     with the remainder counted; NVL telemetry disabled; data comes only through the gateway's tools.
 - id: T40
   name: Angular

@@ -1,4 +1,4 @@
-"""Scene G pieces that need no services: the Ossie documents, the T82 bridge to the graph contract (generated
+"""Architecture G pieces that need no services: the Ossie documents, the T82 bridge to the graph contract (generated
 documents, round trip, in step with the main contract), the definition choice, the external metric's conversion
 through MetricFlow (with the ossie extra) and the manual-change baseline's edits."""
 

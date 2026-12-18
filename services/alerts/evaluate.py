@@ -1,4 +1,4 @@
-"""Scene A decision logic, shared by the local replay, the Kafka alert worker and the golden tests.
+"""Architecture A decision logic, shared by the local replay, the Kafka alert worker and the golden tests.
 
 assess() compares the incumbent direct prior-case lookup with the two-hop device expansion, as of the moment the
 payment was observed. raise_alert() opens at most one review per (payment, rule), so replays never duplicate reviews.

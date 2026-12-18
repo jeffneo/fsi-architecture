@@ -7,8 +7,8 @@
   python -m jobs.scenarios.catalog check      README and catalog agree; schema-valid; every scenario has a bundle, an
                                               owner, a fixture, a comparator and an answer key with all four cases
 
-The README owns id, sector, title, owner (the buyer who asks the question), question, dataPath, demo, compare and
-stack. The catalog owns bundle, adapter roles, status and notes. Comparators live in jobs/scenarios/<bundle>.py and
+The README owns id, sector, title, owner (the stakeholder role that asks the question), question, dataPath, approach,
+compare and stack. The catalog owns bundle, adapter roles, status and notes. Comparators live in jobs/scenarios/<bundle>.py and
 answer keys in seed/answers/scenarios/<id>.json.
 """
 
@@ -28,7 +28,7 @@ CATALOG = ROOT / "contracts/scenarios.yaml"
 SCHEMA = ROOT / "contracts/schemas/scenarios.schema.json"
 ANSWERS = ROOT / "seed/answers/scenarios"
 CASES = ("positive", "near_miss", "out_of_time", "restricted")
-FIELDS = {"Data path": "dataPath", "Demo": "demo", "Compare": "compare", "Stack": "stack"}
+FIELDS = {"Data path": "dataPath", "Approach": "approach", "Compare": "compare", "Stack": "stack"}
 # Scenario → fixture bundle. The README's seven bundles plus two: "core" reuses the tiny A–G dataset ("unless the A–G
 # walkthrough already supplies them"); "payments" covers the payments and retail banking scenarios no README bundle
 # names.
@@ -60,7 +60,7 @@ def run_of(bundle: str) -> str:
 
 def parse_readme(text: str | None = None) -> list[dict]:
     text = text or README.read_text()
-    part = text[text.index("## Scenario backlog by buyer"):text.index("## Release gates and handoff")]
+    part = text[text.index("## Scenario catalog"):text.index("## Release gates and handoff")]
     out = []
     for block in re.split(r"\n(?=### S\d{2} )", part)[1:]:
         m = re.match(r"### (S\d{2}) · (.+?) — (.+)$", block.splitlines()[0])
@@ -88,8 +88,8 @@ def load() -> dict:
 def write(cat: dict) -> None:
     header = ("# Scenario catalog: one record per README scenario. README-owned fields are refreshed by\n"
               "# `python -m jobs.scenarios.catalog sync`; bundle, adapter roles, status and notes are edited here.\n"
-              "# owner is the buyer role the README names; fieldOwner is the field-team owner (README M8), not yet\n"
-              "# assigned. Status: unbuilt, fixture only (comparator passes on the bundle fixture in Neo4j), blocked.\n")
+              "# owner is the stakeholder role the README names; fieldOwner is the assigned owner (README M8), not\n"
+              "# yet assigned. Status: unbuilt, fixture only (comparator passes on the bundle fixture in Neo4j), blocked.\n")
     CATALOG.write_text(header + yaml.safe_dump(cat, sort_keys=False, width=120, allow_unicode=True))
 
 
@@ -143,7 +143,7 @@ def check(require_built: bool = False) -> list[str]:
     adapter_ids = {r["id"] for r in yaml.safe_load((ROOT / "adapters/manifest.yaml").read_text())["adapters"]}
     comparators = harness.all_comparators(strict=False)
     for sid, r in recs.items():
-        for k in ("sector", "title", "owner", "question", "dataPath", "demo", "compare", "stack"):
+        for k in ("sector", "title", "owner", "question", "dataPath", "approach", "compare", "stack"):
             if sid in readme and r.get(k) != readme[sid][k]:
                 problems.append(f"{sid}.{k} differs from the README; run `catalog sync`")
         if r["bundle"] != bundle_of(sid) or r["run"] != run_of(r["bundle"]):

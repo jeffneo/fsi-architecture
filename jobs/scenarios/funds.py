@@ -1,5 +1,5 @@
 """Funds and ratings bundle (README fixture bundle: Parquet fund, underlying, weight, guarantee, tranche, pool,
-servicer; demonstration: "Two paths reach one instrument. Preserve one economic position."). Run s-funds; ontology
+servicer; approach: "Two paths reach one instrument. Preserve one economic position."). Run s-funds; ontology
 contracts/ontology/bundles/funds.yaml.
 
 Sources in seed/fixtures/bundles/funds/, all Apache Parquet (pyarrow), every record with source, observedAt,

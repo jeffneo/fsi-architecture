@@ -76,10 +76,10 @@ A bundle is a Neo4j Ontology Graph Spec document, `contracts/ontology/bundles/<b
   - Every node and relationship on a path must be in force at asOf: `x.effectiveFrom <= datetime($asOf) AND (x.effectiveTo IS NULL OR x.effectiveTo > datetime($asOf))`.
   - Every node must be visible: `x.scope IS NULL OR x.scope IN $scopes`.
   - Bound every variable-length pattern.
-- **Fixtures** live in `seed/fixtures/bundles/<bundle>/`, in the formats the README's bundle table names. Ids carry a bundle prefix (`OS-PAY` for operations) so they never collide with demo42 or other bundles.
+- **Fixtures** live in `seed/fixtures/bundles/<bundle>/`, in the formats the README's bundle table names. Ids carry a bundle prefix (`OS-PAY` for operations) so they never collide with the reference run (`demo42`) or other bundles.
 - **The loader**, `jobs/scenarios/<bundle>.py`, defines `prepare(fixtures, run)`. It turns the sources into rows of the bundle's tables with `harness.rows(bundle, table, records)`, which uses the ontology's column order and CSV string semantics.
   - Reuse an adapter's parser wherever the format has one: the operations bundle reads its traces through T30.
-  - The harness resets `s-<bundle>`, applies the core's and the bundle's constraints and loads through the composed seed mappings, in one transaction. All of this happens in the local `scenarios` database, never the demo database.
+  - The harness resets `s-<bundle>`, applies the core's and the bundle's constraints and loads through the composed seed mappings, in one transaction. All of this happens in the local `scenarios` database, never the main database (`neo4j`).
 
 ## A scenario comparator
 

@@ -1,17 +1,17 @@
-"""Presenter service: serves the console (console/dist), proxies its API calls to the gateway, and holds the demo
-controls. Loopback only; development tokens only. Not part of the trusted request path: the gateway still
+"""Console service: serves the analyst console (console/dist), proxies its API calls to the gateway, and holds the
+run controls. Loopback only; development tokens only. Not part of the trusted request path: the gateway still
 authenticates every call, derives tenant and purpose from the token and authorizes every tool.
 
   GET  /presenter/status                 run state (read from Neo4j and PostgreSQL), build, gateway health
-  GET  /presenter/scenes                 the scene catalog and runbook (services/presenter/scenes.py)
+  GET  /presenter/scenes                 the architecture catalog and walkthrough steps (services/presenter/scenes.py)
   POST /presenter/token     {persona}    a development token for one persona (the dev token stub, like make token)
-  GET  /presenter/baseline/<A..G>[?asOf] the incumbent method's answer for the scene (services/demo.py); B and C
+  GET  /presenter/baseline/<A..G>[?asOf] the incumbent method's answer for the architecture (services/demo.py); B and C
                                          take the as-of clock's time
   GET  /presenter/integrations           live probes and the manifest inventory
-  POST /presenter/state/<state>          reset, then reach one of controls.STATES (the runbook's "Go")
+  POST /presenter/state/<state>          reset, then reach one of controls.STATES (the walkthrough's "Go")
   POST /presenter/reset | /presenter/correct | /presenter/faults/pause-ingestion | /presenter/faults/resume-ingestion
        | /presenter/faults/remove-filing
-  GET  /presenter/recordings[/<id>]      recorded fallbacks (make record)
+  GET  /presenter/recordings[/<id>]      recorded runs (make record)
   *    /api/<path>                       proxied to the gateway with the caller's Authorization header
 
 Requests must name a loopback Host (DNS rebinding), and every POST must carry X-CF-Presenter: 1, which a page on
@@ -96,7 +96,7 @@ def handler(p: Presenter):
         server_version = "cf-presenter"
 
         def log_message(self, fmt, *args):  # one line per request on stderr, without the default noise
-            sys.stderr.write(f"presenter {self.command} {self.path.split('?')[0]} {args[1] if len(args) > 1 else ''}\n")
+            sys.stderr.write(f"console {self.command} {self.path.split('?')[0]} {args[1] if len(args) > 1 else ''}\n")
 
         def _send(self, code: int, data: bytes, ctype: str = "application/json", extra: dict | None = None):
             self.send_response(code)
@@ -114,7 +114,7 @@ def handler(p: Presenter):
 
         def _guard(self) -> bool:
             if not loopback_host(self.headers.get("Host")):
-                self._json(403, {"error": "forbidden_host", "message": "the presenter answers loopback hosts only"})
+                self._json(403, {"error": "forbidden_host", "message": "the console service answers loopback hosts only"})
                 return False
             if self.command == "POST" and self.headers.get("X-CF-Presenter") != "1":
                 self._json(403, {"error": "missing_presenter_header"})
@@ -220,7 +220,7 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     p = Presenter(a.run, gateway_url())
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), handler(p))
-    print(f"presenter: http://127.0.0.1:{a.port}/ (run {a.run}, gateway {p.gateway}); console from {DIST}")
+    print(f"console service: http://127.0.0.1:{a.port}/ (run {a.run}, gateway {p.gateway}); console from {DIST}")
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

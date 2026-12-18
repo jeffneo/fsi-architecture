@@ -7,7 +7,7 @@ ClusterVersion.
 Normalized: one record per release: name, namespace, storage class and whether it exists and binds per zone, uid and
 fsGroup, the namespace's uid range, routes, Bolt exposure, distribution and version.
 Effect (operations bundle): the Cluster (platform openshift, its exact version) and the release's Workload,
-SCHEDULED_ON. Outcome: the README discovery "which cluster policies prevent stateful deployment?" (restricted-v2 SCC
+SCHEDULED_ON. Outcome: the README design question "which cluster policies prevent stateful deployment?" (restricted-v2 SCC
 rejecting a uid or fsGroup outside the namespace range, a missing storage class, Immediate binding for zonal data, a
 Route in front of Bolt, which Routes cannot carry except as TLS passthrough), and the exact distribution whose vendor
 support must be confirmed.

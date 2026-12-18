@@ -1,4 +1,4 @@
-"""Scene E retrieval service (T69): HTTP behind the gateway, never called by clients directly.
+"""Architecture E retrieval service (T69): HTTP behind the gateway, never called by clients directly.
 
 POST /ask   {"context": {...}, "question": str, "asOf": str, "retrieval": "graph"|"text", "definition": "cf-control@2"?}
             context (tenant, persona, scopes, allowedLabels) is built by the gateway from the authenticated token and

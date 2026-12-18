@@ -1,5 +1,5 @@
 {
-  "_comment": "Scene F authorization model (T80), OpenFGA schema 1.1. Every grant carries an in_window condition with the time it took effect and the time it was revoked (9999-12-31T23:59:59Z when open), so a Check at a past instant answers who could see a portfolio then. viewer = adviser (direct or through team membership) or delegate. adapters/T80_openfga writes this model and the fixture tuples, then copies the tuples into Neo4j as candidate paths; the gateway confirms each with a Check against the recorded model ID.",
+  "_comment": "Architecture F authorization model (T80), OpenFGA schema 1.1. Every grant carries an in_window condition with the time it took effect and the time it was revoked (9999-12-31T23:59:59Z when open), so a Check at a past instant answers who could see a portfolio then. viewer = adviser (direct or through team membership) or delegate. adapters/T80_openfga writes this model and the fixture tuples, then copies the tuples into Neo4j as candidate paths; the gateway confirms each with a Check against the recorded model ID.",
   "schema_version": "1.1",
   "type_definitions": [
     {"type": "user"},

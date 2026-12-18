@@ -18,7 +18,7 @@ const A = {
 }
 
 describe('path viewer graphs', () => {
-  it('scene A: the device path to the confirmed case, with the later case greyed out', () => {
+  it('architecture A: the device path to the confirmed case, with the later case greyed out', () => {
     const g = paymentNetwork(A)
     wellFormed(g)
     expect(g.nodes.map((n) => n.id).sort()).toEqual(['acct:A1', 'acct:A2', 'acct:A9', 'case:K1', 'case:K2', 'dev:D9'])
@@ -26,7 +26,7 @@ describe('path viewer graphs', () => {
     expect(g.rels.map((r) => r.type).sort()).toEqual(['HAS_CASE', 'HAS_CASE', 'PAID', 'USED_DEVICE', 'USED_DEVICE'])
   })
 
-  it('scene B: hops become OWNS relationships labelled with stake and verification', () => {
+  it('architecture B: hops become OWNS relationships labelled with stake and verification', () => {
     const hop = (owner: string, owned: string, stake: number, verified: boolean) => ({
       assertionId: `${owner}-${owned}`, stakeBps: stake, verifiedControl: verified, controls: verified, docId: 'F1', version: 1,
     })
@@ -43,7 +43,7 @@ describe('path viewer graphs', () => {
     expect(g.nodes.filter((n) => n.id.startsWith('pos:'))).toHaveLength(MAX_PATHS)
   })
 
-  it('scene C: a selected group shows only its positions', () => {
+  it('architecture C: a selected group shows only its positions', () => {
     const body = {
       portfolioId: 'FUND1', breaches: ['AT'], disputed: [],
       groups: [{ groupId: 'AT', bps: 5000 }, { groupId: 'ZZ', bps: 5000 }],
@@ -59,7 +59,7 @@ describe('path viewer graphs', () => {
     expect(g.rels.filter((r) => r.type === 'CONTROLS')).toHaveLength(2)
   })
 
-  it('scene F: lineage, reports, coverage and advisers in one graph', () => {
+  it('architecture F: lineage, reports, coverage and advisers in one graph', () => {
     const g = incident({
       priceId: 'PX7', securityId: 'S7', currency: 'USD',
       lineage: { path: ['prices_eod', 'valuation_daily', 'positions_valued'], pipelines: ['valuation_daily'] },
@@ -73,7 +73,7 @@ describe('path viewer graphs', () => {
   })
 })
 
-describe('recorded fallback keys', () => {
+describe('recorded run keys', () => {
   it('match services/presenter/scenes.py request_key', () => {
     // python: request_key('original', 'research', 'POST', '/research/ask', {...})
     const body = { retrieval: 'graph', question: 'Why?', asOf: '2026-06-01T12:00:00Z' }
@@ -102,7 +102,7 @@ describe('controllers', () => {
   })
 })
 
-describe('scene E evidence path', () => {
+describe('architecture E evidence path', () => {
   it('links the position to its issuer and draws every hop', () => {
     const g = evidencePaths([{ positionId: 'H1:FUND1:S2', chain: ['AT', 'BR', 'CO'], hopIds: ['AT-BR', 'BR-CO'], controls: true, verifiedControl: true }])
     wellFormed(g)

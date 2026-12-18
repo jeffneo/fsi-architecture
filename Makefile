@@ -1,6 +1,6 @@
 # Connected Finance: make targets (README "Modules and execution profiles").
-# Profiles: local (Neo4j, Studio, PostgreSQL, OpenFGA, gateway) and flagship (adds Kafka + Connect for scene A and
-# Trino for scene F). DataHub is heavy and runs on demand: make datahub-up.
+# Profiles: local (Neo4j, Studio, PostgreSQL, OpenFGA, gateway) and flagship (adds Kafka + Connect for architecture A and
+# Trino for architecture F). DataHub is heavy and runs on demand: make datahub-up.
 # Other targets from the README arrive with their phases.
 
 PROFILE ?= local
@@ -72,13 +72,13 @@ validate-ontology:
 migrate:
 	@$(PY) -m graph.migrate
 
-# File nodes, then the PostgreSQL system of record (scene B), then file relationships, then the event replay (scene A).
+# File nodes, then the PostgreSQL system of record (architecture B), then file relationships, then the event replay (architecture A).
 seed: contracts-check
 	@uv run $(if $(filter kafka,$(STREAM)),--extra kafka) $(if $(filter spark,$(HOLDINGS)),--extra spark) \
 	  python -m seed.pipeline --run '$(RUN)' --seed '$(SEED)' --scale '$(SCALE)' --fixtures '$(FIXTURES)' \
 	  --stream '$(STREAM)' --holdings '$(HOLDINGS)'
 
-# Scene C batch job: group exposure in Spark (decimal), hierarchy-join baseline over JDBC, explainable rows as
+# Architecture C batch job: group exposure in Spark (decimal), hierarchy-join baseline over JDBC, explainable rows as
 # Parquet and Iceberg. Needs the spark extra and a JVM 17+.
 PORTFOLIO ?= FUND1
 TENANT_C  ?= N
@@ -87,7 +87,7 @@ exposure-job:
 	@uv run --extra spark python -m jobs.c_exposure.job --run '$(RUN)' --tenant '$(TENANT_C)' \
 	  --portfolio '$(PORTFOLIO)' --as-of '$(AS_OF)'
 
-# Scene D: 180 days of payment history in its own run (standard scale; MULTIPLIER scales it, large = 10), bulk-loaded
+# Architecture D: 180 days of payment history in its own run (standard scale; MULTIPLIER scales it, large = 10), bulk-loaded
 # through the ontology mappings; then features, the XGBoost pair and the PyTorch models, evaluated at a top-1%-per-day
 # review budget and recorded for GET /models/compare. Needs the models extra. P7 is explained from RUN (demo42).
 HISTORY_RUN ?= std42
@@ -98,7 +98,7 @@ history:
 models:
 	@uv run --extra models python -m jobs.d_lift.run --run '$(HISTORY_RUN)' --explain-run '$(RUN)'
 
-# Scene E: embed any chunks the seed left unembedded (make seed already does this), then run the 30-question suite
+# Architecture E: embed any chunks the seed left unembedded (make seed already does this), then run the 30-question suite
 # through POST /research/ask in both retrieval modes. Any disclosure fails the target. Needs `make up`.
 rag-index:
 	@$(PY) -m jobs.e_rag.index --run '$(RUN)'
@@ -106,7 +106,7 @@ rag-index:
 research-suite:
 	@$(PY) -m jobs.e_rag.suite --run '$(RUN)'
 
-# Scene F. federate: publish the run's pricing, CRM and holdings rows to PostgreSQL and the Iceberg lake, read the
+# Architecture F. federate: publish the run's pricing, CRM and holdings rows to PostgreSQL and the Iceberg lake, read the
 # selected rows back through one Trino query pinned to the lake snapshot, reconcile (needs PROFILE=flagship).
 # datahub-up starts DataHub on the flagship Kafka (about 3 GB more memory); catalog-sync publishes the run's catalog to
 # it and imports it back through GraphQL, retracting what it no longer holds and reporting coverage gaps.
@@ -130,12 +130,13 @@ catalog-import:
 incident-baseline:
 	@$(PY) -m jobs.f_impact.baseline --run '$(RUN)' --price '$(PRICE)'
 
-# The scene's question, the baseline's answer and the graph's answer (read-only; make seed first).
+# make demo SCENE=X runs reference architecture X against the reference run: its question, the baseline's answer and
+# the graph's answer (read-only; make seed first).
 SCENE ?= A
 demo:
 	@$(PY) -m services.demo --scene '$(SCENE)' --run '$(RUN)'
 
-# Scene G: business definitions of control as Apache Ossie documents (contracts/ossie), bridged to the graph contract
+# Architecture G: business definitions of control as Apache Ossie documents (contracts/ossie), bridged to the graph contract
 # by T82 (make contracts). ossie-validate adds the pinned Ossie SDK's check; metric-external computes the group
 # exposure metric outside Neo4j through the dbt MetricFlow converter (ossie extra); definition-baseline makes the same
 # change by hand in a SQL view, a BI metric and a Cypher query. The figures move as of June 3 only after the B correction.
@@ -154,10 +155,11 @@ metric-external:
 definition-baseline:
 	@$(PY) -m jobs.g_definition.baseline --run '$(RUN)' --as-of '$(AS_OF_G)'
 
-# ---------- presenter (Phase 7) ----------
-# The console (console/, React + NVL) is served with the presenter controls on 127.0.0.1:$(PRESENTER_PORT).
-# make console opens on a scene: make console SCENE=C. make rehearse walks the runbook against the live systems,
-# injects the faults, checks recovery and the reset, then records a fallback (NO_RECORD=1 skips the recording).
+# ---------- analyst console (Phase 7) ----------
+# The analyst console (console/, React + NVL) is served by the console service on 127.0.0.1:$(PRESENTER_PORT).
+# make console opens on an architecture: make console SCENE=C. make rehearse is the end-to-end verification: it walks
+# the guided walkthrough against the live systems, checks every step's expected figures, injects the failures, checks
+# recovery and the reset, then stores a recorded run (NO_RECORD=1 skips it). make record stores the recorded run only.
 PRESENTER_PORT ?= 8089
 console-install:
 	@cd console && npm ci --no-audit --no-fund
@@ -173,7 +175,7 @@ console-test: $(if $(wildcard console/node_modules),,console-install)
 	@cd console && npm run typecheck && npm test
 
 console: $(if $(wildcard console/dist/index.html),,console-build)
-	@echo "Presenter console: http://127.0.0.1:$(PRESENTER_PORT)/#/scene/$(SCENE)"
+	@echo "Analyst console: http://127.0.0.1:$(PRESENTER_PORT)/#/scene/$(SCENE)"
 	@PRESENTER_PORT=$(PRESENTER_PORT) $(PY) -m services.presenter.server --run '$(RUN)'
 
 rehearse:
@@ -211,7 +213,7 @@ inventory:
 # ---------- extension matrix (Phase 8, docs/adr/006) ----------
 # verify-adapter: the adapter's contract (fixtures, answer keys, ontology check); LIVE=1 adds the live check against
 # the real product (containers from adapters/<id>/live/compose.yml, started and removed one at a time). Adapters built
-# in scenes A–G run their own tests. verify-live: every adapter with a live check (or IDS="T19 T30").
+# in architectures A–G run their own tests. verify-live: every adapter with a live check (or IDS="T19 T30").
 verify-adapter:
 	@test -n "$(ID)" || { echo "ID is required, e.g. make verify-adapter ID=T30 [LIVE=1]"; exit 2; }
 	@$(PY) -m adapters.contract verify '$(ID)' $(if $(LIVE),--live,) $(if $(APPLY),--apply,)
@@ -219,7 +221,7 @@ verify-adapter:
 verify-live:
 	@$(PY) -m adapters.contract live $(IDS)
 
-# Follow-on scenarios on Neo4j: load a bundle into its run (s-<bundle>) and run its comparators against the answer
+# Further reference scenarios on Neo4j: load a bundle into its run (s-<bundle>) and run its comparators against the answer
 # keys. make scenario SCENARIO=S28 | BUNDLE=operations | (all built scenarios).
 scenario:
 	@$(PY) -m jobs.scenarios run $(if $(SCENARIO),--scenario '$(SCENARIO)',) $(if $(BUNDLE),--bundle '$(BUNDLE)',)

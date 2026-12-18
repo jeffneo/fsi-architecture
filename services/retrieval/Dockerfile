@@ -1,4 +1,4 @@
-# Scene E retrieval service (T69). Dependencies only: the code (graph/, services/, contracts/, seed/chunking.py) is
+# Architecture E retrieval service (T69). Dependencies only: the code (graph/, services/, contracts/, seed/chunking.py) is
 # mounted read-only by deploy/docker-compose.yml, so no source, data, licence or secret is baked into the image.
 # Build context is the repo root; services/retrieval/Dockerfile.dockerignore admits only pyproject.toml and uv.lock.
 FROM ghcr.io/astral-sh/uv:python3.14-bookworm-slim

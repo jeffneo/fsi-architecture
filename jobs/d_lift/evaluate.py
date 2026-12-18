@@ -1,4 +1,4 @@
-"""Scene D evaluation at a fixed review budget, with paired day-level bootstrap intervals.
+"""Architecture D evaluation at a fixed review budget, with paired day-level bootstrap intervals.
 
 Every model ranks each test day's payments by score, highest first, ties broken by payment ID (deterministic), and
 the top 1% of that day's payments (rounded up) are reviewed. Measured on the test days with labels as known at the

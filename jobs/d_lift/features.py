@@ -1,4 +1,4 @@
-"""Scene D point-in-time feature table, labels, historical components and edge_index export.
+"""Architecture D point-in-time feature table, labels, historical components and edge_index export.
 
 Everything is read through the ontology's canonical tools (graph/tools.py), never from the generator's files:
 
@@ -38,7 +38,7 @@ MAX_DEVICE_DEGREE = 25
 BATCH = 1000
 PAGE = 1_000_000
 
-# Lookback and availability clock for every model input (README scene D). "Decision" is the first version's
+# Lookback and availability clock for every model input (README architecture D). "Decision" is the first version's
 # observedAt; strictly before means an event at the same instant is not visible.
 FEATURES = {
     "amountMinor": {"set": "baseline", "lookback": "the payment itself", "availableAt": "decision"},

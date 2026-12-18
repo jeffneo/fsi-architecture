@@ -1,5 +1,5 @@
-"""`make demo SCENE=A|B|C|D|E|F|G`: the scene's question, the baseline's answer and the graph's answer, from the seeded run,
-through the same canonical tools the gateway uses. Read-only: run `make seed` first.
+"""`make demo SCENE=A|B|C|D|E|F|G` runs reference architecture A to G: its question, the baseline's answer and the
+graph's answer, from the seeded run, through the same canonical tools the gateway uses. Read-only: run `make seed` first.
 
   A  payment P7 at decision time: direct prior-case lookup beside the two-hop device expansion
   B  who controls CO on 2026-06-01: recursive SQL over the system of record beside the bounded graph traversal
@@ -52,7 +52,7 @@ def scene_b(s, as_of: str = AS_OF_B) -> dict:
 
     try:
         base = sync.baseline("N", "CO", as_of)
-    except Exception as e:  # noqa: BLE001 - the baseline is optional for the demo
+    except Exception as e:  # noqa: BLE001 - the baseline is optional here
         base = {"unavailable": str(e)}
     return {"question": f"Who ultimately controls CO as of {as_of}?",
             "baseline": {"method": "recursive SQL over PostgreSQL ownership rows (6 hops)", "rows": base},

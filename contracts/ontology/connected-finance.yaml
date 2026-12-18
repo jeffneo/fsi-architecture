@@ -5,7 +5,7 @@ schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
 version: 0.8.0
 id: connected-finance
 name: Connected Finance graph model
-description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
+description: 'Graph contract for the Connected Finance reference architectures (README A–G): a raw versioned layer plus declared projections.
   Synthetic data only. Every node and relationship carries the record envelope (docs/adr/002): tenant, source, sourceId, version,
   observedAt, effectiveFrom, optional effectiveTo (exclusive) and run (synthetic namespace). Entities are keyed by (tenant,
   id); versioned facts and relationships by (tenant, source, sourceId, version).'
@@ -740,7 +740,7 @@ nodes:
   ontology_version:
     labels:
       identifier: OntologyVersion
-    description: A version of a business definition used to compute results (scene G).
+    description: A version of a business definition used to compute results (architecture G).
     properties:
       tenant: {type: STRING, must_exist: true}
       source: {type: STRING, must_exist: true}
@@ -856,7 +856,7 @@ nodes:
   valuation_delta:
     labels:
       identifier: ValuationDelta
-    description: The valuation difference a price correction makes to one portfolio or client account (scene F).
+    description: The valuation difference a price correction makes to one portfolio or client account (architecture F).
       Computed by the deterministic job jobs/f_impact (integer minor units, explicit rounding), never in Cypher. Written
       only by the valuation_deltas_upsert tool; the graph traces where it lands.
     properties:
@@ -913,7 +913,7 @@ nodes:
   model_run:
     labels:
       identifier: ModelRun
-    description: One scene D model comparison (features, splits, models, metrics and intervals). Model output, never an
+    description: One architecture D model comparison (features, splits, models, metrics and intervals). Model output, never an
       adjudicated fact. Written only by the model_run_upsert tool.
     properties:
       tenant: {type: STRING, must_exist: true}
@@ -1037,7 +1037,7 @@ nodes:
         description: Source time of the consistent bootstrap snapshot.
       pausedAt:
         type: ZONED DATETIME
-        description: Set while an operator has paused the feed (fault injection in the presenter console); the consumer
+        description: Set while an operator has paused the feed (failure injection in the analyst console); the consumer
           keeps counting the source events it has not applied. Absent when the feed runs.
       pendingEvents:
         type: INTEGER
@@ -1751,7 +1751,7 @@ relationships:
     type: CONFORMS_TO
     from: {node: snapshot}
     to: {node: ontology_version}
-    description: 'Projection: the business ontology version a computed snapshot used (scene G).'
+    description: 'Projection: the business ontology version a computed snapshot used (architecture G).'
     properties:
       tenant: {type: STRING, must_exist: true}
       source: {type: STRING, must_exist: true}
@@ -2300,7 +2300,7 @@ extensions:
       - {name: contentHash, type: string, nullable: true}
       custom:
         connected_finance:
-          description: A version of a business definition used to compute results (scene G).
+          description: A version of a business definition used to compute results (architecture G).
     holds:
       source: seed/out/{run}/holds.csv
       columns:
@@ -3546,13 +3546,13 @@ extensions:
           description: Party identifier.
     ownership_paths:
       type: CANONICAL_READ_QUERY
-      name: Ownership paths into a party, as of a time (scene B)
+      name: Ownership paths into a party, as of a time (architecture B)
       description: Walks current ownership assertions upward from one party, at most 6 hops. An assertion is current at asOf
         when it was observed and effective by then and no superseding version was observed by then. A path stops at the
         first repeated party and is flagged circular; a 6-hop path whose top still has an owner is flagged truncated.
         Cumulative stake is rounded half up to whole basis points at each hop. verifiedPrefix is the chain from the top
         down to the first hop without verified control (the evidence); controlPrefix is the chain from the top down to
-        the first hop that is not control under the business definition definitionId (scene G), whose rule is read from
+        the first hop that is not control under the business definition definitionId (architecture G), whose rule is read from
         the loaded OntologyVersion. Under cf-control@1 the two are the same.
       query: |-
         MATCH (ov:OntologyVersion {tenant: $tenant, id: $definitionId})
@@ -3599,13 +3599,13 @@ extensions:
           description: ISO 8601 UTC cutoff.
         definitionId:
           type: STRING
-          description: Loaded business definition of control, e.g. cf-control@1 (scene G).
+          description: Loaded business definition of control, e.g. cf-control@1 (architecture G).
         limit:
           type: INTEGER
           description: Maximum paths returned (display cap, not traversal cost).
     payment_as_of:
       type: CANONICAL_READ_QUERY
-      name: Payment status as of a time (scene A)
+      name: Payment status as of a time (architecture A)
       description: Latest version of a payment known by asOf, its endpoints and the version history. Active only when the
         latest known version is payment.posted; a reversal keeps the earlier version as evidence.
       query: |-
@@ -3634,7 +3634,7 @@ extensions:
           description: ISO 8601 UTC cutoff.
     account_prior_cases:
       type: CANONICAL_READ_QUERY
-      name: Direct prior-case lookup (scene A baseline)
+      name: Direct prior-case lookup (architecture A baseline)
       description: The incumbent check. Cases confirmed directly on the account; known is false for outcomes confirmed after
         asOf, which are reported as exclusions and never used.
       query: |-
@@ -3657,7 +3657,7 @@ extensions:
           description: Maximum rows.
     account_device_network:
       type: CANONICAL_READ_QUERY
-      name: Two-hop device expansion (scene A)
+      name: Two-hop device expansion (architecture A)
       description: Devices the account used by asOf, then other accounts on those devices with confirmed cases. Shared devices
         and devices used by more than maxDeviceDegree accounts are hubs and are not expanded. One row per device with no
         link, or per (device, linked account, case); known is false for cases confirmed after asOf.
@@ -3699,7 +3699,7 @@ extensions:
           description: Maximum rows.
     alert_candidate_upsert:
       type: CANONICAL_WRITE_QUERY
-      name: Raise one alert candidate per payment and rule (scene A)
+      name: Raise one alert candidate per payment and rule (architecture A)
       description: Idempotent. Returns created false when the candidate already existed, so a replayed event never opens a
         second review.
       query: |-
@@ -3848,7 +3848,7 @@ extensions:
           description: Maximum rows.
     exposure_snapshot:
       type: CANONICAL_READ_QUERY
-      name: Holdings snapshot for an exposure question (scene C)
+      name: Holdings snapshot for an exposure question (architecture C)
       description: Valued holdings snapshots of one portfolio published by asOf, newest first. Returns the requested
         snapshot (or the newest when snapshotId is empty), the newest available, and stale when the requested one has been
         superseded by a newer publication. A snapshot published after asOf is never returned, so a past question sees only
@@ -3878,10 +3878,10 @@ extensions:
           description: A pinned snapshot, or empty for the newest published by asOf.
     position_group_assignments:
       type: CANONICAL_READ_QUERY
-      name: One ultimate group per position (scene C)
+      name: One ultimate group per position (architecture C)
       description: For each valued position of one portfolio in one snapshot, walks the issuer's current control hops
         upward, at most 6 hops, to the parties nobody controls (tops). A hop is control when it satisfies the rule of the
-        business definition definitionId, read from the loaded OntologyVersion (scene G; cf-control@1 is verified
+        business definition definitionId, read from the loaded OntologyVersion (architecture G; cf-control@1 is verified
         control on every hop). Exactly one top is the position's group
         (standalone when the issuer itself is the top); alternate paths to the same top are returned but the position is
         counted once. More than one top is a conflict for review; no top is circular or truncated; a security without an
@@ -3968,13 +3968,13 @@ extensions:
           description: ISO 8601 UTC cutoff for which ownership assertions are current.
         definitionId:
           type: STRING
-          description: Loaded business definition of control, e.g. cf-control@1 (scene G).
+          description: Loaded business definition of control, e.g. cf-control@1 (architecture G).
         limit:
           type: INTEGER
           description: Maximum positions; the caller treats a full page as an error, never as a total.
     payment_decisions:
       type: CANONICAL_READ_QUERY
-      name: Payment decisions in a time window (scene D)
+      name: Payment decisions in a time window (architecture D)
       description: First versions of payments observed in [fromTs, toTs), the decision moments a feature row is keyed by.
         Ordered by decision time, then payment ID.
       query: |-
@@ -4001,7 +4001,7 @@ extensions:
           description: Maximum payments; the caller treats a full page as an error.
     payment_features:
       type: CANONICAL_READ_QUERY
-      name: Point-in-time payment features (scene D)
+      name: Point-in-time payment features (architecture D)
       description: For each payment, features computed only from what was known strictly before its decision time (the
         first version's observedAt). Device links, device degrees and case outcomes after the decision are invisible.
         A device is a hub, and is not followed, when it is flagged shared or more than maxDeviceDegree distinct accounts
@@ -4052,7 +4052,7 @@ extensions:
           description: Devices used by more distinct accounts than this before the decision are hubs and not followed.
     device_components_as_of:
       type: CANONICAL_READ_QUERY
-      name: Device-sharing components on a historical projection (scene D, GDS)
+      name: Device-sharing components on a historical projection (architecture D, GDS)
       description: Projects accounts and the devices they used strictly before cutoff (hub devices, flagged shared or
         used by more than maxDeviceDegree distinct accounts before cutoff, are left out), runs weakly connected
         components and drops the projection. Returns each projected account with its component and the number of
@@ -4095,7 +4095,7 @@ extensions:
           description: Name of the temporary in-memory projection (dropped before and after).
     device_use_edges:
       type: CANONICAL_READ_QUERY
-      name: Account-device links before a cutoff (scene D, edge_index export)
+      name: Account-device links before a cutoff (architecture D, edge_index export)
       description: Distinct account-device pairs first seen strictly before cutoff, with the first sighting, for a
         time-filtered edge_index.
       query: |-
@@ -4120,7 +4120,7 @@ extensions:
           description: Maximum pairs; the caller treats a full page as an error.
     account_case_outcomes:
       type: CANONICAL_READ_QUERY
-      name: Confirmed case outcomes with the time they became known (scene D labels)
+      name: Confirmed case outcomes with the time they became known (architecture D labels)
       description: Every confirmed case link of the run's accounts with knownAt, so a label can be built for a cutoff
         from outcomes known by then and no later.
       query: |-
@@ -4140,7 +4140,7 @@ extensions:
           description: Maximum outcomes; the caller treats a full page as an error.
     model_run_upsert:
       type: CANONICAL_WRITE_QUERY
-      name: Record a model comparison run (scene D)
+      name: Record a model comparison run (architecture D)
       description: Idempotent on modelRunId. The report is the full comparison served by GET /models/compare.
       query: |-
         MERGE (m:ModelRun {tenant: $tenant, id: $modelRunId})
@@ -4175,7 +4175,7 @@ extensions:
           description: Comparison report as JSON.
     model_scores_upsert:
       type: CANONICAL_WRITE_QUERY
-      name: Write model scores back with their run and version (scene D)
+      name: Write model scores back with their run and version (architecture D)
       description: Idempotent per (run, model, payment). Parallel lists, one entry per score. Scores link to the payment's
         first version and to the model run.
       query: |-
@@ -4252,7 +4252,7 @@ extensions:
           description: 1 when this update records a re-publish, else 0.
     chunk_search:
       type: CANONICAL_READ_QUERY
-      name: Authorized passages nearest a question (scene E)
+      name: Authorized passages nearest a question (architecture E)
       description: Vector search over chunks with the access filter inside the index lookup, so nothing outside the
         caller's tenant, document scopes, publication cutoff or embedder is ever a candidate. Filter before retrieval;
         the gateway filters again before rendering. Ties are broken by chunk ID.
@@ -4342,7 +4342,7 @@ extensions:
           description: Embedder identity.
     party_directory:
       type: CANONICAL_READ_QUERY
-      name: Party names for entity linking (scene E)
+      name: Party names for entity linking (architecture E)
       description: Registered party names in the caller's tenant, for linking names in a question. Bounded.
       query: |-
         MATCH (p:Party {tenant: $tenant})
@@ -4358,7 +4358,7 @@ extensions:
           description: Maximum parties.
     portfolios_as_of:
       type: CANONICAL_READ_QUERY
-      name: Portfolios with a valued snapshot published by a cutoff (scene E)
+      name: Portfolios with a valued snapshot published by a cutoff (architecture E)
       description: The portfolios a research question about group exposure can be answered for, as of a time.
       query: |-
         MATCH (f:Portfolio {tenant: $tenant})-[:HAS]->(p:Position)-[:IN_SNAPSHOT]->(s:Snapshot {tenant: $tenant})
@@ -4378,7 +4378,7 @@ extensions:
           description: Maximum portfolios.
     assertion_support:
       type: CANONICAL_READ_QUERY
-      name: Ownership hops with every version known by a cutoff and their authorized source passages (scene E)
+      name: Ownership hops with every version known by a cutoff and their authorized source passages (architecture E)
       description: For each ownership link, the versions observed and effective by asOf, newest first, each with the
         chunks that support it. A chunk is returned only when its scope is one the caller may read and its document
         was observed by asOf. The newest version is the current one; older ones show what a correction superseded.
@@ -4429,7 +4429,7 @@ extensions:
           description: Cited documents.
     price_versions:
       type: CANONICAL_READ_QUERY
-      name: Versions of one price known by asOf (scene F)
+      name: Versions of one price known by asOf (architecture F)
       description: Every version of a price observed by asOf, oldest first, with its security, dataset, the version it
         supersedes and the catalog it was read through.
       query: |-
@@ -4455,7 +4455,7 @@ extensions:
           description: ISO 8601 UTC cutoff.
     security_positions:
       type: CANONICAL_READ_QUERY
-      name: Holdings of one security in the newest snapshot published by asOf (scene F)
+      name: Holdings of one security in the newest snapshot published by asOf (architecture F)
       description: Positions with units in the newest holdings snapshot that contains the security, with the client
         accounts each portfolio backs and their shares. One row per position, ordered by portfolio.
       query: |-
@@ -4485,7 +4485,7 @@ extensions:
           description: ISO 8601 UTC cutoff.
     valuation_deltas_upsert:
       type: CANONICAL_WRITE_QUERY
-      name: Record the valuation deltas of a price correction (scene F)
+      name: Record the valuation deltas of a price correction (architecture F)
       description: Replaces the incident's deltas. Parallel lists, one entry per target. The figures come from the
         deterministic job (jobs/f_impact); this tool only records them and links each to the incorrect price version and
         to where it lands. Units apply to portfolio rows and shareBps to client rows; the other is ignored.
@@ -4575,7 +4575,7 @@ extensions:
           description: Delta in minor units per target.
     valuation_deltas:
       type: CANONICAL_READ_QUERY
-      name: Recorded valuation deltas of an incident (scene F)
+      name: Recorded valuation deltas of an incident (architecture F)
       description: The deltas the deterministic job recorded, portfolios first, with whether each landed on a graph
         node.
       query: |-
@@ -4597,7 +4597,7 @@ extensions:
           description: <priceId>:v<bad>-v<good>.
     lineage_downstream:
       type: CANONICAL_READ_QUERY
-      name: Datasets downstream of a dataset, with owners (scene F)
+      name: Datasets downstream of a dataset, with owners (architecture F)
       description: Datasets reachable through pipelines (INPUT_TO, PRODUCES; at most 6 hops) from the source dataset,
         including it, as of asOf (retracted catalog entities and edges are skipped). Each row carries the shortest hop
         count, every path as a list of IDs and the owning team.
@@ -4625,7 +4625,7 @@ extensions:
           description: ISO 8601 UTC cutoff.
     reports_downstream:
       type: CANONICAL_READ_QUERY
-      name: Reports fed by datasets, with owners and coverage (scene F)
+      name: Reports fed by datasets, with owners and coverage (architecture F)
       description: Reports fed by any of the datasets as of asOf, with the owning team and the portfolios and client
         accounts each report covers.
       query: |-
@@ -4656,7 +4656,7 @@ extensions:
           description: ISO 8601 UTC cutoff.
     entitlement_candidates:
       type: CANONICAL_READ_QUERY
-      name: Candidate entitlement paths to portfolios (scene F)
+      name: Candidate entitlement paths to portfolios (architecture F)
       description: Users with a copied OpenFGA tuple path to any of the portfolios, directly or through one team
         membership, with the tuples on the path, the window in which every tuple on it was in force, and the store and
         model to confirm against. Candidates, never decisions; the gateway shows only what OpenFGA Check allows.
@@ -4786,7 +4786,7 @@ extensions:
           description: ISO 8601 UTC time of the import that found them gone.
     ontology_versions:
       type: CANONICAL_READ_QUERY
-      name: Business definitions loaded for an ontology, as of a time (scene G)
+      name: Business definitions loaded for an ontology, as of a time (architecture G)
       description: The versions of one business ontology (e.g. cf-control) known and effective at asOf, with their
         status, rule and the content hash of the Ossie documents they were loaded from. Callers resolve the one
         approved version when no definition is requested, and refuse a requested one that is not loaded.
@@ -4811,7 +4811,7 @@ extensions:
           description: ISO 8601 UTC cutoff.
     group_exposure:
       type: CANONICAL_READ_QUERY
-      name: Group exposure of a portfolio under a definition of control (scene G)
+      name: Group exposure of a portfolio under a definition of control (architecture G)
       description: >-
         Generated by the T82 bridge from the Ossie ontology (Party.controls, ultimately_controls, in_group_of): the
         control rule of the OntologyVersion named by definitionId. One row per group head with the value assigned to
@@ -4858,4 +4858,4 @@ extensions:
           description: ISO 8601 UTC cutoff for which ownership assertions are current.
         definitionId:
           type: STRING
-          description: Loaded business definition, e.g. cf-control@1 (scene G).
+          description: Loaded business definition, e.g. cf-control@1 (architecture G).

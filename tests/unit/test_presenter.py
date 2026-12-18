@@ -1,6 +1,6 @@
-"""Presenter pieces that need no services: the request guard (loopback Host, the presenter header), input checks, the
-gateway proxy when the gateway is down, the scene catalog against the runbook, and the recording keys the console
-must build the same way (console/src/graph.test.ts holds the TypeScript side)."""
+"""Console service pieces that need no services: the request guard (loopback Host, the X-CF-Presenter header), input
+checks, the gateway proxy when the gateway is down, the architecture catalog against the walkthrough steps, and the
+recording keys the console must build the same way (console/src/graph.test.ts holds the TypeScript side)."""
 
 import http.client
 import json
@@ -113,7 +113,7 @@ def test_static_files_stay_inside_the_console_build(presenter):
     assert b"PASSWORD" not in (body if isinstance(body, bytes) else json.dumps(body).encode())
 
 
-# ---------- the catalog and the runbook ----------
+# ---------- the catalog and the walkthrough ----------
 def test_every_runbook_step_names_a_view_and_a_state():
     cat = scenes.catalog("demo42")
     vs = scenes.views(cat)

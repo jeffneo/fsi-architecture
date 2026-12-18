@@ -1,4 +1,4 @@
-"""Optional generative explanation for scene E (off by default).
+"""Optional generative explanation for architecture E (off by default).
 
 CF_LLM_PROVIDER=none (default) keeps answers fully offline and extractive. CF_LLM_PROVIDER=anthropic adds a short
 plain-language explanation written by Claude (CF_LLM_MODEL, default claude-opus-5-5) through the Anthropic SDK

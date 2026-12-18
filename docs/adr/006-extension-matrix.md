@@ -8,7 +8,7 @@ Phase 8 (M8) covers the rest of the catalogue (T01–T83) and the 40 scenarios. 
 - Every scenario has a fixture, a comparator and an owner.
 - Live coverage is reported separately from fixture coverage.
 
-Most of the products in the catalogue are not part of the demo stack. Several cannot run on a laptop, or need a paid account. Without one rule for every ID, the status labels would mean different things for different entries.
+Most of the products in the catalogue are not part of the reference stack. Several cannot run on a laptop, or need a paid account. Without one rule for every ID, the status labels would mean different things for different entries.
 
 ## Decision
 - **One adapter shape.** Each new adapter is `adapters/Txx_<slug>/contract.py`, with fixtures in the product's real format and `expected/` answers written and reviewed before the code that has to match them.
@@ -23,7 +23,7 @@ Most of the products in the catalogue are not part of the demo stack. Several ca
   - A failing contract is `failed`.
   - A passing contract is `fixture only`.
   - `live verified` needs a passing live check that reports the exact version the contract pins.
-  - Adapters built in scenes A–G keep their own tests (their `testCommand`) and the statuses recorded in their phases.
+  - Adapters built in architectures A–G keep their own tests (their `testCommand`) and the statuses recorded in their phases.
 - **One live rule, three kinds.** The live check sends the happy fixture through the real product, reads back what the product returns, and runs the adapter on that. The result must equal `expected/happy.json`.
   - `service`: containers from the adapter's `live/compose.yml`, with ports on loopback only, generated credentials and memory limits.
   - `library`: the pinned package runs in process. Java libraries run in a small Maven project under `live/`.
@@ -38,21 +38,21 @@ Most of the products in the catalogue are not part of the demo stack. Several ca
   - Core labels (Party, Account, Security, Portfolio, Document, Dataset, …) are reused as endpoints.
   - `graph.bundles --check` enforces these rules and looks for collisions between bundles.
   - Each bundle loads into its own run `s-<bundle>` in a separate local database, `scenarios` (`NEO4J_SCENARIO_DATABASE`). Adapter applies go there too.
-    - Every run shares tenant N, and the core tools filter by tenant, not run. Bundle data in the demo database therefore changed scene E's answers: a funds bundle portfolio showed up in the concentration question.
-    - The demo database holds only the scenes' runs. The core scenarios read demo42 there, read-only.
+    - Every run shares tenant N, and the core tools filter by tenant, not run. Bundle data in the main database (`neo4j`) therefore changed architecture E's answers: a funds bundle portfolio showed up in the concentration question.
+    - The main database holds only the architectures' runs. The core scenarios read the reference run (`demo42`) there, read-only.
 - **Bundles beyond the README table.** The README's bundle table has no payments bundle and no core bundle.
   - Payment scenarios (S10, S11, S12, S15, S33) get a `payments` bundle.
-  - S01, S02, S04 and S05 run read-only on demo42 with the core's canonical tools, as bundle `core`.
+  - S01, S02, S04 and S05 run read-only on `demo42` with the core's canonical tools, as bundle `core`.
 - **Comparators are graph vs incumbent, against answer keys.** Each scenario's answer key is written before its query.
   - The key is `seed/answers/scenarios/<S>.json`, with four cases: positive, near miss, out of time and restricted.
   - The graph side may call only canonical tools (`ctx.tool`).
   - The baseline is the README's "Compare" incumbent, written in Python over the same source tables.
   - Both sides are scored on the same metric.
   - `catalog built` marks a scenario `fixture only` and records which adapters its comparator needs.
-- **Owners are buyer roles.** A scenario's `owner` is the README's buyer role for its group. `fieldOwner` is null until a named person in the field takes it. Coverage reports how many are assigned.
+- **Owners are stakeholder roles.** A scenario's `owner` is the README's stakeholder role for its group. Its assigned owner (`fieldOwner`) is null until a named person takes it. Coverage reports how many are assigned.
 
 ## Consequences
 - `make report` writes `evidence/coverage.json`. It lists fixture coverage, then live coverage (by kind and version) separately, with each live blocker beside its ID.
 - A new adapter or scenario follows `docs/extension-matrix.md`. Nothing else has to change: the harness, manifest sync and tests find it by path.
 - A `live verified` label is only as fresh as its evidence. Upgrading the product means changing the pin and running the check again. A mismatch fails, and the status drops back to `fixture only`.
-- Bundles keep domain models out of the core contract, so scenes A–G and their golden tests are unaffected by Phase 8.
+- Bundles keep domain models out of the core contract, so architectures A–G and their golden tests are unaffected by Phase 8.

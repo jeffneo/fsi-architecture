@@ -7,7 +7,7 @@ Normalized: one record per request: correlationId, caseId (query argument or pat
 with case ids templated), status, bodyBytes, portalUser, upstream, limit. Timestamps and request times are left out
 of the record (they are measurements, not facts of the request); slow requests are reported in the outcome.
 Effect: operational only. Outcome: status counts; per-route load (requests, rate-limited or oversized rejections,
-upstream errors, slow requests): the README discovery "which queries exhaust the shared portal?"; Bolt exposure (any
+upstream errors, slow requests): the README design question "which queries exhaust the shared portal?"; Bolt exposure (any
 request NGINX passed to a Bolt port: an HTTP proxy does not implement driver routing, so Bolt must stay private);
 blocked attempts on the private database paths; requests without a correlation id.
 

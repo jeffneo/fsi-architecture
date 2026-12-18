@@ -4,7 +4,7 @@ graph/generated/sink.json   sink statements per feed table and per Kafka topic (
 graph/generated/tools.json  the ontology's canonical tools with declared parameters, the labels and relationship types
                             each one touches, and the access matrix personas
 graph/generated/definitions.json and graph/generated/ontology/*.yaml
-                            the business definitions of scene G and the graph documents the T82 bridge generates from
+                            the business definitions of architecture G and the graph documents the T82 bridge generates from
                             the Ossie documents in contracts/ossie (adapters/T82_ossie/bridge.py)
 
 Usage: python -m graph.contract --write | --check

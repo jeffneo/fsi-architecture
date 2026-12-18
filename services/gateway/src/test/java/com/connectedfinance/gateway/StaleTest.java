@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
-/** The stale flag in every response: no applied feed, or a feed an operator paused (presenter fault injection). */
+/** The stale flag in every response: no applied feed, or a feed an operator paused (failure injection from the analyst console). */
 class StaleTest {
     static Map<String, Object> watermark(String pausedAt) {
         Map<String, Object> w = new HashMap<>(Map.of("feed", "postgres-b", "position", 3, "pendingEvents", 0));

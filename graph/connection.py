@@ -14,7 +14,7 @@ ENV_FILE = ROOT / "deploy/.env"
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "neo4j"}
 DATA_DATABASE = "neo4j"
 # Phase 8 scenario bundles and adapter applies live in their own database: every run shares tenant N, and the core
-# tools filter by tenant, so bundle data in the demo database would change the scenes' answers (docs/adr/006).
+# tools filter by tenant, so bundle data in the reference run's database would change the architectures' answers (docs/adr/006).
 SCENARIO_DATABASE = os.environ.get("NEO4J_SCENARIO_DATABASE", "scenarios")
 PROTECTED_DATABASES = {"system", "tools-storage"}
 RUN_PATTERN = re.compile(r"^[a-z][a-z0-9-]{2,31}$")

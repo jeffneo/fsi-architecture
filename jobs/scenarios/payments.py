@@ -349,7 +349,7 @@ COMPARATORS = {
         note="Transfers as Avro events through T26 plus alert and case extracts. The graph groups an alert with other "
              "alerts and reviewed cases reachable through transfers in the 30 days before it, summarised per account; "
              "the current one-alert-one-case tooling sees only the subject account. Investigator minutes per case "
-             "and the authorised expansion to individual transactions (README demo) are not measured.",
+             "and the authorised expansion to individual transactions (README approach) are not measured.",
         method={"graph": "pb_aml_network: subject account and transfer counterparties in the 30 days before the "
                          "alert, other alerts and cases known by asOf, scopes",
                 "baseline": "current tooling: alerts and reviewed cases on the same subject account, current state"}),

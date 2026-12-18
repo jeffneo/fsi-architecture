@@ -1,4 +1,4 @@
-"""Scene G against the live stack: two business definitions of control loaded from their Ossie documents, the B
+"""Architecture G against the live stack: two business definitions of control loaded from their Ossie documents, the B
 correction applied, and every answer that depends on the definition recomputed under both.
 
 As of June 3 B, C and E move and A, D and F do not; on June 1 nothing moves (both 50%). The external metric, computed

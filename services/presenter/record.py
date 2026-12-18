@@ -1,8 +1,8 @@
-"""Recorded fallback (README: "Provide a recorded fallback for presentations, labeled with recording date and tested
-build"). Puts the run into each presenter state in turn, stores every console view's gateway response, every scene's
+"""Recorded run: a verified offline replay of the guided walkthrough, labelled with its recording date and build.
+Puts the run into each control state in turn, stores every console view's gateway response, every architecture's
 baseline and the integration health, then resets the run to the known snapshot.
 
-The console shows a recording only when the presenter chooses it, never as a silent substitute, and labels every
+The console shows a recording only when the operator chooses it, never as a silent substitute, and labels every
 screen with the recording date and the build (commit, and whether the tree had uncommitted changes).
 
 Usage: python -m services.presenter.record --run demo42    (make record; make rehearse runs it after its checks)
@@ -52,8 +52,8 @@ def gateway(base: str, view: dict, tenant: str = "N") -> tuple[int, dict]:
 
 
 def baseline(scene: str, run: str, as_of: str | None = None) -> dict:
-    """The scene's incumbent answer (services/demo.py). B and C follow the as-of clock; the others answer the
-    scene's fixed question."""
+    """The architecture's incumbent answer (services/demo.py). B and C follow the as-of clock; the others answer the
+    architecture's fixed question."""
     from graph.connection import driver
     from services import demo
 
@@ -71,7 +71,7 @@ def baseline(scene: str, run: str, as_of: str | None = None) -> dict:
 
 
 def baseline_keys(scene: dict) -> list[tuple[str, str | None]]:
-    """Recording keys for a scene's baselines: `B@<asOf>` per as-of stop for B and C, else the scene ID.
+    """Recording keys for an architecture's baselines: `B@<asOf>` per as-of stop for B and C, else the architecture ID.
     console/src/api.ts baselineKey builds the same keys."""
     if scene["id"] in ("B", "C"):
         return [(f"{scene['id']}@{v['asOf']}", v["asOf"]) for v in scene["views"] if v["asOf"]]
@@ -100,7 +100,7 @@ def record(run: str, base: str, say=print) -> Path:
                 except Exception as e:  # noqa: BLE001 - recorded as unavailable, like the console shows it live
                     base_by_scene[key] = {"unavailable": f"{type(e).__name__}: {e}"}
         out["states"][state] = {"status": controls.status(run), "responses": responses, "baselines": base_by_scene}
-        say(f"record: {state}: {len(responses)} responses, {len(base_by_scene)} baselines in "
+        say(f"recorded run: {state}: {len(responses)} responses, {len(base_by_scene)} baselines in "
             f"{time.perf_counter() - t0:.1f}s")
     out["integrations"] = integrations.health()
     controls.reset(run)
@@ -108,7 +108,7 @@ def record(run: str, base: str, say=print) -> Path:
     dest = RECORDINGS / f"{out['recordedAt'].replace(':', '').replace('-', '')}-{b['commit'][:7]}"
     dest.mkdir(parents=True, exist_ok=True)
     (dest / "recording.json").write_text(json.dumps(out, default=str) + "\n")
-    say(f"record: wrote {dest.relative_to(ROOT)}/recording.json (build {b['commit'][:7]}"
+    say(f"recorded run: wrote {dest.relative_to(ROOT)}/recording.json (build {b['commit'][:7]}"
         f"{', uncommitted changes' if b['dirty'] else ''}); run {run} reset to the known snapshot")
     return dest
 

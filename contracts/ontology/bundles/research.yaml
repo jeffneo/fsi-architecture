@@ -5,7 +5,7 @@ version: 0.1.0
 id: research
 name: 'Connected Finance bundle: research'
 description: 'Private equity and research bundle (README fixture bundle ''Private equity and research'': CSV deal, director,
-  mandate, invoice, vendor, facility plus scoped documents; demonstration: a shared supplier under different names with a
+  mandate, invoice, vendor, facility plus scoped documents; approach: a shared supplier under different names with a
   restricted counsel-only path). Scenarios S06, S09, S21, S35. Companies, people and suppliers are core Parties, funds core
   Portfolios, research documents core Document and Chunk; ids carry the RS- prefix.'
 nodes:

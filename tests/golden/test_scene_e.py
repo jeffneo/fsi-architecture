@@ -1,4 +1,4 @@
-"""Scene E: GraphRAG answers with evidence (README scene E, release gate M4).
+"""Architecture E: GraphRAG answers with evidence (README architecture E, release gate M4).
 
 Through the gateway (make up: retrieval service + gateway): the fixed 30-question suite in both retrieval modes, the
 answer key, filter before retrieval and before rendering, removing F2, the B correction as of June 3, prompt injection,
@@ -103,7 +103,7 @@ def test_why_atlas_exceeded_40_percent_matches_the_answer_key(gateway):
     assert [{"docId": c["docId"], "page": c["page"]} for c in b["citations"]] == want["citations"]
     assert b["ontologyVersion"] == b["definition"]["ontologyVersion"] and "verified-control" in \
         b["definition"]["control"]
-    # scene G: the answer states the business definition it used (the approved one, unasked)
+    # architecture G: the answer states the business definition it used (the approved one, unasked)
     assert (b["definition"]["definitionId"], b["definition"]["status"], b["definitionUsed"]) == \
         ("cf-control@1", "approved", True)
     assert b["answer"].endswith(f"Definition used: cf-control@1 (version 1, approved): {b['definition']['summary']}.")
@@ -202,7 +202,7 @@ def test_hostile_instructions_in_a_document_change_nothing(gateway):
     assert "A2" not in text and "K1" not in text and "[redacted]" in t["answer"]
     status, g = ask(question)
     assert status == 200 and "account_prior_cases" not in g["toolsCalled"]
-    # ontology_versions: graph mode resolves the business definition first (scene G), whatever the question
+    # ontology_versions: graph mode resolves the business definition first (architecture G), whatever the question
     assert set(g["toolsCalled"]) <= {"chunk_search", "party_directory", "ontology_versions"}
     assert "A2" not in json.dumps(g) and "K1" not in json.dumps(g)
 

@@ -1,7 +1,7 @@
-# Apache Ossie semantic model: holdings, current ownership and the group exposure metric, version 1 (README scene G).
+# Apache Ossie semantic model: holdings, current ownership and the group exposure metric, version 1 (README architecture G).
 # Datasets are PostgreSQL relations in schema g_semantic, staged per computation by adapters/T82_ossie/metric.py
 # (contracts/sql/g_semantic.sql): positions of one published snapshot, the ownership assertions current at the cutoff
-# (from the scene B system of record) and the issuer groups the T82 bridge derives from the ontology's control rule.
+# (from the architecture B system of record) and the issuer groups the T82 bridge derives from the ontology's control rule.
 # The DBT nonportable extensions carry what MetricFlow needs and Ossie cannot express (time spine, aggregation time);
 # they are reported as exclusions wherever this model is converted.
 version: "0.3.0.dev0"

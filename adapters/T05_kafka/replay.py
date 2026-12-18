@@ -1,8 +1,8 @@
-"""Scene A local profile: deterministic file replay through the same sink statements the Kafka connector runs.
+"""Architecture A local profile: deterministic file replay through the same sink statements the Kafka connector runs.
 
 Reads the stream feed tables (contracts/feeds.yaml transport: stream) of a generated run, turns each row into the event
 that would be published to its topic, orders events by observedAt (then feed, table, key) and applies them. After each
-payment it runs the scene A decision (services/alerts) as of the payment's arrival and opens at most one review.
+payment it runs the architecture A decision (services/alerts) as of the payment's arrival and opens at most one review.
 Outgoing alerts are appended to evidence/runs/<run>/alerts.v1.jsonl, the local stand-in for the alerts.v1 topic.
 
 Usage:

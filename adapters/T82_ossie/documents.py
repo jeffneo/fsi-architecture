@@ -1,7 +1,7 @@
-"""The Apache Ossie documents of scene G: load, validate against the pinned schemas, resolve references, hash.
+"""The Apache Ossie documents of architecture G: load, validate against the pinned schemas, resolve references, hash.
 
 Pinned spec: Ossie 0.3.0.dev0 as of apache/ossie@42f87adc (the submodule of apache/ossie-converters@a94596d9, whose
-dbt converter scene G uses). The schemas are vendored in contracts/ossie/schema; their cross-file references to the
+dbt converter architecture G uses). The schemas are vendored in contracts/ossie/schema; their cross-file references to the
 moving `main` branch are resolved to the vendored copies, so validation never reads the network. The `ossie` extra
 adds a second check with the Ossie SDK's own models (validate_with_sdk).
 

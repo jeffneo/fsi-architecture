@@ -1,4 +1,4 @@
-"""Scene G baseline: the same definition change made by hand, across a SQL view, a BI metric and a Cypher query.
+"""Architecture G baseline: the same definition change made by hand, across a SQL view, a BI metric and a Cypher query.
 
 Without the ontology, the control rule lives in every system that computes group exposure, each written in its own
 language and kept by its own team (jobs/g_definition/manual: a warehouse view, a BI metric definition, a Cypher query;

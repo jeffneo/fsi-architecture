@@ -1,9 +1,9 @@
-"""Scene G: the Ossie group exposure metric computed outside Neo4j, through one open-source Ossie converter.
+"""Architecture G: the Ossie group exposure metric computed outside Neo4j, through one open-source Ossie converter.
 
 The semantic model of each definition (contracts/ossie/cf-holdings.v*.semantic_model.yaml) goes through the dbt
 MetricFlow converter of apache/ossie-converters (pinned: contracts/ossie/README.md) into a MetricFlow semantic manifest.
 MetricFlow writes the PostgreSQL for group_exposure_minor by issuer_id__group_id and for portfolio_value_minor; the
-SQL runs over rows staged from the same sources the graph was built from (the seed run's holdings files and the scene
+SQL runs over rows staged from the same sources the graph was built from (the seed run's holdings files and the architecture
 B system of record), inside one PostgreSQL transaction that is rolled back. Neo4j is not read for the figure; it is
 read afterwards, separately, to compare (the canonical tool group_exposure under the same definition).
 
@@ -38,7 +38,7 @@ AS_OF = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 GROUP_METRIC, TOTAL_METRIC, GROUP_BY = "group_exposure_minor", "portfolio_value_minor", "issuer_id__group_id"
 NOT_IN_METRIC = [
     {"element": "disputed weight", "reason": "the graph flags value whose control was withdrawn by a correction as "
-               "disputed (scene C); the metric assigns each position to the group its definition gives and has no "
+               "disputed (architecture C); the metric assigns each position to the group its definition gives and has no "
                "disputed state"},
     {"element": "review status", "reason": "positions the graph sends to review (conflicting groups, circular or "
                "truncated paths) appear in the metric with a null group_id, value kept in the denominator"},

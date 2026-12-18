@@ -1,4 +1,4 @@
--- Hand-maintained warehouse view (scene G manual baseline): an issuer's group is the single top controller reached
+-- Hand-maintained warehouse view (architecture G manual baseline): an issuer's group is the single top controller reached
 -- through links where control is verified. Kept by the warehouse team; edited by hand when the definition changes.
 CREATE OR REPLACE VIEW g_semantic.manual_issuer_group AS
 WITH RECURSIVE ctl AS (

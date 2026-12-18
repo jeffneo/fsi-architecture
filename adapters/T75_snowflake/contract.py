@@ -19,7 +19,7 @@ than the pipeline's freshness window (24 h before readAt) is expired and not rea
 listed size is refused; rows read must equal rows_unloaded, otherwise the unload is incomplete.
 
 Live: none here. Snowflake is a hosted service with no local edition; a check needs a Snowflake account, a warehouse
-and credentials, which this demo does not have (see live_blocker).
+and credentials, which this reference implementation does not have (see live_blocker).
 """
 
 from __future__ import annotations
@@ -112,7 +112,7 @@ CONTRACT = Contract(
     live=None,
     live_blocker="Snowflake is a hosted service with no local or container edition; a live check needs a Snowflake "
                  "account (trial or paid), a warehouse, a role with the masking policy and an internal stage, and "
-                 "credentials. None are available to this demo, and creating an account is out of scope. The "
+                 "credentials. None are available to this reference implementation, and creating an account is out of scope. The "
                  "contract covers the unload's result format (COPY INTO result, LIST rows, Parquet with Snowflake's "
                  "unload schema) only.",
     activation="Grant a role SELECT on the scoped holdings view and WRITE on an internal stage; run COPY INTO "

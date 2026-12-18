@@ -1,7 +1,7 @@
-"""Scene D splits, matured labels and model matrices (pandas and NumPy only: imported by both the XGBoost and the
+"""Architecture D splits, matured labels and model matrices (pandas and NumPy only: imported by both the XGBoost and the
 PyTorch processes, which must not share one process on macOS because each bundles its own OpenMP runtime).
 
-Days of the 180-day history (README scene D):
+Days of the 180-day history (README architecture D):
   1-80 train | 81-100 label maturation | 101-120 validation | 121-140 maturation | 141-160 test | 161-180 outcomes
 A payment decided at t is positive when its payer's next confirmed case became known within the 20-day label horizon,
 and only as seen at the split's label cutoff: training labels are what was known at the end of day 100, validation at

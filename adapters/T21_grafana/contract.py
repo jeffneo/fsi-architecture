@@ -9,7 +9,7 @@ Effect: none (operational).
 Acceptance (README: "Distinguish healthy infrastructure from stale business data"): the dashboard distinguishes only if
 it has an infrastructure panel and a freshness panel with a threshold. A panel whose title promises freshness but
 whose query measures infrastructure (up, Neo4j process metrics) is reported as misleading; a freshness panel without a
-threshold cannot alert and is reported too. Discovery ("slow reads vs slow ingestion"): latency and freshness are
+threshold cannot alert and is reported too. Design question ("slow reads vs slow ingestion"): latency and freshness are
 separate signals in the outcome.
 
 Live: a real Grafana (13.4.0) imports the happy dashboard through POST /api/dashboards/db and returns it from

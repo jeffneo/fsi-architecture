@@ -10,7 +10,7 @@ outgoing:
   alerts: {topic: alerts.v1, key: [tenant, paymentId], description: Alert candidates for the review workflow.}
 feeds:
   postgres-b:
-    description: Scene B system of record (PostgreSQL). Consistent snapshot plus watermark, then outbox rows by source version.
+    description: Architecture B system of record (PostgreSQL). Consistent snapshot plus watermark, then outbox rows by source version.
     transport: outbox
     catalogId: T07
     topic: registry.v1
@@ -20,14 +20,14 @@ feeds:
       holds: {key: [tenant, partyId]}
       ownership: {key: [tenant, ownedId]}
   payments:
-    description: Scene A payment events, keyed by tenant and payer account.
+    description: Architecture A payment events, keyed by tenant and payer account.
     transport: stream
     catalogId: T05
     topic: payments.v1
     tables:
       payments: {key: [tenant, payerId]}
   devices:
-    description: Scene A device observations, keyed by tenant and account.
+    description: Architecture A device observations, keyed by tenant and account.
     transport: stream
     catalogId: T05
     topic: devices.v1
@@ -35,7 +35,7 @@ feeds:
       devices: {key: [tenant, id]}
       device_use: {key: [tenant, accountId]}
   adjudications:
-    description: Scene A case outcomes, keyed by tenant and account.
+    description: Architecture A case outcomes, keyed by tenant and account.
     transport: stream
     catalogId: T05
     topic: adjudications.v1
@@ -43,7 +43,7 @@ feeds:
       cases: {key: [tenant, id]}
       confirmations: {key: [tenant, accountId]}
   holdings:
-    description: Scene C holdings published to the lake (Parquet, registered as Iceberg tables), read pinned to the
+    description: Architecture C holdings published to the lake (Parquet, registered as Iceberg tables), read pinned to the
       Iceberg snapshot ID and written by Spark through the Neo4j connector. Nodes first, then positions with their links.
     transport: lake
     catalogId: T24
@@ -54,7 +54,7 @@ feeds:
       securities: {key: [tenant, id]}
       positions: {key: [tenant, portfolioId]}
   openfga:
-    description: Scene F entitlements (T80). The fixture's grants are written to OpenFGA under the model in
+    description: Architecture F entitlements (T80). The fixture's grants are written to OpenFGA under the model in
       contracts/authz/openfga-model.json, then read back through the OpenFGA API and copied into Neo4j as candidate
       paths, stamped with the store and authorization model ID. Deletions seen in OpenFGA's change log close the copy.
     transport: api
@@ -64,7 +64,7 @@ feeds:
       fga_tuples_principal: {key: [tenant, sourceId]}
       fga_tuples_portfolio: {key: [tenant, sourceId]}
   federation:
-    description: Scene F pricing and CRM records (T77). Flagship reads them through Trino, joined with the lake's holdings
+    description: Architecture F pricing and CRM records (T77). Flagship reads them through Trino, joined with the lake's holdings
       in one federated query pinned to an Iceberg snapshot, and materializes only the selected rows (the securities
       the pricing system prices, and the client accounts their portfolios back) with the catalog each came through.
       Local applies the same rows from the run's files. Both paths build the same graph apart from sourceCatalog.

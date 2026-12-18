@@ -8,7 +8,7 @@
      "_note": "The long-standing approved definition A-F use, in force before any fixture data."},
     {"ontologyVersion": "2", "controlRule": "stake_above_threshold_each_hop", "thresholdBps": 5000, "status": "proposed",
      "effectiveFrom": "2026-01-01T00:00:00Z", "observedAt": "2026-01-01T00:00:00Z",
-     "_note": "A policy choice for the demo, not evidence of legal control."}
+     "_note": "A policy choice made for this illustration, not evidence of legal control."}
   ],
   "probes": {
     "B": {"endpoint": "GET /parties/{partyId}/control", "partyId": "CO"},

@@ -1,16 +1,16 @@
 # Development plan · Connected Finance
 
-Working plan for building the README specification. The README is the contract; this file sequences the work. Milestones follow the README's release gates (M0–M8). Build order is **B → A → C → D → E → F → G**; every step leaves `make up` and the earlier scenes working.
+Working plan for building the README specification. The README is the contract; this file sequences the work. Milestones follow the README's release gates (M0–M8). Build order is **B → A → C → D → E → F → G**; every step leaves `make up` and the earlier architectures working.
 
 ## Working principles
 
 Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the README. They apply to every phase.
 
-1. **One decision, one team per scene.** Each scene is a hypothesis to test with a buyer, not a claim. Name the decision it changes.
+1. **One decision, one team per architecture.** Each architecture is a hypothesis to test with the stakeholder who owns the decision, not a claim. Name the decision it changes.
 2. **Baseline beside every graph result.** Each phase ships the incumbent method (recursive SQL, direct lookup, hierarchy join, manual change) alongside the graph result, with the same inputs and cutoffs. If the baseline matches at lower cost, report that and stop.
 3. **Use the graph only where it fits.** Fixed joins stay in SQL, time-window counts in Flink, full scans and aggregation in Spark, and numbers (valuations, exposure totals, model scores) in deterministic jobs. The graph supplies relationships, paths and evidence.
 4. **Bounded, scoped, deterministic queries.** Tenant from auth context, explicit hop and result limits, stable ordering. A result cap limits display, not traversal cost, so profile the highest-degree nodes.
-5. **Positive, near miss, out-of-time, restricted.** Every scene's fixture has all four before the query is written.
+5. **Positive, near miss, out-of-time, restricted.** Every architecture's fixture has all four before the query is written.
 6. **Permissions apply to everything shown.** That includes intermediary nodes, counts, derived answers and exports, not only endpoints.
 
 ## Status
@@ -20,15 +20,15 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Neo4j Enterprise 2026.11.0, GDS Enterprise 2026.11.0 (licensed), APOC core | Running, `deploy/docker-compose.yml` |
 | Neo4j Enterprise Studio 2026.12.11 with `tools-storage` asset store | Running at http://localhost:8080 |
 | Generated local secrets (`deploy/.env`), loopback-only ports | Done via `make env` / `make up` |
-| Phase 0 · Foundations (M0) | Done 2026-12-17: `make doctor && make validate-ontology && make seed && make test-golden` pass locally (62 tests, 7 scene tests skipped until their phases). Not committed; CI workflow written but not yet run on a remote. |
+| Phase 0 · Foundations (M0) | Done 2026-12-17: `make doctor && make validate-ontology && make seed && make test-golden` pass locally (62 tests, 7 architecture tests skipped until their phases). Not committed; CI workflow written but not yet run on a remote. |
 | Phase 1 · B then A (M1) | Built and committed 2026-12-17; CI fixes for the dev token secret length and the Studio-only `tools-storage` database followed. Local profile: PostgreSQL + gateway; flagship profile adds Kafka + Connect. See the Phase 1 section for what was built and the deviations. |
 | Phase 2 · C (M2) | Built and committed 2026-12-17. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
 | Phase 3 · D (M3) | Built and committed 2026-12-17. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
 | Phase 4 · E (M4) | Built and committed 2026-12-17. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
 | Phase 5 · F (M5) | Built and committed 2026-12-18. `GET /incidents/PX7/impact`; OpenFGA in the local profile, Trino in flagship, DataHub on demand (`make datahub-up`); `make demo SCENE=F`, `make incident-baseline`. See the Phase 5 section. |
 | Phase 6 · G (M6) | Built and committed 2026-12-18. Two business definitions of control as Apache Ossie documents (`contracts/ossie`), the T82 bridge, `GET /ontology/diff`, the metric through dbt MetricFlow outside Neo4j (`ossie` extra), the manual-change baseline; `make demo SCENE=G`. T83 (FIBO) deferred. See the Phase 6 section. |
-| Phase 7 · Presenter (M7) | Built and committed 2026-12-18. React console with NVL path viewers (`console/`), loopback presenter service with demo controls and fault injection (`services/presenter`), stale envelopes while ingestion is paused, `make rehearse` and a recorded fallback (`make record`). See the Phase 7 section. |
-| Phase 8 · Extension matrix (M8) | Built 2026-12-18, not committed. 79 of 83 IDs are fixture only or live verified. 61 of them have adapter contracts: 53 live verified (31 service, 12 library, 10 tool) and 8 fixture only with a stated live blocker. The other 18 are scene adapters verified by their scene tests. The remaining four: T71 and T81 configured, T74 and T78 blocked. All 40 scenarios are fixture only on Neo4j across 8 ontology bundles plus the core. `make report`. See the Phase 8 section and ADR-006. |
+| Phase 7 · Analyst console and operations (M7) | Built and committed 2026-12-18. React analyst console with NVL path viewers (`console/`), loopback console service with run controls and failure injection (`services/presenter`), stale envelopes while ingestion is paused, end-to-end verification (`make rehearse`) and recorded runs (`make record`). See the Phase 7 section. |
+| Phase 8 · Extension matrix (M8) | Built 2026-12-18, not committed. 79 of 83 IDs are fixture only or live verified. 61 of them have adapter contracts: 53 live verified (31 service, 12 library, 10 tool) and 8 fixture only with a stated live blocker. The other 18 are adapters built with architectures A–G and verified by their architecture tests. The remaining four: T71 and T81 configured, T74 and T78 blocked. All 40 scenarios are fixture only on Neo4j across 8 ontology bundles plus the core. `make report`. See the Phase 8 section and ADR-006. |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -44,7 +44,7 @@ Goal: a repo a coding assistant can extend safely, with exact golden answers bef
 4. **Adapter manifest**: `adapters/manifest.yaml`, one record per T01–T83 with the README's fields and status `unbuilt`. A schema test and a generator for the console's integration inventory.
 5. **Contracts**: JSON Schema for the record envelope and each tiny fixture file; Avro placeholders for `payments.v1`; SQL DDL for the B tables (`party, account, account_holder, ownership, outbox`).
 6. **Seed generator** (`seed/`, Python): tiny golden fixture exactly as written, the B correction fixture, the F pricing incident fixture, the G ontology fixture (v1/v2 control definitions), tenant X decoy, future case for A1. Deterministic by seed, checksums published.
-7. **Answer keys**: machine-readable expected results for every scene (48% indirect, 20%/50% group, 20% verified after correction, USD 25,000,000 incident split, authorized advisers U1/U2, G: 20% vs 50% on June 3, both 50% on June 1).
+7. **Answer keys**: machine-readable expected results for every architecture (48% indirect, 20%/50% group, 20% verified after correction, USD 25,000,000 incident split, authorized advisers U1/U2, G: 20% vs 50% on June 3, both 50% on June 1).
 8. **Graph migrations** (`graph/`): composite uniqueness constraints on (tenant, id) per label generated from the ontology document, idempotent migration runner, rebuild and scoped reset by run ID.
 9. **Make targets**: `doctor`, `validate-ontology`, `seed`, `test-golden`, `reset RUN=…`, extending the existing `up/down/status`.
 
@@ -57,7 +57,7 @@ What exists:
 - **B.** `adapters/T07_postgresql/sync.py` covers seed-source, a REPEATABLE READ snapshot and watermark bootstrap (rows hash-compared with the fixture), outbox apply after the watermark, the correction fixture, and duplicate-name review. The recursive SQL baseline is in `baseline.sql`. Tool `ownership_paths` uses a quantified path pattern with ≤6 hops, current-as-of per hop, and circular and truncated flags. `services/ownership/control.py` produces interest, verified control paths, and disputed and unverified links. `tests/golden/test_scene_b.py` covers correction, cycle, truncation, duplicate name, deleted link, out-of-order and padding.
 - **A.** `adapters/T05_kafka/replay.py` runs the local stream path. `kafka.py` covers the flagship path: topics, the connector, publish, drain and the alert worker. `services/alerts/evaluate.py` puts the direct lookup beside the two-hop device expansion, with hubs excluded before expansion and future cases excluded. `tests/golden/test_scene_a.py` and `tests/golden/test_kafka.py` cover redelivery plus connector restart (1 transfer, 1 candidate), reversal, tenant X, malformed events parked, missing endpoints retried, and Kafka graph equal to local graph.
 - **Gateway.** `services/gateway` is Spring Boot 4.2.1 on Java 21. It runs only the ontology tools, checks labels per persona from the access matrix, and takes tenant and purpose from a signed dev token stub (`make token`). Endpoints are `GET /cases/{id}/network`, `GET /parties/{id}/control` and `POST /demo/replay` (local only). `tests/golden/test_gateway.py` checks parity with the Python answers.
-- **Demo.** `make demo SCENE=A|B` prints the question, the baseline answer and the graph answer.
+- **Terminal walkthrough.** `make demo SCENE=A|B` prints the question, the baseline answer and the graph answer.
 - **Evidence.** `evidence/benchmarks/a-kafka-event-to-visible.json`, measured on one laptop with one event in flight: p50 72 ms, p95 81 ms, p99 196 ms.
 
 Deviations from the task list below:
@@ -92,12 +92,12 @@ What exists:
 - **Answer.** `services/exposure` (Python), `Exposure.java` (gateway, `GET /portfolios/{id}/exposure?asOf=&snapshot=`, persona portfolio_risk) and `jobs/c_exposure/job.py` (Spark, `DecimalType(38,0)`) compute the same figures; golden tests hold them equal:
   - direct issuer totals, verified group totals, disputed value, unknown weight (in the denominator) and the review queue
   - the 40% limit breaches and position-level reconciliation
-- **Baselines.** Direct issuer aggregation, and the customer's one-level hierarchy join (current majority owner). The join runs as SQL over PostgreSQL (`hierarchy_join.sql`) and in Spark over JDBC. Both leave Atlas at 20% on June 1, while the verified graph assignment gives 50% and breaches the limit.
+- **Baselines.** Direct issuer aggregation, and the institution's one-level hierarchy join (current majority owner). The join runs as SQL over PostgreSQL (`hierarchy_join.sql`) and in Spark over JDBC. Both leave Atlas at 20% on June 1, while the verified graph assignment gives 50% and breaches the limit.
 - **Export.** Explainable rows go to Parquet and to an Iceberg table. Columns: positionId, groupId, snapshotId, tableSnapshotId, graphVersion, pathIds, valueMinor, currency, status, disputedGroupId, asOf.
 - **Fixtures and tests.** `seed/fixtures/c-adverse` (tenant T) covers a duplicate path, a conflict between two verified controllers, a missing issuer, a cycle, and a newer snapshot that makes HT1 stale; a snapshot published after asOf is invisible. Tests are `tests/golden/test_scene_c.py` (local), `test_lake.py` (Spark; skipped without the spark extra or a JVM) and the C cases in `test_gateway.py`. `make demo SCENE=C`, `make exposure-job`, and `make seed PROFILE=flagship` (Kafka and Spark) run it.
 
 Deviations and notes:
-- **Governed reads through the connector use `script` plus `apoc.cypher.run`.** The connector's `query` option takes no parameter map. The job's `script` returns the checked parameters as a map, available to the query as `scriptResult`. The canonical tool's Cypher then runs unchanged inside `apoc.cypher.run` with that map bound (`lake.tool_read`). Rows come back as JSON against a fixed schema, so column types don't depend on sampling. The query is guarded with `IS NOT NULL` because the connector samples it for a schema before the script result exists. Reads use one partition and no retries. Golden tests hold the connector reads equal to the driver reads (demo42 and `c-adverse`) and check that quotes in a parameter stay data. Writes still go through `apoc.cypher.doIt`. Count checks use label reads with pushed-down filters, since an ownership walk can't be pushed down as a filter.
+- **Governed reads through the connector use `script` plus `apoc.cypher.run`.** The connector's `query` option takes no parameter map. The job's `script` returns the checked parameters as a map, available to the query as `scriptResult`. The canonical tool's Cypher then runs unchanged inside `apoc.cypher.run` with that map bound (`lake.tool_read`). Rows come back as JSON against a fixed schema, so column types don't depend on sampling. The query is guarded with `IS NOT NULL` because the connector samples it for a schema before the script result exists. Reads use one partition and no retries. Golden tests hold the connector reads equal to the driver reads (the reference run `demo42` and `c-adverse`) and check that quotes in a parameter stay data. Writes still go through `apoc.cypher.doIt`. Count checks use label reads with pushed-down filters, since an ownership walk can't be pushed down as a filter.
 - **Connector writes run inside `apoc.cypher.doIt`.** Connector 6.x parses and re-renders write queries and breaks constructs the generated statements use. As with the Kafka connector, each statement runs unchanged inside `apoc.cypher.doIt`.
 - **Version choice.** Iceberg publishes Spark runtimes only up to 4.1, so the lake path uses PySpark 4.1.4 with connector 6.1.2 (the build the compatibility table maps to Spark 4.1). Spark resolves jars from Maven Central only, through `deploy/lake/ivysettings.xml`, because `~/.m2` can hold POMs without jars.
 - **Databricks (T74) stays `blocked` without a workspace.** The job uses only Spark 4.1 APIs.
@@ -113,7 +113,7 @@ Original task list:
 ## Phase 3 · D (→ M3) · built
 
 What exists:
-- **Standard history.** `seed/standard.py` generates 180 days of Northstar payment history (from 2025-12-01, ending before the June demo day) as its own run in tenant N. IDs carry the run (`STD42-A00001`), so several histories and demo42 can share the tenant. Standard is 10,000 accounts and about 104,000 payments; `MULTIPLIER` scales it, and large is ×10. The data covers:
+- **Standard history.** `seed/standard.py` generates 180 days of Northstar payment history (from 2025-12-01, ending before the reference run's June dates) as its own run in tenant N. IDs carry the run (`STD42-A00001`), so several histories and `demo42` can share the tenant. Standard is 10,000 accounts and about 104,000 payments; `MULTIPLIER` scales it, and large is ×10. The data covers:
   - households sharing a home device;
   - hub devices, half flagged as shared and half caught only by degree;
   - 30 rings and 60 lone fraudsters;
@@ -138,7 +138,7 @@ What exists:
   Each feature's lookback and availability clock is recorded in the manifest. The component feature uses the day-start GDS projection, so it never sees the decision day. Labels are stored apart from features, as each payer's next case knownAt. edge_index is exported as int64 `[2, E]` arrays for the split cutoffs over an append-only ID map. At standard scale, features take about 70 s: 0.11 ms per payment, plus 0.29 s per daily GDS run.
 - **Models.** XGBoost runs on the baseline columns and on the graph columns with the same 12-configuration tuning budget, selected by validation AP. PyTorch runs as an MLP on the same graph features, and separately as a neighbourhood-aggregation experiment: one round of mean aggregation over the day-start edge_index. XGBoost and PyTorch run in separate processes, because each bundles its own OpenMP runtime on macOS.
 - **Evaluation** (`jobs/d_lift/evaluate.py`). Splits follow the README: days 1–80, 101–120 and 141–160, with matured labels as known at days 100, 140 and 180 and a 20-day horizon. Each day's top 1% (rounded up) is reviewed, with ties broken by payment ID. Measures are precision, recall, loss captured, Brier, ECE and latency, with paired day-level bootstrap intervals (1,000 draws). The unseen-network slice is reported separately.
-- **Record and API.** `jobs/d_lift/run.py` writes one ModelRun holding the report, plus 50,772 test-day ModelScores linked to their payments and run. `GET /models/compare[?modelRun=]` (fraud_analyst) serves the report unchanged. It includes P7's explanation: features from demo42 and SHAP contributions from both XGBoost models. Also: `make demo SCENE=D`, and `evidence/runs/<run>/d-models.json`.
+- **Record and API.** `jobs/d_lift/run.py` writes one ModelRun holding the report, plus 50,772 test-day ModelScores linked to their payments and run. `GET /models/compare[?modelRun=]` (fraud_analyst) serves the report unchanged. It includes P7's explanation: features from `demo42` and SHAP contributions from both XGBoost models. Also: `make demo SCENE=D`, and `evidence/runs/<run>/d-models.json`.
 - **Tests** (`tests/golden/test_scene_d.py`, 12 tests; model tests need the models extra and build run dtest at ×0.1):
   - the tiny proof: A1 has 1 prior confirmed neighbour and 0 direct cases, the June 10 case stays invisible, and the component uses the day-start projection;
   - a point-in-time oracle that recomputes every feature from the files for 300 sampled payments;
@@ -168,12 +168,12 @@ Result on std42 (seed 42), reported as measured. The test window has 12,693 paym
 - **P7.** uniquePriorConfirmedNeighbors adds +0.36 log-odds in graph XGBoost, but the overall score is lower than the baseline's, because the amount carries less weight.
 
 Deviations and notes:
-- **The history is bulk-loaded and isn't replayed through scene A.** No alert worker, PostgreSQL or Kafka path runs for it: it is model data. The same ontology mappings write it, so its graph shape matches.
+- **The history is bulk-loaded and isn't replayed through architecture A.** No alert worker, PostgreSQL or Kafka path runs for it: it is model data. The same ontology mappings write it, so its graph shape matches.
 - **Day-level clock for component features.** GDS projections are cut at 00:00 UTC of the decision day (180 projections, about 0.3 s each), not at each decision. Per-payment features are exact to the second.
 - **GDS through Cypher, not the GDS Python client.** The projection, WCC and drop are one canonical read tool. The ontology linter now ignores dotted procedure names, such as `gds.graph.drop`, when looking for write clauses.
 - **edge_index format.** It is saved as NumPy int64 `.npy`, which the PyTorch process loads with `torch.from_numpy`, rather than as pickled tensors.
-- **Scope of the standard generator.** It generates payments, devices and cases only. The README's 1,000 issuers and 500 documents arrive with the scenes that need them (E for documents).
-- **CI doesn't install the models extra.** PyTorch on Linux pulls several GB of CUDA wheels. CI runs the two tiny proofs; the other scene D tests skip there.
+- **Scope of the standard generator.** It generates payments, devices and cases only. The README's 1,000 issuers and 500 documents arrive with the architectures that need them (E for documents).
+- **CI doesn't install the models extra.** PyTorch on Linux pulls several GB of CUDA wheels. CI runs the two tiny proofs; the other architecture D tests skip there.
 - **Labels are account-level.** A payment is positive when its payer's next confirmed case became known within 20 days. Cases are not linked to individual payments.
 
 Original task list:
@@ -195,7 +195,7 @@ What was built:
   - `make seed` embeds the chunks; `make rag-index` does it on its own.
 - **Two retrieval modes.**
   - `text`: vector search over authorized chunks, then the best-overlap sentence.
-  - `graph`: entity linking (Atlas Hotels is not Atlas Holdings), then cited ownership assertions, the scene C exposure job and the evidence path.
+  - `graph`: entity linking (Atlas Hotels is not Atlas Holdings), then cited ownership assertions, the architecture C exposure job and the evidence path.
   - Answers are extractive and labelled `extractive-offline`. They come from templates filled by tools, or verbatim sentences with exact offsets.
   - Questions the evidence cannot support abstain with `insufficient_evidence`. Questions that need a denied label (cases, accounts, devices, payments, alerts, or their IDs) abstain with `not_permitted`.
 - **Gateway** (`POST /research/ask`).
@@ -205,7 +205,7 @@ What was built:
 - **Suite.** `jobs/e_rag/suite.py` (`make research-suite`) runs the 30 questions (`seed/fixtures/e-research/questions.json`) in both modes through the gateway. It scores correctness and checks each citation span against the fixture text and its hash. Any disclosure counts: a forbidden string, an out-of-scope chunk, or out-of-scope text. Any disclosure exits non-zero. Results go to `evidence/runs/<run>/e-suite.json`.
 - **Optional generative explanation.** Claude (`claude-opus-5-5`) can rephrase the extractive answer. It sees the claims only, and a guard rejects any number not in the claims and any reply that cites no claim. It is off by default and needs `CF_LLM_PROVIDER=anthropic`, `CF_ALLOW_EXTERNAL_INFERENCE=true` and the `rag-llm` extra.
 
-Result on demo42, through the gateway, with the offline hashing embedder:
+Result on the reference run (`demo42`), through the gateway, with the offline hashing embedder:
 
 | Mode | Direct | Multi-hop | Unanswerable | Denied | Citations supported | Disclosures | p50 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -230,7 +230,7 @@ Deviations and notes:
 - **The gateway is Spring Boot plus a Python retrieval service** (open decision 3). The gateway keeps authorization and the render filter; Python keeps retrieval, because neo4j-graphrag is a Python library.
 - **The default embedder is a local hashing embedder** (`hashing:v1:512`, open decision 2). It is deterministic, offline and needs no model download. `CF_EMBEDDER` selects sentence-transformers, Ollama or OpenAI. External providers are refused unless `CF_ALLOW_EXTERNAL_INFERENCE=true`. The model name is an index filter, so vectors from different embedders never mix.
 - **Embeddings are passed flattened** with a `dimensions` parameter, because the Ontology Graph Spec allows only lists of scalars as tool parameters. The vector index declares no dimension.
-- **Answers are extractive, not generated.** The demo needs no external model, and every sentence in an answer is a template or a quote.
+- **Answers are extractive, not generated.** The reference implementation needs no external model, and every sentence in an answer is a template or a quote.
 - **The corpus is small: 11 documents, 17 chunks.** The README's 500 documents are not generated. The suite tests behaviour, not scale.
 - **CI fix carried with this phase.** `test_tiny_component_is_read_from_the_day_start_projection` now skips when `CF_SKIP_GDS` is set, because CI has no GDS plugin.
 
@@ -267,7 +267,7 @@ What was built:
   - OpenFGA down means a 503 `authorization_unavailable` (fail closed). A 404 `no_correction` means no correction was known by asOf.
 - **Baseline** (`jobs/f_impact/baseline.py`, `make incident-baseline`, `make demo SCENE=F`). Three separate steps: a Trino federated query (or the run's files), a DataHub search plus lineage plus owner lookups (or the files, one hop), and OpenFGA ListUsers at asOf. Each step is timed and compared, dependency by dependency, with the gateway's answer.
 
-Result on demo42 (asOf 2026-06-02T12:00Z, everything running):
+Result on the reference run (`demo42`) (asOf 2026-06-02T12:00Z, everything running):
 
 | | Calls | Time | Dependencies found |
 | --- | --- | --- | --- |
@@ -289,13 +289,13 @@ Tests:
 - `IncidentAdvisersTest` covers the gateway's adviser split.
 
 Deviations and notes:
-- **OpenFGA runs in the local profile, not only flagship.** Scene F's gateway answer depends on it, it is small (~35 MB), and CI runs it for the golden job.
+- **OpenFGA runs in the local profile, not only flagship.** Architecture F's gateway answer depends on it, it is small (~35 MB), and CI runs it for the golden job.
 - **Delegation is recorded, not modelled.** The `delegate` tuple is a direct grant in OpenFGA; who delegated it (`delegatedBy`) comes from the source and is kept on the graph copy for the explanation. OpenFGA decides only whether the grant holds.
-- **Historical checks use conditions.** OpenFGA keeps no history of deleted tuples, so a revocation the customer wants to audit is written as `until`, not deleted. A real delete makes OpenFGA deny the path at every instant, and the answer then excludes it.
+- **Historical checks use conditions.** OpenFGA keeps no history of deleted tuples, so a revocation the institution wants to audit is written as `until`, not deleted. A real delete makes OpenFGA deny the path at every instant, and the answer then excludes it.
 - **DataHub is trimmed** to GMS, MySQL, OpenSearch and system-update on the stack's Kafka, with the internal schema registry. There is no frontend and no actions container (~3 GB). The two schema-registry overrides apply to system-update only; on GMS they make the consumers drop every event. DataHub skips re-ingesting an unchanged aspect, so URNs live under a namespace per run and tenant, hard-deleted on `make reset`.
 - **The catalog does not date lineage or teams.** An edge or team the graph already holds keeps its recorded start; a new one starts at the import. A retracted edge that reappears restarts at that import (its earlier interval is not kept as a separate version).
 - **The seed loads the catalog from files**; DataHub is an on-demand path that must reproduce it. The same applies to Trino.
-- **Iceberg for Trino uses a JDBC catalog in PostgreSQL** (`iceberg_catalog` database). Spark's scene C lake keeps its Hadoop catalog. See open decision 4.
+- **Iceberg for Trino uses a JDBC catalog in PostgreSQL** (`iceberg_catalog` database). Spark's architecture C lake keeps its Hadoop catalog. See open decision 4.
 
 Original task list:
 
@@ -336,8 +336,8 @@ What was built:
   - The response carries `definition` and `definitionUsed`.
 - **`GET /ontology/diff?from=&to=&asOf=`** (portfolio_risk persona).
   - Changed concepts, constraints, canonical queries and Ossie metrics, each with both values.
-  - The canonical tools that read a definition, and per scene whether any tool it runs is one of them.
-  - Every such scene's probe (B: CO's control; C: FUND1's groups; E: "Why did Atlas exceed 40% on June 1?") recomputed under both definitions. Computed values are compared for `moved`; what the answer says about itself is shown under `stated`.
+  - The canonical tools that read a definition, and per architecture whether any tool it runs is one of them.
+  - Every such architecture's probe (B: CO's control; C: FUND1's groups; E: "Why did Atlas exceed 40% on June 1?") recomputed under both definitions. Computed values are compared for `moved`; what the answer says about itself is shown under `stated`.
   - The lossy conversions of both versions. `make ontology-diff` calls it.
 - **Outside Neo4j** (`adapters/T82_ossie/metric.py`, `make metric-external`).
   - The dbt MetricFlow converter turns each semantic model into a MetricFlow manifest, and MetricFlow writes the PostgreSQL.
@@ -347,7 +347,7 @@ What was built:
   - Three hand-kept copies of `cf-control@1`: a PostgreSQL view, a BI metric definition and a Cypher query (`jobs/g_definition/manual`).
   - They are edited the way a person would, one team at a time, with every figure recomputed after each edit.
 
-Result on demo42 (FUND1, Atlas group, B correction applied for June 3):
+Result on the reference run (`demo42`) (FUND1, Atlas group, B correction applied for June 3):
 
 | | June 3 `cf-control@1` | June 3 `cf-control@2` | June 1 both |
 | --- | --- | --- | --- |
@@ -387,7 +387,7 @@ Deviations and notes:
 - **Definitions are data, not contract versions.** The contract is 0.7.0 and the definitions are `cf-control@1` and `@2`. Responses carry both, and neither is inferred from the other.
 - **Version 1 is in force from 2000-01-01** in the fixture (the long-standing definition A to F use), so as-of questions before 2026 still have an approved definition. Version 2 is known from 2026-01-01.
 - **The external metric has no disputed or review state.** It assigns each position to the group its definition gives, and lists that as an exclusion. Equality with the graph is on assigned group values and the total.
-- **The diff recomputes; it does not replay.** Probe answers come from the live graph as of asOf under each definition. A, D and F are reported as reading no definition, from the tools each scene runs, not recomputed.
+- **The diff recomputes; it does not replay.** Probe answers come from the live graph as of asOf under each definition. A, D and F are reported as reading no definition, from the tools each architecture runs, not recomputed.
 - **T83 (FIBO) is deferred.** The Ossie concepts carry FIBO IRIs (for example LegalEntity on Party), but no OWL → LinkML import was built.
 
 Original task list:
@@ -398,13 +398,13 @@ Original task list:
 - Export the semantic model through one open-source Ossie converter (candidate: dbt MetricFlow) and compute the metric outside Neo4j; it must equal the graph for both versions.
 - Optional T83: import FIBO Business Entities ownership/control concepts via OWL → LinkML → Ossie; record IRIs and list dropped axioms.
 
-## Phase 7 · Presenter experience (→ M7) · built
+## Phase 7 · Analyst console and operations (→ M7) · built
 
-M7 gate: `make rehearse` passes against the local profile in about 25 seconds (plus about 35 seconds to record). It walks the nine runbook steps in their states, injects both faults, checks recovery and the reset, and runs every scene's baseline. `tests/golden/test_presenter.py` runs the same rehearsal without recording.
+M7 gate: end-to-end verification (`make rehearse`) passes against the local profile in about 25 seconds (plus about 35 seconds to record). It walks the nine guided walkthrough steps in their states, injects both failures, checks recovery and the reset, and runs every architecture's baseline. `tests/golden/test_presenter.py` runs the same verification without recording.
 
 What was built:
-- **Console** (`console/`: Vite, React 19, TypeScript, `@neo4j-nvl/react` 2.1.2; Node 22.12+ or 24).
-  - One screen per scene, A to G, plus a runbook screen (README "Presenter runbook · 21 minutes"; each step's Go button reaches its state, then opens the scene) and an integration health page (live probes plus the manifest inventory).
+- **Analyst console** (`console/`: Vite, React 19, TypeScript, `@neo4j-nvl/react` 2.1.2; Node 22.12+ or 24).
+  - One screen per architecture, A to G, plus a guided walkthrough screen (README "Guided walkthrough"; each step's Go button reaches its state, then opens the architecture) and an integration health page (live probes plus the manifest inventory).
   - On every screen:
     - the backend badge (LIVE, GATEWAY DOWN or RECORDED with date, build and contract version)
     - the persona the request used
@@ -414,42 +414,42 @@ What was built:
   - B and C have an as-of clock (June 1 and June 3). The baseline follows the clock.
   - Path viewers for A, C, E and F draw at most 25 paths and count the rest. C's linked tables filter the graph by group.
   - `make console-test` runs the typecheck and the vitest tests (graph mappings, the expansion cap, recording keys shared with Python, control paths).
-- **Presenter service** (`services/presenter`, `make console`, 127.0.0.1:8089).
-  - It serves the built console, proxies `/api` to the gateway and mints development tokens for the scene personas only.
+- **Console service** (`services/presenter`, `make console`, 127.0.0.1:8089).
+  - It serves the built console, proxies `/api` to the gateway and mints development tokens for the reference personas only.
   - Controls: reset (about 5 seconds), the B correction, pause and resume ingestion, remove filing F2, and `state/<state>`.
   - The run's state is derived from the systems. Loopback Host only; POSTs need `X-CF-Presenter: 1`.
-- **Faults.**
+- **Failure injection.**
   - *Pause ingestion*: the T07 relay holds outbox events while the `postgres-b` watermark carries `pausedAt` and `pendingEvents`. The gateway marks every envelope `stale: true`, and the console shows "1 source event waiting". Resume applies the correction.
   - *Remove filing*: deletes Document F2 and its chunk, so E abstains with `insufficient_evidence` on hop BR→CO. Reset brings it back.
 - **Contract 0.8.0.**
   - SourceWatermark gains optional `pausedAt` and `pendingEvents`.
   - `source_watermarks` returns them, and the new write tool `source_watermark_pause` sets them.
   - The gateway's `stale` is "no watermark, or any watermark paused" (`StaleTest`).
-- **Rehearsal and recorded fallback.**
+- **End-to-end verification and recorded runs.**
   - `make rehearse` writes `evidence/runs/<run>/rehearsal.json` and exits 1 on any failed expectation. D is reported as skipped (not failed) when no model comparison exists.
-  - `make record` stores every scene view in all four states and every baseline in `evidence/recordings/<time>-<commit>/` (git-ignored).
-  - The console offers the recording when the gateway or presenter is down. Its state controls then switch between recorded states.
-- **Makefile targets**: `console-install`, `console-build`, `console-dev` (Vite on 5173, proxying to the presenter), `console-test`, `console`, `rehearse` (`NO_RECORD=1`), `record`. `make demo SCENE=A…G` (the terminal version) is unchanged.
+  - `make record` stores every architecture view in all four states and every baseline in `evidence/recordings/<time>-<commit>/` (git-ignored).
+  - The console offers the recorded run when the gateway or console service is down. Its state controls then switch between recorded states.
+- **Makefile targets**: `console-install`, `console-build`, `console-dev` (Vite on 5173, proxying to the console service), `console-test`, `console`, `rehearse` (`NO_RECORD=1`), `record`. `make demo SCENE=A…G` (the terminal version) is unchanged.
 - CI adds a `console` job: `npm ci`, typecheck, vitest, build.
 
 Deviations and notes:
 - **NVL licence** (ADR-005). NVL may be used only with Aura or Neo4j's commercial products under subscription. This EE stack qualifies. The console is `UNLICENSED` and must not be open-sourced with NVL in it. Telemetry is disabled.
-- **The presenter mints development tokens.** This is the same stub as `make token` (ADR-004), so it stays loopback-only and never runs beside a real identity provider.
-- **A recording replays only what was asked when it was made.** An unrecorded request is shown as not recorded, never invented.
+- **The console service mints development tokens.** This is the same stub as `make token` (ADR-004), so it stays loopback-only and never runs beside a real identity provider.
+- **A recorded run replays only what was asked when it was made.** An unrecorded request is shown as not recorded, never invented.
 - **Sensitive-label redaction (T39 acceptance)** relies on the gateway. Each persona's token gets only what the access matrix allows, so the console has nothing extra to redact. No separate client-side redaction was built.
 
 Original task list:
 
 - React/TypeScript console: linked tables, path viewer built on the Neo4j Visualization Library (NVL; check its licensing), as-of clock, source drawer, baseline toggle, backend badge on every screen, integration health page.
-- Baseline toggle on every scene screen, showing the incumbent result from principle 2.
-- `make demo SCENE=A…G`, one-command rehearsal, fault injection (pause ingestion, remove filing), stale banners, recorded fallback with build and date.
+- Baseline toggle on every architecture screen, showing the incumbent result from principle 2.
+- `make demo SCENE=A…G`, one-command end-to-end verification, failure injection (pause ingestion, remove filing), stale banners, recorded runs with build and date.
 
 ## Phase 8 · Extension matrix (→ M8) · built
 
 Original task list:
 
 - Work the manifest: each T-ID gets a contract test and either `fixture only`, `live verified` or a stated blocker.
-- Pick follow-on scenarios with the field team; reuse fixtures, extend the model only when needed.
+- Pick further reference scenarios with their assigned owners; reuse fixtures, extend the model only when needed.
 
 What was built (ADR-006; how-to in `docs/extension-matrix.md`):
 
@@ -462,11 +462,11 @@ What was built (ADR-006; how-to in `docs/extension-matrix.md`):
   - Library: in process, or a Maven project for Java.
   - Tool: a local CLI.
   - `make verify-live [IDS=…]`. Live checks are not run in CI.
-- **Manifest from evidence.** `python -m adapters.tools.manifest contracts` sets status, version, licence and live info; `make report` writes `evidence/coverage.json`. Scene adapters keep their scene tests as `testCommand`.
+- **Manifest from evidence.** `python -m adapters.tools.manifest contracts` sets status, version, licence and live info; `make report` writes `evidence/coverage.json`. Adapters built with architectures A–G keep their architecture tests as `testCommand`.
 - **Ontology bundles** (`contracts/ontology/bundles/`): operations 0.2.0, payments, lending, insurance, supervision, trading, funds and research.
-  - Each adds domain labels to core v0.8.0 without redefining it, and has its own run `s-<bundle>` in the separate `scenarios` database. Loading bundles into the demo database had leaked funds data into scene E, because the core tools filter by tenant, not run.
+  - Each adds domain labels to core v0.8.0 without redefining it, and has its own run `s-<bundle>` in the separate `scenarios` database. Loading bundles into the main database (`neo4j`) had leaked funds data into architecture E, because the core tools filter by tenant, not run.
   - `graph.bundles --check` enforces the rules and finds collisions between bundles.
-- **Scenario comparators** (`jobs/scenarios/`): graph tools against the README's incumbent method, over answer keys written first (`seed/answers/scenarios/S*.json`, four cases each). S01, S02, S04 and S05 run read-only on demo42 with core tools. `make scenario [SCENARIO=|BUNDLE=]`; `contracts/scenarios.yaml` holds owner (buyer role), fieldOwner (unassigned), status and required adapters.
+- **Scenario comparators** (`jobs/scenarios/`): graph tools against the README's incumbent method, over answer keys written first (`seed/answers/scenarios/S*.json`, four cases each). S01, S02, S04 and S05 run read-only on the reference run (`demo42`) with core tools. `make scenario [SCENARIO=|BUNDLE=]`; `contracts/scenarios.yaml` holds the owner (stakeholder role), the assigned owner (`fieldOwner`, none yet), status and required adapters.
 - **Built by eight parallel agents**, each owning disjoint files, then integrated and re-verified: every contract and apply, every bundle run, and all 40 scenarios.
 
 Live blockers (stated in each contract):
@@ -505,14 +505,14 @@ Follow-ups found:
 
 ## Laptop resource budget
 
-Local profile (Neo4j, PostgreSQL, API, UI) should fit in ~6 GB. Flagship services are staged, not all-at-once: Kafka/Connect for A, Spark for C and D, DataHub only for F, the semantic-layer converter only for G. Compose profiles per scene keep this manageable.
+Local profile (Neo4j, PostgreSQL, API, UI) should fit in ~6 GB. Flagship services are staged, not all-at-once: Kafka/Connect for A, Spark for C and D, DataHub only for F, the semantic-layer converter only for G. Compose profiles per architecture keep this manageable.
 
 ## Open decisions
 
 1. Repo hosting and whether to `git init` now.
 2. ~~Embedding provider for E~~ Resolved in Phase 4: offline hashing embedder by default; sentence-transformers, Ollama or an external endpoint by configuration, the external one only with `CF_ALLOW_EXTERNAL_INFERENCE=true`.
 3. ~~Gateway shape~~ Resolved in Phase 4: Spring Boot gateway (authorization, render filter) plus an internal Python retrieval service.
-4. Iceberg catalog flavour (REST catalog container vs Hadoop catalog on disk). Partly addressed in Phase 5: Trino's lake uses a JDBC catalog in PostgreSQL; scene C's Spark lake still uses a Hadoop catalog. One shared catalog is still to decide.
+4. Iceberg catalog flavour (REST catalog container vs Hadoop catalog on disk). Partly addressed in Phase 5: Trino's lake uses a JDBC catalog in PostgreSQL; architecture C's Spark lake still uses a Hadoop catalog. One shared catalog is still to decide.
 5. Owners for each milestone and for the adapter manifest.
 6. ~~Which open-source semantic layer receives the Ossie export in G~~ Resolved in Phase 6: dbt MetricFlow through `apache-ossie-dbt`. Whether FIBO alignment (T83) is in scope is still open; it was deferred.
 7. Who owns the ontology document and approves definition changes. Phase 6 records roles, not people: `role:chief-data-officer` approved `cf-control@1`, `role:head-of-portfolio-risk` proposed `@2`. Promoting a proposed definition is a new document version with status approved; no approval workflow is built.

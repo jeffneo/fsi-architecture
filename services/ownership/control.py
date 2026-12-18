@@ -1,10 +1,10 @@
-"""Scene B answer shaping over the ontology tool ownership_paths (the gateway mirrors this in Java).
+"""Architecture B answer shaping over the ontology tool ownership_paths (the gateway mirrors this in Java).
 
 - indirectInterest: every non-circular path of two or more hops, with its cumulative economic stake. Economic interest
   stays in the answer when control is disputed: missing evidence is never zero risk.
 - verifiedControlPaths: the longest chains, from the top, in which every hop asserts verified control (evidence).
 - controlPaths: the longest chains, from the top, in which every hop is control under the business definition in use
-  (scene G). Under cf-control@1 they equal verifiedControlPaths; a different definition changes them, not the evidence.
+  (architecture G). Under cf-control@1 they equal verifiedControlPaths; a different definition changes them, not the evidence.
 - disputedLinks: hops whose current version withdrew verified control (it supersedes a document).
 - unverifiedLinks: hops that never had verified control.
 - flags: circular and truncated paths, reported, never silently dropped.

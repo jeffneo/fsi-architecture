@@ -1,7 +1,7 @@
 """`make ontology-diff`: GET /ontology/diff from the gateway (make up) as the portfolio_risk persona, summarized.
 
 The gateway computes the diff (OntologyDiff.java): changed concepts, constraints, canonical queries and Ossie metrics
-from the definitions' Ossie documents, and every scene's probe answer under both definitions, with whether it moved.
+from the definitions' Ossie documents, and every architecture's probe answer under both definitions, with whether it moved.
 
 Usage: uv run python -m services.ontology_diff --from cf-control@1 --to cf-control@2 --as-of 2026-06-03T00:00:00Z
 """

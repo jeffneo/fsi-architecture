@@ -8,7 +8,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 
-/** Scene G: which definition a computation uses (never a silent switch), and the section diff. */
+/** Architecture G: which definition a computation uses (never a silent switch), and the section diff. */
 class DefinitionsTest {
     static final String AS_OF = "2026-06-03T00:00:00Z";
     static final List<Map<String, Object>> ROWS = List.of(

@@ -1,7 +1,7 @@
 """T83 FIBO: FIBO Business Entities ownership and control classes → LinkML-shaped concepts carrying FIBO IRIs (README T83).
 
 Source: FIBO OWL modules (RDF/XML as published, or a Turtle excerpt of them), parsed with rdflib. Only the Business
-Entities classes that scenes B and G need are read: legal entity (Party), entity ownership (OwnershipAssertion), entity
+Entities classes that architectures B and G need are read: legal entity (Party), entity ownership (OwnershipAssertion), entity
 owner, entity controlling party, controlled party and global ultimate parent.
 
 Normalized: one record per core concept, the shape an Ossie concept takes after an OWL → LinkML conversion: the FIBO
@@ -14,7 +14,7 @@ Matching: the core's reference IRI must be defined (rdf:type owl:Class) in the l
 not, a class with the same local name elsewhere in the modules is reported as "moved" for a person to confirm; a class
 is never matched on label similarity ("none"). Every record carries legalDetermination: false: a FIBO class match
 aligns vocabulary; it never decides that someone owns or controls an entity (README acceptance).
-Effect: none (operational). The aligned concepts are input for the Ossie documents (scene G), not graph data.
+Effect: none (operational). The aligned concepts are input for the Ossie documents (architecture G), not graph data.
 
 Live (library): rdflib parses the five published modules at the pinned FIBO release (GitHub edmcouncil/fibo tag
 master_2026Q3); the normalized concepts must equal expected/happy.json, whose fixture is an excerpt of those modules.

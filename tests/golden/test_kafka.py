@@ -1,4 +1,4 @@
-"""Scene A through the flagship path: Kafka KRaft, Kafka Connect and the Neo4j sink connector running the same
+"""Architecture A through the flagship path: Kafka KRaft, Kafka Connect and the Neo4j sink connector running the same
 generated statements as the local replay. Skipped unless `make up PROFILE=flagship` is running and the kafka extra is
 installed (uv run --extra kafka pytest)."""
 

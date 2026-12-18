@@ -1,11 +1,11 @@
-"""The presenter's scene catalog: every gateway request the console makes, with its persona and as-of, and the
-21-minute runbook (README "Presenter runbook") as steps over those requests.
+"""The console's architecture catalog: every gateway request the analyst console makes, with its persona and as-of,
+and the guided walkthrough (README "Guided walkthrough") as steps over those requests.
 
 One catalog serves three consumers, so they cannot drift apart:
 - the console (GET /presenter/scenes) builds each screen from its views;
-- the rehearsal (services/presenter/rehearse.py) walks the runbook and checks each step's expectation;
-- the recording (services/presenter/record.py) stores every view's response in every state, so the recorded
-  fallback answers exactly the requests the console makes.
+- the end-to-end verification (services/presenter/rehearse.py) walks the steps and checks each step's expectation;
+- the recording (services/presenter/record.py) stores every view's response in every state, so the recorded run
+  answers exactly the requests the console makes.
 
 As-of values are fixed moments from the fixture (the console's as-of clock steps between them). Free as-of input is a
 live-mode convenience; a recording only holds these.
@@ -81,8 +81,10 @@ def catalog(run: str) -> dict:
 
 
 def runbook() -> list[dict]:
-    """README 'Presenter runbook · 21 minutes'. state: what the systems must show before the step; expect: what the
-    rehearsal checks in the step's view (a dotted path into the response and the value it must have)."""
+    """README 'Guided walkthrough'. state: what the systems must show before the step; sees: what the step's view
+    shows; ask: the design question the step answers; expect: what the end-to-end verification checks in the step's
+    view (a dotted path into the response and the value it must have). `at` stays as a stable step key (verification
+    reports and recordings carry it); the console does not show it."""
     return [
         {"at": "0-2", "scene": "A", "state": "original", "view": "a.network",
          "action": "Select Northstar Bank and replay payment P7 twice",
@@ -127,11 +129,11 @@ def runbook() -> list[dict]:
                   {"view": "g.diff", "expect": [["moved", ["B", "C", "E"]]]}]},
         {"at": "20-21", "scene": "E", "state": "filing-removed", "view": "e.graph",
          "action": "Remove a filing", "sees": "Explicit abstention. Reset to a known snapshot",
-         "ask": "Who owns the intervention and what counts as a win?",
+         "ask": "Who owns the intervention when evidence is missing or stale?",
          "expect": [["abstained", True], ["abstentionReason", "insufficient_evidence"]]},
         {"at": "20-21", "scene": "C", "state": "paused", "view": "c.0603", "action": "Or pause ingestion",
          "sees": "Stale status: the correction waits at the source, the figures do not move",
-         "ask": "Who owns the intervention and what counts as a win?",
+         "ask": "Who owns the intervention when evidence is missing or stale?",
          "expect": [["stale", True], ["groups.groupId=AT.bps", 5000]]},
     ]
 

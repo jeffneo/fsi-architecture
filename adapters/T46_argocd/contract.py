@@ -8,7 +8,7 @@ destination cluster and namespace, deploy start and finish, who initiated it.
 Effect (operations bundle): Cluster (the destination) and the Application's Workload, SCHEDULED_ON. Revisions have no
 home in the bundle (proposed: a Release node, or Workload.revision with effective dates); they are in the normalized
 records.
-Outcome: the README discovery "who can prove which release was running?": the release intervals (revision, from,
+Outcome: the README design question "who can prove which release was running?": the release intervals (revision, from,
 to, initiated by) from the history, the revision running now and whether Git has moved past it; and the acceptance
 check: automated pruning without a confirmation gate, claims that the next sync would prune, and rollbacks (which
 restore manifests, not data: recovery has to be tested separately).

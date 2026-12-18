@@ -7,7 +7,7 @@ carries kind, role, zone, CIDR and route table; a real deployment's provider res
 the adapter reads only the non-sensitive attributes it needs and reports the paths of sensitive ones, never values.
 Normalized: one record per resource change: address, kind, role, zone, actions, CIDR, route table, sensitive paths.
 Effect: operational only. Outcome: change counts; whether the primary and backup networks are independent (different
-zone, different route table, non-overlapping CIDR: the README discovery question); persistent resources the plan
+zone, different route table, non-overlapping CIDR: the README design question); persistent resources the plan
 deletes or replaces; secrets that would be written to state (sensitive resource attributes and sensitive variables
 whose values the plan file carries).
 

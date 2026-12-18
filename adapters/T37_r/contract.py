@@ -8,7 +8,7 @@ Normalized: one record per accepted row (policyId, siteId, exposureMinor, group,
 Effect: none (operational). The core ontology has no policy or site; the extract feeds the catastrophe model.
 
 Outcome: exposure by shared group (sites, policies, regions), by region, and the groups whose sites span several regions:
-the shared providers that escape geographic aggregation (README discovery). The README acceptance check ("Check missing
+the shared providers that escape geographic aggregation (README design question). The README acceptance check ("Check missing
 IDs and factor encoding on round trip") is made concrete: rows missing a policy or site ID are rejected with their row
 number, a missing group is kept as unassigned exposure (never dropped), and each factor's levels are reported in
 dictionary order with unused levels and levels that collide after trimming and case folding (in R they would be

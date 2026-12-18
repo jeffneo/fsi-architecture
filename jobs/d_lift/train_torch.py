@@ -1,4 +1,4 @@
-"""Scene D PyTorch models: a classifier on the same features as the graph XGBoost model, and a separate neighbourhood
+"""Architecture D PyTorch models: a classifier on the same features as the graph XGBoost model, and a separate neighbourhood
 aggregation experiment that learns from the exported edge_index instead of hand-made graph counts.
 
 torch-mlp          an MLP on the graph feature set (log1p, standardised on the training days).

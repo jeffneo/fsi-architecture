@@ -5,7 +5,7 @@ version: 0.1.0
 id: funds
 name: 'Connected Finance bundle: funds'
 description: 'Funds and ratings bundle (README fixture bundle ''Funds and ratings'': Parquet fund, underlying, weight, guarantee,
-  tranche, pool, servicer; demonstration: two paths reach one instrument, preserve one economic position). Scenarios S07,
+  tranche, pool, servicer; approach: two paths reach one instrument, preserve one economic position). Scenarios S07,
   S25, S26, S34, S38. Funds are core Portfolios, instruments core Securities, every issuer, guarantor, servicer, broker, clearing
   member, adviser and firm a core Party; ids carry the FD- prefix.'
 nodes:

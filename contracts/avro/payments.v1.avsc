@@ -2,7 +2,7 @@
   "type": "record",
   "name": "PaymentEvent",
   "namespace": "finance.connected.payments.v1",
-  "doc": "Placeholder for topic payments.v1. Scene A starts with JSON; Avro and compatibility tests arrive with T26.",
+  "doc": "Placeholder for topic payments.v1. Architecture A starts with JSON; Avro and compatibility tests arrive with T26.",
   "fields": [
     {"name": "tenant", "type": "string"},
     {"name": "source", "type": "string"},

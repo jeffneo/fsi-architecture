@@ -11,7 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 /**
- * Scene A and B answers assembled from canonical tools. Mirrors services/alerts/evaluate.py and
+ * Architecture A and B answers assembled from canonical tools. Mirrors services/alerts/evaluate.py and
  * services/ownership/control.py; tests/golden/test_gateway.py checks both against the same answer keys.
  */
 @Component
@@ -30,7 +30,7 @@ public class Scenes {
         this.tools = tools;
     }
 
-    /** Scene A: direct prior-case lookup beside the two-hop device expansion, as of the decision time. */
+    /** Architecture A: direct prior-case lookup beside the two-hop device expansion, as of the decision time. */
     @SuppressWarnings("unchecked")
     public Map<String, Object> network(Caller caller, String paymentId, String asOf) {
         String tenant = caller == null ? null : caller.tenant();
@@ -110,8 +110,8 @@ public class Scenes {
     }
 
     /**
-     * Scene B: ownership paths, cumulative stakes, verified control chains, control chains under the business
-     * definition in use (scene G), disputed links and evidence.
+     * Architecture B: ownership paths, cumulative stakes, verified control chains, control chains under the business
+     * definition in use (architecture G), disputed links and evidence.
      */
     @SuppressWarnings("unchecked")
     public Map<String, Object> control(Caller caller, String partyId, String asOf, Map<String, Object> definition) {

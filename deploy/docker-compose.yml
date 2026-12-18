@@ -123,7 +123,7 @@ services:
       start_period: 15s
 
   # -------------------------------------------------------------------------
-  # Scene B system of record. Schema from contracts/sql on first start.
+  # Architecture B system of record. Schema from contracts/sql on first start.
   # -------------------------------------------------------------------------
   postgres:
     image: postgres:18.7-alpine
@@ -144,7 +144,7 @@ services:
       retries: 20
 
   # -------------------------------------------------------------------------
-  # Scene F entitlements (T80): OpenFGA with its own database and role in the
+  # Architecture F entitlements (T80): OpenFGA with its own database and role in the
   # PostgreSQL above (pg-setup). Light (~30 MB), so it runs in the local profile: without
   # it no adviser can be shown as authorized. Preshared-key auth, playground off,
   # loopback port for the seed pipeline; the gateway calls it on the network.
@@ -220,7 +220,7 @@ services:
       start_period: 5s
 
   # -------------------------------------------------------------------------
-  # Scene E retrieval service (T69, Python, neo4j-graphrag). Behind the gateway
+  # Architecture E retrieval service (T69, Python, neo4j-graphrag). Behind the gateway
   # only: no published port, and every request must carry the shared secret.
   # Offline by default (hashing embedder, extractive answers). Code is mounted
   # read-only; the image holds dependencies only.
@@ -296,7 +296,7 @@ services:
       start_period: 20s
 
   # -------------------------------------------------------------------------
-  # Flagship profile, scene F (T77): Trino federates the PostgreSQL source
+  # Flagship profile, architecture F (T77): Trino federates the PostgreSQL source
   # schema f_sources (read-only role) and the Iceberg lake (JDBC catalog in
   # PostgreSQL, Parquet files under seed/out/trino-lake). No auth on a loopback
   # port: local development only. Start with `make up PROFILE=flagship`.
@@ -324,7 +324,7 @@ services:
       start_period: 20s
 
   # -------------------------------------------------------------------------
-  # Flagship profile, scene A (T05): Kafka in KRaft mode and Kafka Connect with
+  # Flagship profile, architecture A (T05): Kafka in KRaft mode and Kafka Connect with
   # the Neo4j sink connector. Start with `make up PROFILE=flagship`.
   # -------------------------------------------------------------------------
   kafka:
@@ -382,7 +382,7 @@ services:
       start_period: 30s
 
   # -------------------------------------------------------------------------
-  # Scene F catalog (T79): DataHub, trimmed from its v1.9.1 quickstart to GMS
+  # Architecture F catalog (T79): DataHub, trimmed from its v1.9.1 quickstart to GMS
   # (metadata service and GraphQL API), its MySQL store, OpenSearch and the
   # one-shot system-update job, on the stack's Kafka (internal schema registry).
   # No frontend or actions. Heavy (~4 GB): its own profile, run on demand with

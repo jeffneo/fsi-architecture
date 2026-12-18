@@ -1,8 +1,8 @@
-"""Scene D XGBoost pair: the baseline columns and the graph columns, trained with an identical tuning budget.
+"""Architecture D XGBoost pair: the baseline columns and the graph columns, trained with an identical tuning budget.
 
 Both models search the same 12 configurations (one seeded draw from one grid), each fitted on the training days and
 scored on the validation days; the configuration with the best validation average precision is kept. Then each scores
-validation and test, and explains the demo payment (P7) with per-feature contributions (SHAP values from the trees).
+validation and test, and explains the reference run's payment (P7) with per-feature contributions (SHAP values from the trees).
 Runs in its own process (see jobs/d_lift/data.py).
 
 Usage: uv run --extra models python -m jobs.d_lift.train_xgb --run std42

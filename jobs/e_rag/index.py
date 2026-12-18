@@ -1,4 +1,4 @@
-"""Scene E index: embed every chunk of a run with the configured embedder (CF_EMBEDDER, default the offline hashing
+"""Architecture E index: embed every chunk of a run with the configured embedder (CF_EMBEDDER, default the offline hashing
 embedder) and store the vectors through the chunk_embeddings_set tool. Idempotent: only chunks with no vector, or a
 vector from another embedder, are embedded. Runs as the last step of `make seed`; `make rag-index` reruns it, for
 example after switching CF_EMBEDDER.

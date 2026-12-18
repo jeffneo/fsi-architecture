@@ -9,7 +9,7 @@ storage class, the services selecting it, image digest, clustered.
 Effect (operations bundle): Cluster (the platform), Host per node with IN_ZONE and MEMBER_OF, Zone, Workload per Neo4j
 deployment with SCHEDULED_ON its cluster and each member's node, Image with RUNS_IMAGE.
 Outcome: per workload, members by zone and whether losing any one zone leaves a majority of members available (README
-discovery: "what did the last zone drill miss?"), members lost (pending) and whether their volumes are still bound for
+design question: "what did the last zone drill miss?"), members lost (pending) and whether their volumes are still bound for
 restore, deployments replicated without the clustering configuration (README: "pod replication alone does not
 configure clustering"), and unbound claims.
 

@@ -1,11 +1,11 @@
-# Apache Ossie ontology: control and group exposure, version 1 (README scene G). Spec and pin: contracts/ossie/README.md.
+# Apache Ossie ontology: control and group exposure, version 1 (README architecture G). Spec and pin: contracts/ossie/README.md.
 # Version 1 defines control as a verified-control assertion on every hop: the definition scenes A–F use.
 # Authored once here; the T82 bridge (adapters/T82_ossie) generates the matching Neo4j ontology document from it.
-# Annotations: neo4j:* tell the bridge how a concept or relationship lands in the graph; cf:* carry demo metadata.
+# Annotations: neo4j:* tell the bridge how a concept or relationship lands in the graph; cf:* carry reference metadata.
 version: "0.3.0.dev0"
 name: cf_control_v1
 description: >-
-  Ownership, control and group exposure for the Connected Finance demo. A party controls another when an ownership
+  Ownership, control and group exposure for the Connected Finance reference architectures. A party controls another when an ownership
   assertion between them carries verified control. Group exposure assigns the full value of positions whose issuer
   belongs to the group headed by a party nobody controls. Ownership assertions are versioned records: only the
   version current at the cutoff counts (docs/adr/002); that rule is part of the record envelope, not of this

@@ -165,7 +165,7 @@ def load(run: str, phase: str = "all", include_feeds: bool = False, chunk: int |
     """phase: all, nodes or relationships. Seeding runs nodes, then the feeds, then relationships, because file
     relationships can end on feed nodes (Security ISSUED_BY Party) and feed relationships on file nodes (Chunk).
 
-    include_feeds loads the feed-owned tables from the files too: scale-test history (scene D) is bulk-loaded this way
+    include_feeds loads the feed-owned tables from the files too: scale-test history (architecture D) is bulk-loaded this way
     rather than replayed event by event through the sinks, which would take hours at standard scale. chunk commits
     every `chunk` rows of a step in its own transaction (still checked against other runs per chunk); None keeps one
     transaction for the whole load."""

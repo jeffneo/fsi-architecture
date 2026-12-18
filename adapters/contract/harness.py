@@ -15,7 +15,7 @@ verify runs every case of the contract:
 expected/happy.json again, from the pinned version.
 
 Evidence: evidence/adapters/<id>/contract.json and live.json (source record digest, normalized result, expected
-effect, actual outcome, versions, commit). Adapters built in scenes A–G keep their own tests; for those, verify runs
+effect, actual outcome, versions, commit). Adapters built in architectures A–G keep their own tests; for those, verify runs
 the manifest's testCommand.
 """
 
@@ -206,7 +206,7 @@ def _write(tid: str, kind: str, report: dict) -> None:
 
 
 def run_test_command(tid: str) -> int:
-    """Scene adapters (built in A–G) are verified by their own tests: the manifest's testCommand."""
+    """Adapters built for architectures A–G are verified by their own tests: the manifest's testCommand."""
     rec = next(r for r in yaml.safe_load(MANIFEST.read_text())["adapters"] if r["id"] == tid)
     cmd = rec["testCommand"]
     if cmd.startswith("make verify-adapter"):

@@ -1,4 +1,4 @@
-"""Paragraph chunking with exact offsets (scene E). Pure and dependency-free, so the seed generator and the retrieval
+"""Paragraph chunking with exact offsets (architecture E). Pure and dependency-free, so the seed generator and the retrieval
 service (services/retrieval/splitter.py wraps it as a neo4j-graphrag TextSplitter) cut text identically.
 
 A page's text is split on blank lines. Each chunk is one paragraph of one page: offsets index into the page text

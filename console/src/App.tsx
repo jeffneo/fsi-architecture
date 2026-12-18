@@ -67,7 +67,7 @@ export function App() {
       backend
         .status()
         .then((s) => alive && (setStatus(s), setStatusError(s.gateway && !s.gateway.up ? `gateway unreachable: ${s.gateway.error}` : null)))
-        .catch((e: Error) => alive && setStatusError(`presenter unreachable: ${e.message}`))
+        .catch((e: Error) => alive && setStatusError(`console service unreachable: ${e.message}`))
     load()
     const t = backend.mode === 'live' ? window.setInterval(load, 10_000) : undefined
     return () => {
@@ -92,7 +92,7 @@ export function App() {
     return (
       <div className="boot">
         <h1>Connected Finance</h1>
-        <p>{statusError ? `Cannot reach the presenter service: ${statusError}. Run make console.` : 'Loading…'}</p>
+        <p>{statusError ? `Cannot reach the console service: ${statusError}. Run make console.` : 'Loading…'}</p>
       </div>
     )
   }
@@ -112,26 +112,26 @@ export function App() {
             <select value={backend.mode === 'live' ? 'live' : backend.recording!.id} onChange={(e) => pick(e.target.value)}>
               <option value="live">Live systems</option>
               {recordings.map((r) => (
-                <option key={r.id} value={r.id}>Recorded {when(r.recordedAt)} · {r.build.commit.slice(0, 7)}{r.build.dirty ? '+' : ''}</option>
+                <option key={r.id} value={r.id}>Recorded run {when(r.recordedAt)} · {r.build.commit.slice(0, 7)}{r.build.dirty ? '+' : ''}</option>
               ))}
             </select>
           </label>
         </header>
         {backend.mode === 'recorded' && (
           <div className="banner recorded-banner">
-            Recorded fallback from {when(backend.recording!.recordedAt)}, build {backend.recording!.build.commit.slice(0, 7)}
+            Recorded run from {when(backend.recording!.recordedAt)}, build {backend.recording!.build.commit.slice(0, 7)}
             {backend.recording!.build.dirty ? ' with uncommitted changes' : ''}. Nothing on screen comes from the running systems; the controls switch between recorded states.
           </div>
         )}
         {backend.mode === 'live' && statusError && (
           <div className="banner error">
             {statusError}.{' '}
-            {recordings.length ? <button onClick={useRecorded}>Switch to the recorded fallback from {when(recordings[0].recordedAt)}</button> : 'No recording on disk: run make record.'}
+            {recordings.length ? <button onClick={useRecorded}>Switch to the recorded run from {when(recordings[0].recordedAt)}</button> : 'No recording on disk: run make record.'}
           </div>
         )}
         <div className="body">
           <nav className="nav">
-            <a className={screen === 'runbook' ? 'on' : ''} href="#/runbook">Runbook</a>
+            <a className={screen === 'runbook' ? 'on' : ''} href="#/runbook">Walkthrough</a>
             {catalog.scenes.map((s) => (
               <a key={s.id} className={screen === `scene/${s.id}` ? 'on' : ''} href={`#/scene/${s.id}`}>
                 <span className="nav-id">{s.id}</span> {s.title}

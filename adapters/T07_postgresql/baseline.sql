@@ -1,4 +1,4 @@
--- Scene B incumbent method: recursive SQL over the system of record.
+-- Architecture B incumbent method: recursive SQL over the system of record.
 -- Same rules as the graph tool `ownership_paths`: a link's current version as of :as_of is the latest version observed by
 -- then; it applies when effective at :as_of. Walks upward from :party at most :max_hops hops, stops at the first repeated
 -- party (circular) and flags 6-hop paths whose top still has an owner (truncated). Cumulative stake is rounded half up

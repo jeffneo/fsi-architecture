@@ -2,7 +2,7 @@
   "name": "connected-finance-console",
   "private": true,
   "version": "0.7.0",
-  "description": "Presenter console for the Connected Finance demo. Uses the Neo4j Visualization Library (NVL), licensed for use with Neo4j Aura or Neo4j's commercial products only: see docs/adr/008.",
+  "description": "Analyst console for the Connected Finance reference architectures. Uses the Neo4j Visualization Library (NVL), licensed for use with Neo4j Aura or Neo4j's commercial products only: see docs/adr/008.",
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {

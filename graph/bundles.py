@@ -1,5 +1,5 @@
-"""Ontology bundles: the domain extensions follow-on scenarios load beside the core contract (README "Scenario backlog
-by buyer"; docs/adr/006).
+"""Ontology bundles: the domain extensions further reference scenarios load beside the core contract (README
+"Scenario catalog"; docs/adr/006).
 
 A bundle is a Neo4j Ontology Graph Spec document in contracts/ontology/bundles/<name>.yaml. It defines only the facts
 the core contract lacks. Its relationships and mappings may end on core nodes (Party, Security, Document and the rest);
@@ -186,7 +186,7 @@ def statements(bundle: str):
 
 def migrate(bundle: str) -> dict:
     """Constraints and indexes for the bundle in the scenario database: the core's and the bundle's (bundle "core"
-    gives the core's only). The demo database is never touched."""
+    gives the core's only). The database that holds the reference run is never touched."""
     from graph.connection import SCENARIO_DATABASE, driver, ensure_database
 
     ensure_database(SCENARIO_DATABASE)

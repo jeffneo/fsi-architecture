@@ -1,7 +1,7 @@
-"""Standard-scale generator for scene D (README "Scale fixtures"): 180 days of payment history in tenant N.
+"""Standard-scale generator for architecture D (README "Scale fixtures"): 180 days of payment history in tenant N.
 
 Standard targets 10,000 accounts and 100,000 transfers; `multiplier` scales both (large = 10, tests use 0.1). The
-history runs from 2025-12-01 for 180 days, ending before the tiny demo day (2026-06-01), so models trained on it can
+history runs from 2025-12-01 for 180 days, ending before the tiny fixture's day (2026-06-01), so models trained on it can
 score P7. IDs carry the run (STD42-A00001, -D, -P, -K), so several histories and demo42 share tenant N without
 colliding.
 

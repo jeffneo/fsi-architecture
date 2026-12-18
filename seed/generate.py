@@ -3,7 +3,7 @@
 Expands the fixture sources in seed/fixtures into full record envelopes and writes one CSV per
 ontology data source table to seed/out/<run>/, plus manifest.json with counts and SHA-256 checksums.
 
-Scale tiny builds the golden fixtures. Scale standard (seed/standard.py, scene D) builds 180 days of payment history
+Scale tiny builds the golden fixtures. Scale standard (seed/standard.py, architecture D) builds 180 days of payment history
 in its own run; large is standard times 10, and --multiplier scales either. Standard and large write their injected
 truth to seed/out/<run>/truth/ with its own checksums in manifest.json under "truth": the loader never reads it.
 
@@ -94,7 +94,7 @@ def build(run: str, fixtures: tuple[str, ...]) -> Tables:
         _e_research(t)
     if "f-pricing" in fixtures:
         _f_pricing(t)
-    # Business definitions are reference data every control and exposure question needs (scene G): load them for
+    # Business definitions are reference data every control and exposure question needs (architecture G): load them for
     # every tenant in the run, and for the fixture's tenant when g-ontology is asked for by name.
     tenants = {r["tenant"] for table, rows in t.rows.items() if table != "ontology_versions" for r in rows
                if r.get("tenant")}
@@ -134,9 +134,9 @@ def _documents(t: Tables, pages: list[dict], default_tenant: str, parties: dict[
 
 
 def _e_research(t: Tables) -> None:
-    """Scene E research corpus on top of tiny (README E): filings for direct questions, a near-miss name, a filing
+    """Architecture E research corpus on top of tiny (README E): filings for direct questions, a near-miss name, a filing
     published after the cutoff, a fraud-scope note, a hostile instruction inside a research document, and a document in
-    tenant X. It adds documents only; no other scene's golden answer reads them."""
+    tenant X. It adds documents only; no other architecture's golden answer reads them."""
     parties = {"N": {p["partyId"]: p["name"] for p in _read_csv(FIXTURES / "tiny/parties.csv")}}
     _documents(t, _jsonl(FIXTURES / "e-research/documents.jsonl"), "N", parties)
 

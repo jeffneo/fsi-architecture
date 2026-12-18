@@ -1,8 +1,8 @@
-"""Scene D end to end: features, the XGBoost pair, the PyTorch models, evaluation, and the record served by
+"""Architecture D end to end: features, the XGBoost pair, the PyTorch models, evaluation, and the record served by
 GET /models/compare.
 
 1. features (jobs/d_lift/features.py) from the graph through the canonical tools;
-2. P7's features from the demo run (same tools, same clocks), so the presenter can show one explained payment;
+2. P7's features from the reference run (same tools, same clocks), so the console can show one explained payment;
 3. XGBoost and PyTorch in separate processes (each bundles its own OpenMP runtime on macOS);
 4. evaluation at the daily review budget with paired day-level bootstrap intervals;
 5. one ModelRun node (the report) and the test-day scores as ModelScore nodes linked to their payments, written
@@ -49,7 +49,7 @@ def explain_input(run: str, explain_run: str | None, payment: str = "P7") -> dic
     try:
         f = features.single_payment("N", explain_run, payment)
     except (IndexError, KeyError):
-        return None  # the demo run is not loaded
+        return None  # the reference run is not loaded
     return {"run": explain_run, "paymentId": payment, "features": {c: f[c] for c in features.FEATURES},
             "decisionAt": f["decisionAt"]}
 

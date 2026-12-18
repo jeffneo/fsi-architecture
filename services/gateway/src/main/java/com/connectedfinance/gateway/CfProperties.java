@@ -8,10 +8,10 @@ public record CfProperties(String mode, String run, String contractDir, String s
                            OpenFgaSettings openfga) {
     public record Neo4j(String uri, String user, String password, String database) {}
 
-    /** Scene E retrieval service (Python, behind the gateway). */
+    /** Architecture E retrieval service (Python, behind the gateway). */
     public record Retrieval(String url, String secret, long timeoutMs) {}
 
-    /** Scene F OpenFGA (T80): Check requests confirm every candidate entitlement path. */
+    /** Architecture F OpenFGA (T80): Check requests confirm every candidate entitlement path. */
     public record OpenFgaSettings(String url, String key, long timeoutMs) {}
 
     public boolean localMode() {

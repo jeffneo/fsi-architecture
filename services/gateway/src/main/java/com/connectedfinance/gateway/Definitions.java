@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * Scene G: which business definition of control a computation uses. Mirrors services/definitions.py.
+ * Architecture G: which business definition of control a computation uses. Mirrors services/definitions.py.
  *
  * <p>A caller may name a loaded definition (cf-control@2). Unasked, the one approved definition known at asOf applies.
  * Never a silent switch: a named definition that is not loaded is refused (404), no approved definition (or more than

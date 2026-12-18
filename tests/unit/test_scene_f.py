@@ -1,4 +1,4 @@
-"""Scene F pieces that need no services: valuation arithmetic, OpenFGA tuple mapping, DataHub catalog mapping and
+"""Architecture F pieces that need no services: valuation arithmetic, OpenFGA tuple mapping, DataHub catalog mapping and
 coverage gaps, and the baseline's dependency comparison."""
 
 import pytest

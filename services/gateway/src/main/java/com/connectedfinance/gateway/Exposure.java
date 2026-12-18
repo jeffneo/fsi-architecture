@@ -13,7 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 /**
- * Scene C: group exposure for one portfolio from the canonical tools exposure_snapshot and position_group_assignments.
+ * Architecture C: group exposure for one portfolio from the canonical tools exposure_snapshot and position_group_assignments.
  * Mirrors services/exposure/exposure.py (the golden tests compare both, and the Spark job, with the answer key).
  * One group per position; alternate paths count once; conflicting groups go to review; unresolved value stays in the
  * denominator as unknown weight. Money is exact (BigInteger on minor units); basis points round half up.

@@ -1,4 +1,4 @@
-"""Follow-on scenarios on Neo4j (README M8): each bundle loads into its own run and every registered comparator
+"""Further reference scenarios on Neo4j (README M8): each bundle loads into its own run and every registered comparator
 answers its four cases as the answer key says, through canonical tools only. Adapter graph effects MERGE into the
 adapter's run with exactly the counts they declare (applied twice, then deleted)."""
 

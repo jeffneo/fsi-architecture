@@ -1,4 +1,4 @@
-"""Scene F valuation delta: what a price correction changes, computed outside Neo4j.
+"""Architecture F valuation delta: what a price correction changes, computed outside Neo4j.
 
 For a price whose newest version supersedes an earlier one, the incorrect version is the superseded one and the window
 in which it was live runs from its observation to the correction's. The job reads, through canonical tools, both

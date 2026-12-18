@@ -45,7 +45,7 @@ export function SceneG() {
   const a1 = useView(by('g.ask.1'))
   const a2 = useView(by('g.ask.2'))
   // The external metric runs in the baseline job (adapters/T82_ossie/metric.py); it is the BI side of the comparison,
-  // so it is fetched with the scene, not only behind the baseline toggle.
+  // so it is fetched with the screen, not only behind the baseline toggle.
   const { showBaseline } = useApp()
   const base = useBaseline('G')
   const ext = base.result?.body?.externalMetric
@@ -89,7 +89,7 @@ export function SceneG() {
           </div>
           <h3>What one definition change moves (GET /ontology/diff)</h3>
           <Table rows={d.results} rowKey={(r) => r.scene}
-            cols={[{ key: 'scene', label: 'Scene' }, { key: 'moved', label: 'Moved', render: (r) => (r.moved ? <span className="bad">moved</span> : 'no') },
+            cols={[{ key: 'scene', label: 'Architecture' }, { key: 'moved', label: 'Moved', render: (r) => (r.moved ? <span className="bad">moved</span> : 'no') },
                    { key: 'toolsReadingDefinition', label: 'Tools that read the definition', render: (r) => r.toolsReadingDefinition.join(', ') || '–' },
                    { key: 'note', label: 'Why' }]} />
           <div className="two">

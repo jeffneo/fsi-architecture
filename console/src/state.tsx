@@ -35,7 +35,7 @@ export interface Loaded {
   error: string | null
 }
 
-/** Fetch one catalog view; refetches when the backend, the demo state (tick) or the view changes. */
+/** Fetch one catalog view; refetches when the backend, the run state (tick) or the view changes. */
 export function useView(view: ViewDef | undefined): Loaded {
   const { backend, tick } = useApp()
   const [s, set] = useState<Loaded>({ result: null, loading: true, error: null })
@@ -54,7 +54,7 @@ export function useView(view: ViewDef | undefined): Loaded {
   return s
 }
 
-/** The incumbent method's answer for a scene, fetched only while the baseline toggle is on. */
+/** The incumbent method's answer for an architecture, fetched only while the baseline toggle is on. */
 export function useBaseline(scene: string, asOf?: string | null): Loaded {
   const { backend, tick, showBaseline } = useApp()
   const [s, set] = useState<Loaded>({ result: null, loading: false, error: null })

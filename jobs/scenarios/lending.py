@@ -345,7 +345,7 @@ COMPARATORS = {
              "membership, not unverified claims), lists economic dependants separately and reports guaranteed "
              "limits apart from drawn amounts. The hierarchy misses a controlled and a guaranteed borrower and "
              "includes an acquisition that completes after the as-of date. Credit-officer confirmation before "
-             "aggregation (README demo) is not simulated.",
+             "aggregation (README approach) is not simulated.",
         method={"graph": "lending_credit_group: ownership > 50% verified, verified control and guarantees up to 10 "
                          "hops, dated and scoped; dependants and guaranteed limits reported separately",
                 "baseline": "existing group hierarchy (majority ownership, current state) plus the loan extract"}),

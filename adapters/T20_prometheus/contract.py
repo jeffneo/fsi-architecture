@@ -9,7 +9,7 @@ names and rejected series.
 Acceptance (README: "Check edition and metric names. Keep customer identifiers out of labels."): the Enterprise metric
 names the dashboards rely on must all be present (Community has no Prometheus endpoint; a renamed prefix fails the
 same way); a series whose labels carry a customer, party or account identifier is rejected whole, never ingested with
-the label stripped (two series could then collide), and counted. Discovery ("Can a healthy database hide a stalled
+the label stripped (two series could then collide), and counted. Design question ("Can a healthy database hide a stalled
 feed?"): the outcome flags a stalled feed while the database looks healthy.
 
 Live: a real Prometheus (v3.17.0) scrapes the happy fixture from an nginx static target; the adapter reads the series

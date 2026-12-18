@@ -1,4 +1,4 @@
-"""Scene F entitlements through OpenFGA (T80), over its HTTP API.
+"""Architecture F entitlements through OpenFGA (T80), over its HTTP API.
 
 OpenFGA owns effective permissions. This adapter:
 1. writes the authorization model (contracts/authz/openfga-model.json) to a store per run and tenant, only when it

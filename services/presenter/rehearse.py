@@ -1,13 +1,13 @@
-"""One-command rehearsal (README M7): walk the 21-minute runbook against the running systems, check what the audience
-should see at every step, exercise both faults and their recovery, reset to the known snapshot, and record the
-fallback. Fails (exit 1) on any step that does not show what the runbook promises.
+"""End-to-end verification in one command (README M7): walk the guided walkthrough against the running systems,
+check the expected figures at every step, exercise both failure modes and their recovery, reset to the known
+snapshot, and write a recorded run. Fails (exit 1) on any step that does not show what the walkthrough states.
 
   1. preflight: the backends the local profile needs answer (Neo4j, PostgreSQL, gateway, retrieval, OpenFGA)
-  2. every runbook step in order: put the systems into the step's state (reset first), call the step's view through
-     the gateway as the step's persona, check its expectations; the same for the step's extra views
-  3. every scene's baseline runs (timed; an unavailable optional backend is reported, not failed)
+  2. every walkthrough step in order: put the systems into the step's state (reset first), call the step's view
+     through the gateway as the step's persona, check its expectations; the same for the step's extra views
+  3. every architecture's baseline runs (timed; an unavailable optional backend is reported, not failed)
   4. recovery: resuming ingestion clears stale and applies the waiting correction; reset brings the filing back
-  5. reset, then record the fallback (services/presenter/record.py) unless --no-record
+  5. reset, then write the recorded run (services/presenter/record.py) unless --no-record
 
 Evidence: evidence/runs/<run>/rehearsal.json. Usage: python -m services.presenter.rehearse --run demo42 (make rehearse)
 """
@@ -89,7 +89,7 @@ class Rehearsal:
                     note = b.get("missing") or (b.get("externalMetric") if isinstance(b.get("externalMetric"), str)
                                                 else None)
                     err = None
-                except Exception as e:  # noqa: BLE001 - a failing baseline is a rehearsal failure
+                except Exception as e:  # noqa: BLE001 - a failing baseline is a verification failure
                     note, err = None, f"{type(e).__name__}: {e}"
                 out.append({"baseline": key, "ms": round((time.perf_counter() - t0) * 1000), "note": note,
                             "failures": [err] if err else []})
@@ -100,7 +100,7 @@ class Rehearsal:
         live = {p["id"]: p for p in integrations.health()["live"]}
         missing = [k for k in REQUIRED if not live[k]["up"]]
         if missing:
-            raise SystemExit(f"rehearse: not running: {', '.join(missing)} ({'; '.join(live[k]['detail'] for k in missing)})"
+            raise SystemExit(f"end-to-end verification: not running: {', '.join(missing)} ({'; '.join(live[k]['detail'] for k in missing)})"
                              "; run make up")
         report = {"run": self.run, "build": record.build(), "startedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                   "backends": {k: {"up": v["up"], "detail": v["detail"]} for k, v in live.items()}}
@@ -138,21 +138,21 @@ def verdict(checks: list[dict]) -> str:
 def line(r: dict) -> str:
     ms = sum(c["ms"] for c in r["checks"])
     v = f"skipped ({r['skipped']})" if r.get("skipped") else verdict(r["checks"])
-    return f"  {r['at']:>5} {r['scene']}  {r['state']:<15} {r['action'][:40]:<40} {ms:>5} ms  {v}"
+    return f"  {r['scene']}  {r['state']:<15} {r['action'][:40]:<40} {ms:>5} ms  {v}"
 
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run", default="demo42")
-    ap.add_argument("--no-record", action="store_true", help="skip the recorded fallback")
+    ap.add_argument("--no-record", action="store_true", help="skip writing the recorded run")
     a = ap.parse_args(argv)
     from services.presenter.server import gateway_url
 
-    print(f"rehearse: run {a.run}, gateway {gateway_url()}")
+    print(f"end-to-end verification: run {a.run}, gateway {gateway_url()}")
     rep = Rehearsal(a.run, gateway_url()).run_all(do_record=not a.no_record)
-    print(f"rehearse: {'PASSED' if rep['ok'] else 'FAILED'} in {rep['seconds']}s; run {a.run} reset to the known "
+    print(f"end-to-end verification: {'PASSED' if rep['ok'] else 'FAILED'} in {rep['seconds']}s; run {a.run} reset to the known "
           f"snapshot; evidence/runs/{a.run}/rehearsal.json"
-          + (f"; recording evidence/recordings/{rep['recording']}" if rep.get("recording") else ""))
+          + (f"; recorded run evidence/recordings/{rep['recording']}" if rep.get("recording") else ""))
     for f in rep["failures"]:
         print(f"  failure: {f}")
     return 0 if rep["ok"] else 1

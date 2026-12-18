@@ -1,5 +1,5 @@
 {
-  "_comment": "Scene B adverse cases (README: replay the correction, a duplicate company name, a cycle and a deleted link), in their own tenant T so no golden answer for tenant N moves. Load with run btest. Interpretations: all names, IDs, stakes and dates here are test inventions.",
+  "_comment": "Architecture B adverse cases (README: replay the correction, a duplicate company name, a cycle and a deleted link), in their own tenant T so no golden answer for tenant N moves. Load with run btest. Interpretations: all names, IDs, stakes and dates here are test inventions.",
   "tenant": "T",
   "parties": [
     {"partyId": "CA", "name": "Cycle Alpha", "type": "Company"},

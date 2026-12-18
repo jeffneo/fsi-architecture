@@ -1,4 +1,4 @@
-"""Scene E fixed suite (seed/fixtures/e-research/questions.json): 10 direct, 10 multi-hop, 5 unanswerable and 5 denied
+"""Architecture E fixed suite (seed/fixtures/e-research/questions.json): 10 direct, 10 multi-hop, 5 unanswerable and 5 denied
 questions, asked through the gateway (POST /research/ask) in both retrieval modes, text (the baseline) and graph.
 
 Scores per mode (README E): claim correctness, citation support, abstention, unauthorized disclosures, latency and cost

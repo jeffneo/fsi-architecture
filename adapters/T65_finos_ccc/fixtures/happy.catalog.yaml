@@ -4,7 +4,7 @@ metadata:
   id: CCC.ObjStor
   title: Object Storage (synthetic subset)
   version: 2025.10-fixture
-  description: Synthetic subset used by the Connected Finance demo.
+  description: Synthetic subset used by the Connected Finance reference architectures.
 control-families:
   - title: Data
     description: Protection of stored objects.

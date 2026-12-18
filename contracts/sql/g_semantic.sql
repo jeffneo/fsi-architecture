@@ -1,4 +1,4 @@
--- Scene G staging for the external metric (adapters/T82_ossie/metric.py). Not applied at container start: metric.py
+-- Architecture G staging for the external metric (adapters/T82_ossie/metric.py). Not applied at container start: metric.py
 -- runs this inside one transaction, loads the rows, runs the SQL MetricFlow generated from the Ossie semantic model,
 -- and rolls the transaction back, so nothing persists. Table and column names are the semantic model's dataset
 -- sources and field expressions (contracts/ossie/cf-holdings.v*.semantic_model.yaml). The issuer_group_v* views are
@@ -23,7 +23,7 @@ CREATE TABLE g_semantic.positions (
   published_at       date    NOT NULL
 );
 
--- The current version of every ownership link as of asOf, from the scene B system of record (public.ownership):
+-- The current version of every ownership link as of asOf, from the architecture B system of record (public.ownership):
 -- the latest version observed by asOf, effective at asOf.
 CREATE TABLE g_semantic.ownership_asof (
   tenant           text    NOT NULL,

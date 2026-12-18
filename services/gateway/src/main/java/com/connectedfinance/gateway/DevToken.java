@@ -10,7 +10,7 @@ import javax.crypto.spec.SecretKeySpec;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
- * DEV STUB, NOT AN IDENTITY PROVIDER. A locally signed token standing in for Keycloak (docs/adr/004) until scene F.
+ * DEV STUB, NOT AN IDENTITY PROVIDER. A locally signed token standing in for Keycloak (docs/adr/004) until architecture F.
  * Format: cfdev.&lt;base64url(json claims)&gt;.&lt;base64url(HMAC-SHA256(secret, "cfdev." + claims))&gt;.
  * Claims: iss = cf-dev-token-stub, sub, persona, tenant, purpose, exp (epoch seconds). Mint with `make token`.
  */
