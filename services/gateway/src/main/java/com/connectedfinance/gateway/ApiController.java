@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * README endpoints built in Phase 1. Every response carries the stable fields: requestId, snapshotId, ontologyId,
+ * README endpoints built in Phases 1 and 2. Every response carries the stable fields: requestId, snapshotId, ontologyId,
  * ontologyVersion, asOf, sourceWatermarks, evidenceIds, exclusions, stale. No endpoint accepts Cypher.
  */
 @RestController
@@ -25,13 +25,15 @@ public class ApiController {
     static final Pattern ID = Pattern.compile("^[A-Za-z0-9_-]{1,64}$");
 
     private final Scenes scenes;
+    private final Exposure exposure;
     private final Replay replay;
     private final ToolRunner tools;
     private final Contract contract;
     private final CfProperties props;
 
-    public ApiController(Scenes scenes, Replay replay, ToolRunner tools, Contract contract, CfProperties props) {
+    public ApiController(Scenes scenes, Exposure exposure, Replay replay, ToolRunner tools, Contract contract, CfProperties props) {
         this.scenes = scenes;
+        this.exposure = exposure;
         this.replay = replay;
         this.tools = tools;
         this.contract = contract;
@@ -65,6 +67,28 @@ public class ApiController {
         Map<String, Object> flags = (Map<String, Object>) body.get("flags");
         return envelope(props.run(), asOf, body, Map.of("circularPaths", flags.get("circular"),
                 "truncatedPaths", flags.get("truncated")));
+    }
+
+    @GetMapping("/portfolios/{portfolioId}/exposure")
+    public Map<String, Object> exposure(@RequestAttribute(Caller.ATTRIBUTE) Caller caller,
+                                        @PathVariable String portfolioId,
+                                        @RequestParam String asOf,
+                                        @RequestParam(required = false, defaultValue = "") String snapshot) {
+        id(portfolioId);
+        asOf(asOf);
+        if (!snapshot.isEmpty()) {
+            id(snapshot);
+        }
+        tools.authorize(caller, Exposure.TOOLS);
+        Map<String, Object> body = exposure.exposure(caller, portfolioId, asOf, snapshot);
+        @SuppressWarnings("unchecked")
+        Map<String, Object> snap = (Map<String, Object>) body.get("snapshot");
+        @SuppressWarnings("unchecked")
+        Map<String, Object> unknown = (Map<String, Object>) body.get("unknown");
+        Map<String, Object> out = envelope(props.run(), asOf, body, Map.of("unresolvedPositions",
+                unknown.get("positions"), "conflictsForReview", body.get("review")));
+        out.put("stale", Boolean.TRUE.equals(out.get("stale")) || Boolean.TRUE.equals(snap.get("stale")));
+        return out;
     }
 
     @PostMapping("/demo/replay")

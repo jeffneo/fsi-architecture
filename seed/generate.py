@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "seed/fixtures"
 OUT = ROOT / "seed/out"
 DEFAULT_FIXTURES = ("tiny", "f-pricing", "g-ontology")
-ALL_FIXTURES = ("tiny", "b-correction", "b-adverse", "f-pricing", "g-ontology")
+ALL_FIXTURES = ("tiny", "b-correction", "b-adverse", "c-adverse", "f-pricing", "g-ontology")
 GENERATOR_VERSION = "0.1.0"
 
 
@@ -80,6 +80,8 @@ def build(run: str, fixtures: tuple[str, ...]) -> Tables:
         _b_correction(t)
     if "b-adverse" in fixtures:
         _b_adverse(t)
+    if "c-adverse" in fixtures:
+        _c_adverse(t)
     if "f-pricing" in fixtures:
         _f_pricing(t)
     if "g-ontology" in fixtures:
@@ -185,6 +187,33 @@ def _b_adverse(t: Tables) -> None:
         link = f"{o['ownerId']}-{o['ownedId']}"
         t.add("ownership", tenant=n, source="registry", sourceId=link, id=link, ownerId=o["ownerId"],
               ownedId=o["ownedId"], stakeBps=o["stakeBps"], verifiedControl=o["verifiedControl"])
+
+
+def _c_adverse(t: Tables) -> None:
+    fx = _json(FIXTURES / "c-adverse/fixture.json")
+    n = fx["tenant"]
+    for p in fx["parties"]:
+        t.add("parties", tenant=n, source="registry", sourceId=p["partyId"], id=p["partyId"], name=p["name"],
+              partyType=p["type"])
+    for o in fx["ownership"]:
+        link = f"{o['ownerId']}-{o['ownedId']}"
+        t.add("ownership", tenant=n, source="registry", sourceId=link, id=link, ownerId=o["ownerId"],
+              ownedId=o["ownedId"], stakeBps=o["stakeBps"], verifiedControl=o["verifiedControl"])
+    snaps = {s["snapshotId"]: s["publishedAt"] for s in fx["snapshots"]}
+    for sid, at in snaps.items():
+        t.add("snapshots", tenant=n, source="holdings", sourceId=sid, observedAt=at, effectiveFrom=at, id=sid,
+              publishedAt=at)
+    for s in fx["securities"]:
+        t.add("securities", tenant=n, source="holdings", sourceId=s["securityId"], id=s["securityId"],
+              issuerId=s["issuerId"])
+    for p in sorted({h["portfolio"] for h in fx["holdings"]}):
+        t.add("portfolios", tenant=n, source="holdings", sourceId=p, id=p)
+    for h in fx["holdings"]:
+        at = snaps[h["snapshot"]]
+        pid = f"{h['snapshot']}:{h['portfolio']}:{h['security']}"
+        t.add("positions", tenant=n, source="holdings", sourceId=pid, observedAt=at, effectiveFrom=at, id=pid,
+              portfolioId=h["portfolio"], securityId=h["security"], snapshotId=h["snapshot"],
+              marketValueMinor=h["marketValueMinor"], currency=h["currency"])
 
 
 def _f_pricing(t: Tables) -> None:

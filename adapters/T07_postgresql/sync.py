@@ -317,6 +317,14 @@ def baseline(tenant: str, party_id: str, as_of: str) -> list[dict]:
     return out
 
 
+def hierarchy_parents(tenant: str, as_of: str) -> dict[str, str]:
+    """Scene C baseline: issuer -> one-level majority parent from the system of record (hierarchy_join.sql)."""
+    sql = (Path(__file__).parent / "hierarchy_join.sql").read_text()
+    with connect() as conn, conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
+        cur.execute(sql, {"tenant": tenant, "as_of": as_of})
+        return {r["issuer_id"]: r["parent_id"] for r in cur.fetchall()}
+
+
 def reset(run: str) -> dict:
     assert_run_id(run)
     deleted = {}

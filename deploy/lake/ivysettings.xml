@@ -1,0 +1,9 @@
+<!-- Spark package resolution for the scene C lake path: Maven Central only, cached under .cache/ivy.
+     Spark's default chain also consults ~/.m2, where Maven builds can leave POMs without jars (failed downloads). -->
+<ivysettings>
+  <settings defaultResolver="central"/>
+  <caches defaultCacheDir="${cf.ivy.cache}"/>
+  <resolvers>
+    <ibiblio name="central" m2compatible="true" root="https://repo1.maven.org/maven2/"/>
+  </resolvers>
+</ivysettings>

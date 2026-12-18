@@ -76,8 +76,8 @@
       "name": "Apache Spark",
       "connectionType": "Direct",
       "group": "Application and infrastructure foundations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "4.1.4",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T08/"
     },
@@ -236,8 +236,8 @@
       "name": "Apache Iceberg",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "1.12.0",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T24/"
     },
@@ -246,7 +246,7 @@
       "name": "Apache Parquet",
       "connectionType": "Bridge",
       "group": "Data movement and service operations",
-      "status": "unbuilt",
+      "status": "fixture only",
       "upstreamVersion": null,
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T25/"
@@ -736,7 +736,7 @@
       "name": "Databricks",
       "connectionType": "Bridge",
       "group": "Enterprise data systems",
-      "status": "unbuilt",
+      "status": "blocked",
       "upstreamVersion": null,
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T74/"

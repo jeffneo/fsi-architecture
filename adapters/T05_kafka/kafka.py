@@ -45,7 +45,7 @@ EVIDENCE = ROOT / "evidence/benchmarks"
 
 def topics() -> dict[str, str]:
     """topic -> feed for every feed (stream and the T07 registry relay)."""
-    return {f["topic"]: fid for fid, f in feeds()["feeds"].items()}
+    return {f["topic"]: fid for fid, f in feeds()["feeds"].items() if f["transport"] in ("stream", "outbox")}
 
 
 def all_topics() -> list[str]:
@@ -77,7 +77,8 @@ def connector_config() -> dict:
         "tasks.max": "1",
     }
     for topic, spec in gen["topics"].items():
-        cfg[f"neo4j.cypher.topic.{topic}"] = spec["statement"]
+        if topic in topics():
+            cfg[f"neo4j.cypher.topic.{topic}"] = spec["statement"]
     return cfg
 
 
@@ -139,7 +140,7 @@ def producer() -> Producer:
 
 def topic_for(table: str) -> str:
     for f in feeds()["feeds"].values():
-        if table in f["tables"]:
+        if table in f["tables"] and f["transport"] in ("stream", "outbox"):
             return f["topic"]
     raise KeyError(table)
 

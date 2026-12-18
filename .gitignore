@@ -9,3 +9,4 @@ seed/out/
 evidence/runs/
 services/gateway/target/
 deploy/kafka/plugins/
+.cache/

@@ -71,8 +71,8 @@
     "report_portfolios.csv": "38ec55e5a1e8d34bf7bf2480136b5e2404fa6fd596d0e5dc8517d662c36ffe38",
     "reports.csv": "56ca4bea692bc4352689242ffa92d7872c9a1db09f7580323d2acbc92ad3920a",
     "securities.csv": "a9c6c35c25708dee352eb616324a3f3d15222ed378199dd9efc20fd8d1346b4d",
-    "snapshots.csv": "ebc32c9142e2012379091b322d4d4d1d7e7fe6e94de87e52f7ca690ddf10d783",
+    "snapshots.csv": "e7f31d2718df5da1e995c93ae1e083bfefff5c440d0cda5c53bec6734c41430a",
     "teams.csv": "556e5e81f44b09c3a0c8fff4ee07b484ebaaca210ca90de7e500703d21511889"
   },
-  "combinedSha256": "f3b189e1a3e13729b86528ca1e978015b489689dbd9550df3e5d809a5c24eae1"
+  "combinedSha256": "b748c57fa1e8299e164f318b935ecf992be3956f096014aa70d4b20eb4f025e2"
 }

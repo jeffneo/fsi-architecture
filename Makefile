@@ -7,11 +7,12 @@ RUN     ?= demo42
 SEED    ?= 42
 SCALE   ?= tiny
 STREAM  ?= $(if $(filter flagship,$(PROFILE)),kafka,local)
+HOLDINGS ?= $(if $(filter flagship,$(PROFILE)),spark,local)
 FIXTURES ?= tiny,f-pricing,g-ontology
 COMPOSE := docker compose --env-file deploy/.env -f deploy/docker-compose.yml
 PY      := uv run python
 
-.PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo \
+.PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job \
         test test-unit test-golden lint manifest-check inventory checksums verify-adapter
 
 # ---------- environment ----------
@@ -23,7 +24,7 @@ up: env contracts-check
 	@test -f nes.license || { echo "missing nes.license in repo root"; exit 1; }
 	@mkdir -p seed/out
 	$(COMPOSE) up -d --wait neo4j postgres
-	$(COMPOSE) up -d --build --wait gateway
+	$(COMPOSE) up -d --build --force-recreate --wait gateway
 	$(COMPOSE) up -d enterprise-studio
 ifeq ($(PROFILE),flagship)
 	@sh deploy/kafka/fetch-connector.sh
@@ -66,8 +67,18 @@ migrate:
 
 # File nodes, then the PostgreSQL system of record (scene B), then file relationships, then the event replay (scene A).
 seed: contracts-check
-	@uv run $(if $(filter kafka,$(STREAM)),--extra kafka) python -m seed.pipeline --run '$(RUN)' --seed '$(SEED)' \
-	  --scale '$(SCALE)' --fixtures '$(FIXTURES)' --stream '$(STREAM)'
+	@uv run $(if $(filter kafka,$(STREAM)),--extra kafka) $(if $(filter spark,$(HOLDINGS)),--extra spark) \
+	  python -m seed.pipeline --run '$(RUN)' --seed '$(SEED)' --scale '$(SCALE)' --fixtures '$(FIXTURES)' \
+	  --stream '$(STREAM)' --holdings '$(HOLDINGS)'
+
+# Scene C batch job: group exposure in Spark (decimal), hierarchy-join baseline over JDBC, explainable rows as
+# Parquet and Iceberg. Needs the spark extra and a JVM 17+.
+PORTFOLIO ?= FUND1
+TENANT_C  ?= N
+AS_OF     ?= 2026-06-01T12:00:00Z
+exposure-job:
+	@uv run --extra spark python -m jobs.c_exposure.job --run '$(RUN)' --tenant '$(TENANT_C)' \
+	  --portfolio '$(PORTFOLIO)' --as-of '$(AS_OF)'
 
 # The scene's question, the baseline's answer and the graph's answer (read-only; make seed first).
 SCENE ?= A

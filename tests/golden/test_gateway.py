@@ -8,8 +8,10 @@ import urllib.request
 
 import pytest
 
+from graph.ontology import Ontology
 from services.alerts.evaluate import assess
 from services.devtoken import mint
+from services.exposure.exposure import exposure
 from services.ownership.control import control
 from tests.golden.conftest import ANSWERS, RUN
 
@@ -44,7 +46,7 @@ def gateway(db):
 def test_network_matches_answer_key_and_python(gateway, session):
     status, body = call("/cases/P7/network", mint("fraud_analyst"))
     assert status == 200 and STABLE <= set(body)
-    assert body["ontologyVersion"] == "0.2.0" and body["snapshotId"] == RUN and body["stale"] is False
+    assert body["ontologyVersion"] == Ontology.load().doc["version"] and body["snapshotId"] == RUN and body["stale"] is False
     a = ANSWERS["A"]
     assert body["baseline"]["directPriorCases"] == a["directPriorCases"]
     assert [{k: p[k] for k in ("account", "device", "linkedAccount", "case")} for p in body["graph"]["paths"]] \
@@ -124,3 +126,37 @@ def test_replay_through_the_gateway_matches_python(gateway):
     assert body["alerts"] == {"opened": 0, "alreadyOpen": 1}
     assert call("/demo/replay", mint("fraud_analyst"), {"fixture": "../../etc", "run": RUN})[0] == 400
     assert call("/demo/replay", mint("fraud_analyst"), {"fixture": "stream", "run": "*"})[0] == 400
+
+
+# ---------- scene C ----------
+def _exposure_body(body):
+    return {k: body[k] for k in ("portfolioId", "snapshot", "currency", "totalMinor", "limitBps", "direct", "groups",
+                                 "disputed", "unknown", "review", "breaches", "positions", "reconciliation",
+                                 "evidenceIds")}
+
+
+def test_exposure_matches_answer_key_and_python(gateway, session):
+    status, body = call(f"/portfolios/FUND1/exposure?asOf={JUNE1}", mint("portfolio_risk"))
+    assert status == 200, body
+    assert STABLE <= set(body)
+    want = ANSWERS["C"]["asOf_2026-06-01"]
+    at = next(g for g in body["groups"] if g["groupId"] == "AT")
+    assert (at["valueMinor"], at["bps"], at["members"]) == (want["groupAtlasMinor"], want["groupAtlasBps"],
+                                                            want["groupIssuers"])
+    py = exposure(session, "N", "FUND1", JUNE1)
+    assert _exposure_body(body) == _exposure_body(py)
+    assert body["stale"] is False
+
+
+def test_exposure_refuses_other_personas_and_validates_input(gateway):
+    assert call(f"/portfolios/FUND1/exposure?asOf={JUNE1}", mint("fraud_analyst"))[0] == 403
+    assert call(f"/portfolios/FUND1/exposure?asOf={JUNE1}", mint("credit_analyst"))[0] == 403
+    status, body = call(f"/portfolios/FUND1/exposure?asOf={JUNE1}&snapshot=H1%20OR%201", mint("portfolio_risk"))
+    assert (status, body.get("error")) == (400, "bad_id")
+    status, body = call("/portfolios/FUND1/exposure?asOf=2026-05-30T00:00:00Z", mint("portfolio_risk"))
+    assert (status, body.get("error")) == (404, "no_snapshot")
+
+
+def test_exposure_tenant_comes_from_the_token(gateway):
+    status, body = call(f"/portfolios/FUND1/exposure?asOf={JUNE1}", mint("portfolio_risk", tenant="X"))
+    assert (status, body.get("error")) == (404, "no_snapshot")

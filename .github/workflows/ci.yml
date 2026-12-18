@@ -52,7 +52,8 @@ jobs:
     env:
       NEO4J_PASSWORD: ci-only-password
       POSTGRES_PASSWORD: ci-only-password
-      GATEWAY_DEV_TOKEN_SECRET: ci-only-dev-token-secret
+      # 32+ characters: the gateway and services/devtoken.py refuse shorter secrets
+      GATEWAY_DEV_TOKEN_SECRET: ci-only-dev-token-secret-not-for-real-use
       CF_SKIP_GDS: "1"
     steps:
       - uses: actions/checkout@v4

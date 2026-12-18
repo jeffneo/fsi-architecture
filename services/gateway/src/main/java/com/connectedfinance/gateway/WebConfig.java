@@ -14,6 +14,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(auth).addPathPatterns("/cases/**", "/parties/**", "/demo/**");
+        // every path needs a caller, so an endpoint added later cannot be left open by omission
+        registry.addInterceptor(auth).addPathPatterns("/**").excludePathPatterns("/health", "/error");
     }
 }

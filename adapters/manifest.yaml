@@ -194,7 +194,7 @@ adapters:
   - https://neo4j.com/docs/spark/current/writing/
   - https://neo4j.com/docs/spark/current/reading/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '4.1.4'
   license: null
   supportedTargets: []
   dependencies: []
@@ -204,8 +204,8 @@ adapters:
   testCommand: make verify-adapter ID=T08
   evidenceArtifact: evidence/adapters/T08/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "Local Spark 4.1.4 (pyspark, spark extra) with the Neo4j Connector for Apache Spark 6.1.2-s_2.13: writes the holdings feed nodes first, then positions with their links, partitioned so writes to one node share a task; reads graph counts back for reconciliation; jobs/c_exposure aggregates group exposure with decimals. tests/golden/test_lake.py. The connector re-renders write queries, so the generated statement runs inside apoc.cypher.doIt."
 - id: T09
   name: Git
   connectionType: Ops
@@ -582,7 +582,7 @@ adapters:
   references:
   - https://neo4j.com/docs/spark/current/writing/
   owner: null
-  upstreamVersion: null
+  upstreamVersion: '1.12.0'
   license: null
   supportedTargets: []
   dependencies: []
@@ -592,8 +592,8 @@ adapters:
   testCommand: make verify-adapter ID=T24
   evidenceArtifact: evidence/adapters/T24/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "Iceberg 1.12.0 (Spark 4.1 runtime), local Hadoop catalog under seed/out/lake: holdings registered as tables, read back with versionAsOf pinned to the recorded snapshot ID, which the Snapshot node and every exported row carry. Explainable rows land in an Iceberg table too. tests/golden/test_lake.py."
 - id: T25
   name: Apache Parquet
   connectionType: Bridge
@@ -616,8 +616,8 @@ adapters:
   testCommand: make verify-adapter ID=T25
   evidenceArtifact: evidence/adapters/T25/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: "Holdings written as Parquet before Iceberg registration (seed/out/<run>/lake/raw); explainable exposure rows exported as Parquet with positionId, groupId, snapshotId, graphVersion, pathIds, valueMinor and currency. Identifiers stay strings; money stays signed 64-bit minor units."
 - id: T26
   name: Apache Avro
   connectionType: Bridge
@@ -1804,8 +1804,8 @@ adapters:
   testCommand: make verify-adapter ID=T74
   evidenceArtifact: evidence/adapters/T74/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: blocked
+  statusNote: "No Databricks workspace in this environment. jobs/c_exposure/job.py is the transformation a Databricks job would run unchanged (Spark 4.1 APIs only); stays blocked until a workspace and token are provided."
 - id: T75
   name: Snowflake
   connectionType: Bridge

@@ -1,0 +1,61 @@
+{
+  "_comment": "Scene C adverse cases (README: test a duplicate path, missing issuer and stale H1; route conflicting groups to review; keep unresolved amounts in the denominator), in tenant T so no golden answer for tenant N moves. Load with run ctest. All names, IDs, stakes, values and dates here are test inventions.",
+  "tenant": "T",
+  "parties": [
+    {"partyId": "GP", "name": "Granite Partners", "type": "Company"},
+    {"partyId": "GA", "name": "Granite Alpha", "type": "Company"},
+    {"partyId": "GB", "name": "Granite Beta", "type": "Company"},
+    {"partyId": "GC", "name": "Granite Components", "type": "Company"},
+    {"partyId": "GQ", "name": "Quarry Holdings", "type": "Company"},
+    {"partyId": "GX", "name": "Crossfield Industries", "type": "Company"},
+    {"partyId": "GY1", "name": "Loop One", "type": "Company"},
+    {"partyId": "GY2", "name": "Loop Two", "type": "Company"}
+  ],
+  "ownership": [
+    {"ownerId": "GP", "ownedId": "GA", "stakeBps": 10000, "verifiedControl": true, "_case": "duplicate path, first leg"},
+    {"ownerId": "GP", "ownedId": "GB", "stakeBps": 10000, "verifiedControl": true, "_case": "duplicate path, second leg"},
+    {"ownerId": "GA", "ownedId": "GC", "stakeBps": 5000, "verifiedControl": true, "_case": "joint control of GC"},
+    {"ownerId": "GB", "ownedId": "GC", "stakeBps": 5000, "verifiedControl": true, "_case": "joint control of GC"},
+    {"ownerId": "GP", "ownedId": "GX", "stakeBps": 5500, "verifiedControl": true, "_case": "conflict: two verified controllers"},
+    {"ownerId": "GQ", "ownedId": "GX", "stakeBps": 4500, "verifiedControl": true, "_case": "conflict: two verified controllers"},
+    {"ownerId": "GY1", "ownedId": "GY2", "stakeBps": 6000, "verifiedControl": true, "_case": "cycle"},
+    {"ownerId": "GY2", "ownedId": "GY1", "stakeBps": 6000, "verifiedControl": true, "_case": "cycle"}
+  ],
+  "securities": [
+    {"securityId": "TS1", "issuerId": "GC"},
+    {"securityId": "TS2", "issuerId": "GP"},
+    {"securityId": "TS3", "issuerId": "GX"},
+    {"securityId": "TS4", "issuerId": null, "_case": "missing issuer"},
+    {"securityId": "TS5", "issuerId": "GY1"}
+  ],
+  "snapshots": [
+    {"snapshotId": "HT1", "publishedAt": "2026-05-31T00:00:00Z"},
+    {"snapshotId": "HT2", "publishedAt": "2026-06-02T00:00:00Z", "_case": "a newer publication makes HT1 stale"}
+  ],
+  "holdings": [
+    {"portfolio": "FUNDT", "security": "TS1", "marketValueMinor": 1000000, "currency": "USD", "snapshot": "HT1"},
+    {"portfolio": "FUNDT", "security": "TS2", "marketValueMinor": 2000000, "currency": "USD", "snapshot": "HT1"},
+    {"portfolio": "FUNDT", "security": "TS3", "marketValueMinor": 3000000, "currency": "USD", "snapshot": "HT1"},
+    {"portfolio": "FUNDT", "security": "TS4", "marketValueMinor": 1500000, "currency": "USD", "snapshot": "HT1"},
+    {"portfolio": "FUNDT", "security": "TS5", "marketValueMinor": 2500000, "currency": "USD", "snapshot": "HT1"},
+    {"portfolio": "FUNDT", "security": "TS1", "marketValueMinor": 1000000, "currency": "USD", "snapshot": "HT2"},
+    {"portfolio": "FUNDT", "security": "TS2", "marketValueMinor": 2500000, "currency": "USD", "snapshot": "HT2"},
+    {"portfolio": "FUNDT", "security": "TS3", "marketValueMinor": 3000000, "currency": "USD", "snapshot": "HT2"},
+    {"portfolio": "FUNDT", "security": "TS4", "marketValueMinor": 1500000, "currency": "USD", "snapshot": "HT2"},
+    {"portfolio": "FUNDT", "security": "TS5", "marketValueMinor": 2500000, "currency": "USD", "snapshot": "HT2"}
+  ],
+  "expected": {
+    "asOf_2026-06-01_HT1": {
+      "totalMinor": 10000000,
+      "groups": {"GP": {"valueMinor": 3000000, "bps": 3000, "positions": ["HT1:FUNDT:TS1", "HT1:FUNDT:TS2"]}},
+      "standalone": {},
+      "unknownMinor": 7000000,
+      "unknownBps": 7000,
+      "statuses": {"HT1:FUNDT:TS1": "resolved", "HT1:FUNDT:TS2": "standalone", "HT1:FUNDT:TS3": "conflict",
+                   "HT1:FUNDT:TS4": "missing-issuer", "HT1:FUNDT:TS5": "circular"},
+      "TS1paths": [["GC", "GA", "GP"], ["GC", "GB", "GP"]],
+      "review": ["HT1:FUNDT:TS3"]
+    },
+    "asOf_2026-06-03": {"defaultSnapshot": "HT2", "pinnedHT1Stale": true, "totalMinor": 10500000}
+  }
+}

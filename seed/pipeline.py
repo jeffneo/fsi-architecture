@@ -4,10 +4,12 @@
 2. migrate constraints from the ontology   (graph.migrate)
 3. file-fed nodes                          (graph.load, phase nodes)
 4. scene B system of record                (T07: write PostgreSQL, consistent snapshot + watermark -> sink)
-5. file-fed relationships                  (graph.load, phase relationships)
-6. scene A event streams                   (T05 local replay -> sink, alert candidates; events.jsonl)
+5. scene C holdings                        (T24: local apply, or Parquet + Iceberg + Spark connector -> sink)
+6. file-fed relationships                  (graph.load, phase relationships)
+7. scene A event streams                   (T05 local replay -> sink, alert candidates; events.jsonl)
 
 Usage: python -m seed.pipeline --run demo42 [--seed 42] [--scale tiny] [--fixtures tiny,f-pricing,g-ontology]
+                               [--stream local|kafka] [--holdings local|spark]
 """
 
 from __future__ import annotations
@@ -17,6 +19,7 @@ import sys
 
 from adapters.T05_kafka import replay
 from adapters.T07_postgresql import sync
+from adapters.T24_iceberg import holdings as holdings_feed
 from graph import load as loader
 from graph.connection import UnsafeTarget
 from graph.load import LoadError
@@ -25,10 +28,14 @@ from seed import generate
 
 
 def seed_run(run: str, seed: int = 42, scale: str = "tiny",
-             fixtures: tuple[str, ...] = generate.DEFAULT_FIXTURES, quiet: bool = False, stream: str = "local") -> dict:
-    """stream: local (deterministic file replay) or kafka (publish to Kafka; the Neo4j sink connector writes)."""
+             fixtures: tuple[str, ...] = generate.DEFAULT_FIXTURES, quiet: bool = False, stream: str = "local",
+             holdings: str = "local", spark=None) -> dict:
+    """stream: local (deterministic file replay) or kafka (publish to Kafka; the Neo4j sink connector writes).
+    holdings: local (apply the holdings rows directly) or spark (Parquet + Iceberg, Spark writes via the connector)."""
     if stream not in ("local", "kafka"):
         raise ValueError(f"stream {stream!r} must be local or kafka")
+    if holdings not in ("local", "spark"):
+        raise ValueError(f"holdings {holdings!r} must be local or spark")
     say = (lambda *_: None) if quiet else print
     man = generate.generate(run, seed, scale, fixtures)
     say(f"generate: run {run} {sum(man['rows'].values())} rows, sha256 {man['combinedSha256'][:16]}")
@@ -39,6 +46,14 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
     boot = sync.bootstrap(run)
     say(f"T07 bootstrap: {boot['accepted']} accepted, {boot['duplicate']} duplicate, watermark {boot['watermark']}, "
         f"matches fixture {boot['matchesFixture']}, review candidates {len(boot['reviewCandidates'])}")
+    if holdings == "spark":
+        from adapters.T24_iceberg import lake  # optional dependency: uv sync --extra spark
+        hold = lake.publish_and_load(run, spark)
+        say(f"T24 lake: Iceberg snapshots {hold['icebergSnapshots']}; Spark wrote {hold['written']}, "
+            f"graph has {hold['graphCounts']}, parked {hold['parked']}")
+    else:
+        hold = holdings_feed.apply(run)
+        say(f"T24 holdings (local): {hold['accepted']} accepted, {hold['duplicate']} duplicate")
     rels = loader.load(run, "relationships")
     say(f"load relationships: {rels['relationshipsWritten']}")
     replay.write_events(run)
@@ -51,7 +66,7 @@ def seed_run(run: str, seed: int = 42, scale: str = "tiny",
             f"rejected {p['rejected']}, pending {p['pendingRetry']}; alerts opened {rep['alerts']['opened']}")
         if rep["rejected"] or rep["pending"]:
             raise LoadError(f"replay left rejected/pending events: {rep['rejected'] or rep['pending']}")
-    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "relationships": rels, "replay": rep}
+    return {"manifest": man, "nodes": nodes, "bootstrap": boot, "holdings": hold, "relationships": rels, "replay": rep}
 
 
 def _via_kafka(run: str, say) -> dict:
@@ -78,9 +93,11 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--scale", default="tiny")
     ap.add_argument("--fixtures", default=",".join(generate.DEFAULT_FIXTURES))
     ap.add_argument("--stream", default="local", choices=["local", "kafka"])
+    ap.add_argument("--holdings", default="local", choices=["local", "spark"])
     a = ap.parse_args(argv)
     try:
-        seed_run(a.run, a.seed, a.scale, tuple(x for x in a.fixtures.split(",") if x), stream=a.stream)
+        seed_run(a.run, a.seed, a.scale, tuple(x for x in a.fixtures.split(",") if x), stream=a.stream,
+                 holdings=a.holdings)
     except NotImplementedError as e:
         print(f"seed: {e}", file=sys.stderr)
         return 2

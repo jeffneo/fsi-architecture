@@ -2,6 +2,9 @@
 # Feed tables are written by the shared sink statements (graph/sink.py), generated from the same ontology mappings
 # the file loader uses, so the local outbox poller, the local event replay and the Kafka connector all run identical Cypher.
 # Order matters: tables are applied in the order listed (nodes before the relationships that need them).
+# transport: outbox (T07 poller), stream (Kafka, T05) or lake (Parquet + Iceberg, written to the graph by Spark, T08/T24).
+# topic names the feed's channel: a Kafka topic for outbox and stream feeds; for lake feeds only the label parked
+# SinkIssue nodes carry.
 feedsVersion: 1
 outgoing:
   alerts: {topic: alerts.v1, key: [tenant, paymentId], description: Alert candidates for the review workflow.}
@@ -39,3 +42,14 @@ feeds:
     tables:
       cases: {key: [tenant, id]}
       confirmations: {key: [tenant, accountId]}
+  holdings:
+    description: Scene C holdings published to the lake (Parquet, registered as Iceberg tables), read pinned to the
+      Iceberg snapshot ID and written by Spark through the Neo4j connector. Nodes first, then positions with their links.
+    transport: lake
+    catalogId: T24
+    topic: holdings.v1
+    tables:
+      portfolios: {key: [tenant, id]}
+      snapshots: {key: [tenant, id]}
+      securities: {key: [tenant, id]}
+      positions: {key: [tenant, portfolioId]}

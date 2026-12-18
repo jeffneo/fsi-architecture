@@ -21,8 +21,9 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Neo4j Enterprise Studio 2026.12.11 with `tools-storage` asset store | Running at http://localhost:8080 |
 | Generated local secrets (`deploy/.env`), loopback-only ports | Done via `make env` / `make up` |
 | Phase 0 · Foundations (M0) | Done 2026-12-17: `make doctor && make validate-ontology && make seed && make test-golden` pass locally (62 tests, 7 scene tests skipped until their phases). Not committed; CI workflow written but not yet run on a remote. |
-| Phase 1 · B then A (M1) | Built 2026-12-17, not committed: 104 tests pass locally with the flagship profile up (5 skipped for scenes C–G), plus `mvn test`; the extended CI workflow has not run on a remote yet. Local profile: PostgreSQL + gateway; flagship profile adds Kafka + Connect. See the Phase 1 section for what was built and the deviations. |
-| Phases 2–8 | Unbuilt |
+| Phase 1 · B then A (M1) | Built and committed 2026-12-17; CI fixes for the dev token secret length and the Studio-only `tools-storage` database followed. Local profile: PostgreSQL + gateway; flagship profile adds Kafka + Connect. See the Phase 1 section for what was built and the deviations. |
+| Phase 2 · C (M2) | Built 2026-12-17, not committed. Local profile applies holdings directly; flagship adds Spark 4.1 + Iceberg 1.12 + the Neo4j Spark connector. See the Phase 2 section. |
+| Phases 3–8 | Unbuilt |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -78,7 +79,26 @@ Original task list:
 
 **Gateway**: Spring Boot case gateway that only runs canonical queries declared in the ontology document; tenant/purpose from auth context. Keycloak can wait — use a signed dev token stub labeled as such.
 
-## Phase 2 · C (→ M2)
+## Phase 2 · C (→ M2) · built
+
+What exists:
+- **Contract.** Ontology v0.3.0 (14 tools). `exposure_snapshot` returns the valued holdings snapshot published by asOf, with a stale flag when a newer one exists. `position_group_assignments` gives one verified ultimate group per position (≤6 hops); its statuses are resolved, standalone, conflict, circular, truncated and missing-issuer, with alternate paths, a disputed group and evidence. Snapshot nodes carry `tableName` and `tableSnapshotId`. `contracts/feeds.yaml` adds the `holdings` feed (transport lake), so portfolios, snapshots, securities and positions are written by the shared statements, not the file loader.
+- **Lake path (flagship, `--holdings spark`).** `adapters/T24_iceberg/lake.py` writes the holdings tables as Parquet and registers them as Iceberg tables in a local Hadoop catalog (`seed/out/lake`). It records each table's Iceberg snapshot ID, reads each table back pinned with `versionAsOf`, and writes through the Neo4j Spark connector, nodes first, with conflicting writes partitioned together. It then reconciles rows written against the connector's read-back counts and parked SinkIssues. The local path (`adapters/T24_iceberg/holdings.py`) applies the same rows through the same statements. A test proves both build the same graph.
+- **Answer.** `services/exposure` (Python), `Exposure.java` (gateway, `GET /portfolios/{id}/exposure?asOf=&snapshot=`, persona portfolio_risk) and `jobs/c_exposure/job.py` (Spark, `DecimalType(38,0)`) compute the same figures; golden tests hold them equal:
+  - direct issuer totals, verified group totals, disputed value, unknown weight (in the denominator) and the review queue
+  - the 40% limit breaches and position-level reconciliation
+- **Baselines.** Direct issuer aggregation, and the customer's one-level hierarchy join (current majority owner). The join runs as SQL over PostgreSQL (`hierarchy_join.sql`) and in Spark over JDBC. Both leave Atlas at 20% on June 1, while the verified graph assignment gives 50% and breaches the limit.
+- **Export.** Explainable rows go to Parquet and to an Iceberg table. Columns: positionId, groupId, snapshotId, tableSnapshotId, graphVersion, pathIds, valueMinor, currency, status, disputedGroupId, asOf.
+- **Fixtures and tests.** `seed/fixtures/c-adverse` (tenant T) covers a duplicate path, a conflict between two verified controllers, a missing issuer, a cycle, and a newer snapshot that makes HT1 stale; a snapshot published after asOf is invisible. Tests are `tests/golden/test_scene_c.py` (local), `test_lake.py` (Spark; skipped without the spark extra or a JVM) and the C cases in `test_gateway.py`. `make demo SCENE=C`, `make exposure-job`, and `make seed PROFILE=flagship` (Kafka and Spark) run it.
+
+Deviations and notes:
+- **Connector reads cannot bind parameters.** The Spark connector's `query` and `script` read options take no parameters, so the governed read of group assignments goes through the canonical tool with bound parameters. The connector is used for writes and for reconciliation reads (label reads with pushed-down filters).
+- **Connector writes run inside `apoc.cypher.doIt`.** Connector 6.x parses and re-renders write queries and breaks constructs the generated statements use. As with the Kafka connector, each statement runs unchanged inside `apoc.cypher.doIt`.
+- **Version choice.** Iceberg publishes Spark runtimes only up to 4.1, so the lake path uses PySpark 4.1.4 with connector 6.1.2 (the build the compatibility table maps to Spark 4.1). Spark resolves jars from Maven Central only, through `deploy/lake/ivysettings.xml`, because `~/.m2` can hold POMs without jars.
+- **Databricks (T74) stays `blocked` without a workspace.** The job uses only Spark 4.1 APIs.
+- **No standard-scale timing yet.** Per-refresh time is in `evidence/runs/<run>/c-*.json`; tiny scale only.
+
+Original task list:
 
 - Local Spark + Iceberg (REST catalog or Hadoop catalog on a volume). H1 as Parquet → Iceberg, snapshot ID recorded.
 - Neo4j Spark connector: nodes then relationships; read back one approved group per position; decimal aggregation; count once across alternate paths; unresolved stays in the denominator.

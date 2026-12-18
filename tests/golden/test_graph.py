@@ -115,11 +115,13 @@ def test_reset_deletes_exactly_one_run(db):
     q(db, "CREATE (:Party {tenant: 'Q', id: 'ISO', run: 'iso-other', source: 't', sourceId: 'ISO', version: 1, "
           "observedAt: datetime('2026-01-01T00:00:00Z'), effectiveFrom: datetime('2026-01-01T00:00:00Z'), "
           "name: 'Isolation sentinel', partyType: 'Company'})")
+    databases = "SHOW DATABASES YIELD name RETURN collect(name) AS names"
+    before = sorted(q(db, databases)[0]["names"])  # tools-storage exists only where Studio runs (not in CI)
     try:
         res = reset(RUN)
         assert res["remaining"] == 0 and res["deleted"] > 0
         assert q(db, "MATCH (n) WHERE n.run = 'iso-other' RETURN count(n) AS c")[0]["c"] == 1
-        assert q(db, "SHOW DATABASES YIELD name WHERE name = 'tools-storage' RETURN count(*) AS c")[0]["c"] == 1
+        assert sorted(q(db, databases)[0]["names"]) == before
     finally:
         reset("iso-other")
         reseed()  # leave the default run loaded for the next test

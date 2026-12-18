@@ -2,7 +2,7 @@
 # Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
 # Validate: make validate-ontology
 schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
-version: 0.2.0
+version: 0.3.0
 id: connected-finance
 name: Connected Finance graph model
 description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
@@ -315,6 +315,12 @@ nodes:
         type: ZONED DATETIME
         description: When the snapshot was published.
         must_exist: true
+      tableName:
+        type: STRING
+        description: Lake table the snapshot was read from (Iceberg), when it came through the lake.
+      tableSnapshotId:
+        type: STRING
+        description: The lake table's own snapshot ID (Iceberg), recorded so a result can be reproduced exactly.
     constraints:
       snapshot_key:
         type: KEY
@@ -1714,6 +1720,8 @@ extensions:
       - {name: run, type: string, nullable: false}
       - {name: id, type: string, nullable: true}
       - {name: publishedAt, type: string, nullable: true}
+      - {name: tableName, type: string, nullable: true}
+      - {name: tableSnapshotId, type: string, nullable: true}
       custom:
         connected_finance:
           description: An approved point-in-time snapshot (holdings or graph).
@@ -2270,6 +2278,8 @@ extensions:
         run: {column: run}
         id: {column: id}
         publishedAt: {column: publishedAt}
+        tableName: {column: tableName}
+        tableSnapshotId: {column: tableSnapshotId}
     - type: NODE
       id: map_position
       node: position
@@ -3391,6 +3401,125 @@ extensions:
         limit:
           type: INTEGER
           description: Maximum rows.
+    exposure_snapshot:
+      type: CANONICAL_READ_QUERY
+      name: Holdings snapshot for an exposure question (scene C)
+      description: Valued holdings snapshots of one portfolio published by asOf, newest first. Returns the requested
+        snapshot (or the newest when snapshotId is empty), the newest available, and stale when the requested one has been
+        superseded by a newer publication. A snapshot published after asOf is never returned, so a past question sees only
+        what was known then. One row; all fields null when nothing was published by asOf.
+      query: |-
+        OPTIONAL MATCH (:Portfolio {tenant: $tenant, id: $portfolioId})-[:HAS]->(p:Position)-[:IN_SNAPSHOT]->(s:Snapshot {tenant: $tenant})
+        WHERE p.marketValueMinor IS NOT NULL AND s.publishedAt <= datetime($asOf)
+        WITH DISTINCT s
+        ORDER BY s.publishedAt DESC, s.id DESC
+        WITH [x IN collect(s) WHERE x IS NOT NULL] AS snaps
+        WITH snaps, CASE WHEN $snapshotId = '' THEN snaps[0] ELSE [x IN snaps WHERE x.id = $snapshotId][0] END AS chosen
+        RETURN chosen.id AS snapshotId, toString(chosen.publishedAt) AS publishedAt, chosen.tableName AS tableName,
+               chosen.tableSnapshotId AS tableSnapshotId, snaps[0].id AS latestSnapshotId,
+               chosen IS NOT NULL AND chosen.id <> snaps[0].id AS stale, [x IN snaps | x.id] AS available
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        portfolioId:
+          type: STRING
+          description: Portfolio.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff; only snapshots published by then are visible.
+        snapshotId:
+          type: STRING
+          description: A pinned snapshot, or empty for the newest published by asOf.
+    position_group_assignments:
+      type: CANONICAL_READ_QUERY
+      name: One ultimate group per position (scene C)
+      description: For each valued position of one portfolio in one snapshot, walks the issuer's current verified-control
+        assertions upward, at most 6 hops, to the parties nobody controls (tops). Exactly one top is the position's group
+        (standalone when the issuer itself is the top); alternate paths to the same top are returned but the position is
+        counted once. More than one top is a conflict for review; no top is circular or truncated; a security without an
+        issuer is missing-issuer. Unresolved positions keep their value and stay in the denominator. A second walk also
+        follows current hops that withdrew verified control from an earlier version (disputed); when it reaches a different
+        single top, that top is the disputedGroupId. Control comes from assertions, never from multiplying stakes.
+      query: |-
+        MATCH (:Snapshot {tenant: $tenant, id: $snapshotId})<-[:IN_SNAPSHOT]-(pos:Position)<-[:HAS]-(:Portfolio {tenant: $tenant, id: $portfolioId})
+        WHERE pos.marketValueMinor IS NOT NULL
+        MATCH (pos)-[:IN]->(sec:Security {tenant: $tenant})
+        OPTIONAL MATCH (sec)-[:ISSUED_BY]->(iss:Party {tenant: $tenant})
+        CALL (iss) {
+          OPTIONAL MATCH (iss) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
+            WHERE a.verifiedControl AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+                AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
+                AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){0,6} (top:Party)
+          WITH top, [iss.id] + [p IN y | p.id] AS ids, a AS hops
+          WITH top, ids, hops, NOT EXISTS {
+                 MATCH (top)<-[:OWNED]-(u:OwnershipAssertion)-[:OWNER]->(:Party)
+                 WHERE u.verifiedControl AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
+                     AND (u.effectiveTo IS NULL OR u.effectiveTo > datetime($asOf))
+                     AND NOT EXISTS { (m:OwnershipAssertion)-[:SUPERSEDES]->(u) WHERE m.observedAt <= datetime($asOf) } } AS isTop
+          ORDER BY size(ids), ids
+          RETURN collect(CASE WHEN top IS NOT NULL AND isTop THEN {top: top.id, ids: ids, hopIds: [h IN hops | h.id],
+                              docIds: [h IN hops WHERE h.docId IS NOT NULL | h.docId]} END) AS verified,
+                 count(CASE WHEN top IS NOT NULL AND top.id IN ids[0..size(ids) - 1] THEN 1 END) > 0 AS circular
+        }
+        CALL (iss) {
+          OPTIONAL MATCH (iss) ((x:Party)<-[:OWNED]-(a:OwnershipAssertion)-[:OWNER]->(y:Party)
+            WHERE (a.verifiedControl OR EXISTS { (a)-[:SUPERSEDES]->(:OwnershipAssertion {verifiedControl: true}) }) AND a.tenant = $tenant AND a.observedAt <= datetime($asOf) AND a.effectiveFrom <= datetime($asOf)
+                AND (a.effectiveTo IS NULL OR a.effectiveTo > datetime($asOf))
+                AND NOT EXISTS { (n:OwnershipAssertion)-[:SUPERSEDES]->(a) WHERE n.observedAt <= datetime($asOf) }){0,6} (top:Party)
+          WITH top, [iss.id] + [p IN y | p.id] AS ids, a AS hops
+          WHERE top IS NOT NULL AND NOT EXISTS {
+                 MATCH (top)<-[:OWNED]-(u:OwnershipAssertion)-[:OWNER]->(:Party)
+                 WHERE (u.verifiedControl OR EXISTS { (u)-[:SUPERSEDES]->(:OwnershipAssertion {verifiedControl: true}) }) AND u.tenant = $tenant AND u.observedAt <= datetime($asOf) AND u.effectiveFrom <= datetime($asOf)
+                     AND (u.effectiveTo IS NULL OR u.effectiveTo > datetime($asOf))
+                     AND NOT EXISTS { (m:OwnershipAssertion)-[:SUPERSEDES]->(u) WHERE m.observedAt <= datetime($asOf) } }
+          ORDER BY size(ids), ids
+          RETURN collect({top: top.id, ids: ids, hopIds: [h IN hops | h.id],
+                          disputedHopIds: [h IN hops WHERE NOT h.verifiedControl | h.id],
+                          docIds: [h IN hops WHERE h.docId IS NOT NULL | h.docId]}) AS relaxed
+        }
+        WITH pos, sec, iss, verified, circular, relaxed,
+             reduce(s = [], v IN verified | CASE WHEN v.top IN s THEN s ELSE s + v.top END) AS tops,
+             reduce(s = [], v IN relaxed | CASE WHEN v.top IN s THEN s ELSE s + v.top END) AS relaxedTops
+        WITH pos, sec, iss, verified, circular, relaxed, tops, relaxedTops,
+             CASE WHEN size(tops) = 1 THEN tops[0] END AS groupId
+        WITH pos, sec, iss, verified, circular, relaxed, tops, groupId,
+             CASE WHEN size(relaxedTops) = 1 AND relaxedTops[0] <> coalesce(groupId, '') THEN relaxedTops[0] END AS disputedGroupId
+        RETURN pos.id AS positionId, sec.id AS securityId, iss.id AS issuerId, pos.marketValueMinor AS valueMinor,
+               pos.currency AS currency,
+               CASE WHEN iss IS NULL THEN 'missing-issuer'
+                    WHEN size(tops) = 1 AND groupId = iss.id THEN 'standalone'
+                    WHEN size(tops) = 1 THEN 'resolved'
+                    WHEN size(tops) > 1 THEN 'conflict'
+                    WHEN circular THEN 'circular'
+                    ELSE 'truncated' END AS status,
+               groupId, tops AS candidateGroupIds,
+               [v IN verified WHERE v.top = groupId | v.ids] AS groupPaths,
+               [v IN verified WHERE v.top = groupId | v.hopIds] AS groupHopIds,
+               disputedGroupId,
+               [v IN relaxed WHERE v.top = disputedGroupId | v.ids] AS disputedPaths,
+               [v IN relaxed WHERE v.top = disputedGroupId | v.disputedHopIds] AS disputedHopIds,
+               reduce(s = [], d IN [v IN verified WHERE v.top = groupId | v.docIds]
+                                   + [v IN relaxed WHERE v.top = disputedGroupId | v.docIds]
+                      | s + [x IN d WHERE NOT x IN s]) AS evidenceIds
+        ORDER BY positionId
+        LIMIT $limit
+      parameters:
+        tenant:
+          type: STRING
+          description: Tenant from authenticated context.
+        portfolioId:
+          type: STRING
+          description: Portfolio.
+        snapshotId:
+          type: STRING
+          description: Holdings snapshot, from exposure_snapshot.
+        asOf:
+          type: STRING
+          description: ISO 8601 UTC cutoff for which ownership assertions are current.
+        limit:
+          type: INTEGER
+          description: Maximum positions; the caller treats a full page as an error, never as a total.
     sink_issue_update:
       type: CANONICAL_WRITE_QUERY
       name: Record a retry attempt or close a parked sink event

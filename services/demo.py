@@ -3,6 +3,8 @@ through the same canonical tools the gateway uses. Read-only: run `make seed` fi
 
   A  payment P7 at decision time: direct prior-case lookup beside the two-hop device expansion
   B  who controls CO on 2026-06-01: recursive SQL over the system of record beside the bounded graph traversal
+  C  FUND1's largest group exposure on 2026-06-01 and, with the B correction, on 2026-06-03: direct issuer
+     aggregation and the one-level hierarchy join beside the graph's verified group assignment
 """
 
 from __future__ import annotations
@@ -16,6 +18,7 @@ from services.alerts.evaluate import assess
 from services.ownership.control import control
 
 AS_OF_B = "2026-06-01T00:00:00Z"
+AS_OF_C = "2026-06-01T12:00:00Z"
 
 
 def scene_a(s) -> dict:
@@ -43,13 +46,36 @@ def scene_b(s) -> dict:
                       **control(s, "N", "CO", AS_OF_B)}}
 
 
+def scene_c(s) -> dict:
+    from adapters.T07_postgresql import sync
+    from services.exposure.exposure import exposure
+
+    e = exposure(s, "N", "FUND1", AS_OF_C, parents=sync.hierarchy_parents("N", AS_OF_C))
+
+    def top(rows, key):
+        return [{key: r[key], "valueMinor": r["valueMinor"], "bps": r["bps"], "breached": r["breached"]} for r in rows]
+
+    return {"question": f"Which group exposures in FUND1 exceed the {e['limitBps'] // 100}% limit as of {AS_OF_C}?",
+            "snapshot": e["snapshot"], "totalMinor": e["totalMinor"], "currency": e["currency"],
+            "baseline": {"direct issuer aggregation": top(e["direct"], "issuerId"),
+                         "hierarchy join (one level, PostgreSQL)": top(e["hierarchyJoin"], "groupId")},
+            "graph": {"method": "one verified ultimate group per position, alternate paths counted once",
+                      "groups": [{k: g[k] for k in ("groupId", "valueMinor", "bps", "breached", "members")}
+                                 for g in e["groups"]],
+                      "disputed": e["disputed"], "unknown": e["unknown"], "breaches": e["breaches"],
+                      "reconciliation": e["reconciliation"]},
+            "evidenceIds": e["evidenceIds"],
+            "note": "Group exposure assigns the full value of controlled issuers; a pro rata ownership view is a "
+                    "different measure. Apply the B correction (make demo SCENE=B shows it) to see June 3."}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--scene", required=True, choices=["A", "B"])
+    ap.add_argument("--scene", required=True, choices=["A", "B", "C"])
     a = ap.parse_args(argv)
     drv, db = driver()
     with drv, drv.session(database=db) as s:
-        out = scene_a(s) if a.scene == "A" else scene_b(s)
+        out = {"A": scene_a, "B": scene_b, "C": scene_c}[a.scene](s)
     print(json.dumps(out, indent=2, default=str))
     return 0
 
