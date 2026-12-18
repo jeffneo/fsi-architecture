@@ -946,18 +946,18 @@ adapters:
   references:
   - https://neo4j.com/docs/nvl/current/
   owner: null
-  upstreamVersion: null
-  license: null
+  upstreamVersion: '@neo4j-nvl/react, base and interaction-handlers 2.1.2; React 19.3.1'
+  license: 'Neo4j NVL licence: Aura or Neo4j commercial products under subscription only (docs/adr/005)'
   supportedTargets: []
   dependencies: []
   configKeys: []
   inputSchema: null
   outputSchema: null
-  testCommand: make verify-adapter ID=T39
+  testCommand: make console-test && uv run pytest -q tests/unit/test_presenter.py tests/golden/test_presenter.py
   evidenceArtifact: evidence/adapters/T39/
   lastVerifiedCommit: null
-  status: unbuilt
-  statusNote: null
+  status: fixture only
+  statusNote: Presenter console (console/) on the tiny fixture. Path viewers for scenes A, C, E and F, capped at 25 paths with the remainder counted; NVL telemetry disabled; data comes only through the gateway's tools.
 - id: T40
   name: Angular
   connectionType: Bridge

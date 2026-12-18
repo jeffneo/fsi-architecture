@@ -386,8 +386,8 @@
       "name": "React",
       "connectionType": "Direct",
       "group": "Analytics, modeling and user experience",
-      "status": "unbuilt",
-      "upstreamVersion": null,
+      "status": "fixture only",
+      "upstreamVersion": "@neo4j-nvl/react, base and interaction-handlers 2.1.2; React 19.3.1",
       "lastVerifiedCommit": null,
       "evidenceArtifact": "evidence/adapters/T39/"
     },

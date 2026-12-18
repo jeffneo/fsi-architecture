@@ -242,12 +242,17 @@ public class ApiController {
         out.put("ontologyVersion", contract.ontologyVersion());
         out.put("asOf", asOf);
         out.put("sourceWatermarks", watermarks);
-        out.put("stale", watermarks.isEmpty());
+        out.put("stale", stale(watermarks));
         out.put("evidenceIds", body.getOrDefault("evidenceIds", List.of()));
         out.put("exclusions", exclusions);
         body.remove("evidenceIds");
         out.putAll(body);
         return out;
+    }
+
+    /** Stale when no feed has been applied for the run, or while any feed is paused (pausedAt set). */
+    static boolean stale(List<Map<String, Object>> watermarks) {
+        return watermarks.isEmpty() || watermarks.stream().anyMatch(w -> w.get("pausedAt") != null);
     }
 
     static void asOf(String v) {

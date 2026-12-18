@@ -47,29 +47,29 @@ def scene_a(s) -> dict:
             "evidenceIds": a["evidenceIds"]}
 
 
-def scene_b(s) -> dict:
+def scene_b(s, as_of: str = AS_OF_B) -> dict:
     from adapters.T07_postgresql import sync
 
     try:
-        base = sync.baseline("N", "CO", AS_OF_B)
+        base = sync.baseline("N", "CO", as_of)
     except Exception as e:  # noqa: BLE001 - the baseline is optional for the demo
         base = {"unavailable": str(e)}
-    return {"question": f"Who ultimately controls CO as of {AS_OF_B}?",
+    return {"question": f"Who ultimately controls CO as of {as_of}?",
             "baseline": {"method": "recursive SQL over PostgreSQL ownership rows (6 hops)", "rows": base},
             "graph": {"method": "bounded traversal over bitemporal ownership assertions",
-                      **control(s, "N", "CO", AS_OF_B)}}
+                      **control(s, "N", "CO", as_of)}}
 
 
-def scene_c(s) -> dict:
+def scene_c(s, as_of: str = AS_OF_C) -> dict:
     from adapters.T07_postgresql import sync
     from services.exposure.exposure import exposure
 
-    e = exposure(s, "N", "FUND1", AS_OF_C, parents=sync.hierarchy_parents("N", AS_OF_C))
+    e = exposure(s, "N", "FUND1", as_of, parents=sync.hierarchy_parents("N", as_of))
 
     def top(rows, key):
         return [{key: r[key], "valueMinor": r["valueMinor"], "bps": r["bps"], "breached": r["breached"]} for r in rows]
 
-    return {"question": f"Which group exposures in FUND1 exceed the {e['limitBps'] // 100}% limit as of {AS_OF_C}?",
+    return {"question": f"Which group exposures in FUND1 exceed the {e['limitBps'] // 100}% limit as of {as_of}?",
             "snapshot": e["snapshot"], "totalMinor": e["totalMinor"], "currency": e["currency"],
             "baseline": {"direct issuer aggregation": top(e["direct"], "issuerId"),
                          "hierarchy join (one level, PostgreSQL)": top(e["hierarchyJoin"], "groupId")},

@@ -6,7 +6,10 @@ Commands (all scoped to one exact run ID, local endpoints only):
                check the rows hash-equal the generated fixture, apply them, then record the watermark.
   correct      Insert a correction fixture's rows and their outbox events in one source transaction.
   apply        Apply outbox events after the watermark, in outbox order. Duplicates are idempotent; events whose
-               endpoints are missing are retried and hold the watermark back until they land.
+               endpoints are missing are retried and hold the watermark back until they land. While the feed is
+               paused nothing is applied; the consumer only records how many source events wait.
+  pause        Pause the feed (fault injection): responses report stale until resume.
+  resume       Clear the pause, then apply what waited.
   baseline     Recursive SQL ownership paths (the incumbent method) for comparison with the graph tool.
   reset        Delete one run's rows from PostgreSQL.
 
@@ -237,19 +240,55 @@ def correct(run: str, fixture: str) -> dict:
     return {"run": run, "fixture": fixture, "written": written}
 
 
+def _watermark(s, run: str) -> dict:
+    w = next((w for w in run_tool(s, "source_watermarks", run=run) if w["feed"] == FEED), None)
+    if w is None:
+        raise LoadError(f"no {FEED} watermark for run {run}: run bootstrap first")
+    return w
+
+
+def _waiting(run: str, pos: int) -> list[dict]:
+    with connect() as conn, conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
+        cur.execute("SELECT outbox_id, payload FROM outbox WHERE run = %s AND outbox_id > %s ORDER BY outbox_id",
+                    (run, pos))
+        return cur.fetchall()
+
+
+def pause(run: str) -> dict:
+    """Pause the feed: apply stops, and the watermark records when and how many source events wait."""
+    assert_run_id(run)
+    drv, db = driver(write=True)
+    with drv, drv.session(database=db) as s:
+        w = _watermark(s, run)
+        paused_at = w["pausedAt"] or _now()
+        rows = run_tool(s, "source_watermark_pause", feed=FEED, run=run, pausedAt=paused_at,
+                        pendingEvents=len(_waiting(run, w["position"])))
+    return {"run": run, "feed": FEED, **rows[0]}
+
+
+def resume(run: str) -> dict:
+    """Clear the pause, then apply the events that waited."""
+    assert_run_id(run)
+    drv, db = driver(write=True)
+    with drv, drv.session(database=db) as s:
+        _watermark(s, run)
+        run_tool(s, "source_watermark_pause", feed=FEED, run=run, pausedAt="", pendingEvents=0)
+    return {"resumed": True, **apply(run)}
+
+
 def apply(run: str) -> dict:
     assert_run_id(run)
     statements = _statements()
     drv, db = driver(write=True)
     with drv, drv.session(database=db) as s:
-        wm = run_tool(s, "source_watermarks", run=run)
-        pos = next((w["position"] for w in wm if w["feed"] == FEED), None)
-        if pos is None:
-            raise LoadError(f"no {FEED} watermark for run {run}: run bootstrap first")
-        with connect() as conn, conn.cursor(row_factory=psycopg.rows.dict_row) as cur:
-            cur.execute("SELECT outbox_id, payload FROM outbox WHERE run = %s AND outbox_id > %s ORDER BY outbox_id",
-                        (run, pos))
-            batch = cur.fetchall()
+        w = _watermark(s, run)
+        pos = w["position"]
+        batch = _waiting(run, pos)
+        if w["pausedAt"]:
+            run_tool(s, "source_watermark_pause", feed=FEED, run=run, pausedAt=w["pausedAt"],
+                     pendingEvents=len(batch))
+            return {"run": run, "feed": FEED, "from": pos, "watermark": pos, "read": 0, "accepted": 0,
+                    "paused": True, "pausedAt": w["pausedAt"], "pendingEvents": len(batch)}
         events = [b["payload"] for b in batch]
         out = apply_events(s, events, statements)
         blocked = {json.dumps(p["event"], sort_keys=True) for p in out.pending + out.rejected}
@@ -345,7 +384,7 @@ def _now() -> str:
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["seed-source", "bootstrap", "correct", "apply", "baseline", "reset"])
+    ap.add_argument("command", choices=["seed-source", "bootstrap", "correct", "apply", "pause", "resume", "baseline", "reset"])
     ap.add_argument("--run", default="demo42")
     ap.add_argument("--fixture", default="b-correction")
     ap.add_argument("--tenant", default="N")
@@ -361,6 +400,10 @@ def main(argv: list[str]) -> int:
             rep = correct(a.run, a.fixture)
         elif a.command == "apply":
             rep = apply(a.run)
+        elif a.command == "pause":
+            rep = pause(a.run)
+        elif a.command == "resume":
+            rep = resume(a.run)
         elif a.command == "baseline":
             rep = baseline(a.tenant, a.party, a.as_of)
         else:

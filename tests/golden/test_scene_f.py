@@ -66,7 +66,7 @@ def advisers(body):
 # ---------- the answer ----------
 def test_answer_key(gateway):
     b = gateway
-    assert b["ontologyVersion"] == "0.7.0" and b["currency"] == KEY["currency"] == "USD"
+    assert b["ontologyVersion"] == "0.8.0" and b["currency"] == KEY["currency"] == "USD"
     assert b["securityId"] == KEY["security"] and b["incidentId"] == "PX7:v1-v2"
     assert b["overstatementMinor"] == KEY["overstatementMinor"]
     assert {p["portfolioId"]: p["deltaMinor"] for p in b["byPortfolio"]} == KEY["byPortfolioMinor"]

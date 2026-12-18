@@ -23,6 +23,19 @@ jobs:
       - run: mvn -B -q test
         working-directory: services/gateway
 
+  console:
+    # The presenter console (React + NVL): typecheck, unit tests (graph mappings, recording keys) and the build.
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: console}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version-file: console/.nvmrc, cache: npm, cache-dependency-path: console/package-lock.json}
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
   golden:
     # Neo4j Enterprise without the GDS license: GDS checks are skipped here and covered by `make doctor` locally.
     # Scenes A and B run the local stream path; the Kafka tests (marker kafka) need the flagship profile and are

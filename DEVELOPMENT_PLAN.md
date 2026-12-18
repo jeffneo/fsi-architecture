@@ -26,8 +26,9 @@ Taken from the field guide (`Neo4j-Financial-Services.html`) that preceded the R
 | Phase 3 · D (M3) | Built and committed 2026-12-17. `make history && make models` (models extra: XGBoost, PyTorch). See the Phase 3 section. |
 | Phase 4 · E (M4) | Built and committed 2026-12-17. `POST /research/ask` through a Python retrieval service; `make demo SCENE=E`, `make research-suite`. See the Phase 4 section. |
 | Phase 5 · F (M5) | Built and committed 2026-12-18. `GET /incidents/PX7/impact`; OpenFGA in the local profile, Trino in flagship, DataHub on demand (`make datahub-up`); `make demo SCENE=F`, `make incident-baseline`. See the Phase 5 section. |
-| Phase 6 · G (M6) | Built 2026-12-18, not committed. Two business definitions of control as Apache Ossie documents (`contracts/ossie`), the T82 bridge, `GET /ontology/diff`, the metric through dbt MetricFlow outside Neo4j (`ossie` extra), the manual-change baseline; `make demo SCENE=G`. T83 (FIBO) deferred. See the Phase 6 section. |
-| Phases 7–8 | Unbuilt |
+| Phase 6 · G (M6) | Built and committed 2026-12-18. Two business definitions of control as Apache Ossie documents (`contracts/ossie`), the T82 bridge, `GET /ontology/diff`, the metric through dbt MetricFlow outside Neo4j (`ossie` extra), the manual-change baseline; `make demo SCENE=G`. T83 (FIBO) deferred. See the Phase 6 section. |
+| Phase 7 · Presenter (M7) | Built 2026-12-18, not committed. React console with NVL path viewers (`console/`), loopback presenter service with demo controls and fault injection (`services/presenter`), stale envelopes while ingestion is paused, `make rehearse` and a recorded fallback (`make record`). See the Phase 7 section. |
+| Phase 8 | Unbuilt |
 
 ## Phase 0 · Foundations (→ M0 · Contracts) · done
 
@@ -397,7 +398,47 @@ Original task list:
 - Export the semantic model through one open-source Ossie converter (candidate: dbt MetricFlow) and compute the metric outside Neo4j; it must equal the graph for both versions.
 - Optional T83: import FIBO Business Entities ownership/control concepts via OWL → LinkML → Ossie; record IRIs and list dropped axioms.
 
-## Phase 7 · Presenter experience (→ M7)
+## Phase 7 · Presenter experience (→ M7) · built
+
+M7 gate: `make rehearse` passes against the local profile in about 25 seconds (plus about 35 seconds to record). It walks the nine runbook steps in their states, injects both faults, checks recovery and the reset, and runs every scene's baseline. `tests/golden/test_presenter.py` runs the same rehearsal without recording.
+
+What was built:
+- **Console** (`console/`: Vite, React 19, TypeScript, `@neo4j-nvl/react` 2.1.2; Node 22.12+ or 24).
+  - One screen per scene, A to G, plus a runbook screen (README "Presenter runbook · 21 minutes"; each step's Go button reaches its state, then opens the scene) and an integration health page (live probes plus the manifest inventory).
+  - On every screen:
+    - the backend badge (LIVE, GATEWAY DOWN or RECORDED with date, build and contract version)
+    - the persona the request used
+    - the baseline toggle (the incumbent's answer from `services/demo.py` beside the graph's)
+    - a Sources drawer (envelope, watermarks, citations, evidence IDs, exclusions, raw JSON)
+    - the stale banner
+  - B and C have an as-of clock (June 1 and June 3). The baseline follows the clock.
+  - Path viewers for A, C, E and F draw at most 25 paths and count the rest. C's linked tables filter the graph by group.
+  - `make console-test` runs the typecheck and the vitest tests (graph mappings, the expansion cap, recording keys shared with Python, control paths).
+- **Presenter service** (`services/presenter`, `make console`, 127.0.0.1:8089).
+  - It serves the built console, proxies `/api` to the gateway and mints development tokens for the scene personas only.
+  - Controls: reset (about 5 seconds), the B correction, pause and resume ingestion, remove filing F2, and `state/<state>`.
+  - The run's state is derived from the systems. Loopback Host only; POSTs need `X-CF-Presenter: 1`.
+- **Faults.**
+  - *Pause ingestion*: the T07 relay holds outbox events while the `postgres-b` watermark carries `pausedAt` and `pendingEvents`. The gateway marks every envelope `stale: true`, and the console shows "1 source event waiting". Resume applies the correction.
+  - *Remove filing*: deletes Document F2 and its chunk, so E abstains with `insufficient_evidence` on hop BR→CO. Reset brings it back.
+- **Contract 0.8.0.**
+  - SourceWatermark gains optional `pausedAt` and `pendingEvents`.
+  - `source_watermarks` returns them, and the new write tool `source_watermark_pause` sets them.
+  - The gateway's `stale` is "no watermark, or any watermark paused" (`StaleTest`).
+- **Rehearsal and recorded fallback.**
+  - `make rehearse` writes `evidence/runs/<run>/rehearsal.json` and exits 1 on any failed expectation. D is reported as skipped (not failed) when no model comparison exists.
+  - `make record` stores every scene view in all four states and every baseline in `evidence/recordings/<time>-<commit>/` (git-ignored).
+  - The console offers the recording when the gateway or presenter is down. Its state controls then switch between recorded states.
+- **Makefile targets**: `console-install`, `console-build`, `console-dev` (Vite on 5173, proxying to the presenter), `console-test`, `console`, `rehearse` (`NO_RECORD=1`), `record`. `make demo SCENE=A…G` (the terminal version) is unchanged.
+- CI adds a `console` job: `npm ci`, typecheck, vitest, build.
+
+Deviations and notes:
+- **NVL licence** (ADR-005). NVL may be used only with Aura or Neo4j's commercial products under subscription. This EE stack qualifies. The console is `UNLICENSED` and must not be open-sourced with NVL in it. Telemetry is disabled.
+- **The presenter mints development tokens.** This is the same stub as `make token` (ADR-004), so it stays loopback-only and never runs beside a real identity provider.
+- **A recording replays only what was asked when it was made.** An unrecorded request is shown as not recorded, never invented.
+- **Sensitive-label redaction (T39 acceptance)** relies on the gateway. Each persona's token gets only what the access matrix allows, so the console has nothing extra to redact. No separate client-side redaction was built.
+
+Original task list:
 
 - React/TypeScript console: linked tables, path viewer built on the Neo4j Visualization Library (NVL; check its licensing), as-of clock, source drawer, baseline toggle, backend badge on every screen, integration health page.
 - Baseline toggle on every scene screen, showing the incumbent result from principle 2.

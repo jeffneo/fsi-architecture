@@ -2,7 +2,7 @@
 # Source of truth for constraints, seed imports and canonical queries. See docs/adr/000.
 # Validate: make validate-ontology
 schema: https://neo4j.com/docs/ontology-graph-spec/3.0.0/schema.json
-version: 0.7.0
+version: 0.8.0
 id: connected-finance
 name: Connected Finance graph model
 description: 'Graph contract for the Connected Finance demo (README scenes A–G): a raw versioned layer plus declared projections.
@@ -1035,6 +1035,13 @@ nodes:
       snapshotAt:
         type: ZONED DATETIME
         description: Source time of the consistent bootstrap snapshot.
+      pausedAt:
+        type: ZONED DATETIME
+        description: Set while an operator has paused the feed (fault injection in the presenter console); the consumer
+          keeps counting the source events it has not applied. Absent when the feed runs.
+      pendingEvents:
+        type: INTEGER
+        description: Source events after position that the paused consumer has seen but not applied.
     constraints:
       source_watermark_key:
         type: KEY
@@ -3746,7 +3753,8 @@ extensions:
         MATCH (w:SourceWatermark {tenant: '_platform'})
         WHERE w.run = $run
         RETURN w.feed AS feed, w.position AS position, toString(w.snapshotAt) AS snapshotAt,
-               toString(w.observedAt) AS appliedAt
+               toString(w.observedAt) AS appliedAt, toString(w.pausedAt) AS pausedAt,
+               coalesce(w.pendingEvents, 0) AS pendingEvents
         ORDER BY feed
       parameters:
         run:
@@ -3796,6 +3804,30 @@ extensions:
         snapshotAt:
           type: STRING
           description: Source time of the bootstrap snapshot (ISO 8601 UTC); kept from the first write.
+    source_watermark_pause:
+      type: CANONICAL_WRITE_QUERY
+      name: Pause or resume a feed for a run
+      description: Records that an operator paused a feed (pausedAt set) or resumed it (pausedAt removed), with the
+        source events the consumer has seen but not applied. API responses report stale while any feed is paused.
+      query: |-
+        MATCH (w:SourceWatermark {tenant: '_platform', id: $feed + ':' + $run})
+        SET w.pausedAt = CASE WHEN $pausedAt = '' THEN null ELSE datetime($pausedAt) END,
+            w.pendingEvents = CASE WHEN $pausedAt = '' THEN null ELSE $pendingEvents END
+        RETURN w.feed AS feed, w.position AS position, toString(w.pausedAt) AS pausedAt,
+               coalesce(w.pendingEvents, 0) AS pendingEvents
+      parameters:
+        feed:
+          type: STRING
+          description: Feed identifier.
+        run:
+          type: STRING
+          description: Exact run ID.
+        pausedAt:
+          type: STRING
+          description: When the feed was paused (ISO 8601 UTC), or an empty string to resume.
+        pendingEvents:
+          type: INTEGER
+          description: Source events after the watermark the consumer has not applied.
     sink_issues:
       type: CANONICAL_READ_QUERY
       name: Parked sink events by status

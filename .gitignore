@@ -10,3 +10,4 @@ evidence/runs/
 services/gateway/target/
 deploy/kafka/plugins/
 .cache/
+evidence/recordings/

@@ -16,6 +16,7 @@ PY      := uv run python
 .PHONY: env up down status logs cypher clean-volumes doctor validate-ontology migrate seed load reset contracts contracts-check token demo exposure-job history models \
         rag-index research-suite federate datahub-up datahub-down catalog-sync catalog-import incident-baseline \
         ossie-validate ontology-diff metric-external definition-baseline \
+        console console-install console-build console-dev console-test rehearse record \
         test test-unit test-golden lint manifest-check inventory checksums verify-adapter
 
 # ---------- environment ----------
@@ -151,6 +152,34 @@ metric-external:
 
 definition-baseline:
 	@$(PY) -m jobs.g_definition.baseline --run '$(RUN)' --as-of '$(AS_OF_G)'
+
+# ---------- presenter (Phase 7) ----------
+# The console (console/, React + NVL) is served with the presenter controls on 127.0.0.1:$(PRESENTER_PORT).
+# make console opens on a scene: make console SCENE=C. make rehearse walks the runbook against the live systems,
+# injects the faults, checks recovery and the reset, then records a fallback (NO_RECORD=1 skips the recording).
+PRESENTER_PORT ?= 8089
+console-install:
+	@cd console && npm ci --no-audit --no-fund
+
+console-build: $(if $(wildcard console/node_modules),,console-install)
+	@cd console && npm run build
+
+console-dev:
+	@echo "Vite on http://127.0.0.1:5173 proxies /api and /presenter to 127.0.0.1:$(PRESENTER_PORT); run make console in another shell."
+	@cd console && npm run dev
+
+console-test: $(if $(wildcard console/node_modules),,console-install)
+	@cd console && npm run typecheck && npm test
+
+console: $(if $(wildcard console/dist/index.html),,console-build)
+	@echo "Presenter console: http://127.0.0.1:$(PRESENTER_PORT)/#/scene/$(SCENE)"
+	@PRESENTER_PORT=$(PRESENTER_PORT) $(PY) -m services.presenter.server --run '$(RUN)'
+
+rehearse:
+	@$(PY) -m services.presenter.rehearse --run '$(RUN)' $(if $(NO_RECORD),--no-record,)
+
+record:
+	@$(PY) -m services.presenter.record --run '$(RUN)'
 
 contracts:
 	@$(PY) -m graph.contract --write
